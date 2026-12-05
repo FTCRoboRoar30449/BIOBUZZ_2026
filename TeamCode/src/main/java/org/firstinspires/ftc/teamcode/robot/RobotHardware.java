@@ -116,8 +116,8 @@ public class RobotHardware {
         conveyorPollen = hwMap.get(Servo.class, "conveyorPollen");               // servo C2
         conveyorNectar = hwMap.get(Servo.class, "conveyorNectar");               // servo E0
         hoodPollen = hwMap.get(Servo.class, "hoodPollen");                       // servo C0
-        hoodNectar = hwMap.get(Servo.class, "hoodNectar");                       // servo E4
-        gatePollen = hwMap.get(Servo.class, "gatePollen");                       // goBILDA 2000-0025-0004
+        hoodNectar = hwMap.get(Servo.class, "hoodNectar");                       // servo E5
+        gatePollen = hwMap.get(Servo.class, "gatePollen");                       // servo C5
 
         pinpoint = hwMap.get(GoBildaPinpointDriver.class, "pinpoint");           // I2C C1
         imu = hwMap.get(IMU.class, "imu");                                       // I2C C0
