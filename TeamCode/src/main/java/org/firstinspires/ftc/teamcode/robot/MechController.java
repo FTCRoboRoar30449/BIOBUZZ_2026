@@ -49,8 +49,9 @@ public class MechController {
     public static boolean FEED_BY_TICKS = false;
     public static long FEED_RUN_MS = 900;
 
-    public static boolean INDEX_BY_TICKS = false;
+    public static boolean INDEX_BY_TICKS = true;
     public static long INDEX_RUN_MS = 500;
+    public static long INDEX_TIMEOUT_MS = 1500;
     public static final int MAX_CONVEYOR_ROTATION = 300;
     public static double BED_POLLEN_ENGAGED    = 0.360;
     public static double BED_POLLEN_DISENGAGED = 0.170;
@@ -93,12 +94,27 @@ public class MechController {
     public static boolean HIVE_CONTINUOUS = true;
     public static double FLOWER_REST = 0.530, FLOWER_SCOOP = 0.430;
 
+    // Gates pollen out of the nectar tunnel. Held at GATE all game, dropped
+    // to REST only while a nectar that was accepted goes through.
+    public static double pollenGatePosition = 0.5;
+    public static double pollenRestPosition = 0.5;
+    public static long pollenGateTimer = 5000;
+
     public static double FLOWER_PREDEPLOY = 0.820;
 
-    public static double FLOWER_HOOD_DEG = 80.0;
-    public static double FLOWER_POLLEN_RPM = 1800.0;
-    public static double FLOWER_NECTAR_RPM = 1800.0;
-    public static double FLOWER_AIM_TRIM_DEG = 0.0;
+    // Solved for the 21.5 in rim at FLOWER_COLLECT_IN, 70 deg arrival.
+    public static double FLOWER_HOOD_DEG = 75.3;
+    public static double FLOWER_POLLEN_RPM = 1620.0;
+    public static double FLOWER_NECTAR_RPM = 1618.0;
+
+    // turretDegToPoint aims from the robot centre; the barrels sit
+    // +-AXIS_LAT off it, which is ~20 deg each way at flower range.
+    public static double FLOWER_AIM_TRIM_POLLEN = 19.7;
+    public static double FLOWER_AIM_TRIM_NECTAR = -19.6;
+
+    public static double flowerAimTrim(boolean nectar) {
+        return nectar ? FLOWER_AIM_TRIM_NECTAR : FLOWER_AIM_TRIM_POLLEN;
+    }
 
     // ---- inventory ---------------------------------------------------------
     public int countNectar = 0, countPollen = 0;
@@ -207,6 +223,7 @@ public class MechController {
         serviceBedDrop(nowMs);
         serviceScoop();
         serviceIntakeLimit();
+        servicePollenGate();
 
         serviceExitDetect();
 
@@ -217,9 +234,12 @@ public class MechController {
     private void serviceConveyorCompletion() {
         if (activeConveyor == ConveyorType.NONE) return;
         if (shotOwnsBelt()) return;
+        long run = System.currentTimeMillis() - conveyorStartMs;
         if (INDEX_BY_TICKS) {
-            if (robot.conveyorMot.isBusy()) return;
-        } else if (System.currentTimeMillis() - conveyorStartMs < INDEX_RUN_MS) {
+            // RUN_TO_POSITION never reports done against a jam, which would
+            // leave activeConveyor set and the belt blocked for good.
+            if (robot.conveyorMot.isBusy() && run < INDEX_TIMEOUT_MS) return;
+        } else if (run < INDEX_RUN_MS) {
             return;
         }
 
@@ -259,6 +279,8 @@ public class MechController {
         robot.turretRot.setPosition(TurretController.SERVO_AT_ZERO);
         robot.hoodPollen.setPosition(HoodMap.POLLEN_INIT_POS);
         robot.hoodNectar.setPosition(HoodMap.NECTAR_INIT_POS);
+        gateOpenUntilMs = 0;
+        robot.gatePollen.setPosition(pollenGatePosition);
 
         if (armAlreadyDeployed) {
             deployDone = true;
@@ -376,7 +398,10 @@ public class MechController {
                     int settled = debounceIntake(color);
                     if (settled != 0) {
                         if (settled == 1) countPollen++;
-                        else if (settled == allianceTeamNectar()) countNectar++;
+                        else if (settled == allianceTeamNectar()) {
+                            countNectar++;
+                            openPollenGate();
+                        }
                         lastCountMs = now;
                     }
                 }
@@ -454,7 +479,10 @@ public class MechController {
                     int settled = debounceIntake(color);
                     if (settled != 0) {
                         if (settled == 1) countPollen++;
-                        else if (settled == allianceTeamNectar()) countNectar++;
+                        else if (settled == allianceTeamNectar()) {
+                            countNectar++;
+                            openPollenGate();
+                        }
                         lastCountMs = now;
                     }
                 }
@@ -554,7 +582,7 @@ public class MechController {
                     activeShotBall = requested;
                     double turretDeg = ShooterAdapter.turretDegToPoint(
                             poseX, poseY, poseHeadingDeg, flower[0], flower[1])
-                            + FLOWER_AIM_TRIM_DEG;
+                            + flowerAimTrim(requested == BallToShoot.NECTAR);
                     double rpm = requested == BallToShoot.NECTAR
                             ? FLOWER_NECTAR_RPM : FLOWER_POLLEN_RPM;
                     aimAndPrepare(requested, turretDeg, FLOWER_HOOD_DEG, rpm);
@@ -851,8 +879,9 @@ public class MechController {
         } else {
             double[] f = shooter.flowerTargetForPosition(poseX, poseY);
             if (f == null) { haltFlow(); return; }
+            // Pollen only: the entry gate requires countPollen > 0.
             turretDeg = ShooterAdapter.turretDegToPoint(
-                    poseX, poseY, poseHeadingDeg, f[0], f[1]) + FLOWER_AIM_TRIM_DEG;
+                    poseX, poseY, poseHeadingDeg, f[0], f[1]) + FLOWER_AIM_TRIM_POLLEN;
             hoodDeg = FLOWER_HOOD_DEG;
             rpm = FLOWER_POLLEN_RPM;
         }
@@ -1332,9 +1361,22 @@ public class MechController {
 
     private void setBedsUp() { conveyorNectar(1); conveyorPollen(1); }
 
+    private long gateOpenUntilMs = 0;
+
+    private void openPollenGate() {
+        gateOpenUntilMs = System.currentTimeMillis() + pollenGateTimer;
+    }
+
+    private void servicePollenGate() {
+        boolean open = System.currentTimeMillis() < gateOpenUntilMs;
+        robot.gatePollen.setPosition(open ? pollenRestPosition : pollenGatePosition);
+    }
+
+    public boolean isPollenGateOpen() { return System.currentTimeMillis() < gateOpenUntilMs; }
+
     // The bumpers do not touch the counts.
     public static boolean USE_INTAKE_COLOR = true;
-    public static boolean USE_TUNNEL_SENSORS = false;
+    public static boolean USE_TUNNEL_SENSORS = true;
 
     private int intakeColor() {
         if (!USE_INTAKE_COLOR) return 0;
@@ -1512,6 +1554,9 @@ public class MechController {
                 vision.getVisibleTagCount(),
                 vision.getCandidateFrames(), VisionController.REQUIRED_STABLE_FRAMES,
                 vision.getFlowerPollenCount(), vision.getCurrentPipeline());
+        telemetry.addData("GATE  ", "%s  %.3f",
+                isPollenGateOpen() ? "OPEN for nectar" : "gated",
+                isPollenGateOpen() ? pollenRestPosition : pollenGatePosition);
         telemetry.addData("BELT  ", "beds P:%s N:%s   idx %s%s",
                 pollenBedSeen ? "BALL" : "-", nectarBedSeen ? "BALL" : "-",
                 activeConveyor,

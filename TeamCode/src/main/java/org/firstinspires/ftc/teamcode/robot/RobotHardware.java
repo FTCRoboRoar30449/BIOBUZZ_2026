@@ -34,6 +34,7 @@ public class RobotHardware {
     public final Servo conveyorNectar;
     public final Servo hoodPollen;
     public final Servo hoodNectar;
+    public final Servo gatePollen;
 
     public final GoBildaPinpointDriver pinpoint;
     public final IMU imu;
@@ -116,6 +117,7 @@ public class RobotHardware {
         conveyorNectar = hwMap.get(Servo.class, "conveyorNectar");               // servo E0
         hoodPollen = hwMap.get(Servo.class, "hoodPollen");                       // servo C0
         hoodNectar = hwMap.get(Servo.class, "hoodNectar");                       // servo E4
+        gatePollen = hwMap.get(Servo.class, "gatePollen");                       // goBILDA 2000-0025-0004
 
         pinpoint = hwMap.get(GoBildaPinpointDriver.class, "pinpoint");           // I2C C1
         imu = hwMap.get(IMU.class, "imu");                                       // I2C C0
@@ -170,6 +172,7 @@ public class RobotHardware {
         widen(turretRot);
         widen(hoodPollen);
         widen(hoodNectar);
+        widen(gatePollen);
     }
 
     private static void widen(Servo s) {

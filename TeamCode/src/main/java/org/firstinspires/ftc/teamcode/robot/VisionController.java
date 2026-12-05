@@ -20,10 +20,6 @@ public class VisionController {
     private VisionPortal visionPortal;
     private BallDetector ballDetector;
 
-    // Seen when CLOSER than this. Must clear the empty-tunnel reading.
-
-    public static double DISTANCE_BALL_MM = 31.0;
-
     public static int REQUIRED_STABLE_FRAMES = 4;
     public static int LOST_FRAMES_TO_CLEAR = 10;
 
@@ -238,9 +234,13 @@ public class VisionController {
 
     // ---- colour sensors ---------------------------------------------------
 
+    // The four conveyor bed sensors only. The ball sits right on them, so
+    // this is far tighter than the intake pair's gate.
+    public static double DISTANCE_BED_MM = 5.0;
+
     public boolean ballCheck(RevColorSensorV3 sensorL, RevColorSensorV3 sensorR) {
-        return sensorL.getDistance(DistanceUnit.MM) < DISTANCE_BALL_MM
-                || sensorR.getDistance(DistanceUnit.MM) < DISTANCE_BALL_MM;
+        return sensorL.getDistance(DistanceUnit.MM) < DISTANCE_BED_MM
+                || sensorR.getDistance(DistanceUnit.MM) < DISTANCE_BED_MM;
     }
 
     // I2C, so not bulk cached: one distance and one RGB per sensor.

@@ -212,6 +212,93 @@ public class RobotSetup extends LinearOpMode {
                 + TurretController.TURRET_LIMIT_DEG / TurretController.TURRET_TRAVEL_DEG;
     }
 
+    // ---- FLOWERSHOT --------------------------------------------------------
+    private int fsBall = 0;
+    private boolean fsLive = false;
+    private boolean fsFeeding = false;
+
+    private DcMotorEx fsMotor() {
+        return fsBall == 0 ? robot.pollenShootingMot : robot.nectarShootingMot;
+    }
+
+    private double fsRpm() {
+        return fsBall == 0 ? MechController.FLOWER_POLLEN_RPM
+                           : MechController.FLOWER_NECTAR_RPM;
+    }
+
+    private void fsStart() {
+        fsMotor().setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        fsLive = true;
+        note = String.format(Locale.US, "%s at %.0f rpm, hood %.1f -- hold Y to feed",
+                fsBall == 0 ? "pollen" : "nectar", fsRpm(),
+                MechController.FLOWER_HOOD_DEG);
+    }
+
+    private void fsStop() {
+        fsLive = false;
+        fsFeed(false);
+        stopShooters();
+    }
+
+    private void fsFeed(boolean on) {
+        if (on == fsFeeding) return;
+        fsFeeding = on;
+        if (on) {
+            conveyorPollenBed(fsBall == 0);
+            conveyorNectarBed(fsBall == 1);
+            robot.conveyorMot.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            robot.conveyorMot.setPower(MechController.CONVEYOR_POWER);
+        } else {
+            robot.conveyorMot.setPower(0);
+            conveyorPollenBed(false);
+            conveyorNectarBed(false);
+        }
+    }
+
+    private void serviceFlowerShot() {
+        if (step != Step.FLOWERSHOT) { fsFeed(false); return; }
+        fsFeed(fsLive && gamepad1.y);
+        double hood = MechController.FLOWER_HOOD_DEG;
+        if (fsBall == 0) {
+            robot.hoodPollen.setPosition(clamp01(HoodMap.pollenPos(hood)));
+        } else {
+            robot.hoodNectar.setPosition(clamp01(HoodMap.nectarPos(hood)));
+        }
+        if (!homing) {
+            turret.setTurretDeg(MechController.flowerAimTrim(fsBall == 1));
+            turret.update();
+        }
+        if (fsLive) fsMotor().setVelocity(RobotHardware.rpmToTicksPerSec(fsRpm()));
+    }
+
+    private void drawFlowerShot() {
+        double hood = MechController.FLOWER_HOOD_DEG;
+        telemetry.addLine(String.format(Locale.US,
+                "%s   hood %.1f (servo %.4f)   turret %+.1f",
+                fsBall == 0 ? "POLLEN" : "NECTAR", hood,
+                fsBall == 0 ? HoodMap.pollenPos(hood) : HoodMap.nectarPos(hood),
+                MechController.flowerAimTrim(fsBall == 1)));
+        double want = RobotHardware.rpmToTicksPerSec(fsRpm());
+        double have = fsMotor().getVelocity();
+        telemetry.addLine(String.format(Locale.US,
+                "flywheel %s   %.0f of %.0f ticks/s   %s",
+                fsLive ? "SPINNING" : "stopped", have, want,
+                !fsLive ? "" : Math.abs(have - want) <= want * 0.02
+                        ? "AT SPEED" : "spinning up"));
+        telemetry.addLine("belt " + (fsFeeding ? "RUNNING (hold Y)" : "stopped"));
+        telemetry.addLine(String.format(Locale.US,
+                "stand %.2f in from the flower centre, square to it",
+                RobotHardware.FLOWER_COLLECT_IN));
+        if (!turret.isHomed()) {
+            telemetry.addLine("turret not homed in THIS opmode -- servo aim is");
+            telemetry.addLine("still absolute, only the measured readout is junk.");
+        }
+        telemetry.addLine("");
+        drawKnobs();
+        telemetry.addLine("");
+        telemetry.addLine("SHORT -> more rpm.  FLAT ARC -> more hood.");
+    }
+
     // ---- CELLSHOT ----------------------------------------------------------
     // 0,1,2 = NEAR/MID/FAR calibration stands, 3,4 = the two match presets
     private int csPreset = 0;
@@ -442,6 +529,15 @@ public class RobotSetup extends LinearOpMode {
                 new Knob("MechController", "FLOWER_SCOOP", "%.3f", 0.025, 0.005, 0, 1,
                         () -> MechController.FLOWER_SCOOP,
                         v -> MechController.FLOWER_SCOOP = v),
+                new Knob("MechController", "pollenGatePosition", "%.3f", 0.025, 0.005, 0, 1,
+                        () -> MechController.pollenGatePosition,
+                        v -> MechController.pollenGatePosition = v),
+                new Knob("MechController", "pollenRestPosition", "%.3f", 0.025, 0.005, 0, 1,
+                        () -> MechController.pollenRestPosition,
+                        v -> MechController.pollenRestPosition = v),
+                new Knob("MechController", "pollenGateTimer", "%.0f ms", 250, 50, 0, 15000,
+                        () -> MechController.pollenGateTimer,
+                        v -> MechController.pollenGateTimer = (long) v),
             };
             case BEDS: return new Knob[] {
                 new Knob("MechController", "BED_POLLEN_ENGAGED", "%.3f", 0.010, 0.002, 0, 1,
@@ -573,9 +669,12 @@ public class RobotSetup extends LinearOpMode {
                 new Knob("MechController", "FLOWER_HOOD_DEG", "%.1f deg", 1.0, 0.5, 55, 80,
                         () -> MechController.FLOWER_HOOD_DEG,
                         v -> MechController.FLOWER_HOOD_DEG = v),
-                new Knob("MechController", "FLOWER_AIM_TRIM_DEG", "%.1f deg", 1.0, 0.2, -45, 45,
-                        () -> MechController.FLOWER_AIM_TRIM_DEG,
-                        v -> MechController.FLOWER_AIM_TRIM_DEG = v),
+                new Knob("MechController", "FLOWER_AIM_TRIM_POLLEN", "%.1f deg", 1.0, 0.2, -45, 45,
+                        () -> MechController.FLOWER_AIM_TRIM_POLLEN,
+                        v -> MechController.FLOWER_AIM_TRIM_POLLEN = v),
+                new Knob("MechController", "FLOWER_AIM_TRIM_NECTAR", "%.1f deg", 1.0, 0.2, -45, 45,
+                        () -> MechController.FLOWER_AIM_TRIM_NECTAR,
+                        v -> MechController.FLOWER_AIM_TRIM_NECTAR = v),
             };
             case CELLSHOT: return new Knob[] {
                 new Knob("here", "stand", "%.0f  (0=NEAR 1=MID 2=FAR 3,4=match)", 1, 1, 0, 4,
@@ -631,6 +730,7 @@ public class RobotSetup extends LinearOpMode {
         widen(robot.turretRot);
         widen(robot.hoodPollen);
         widen(robot.hoodNectar);
+        widen(robot.gatePollen);
 
         turret = new TurretController(robot);
         vision = new VisionController(robot, new ShooterAdapter(ShooterAdapter.Alliance.RED));
@@ -642,16 +742,19 @@ public class RobotSetup extends LinearOpMode {
         dirNames = new String[] { "intakeMot", "conveyorMot",
                                   "pollenShootingMot", "nectarShootingMot" };
         servos = new Servo[] { robot.turretRot, robot.hoodPollen, robot.hoodNectar,
-                               robot.flowerIntake, robot.conveyorPollen, robot.conveyorNectar };
+                               robot.flowerIntake, robot.conveyorPollen, robot.conveyorNectar,
+                               robot.gatePollen };
         servoNames = new String[] { "turretRot", "hoodPollen", "hoodNectar",
-                                    "flowerIntake", "conveyorPollen", "conveyorNectar" };
+                                    "flowerIntake", "conveyorPollen", "conveyorNectar",
+                                    "gatePollen" };
         servoPos = new double[] {
                 TurretController.SERVO_AT_ZERO,
                 HoodMap.POLLEN_POS_AT_55,
                 HoodMap.NECTAR_POS_AT_55,
                 MechController.FLOWER_REST,
                 MechController.bedPollenPos(false),
-                MechController.bedNectarPos(false) };
+                MechController.bedNectarPos(false),
+                MechController.pollenGatePosition };
         servoLo = new Double[servos.length];
         servoHi = new Double[servos.length];
 
@@ -707,6 +810,7 @@ public class RobotSetup extends LinearOpMode {
             if (bk && !pBk) { step = Step.DUMP; dumpToLog(); note = "dump written to the log"; }
             boolean st = gamepad1.start;
             if (st && !pSt && step == Step.CELLSHOT) csRecord();
+            if (st && !pSt && step == Step.SERVO_LIMITS) servoSwapEnds();
 
             pL=l;pR=r;pU=u;pD=d;pA=a;pB=b;pX=x;pY=y;pLB=lb;pRB=rb;pBk=bk;pSt=st;
 
@@ -957,6 +1061,9 @@ public class RobotSetup extends LinearOpMode {
                 vision.forcePipeline(sel % 10);
                 note = "forced pipeline " + (sel % 10) + " and restarted";
                 break;
+            case FLOWERSHOT:
+                fsStart();
+                break;
             case CELLSHOT:
                 csStart();
                 break;
@@ -1014,6 +1121,9 @@ public class RobotSetup extends LinearOpMode {
                 break;
             case DIP:
                 stopDip(); note = "stopped";
+                break;
+            case FLOWERSHOT:
+                fsStop(); note = "stopped";
                 break;
             case CELLSHOT:
                 csStop(); note = "stopped";
@@ -1073,6 +1183,11 @@ public class RobotSetup extends LinearOpMode {
                 BallDetector.FRAME_IS_BGR = !BallDetector.FRAME_IS_BGR;
                 note = "reading frames as " + (BallDetector.FRAME_IS_BGR ? "BGR" : "RGB")
                      + " -- re-measure all three gates";
+                break;
+            case FLOWERSHOT:
+                fsStop();
+                fsBall = 1 - fsBall;
+                note = (fsBall == 0 ? "POLLEN" : "NECTAR") + " selected -- A to spin up";
                 break;
             case CELLSHOT:
                 csStop();
@@ -1154,6 +1269,9 @@ public class RobotSetup extends LinearOpMode {
                 homeMarkTicks = robot.intakeMot.getCurrentPosition();
                 note = "switch marked at " + homeMarkTicks
                      + " ticks. Now jog to TRUE FORWARD and press A.";
+                break;
+            case FLOWERSHOT:
+                if (!fsLive) note = "press A to spin up first";
                 break;
             case CELLSHOT:
                 if (!csLive) note = "press A to spin up first";
@@ -1260,6 +1378,7 @@ public class RobotSetup extends LinearOpMode {
 
     private void service() {
         serviceHoming();
+        serviceFlowerShot();
         serviceCellShot();
         serviceDirectionFallback();
         servicePwmRamp();
@@ -1378,6 +1497,7 @@ public class RobotSetup extends LinearOpMode {
             case BALLS:          drawBalls();     break;
             case LIMELIGHT:      drawLimelight(); break;
             case PINPOINT:       drawPinpoint();  break;
+            case FLOWERSHOT:     drawFlowerShot(); break;
             case CELLSHOT:       drawCellShot();  break;
             case DUMP:           drawDump();      break;
             default:             drawKnobs();     break;
@@ -1391,7 +1511,8 @@ public class RobotSetup extends LinearOpMode {
             case DEVICES:        return "everything resolved, or init would have failed";
             case DIRECTION:      return "A=fwd B=rev X=stop Y=flip | LB/RB power +-0.10,"
                                       + " triggers +-0.02   (MOVES MOTORS)";
-            case SERVO_LIMITS:   return "A=LOW  B=HIGH  X=clear  Y=mark (turret: Y=home)";
+            case SERVO_LIMITS:   return "A=LOW  B=HIGH  X=clear  Y=mark  START=swap"
+                                      + "   (turret: Y=home)";
             case HOME:           return "dpad U/D pick row  A=home  X=abort  Y=flip side";
             case PWM_CHECK:      return "dpad U/D row  A/B sweep ends  X=halt/centre  Y=breakaway";
             case DIGITAL:        return "wave a magnet at the switch";
@@ -1412,6 +1533,8 @@ public class RobotSetup extends LinearOpMode {
             case COLOR:          return "Y = arm (all six)   X = reset all";
             case LIMELIGHT:      return "dpad U/D pick pipeline   A = FORCE it";
             case BALLS:          return "Y=capture  B=clear  X=BGR/RGB  A=size chk";
+            case FLOWERSHOT:     return "A=spin up  X=ball  Y HOLD=belt  B=stop"
+                                      + "   (SHOOTS A BALL)";
             case CELLSHOT:       return "A=spin up  X=ball  Y HOLD=belt  B=stop"
                                       + "  START=record   (SHOOTS A BALL)";
             case DUMP:           return "paste into source -- NOTHING IS SAVED";
@@ -1650,6 +1773,22 @@ public class RobotSetup extends LinearOpMode {
         return dpu > 0 ? deg / dpu : fallbackPos;
     }
 
+    private void servoSwapEnds() {
+        int i = servoIdx();
+        if (servoLo[i] == null || servoHi[i] == null) {
+            note = "record both ends first: A = LOW, B = HIGH";
+            return;
+        }
+        boolean toHigh = Math.abs(servoPos[i] - servoLo[i])
+                       < Math.abs(servoPos[i] - servoHi[i]);
+        servoPos[i] = toHigh ? servoHi[i] : servoLo[i];
+        double dpu = servoDegPerUnit(i);
+        double span = Math.abs(servoHi[i] - servoLo[i]);
+        note = String.format(Locale.US, "%s -> %s %.4f  (%.4f%s)",
+                servoNames[i], toHigh ? "HIGH" : "LOW", servoPos[i], span,
+                dpu > 0 ? String.format(Locale.US, " = %.1f deg", span * dpu) : "");
+    }
+
     private double servoDeg(int i, double pos) {
         switch (i) {
             case 0: return TurretController.SERVO_SIGN
@@ -1667,7 +1806,8 @@ public class RobotSetup extends LinearOpMode {
             case 1: return 1.0 / HoodMap.POLLEN_POS_PER_DEG;
             case 2: return 1.0 / HoodMap.NECTAR_POS_PER_DEG;
             case 4:
-            case 5: return MechController.MAX_CONVEYOR_ROTATION;
+            case 5:
+            case 6: return MechController.MAX_CONVEYOR_ROTATION;
             default: return 0;
         }
     }
@@ -2119,6 +2259,10 @@ public class RobotSetup extends LinearOpMode {
                 telemetry.addLine("Setpoints for SHOOTING_FLOWER_POLLEN/NECTAR.");
                 telemetry.addLine("Fixed values, no range table -- you are");
                 telemetry.addLine("standing at the flower you shoot into.");
+                telemetry.addLine("Rim 21.5 in, opening 4.0 in facing straight up.");
+                telemetry.addLine("Pollen 2.8 in leaves 0.6 in of radial room,");
+                telemetry.addLine("nectar 3.6 in leaves 0.2 in -- expect to place");
+                telemetry.addLine("nectar rather than shoot it.");
                 break;
             case FIRE:
                 telemetry.addLine("FIRE_ONLY_WHEN_STEADY holds fire until the");
@@ -2187,11 +2331,14 @@ public class RobotSetup extends LinearOpMode {
             for (int k = 0; k < s.length; k++) captureColor(s[k], k);
         }
 
-        boolean present = dist < VisionController.DISTANCE_BALL_MM;
+        // Rows 0,1 are the intake pair on the ramp; 2..5 are the bed sensors.
+        double gate = i < 2 ? VisionController.DISTANCE_INTAKE_MM
+                            : VisionController.DISTANCE_BED_MM;
+        boolean present = dist < gate;
         int verdict = present ? VisionController.classify(hsv[0], hsv[1], hsv[2]) : 0;
 
         telemetry.addData("distance", "%.1f mm   %s   (gate %.0f)",
-                dist, present ? "BALL" : "empty", VisionController.DISTANCE_BALL_MM);
+                dist, present ? "BALL" : "empty", gate);
         telemetry.addData("level", "%d", level);
         telemetry.addData("hsv", "%.0f / %.2f / %.2f  -> %s",
                 hsv[0], hsv[1], hsv[2], VisionController.colorName(verdict));
@@ -2518,6 +2665,8 @@ public class RobotSetup extends LinearOpMode {
     private void stopEverything() {
         csLive = false;
         csFeed(false);
+        fsLive = false;
+        fsFeed(false);
         robot.intakeMot.setPower(0);
         deployRunning = false;
         stopDirectionMotors();
