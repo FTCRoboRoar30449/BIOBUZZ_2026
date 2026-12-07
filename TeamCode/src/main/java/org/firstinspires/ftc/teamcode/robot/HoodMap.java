@@ -15,19 +15,21 @@ public final class HoodMap {
     public static final double HOOD_MIN_DEG = 55.0;
     public static final double HOOD_MAX_DEG = 80.0;
 
-    public static final double POLLEN_STOP_POS = 0.343;
-    public static final double NECTAR_STOP_POS = 0.7050;
+    // Measured 6 Dec: both hoods bottom out exactly at 80 deg.
+    public static final double POLLEN_STOP_POS = 0.3460;
+    public static final double NECTAR_STOP_POS = 0.7040;
 
     public static double POLLEN_MAX_DEG = 80.0;
     public static double NECTAR_MAX_DEG = 80.0;
 
-    public static double POLLEN_POS_AT_55 = 0.4527;
-    public static double NECTAR_POS_AT_55 = 0.5763;
+    // Back-solved so pollenPos(80)/nectarPos(80) land on the stops above.
+    public static double POLLEN_POS_AT_55 = 0.4579;
+    public static double NECTAR_POS_AT_55 = 0.5728;
 
     public static int POLLEN_SIGN = -1;
     public static int NECTAR_SIGN = +1;
 
-    public static double HOOD_INIT_DEG = 79.0;
+    public static double HOOD_INIT_DEG = 80.0;
     public static double POLLEN_INIT_POS = pollenPos(HOOD_INIT_DEG);
     public static double NECTAR_INIT_POS = nectarPos(HOOD_INIT_DEG);
 

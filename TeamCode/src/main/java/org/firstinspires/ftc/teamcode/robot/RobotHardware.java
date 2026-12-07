@@ -82,10 +82,12 @@ public class RobotHardware {
     public static final double LIMELIGHT_HFOV_HALF = 27.25;
     public static final double LIMELIGHT_VFOV_HALF = 21.0;
 
-    public static final double C270_RIGHT_IN  = 1.732;   //  44.000 mm
-    public static final double C270_BEHIND_IN = 5.871;   // 149.128 mm
-    public static final double C270_HEIGHT_IN = 12.133;  // 308.175 mm
-    public static final double C270_PITCH_DEG = -40.0;   // below horizontal
+    // Re-measured 6 Dec: CAD vertex at -44.000 / 148.882 / -312.790 mm.
+    public static final double C270_RIGHT_IN  = 1.7323;  //  44.000 mm
+    public static final double C270_BEHIND_IN = 5.8615;  // 148.882 mm
+    public static final double C270_HEIGHT_IN = 12.3146; // 312.790 mm
+    // Raised from -40 for a longer seek reach.
+    public static final double C270_PITCH_DEG = -25.0;   // below horizontal
     public static final double C270_DIAGONAL_FOV_DEG = 55.0;
 
     public static final double INTAKE_RIGHT_IN  = 1.732;    //  44.000 mm

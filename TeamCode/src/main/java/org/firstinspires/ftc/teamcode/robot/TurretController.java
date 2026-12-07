@@ -17,7 +17,8 @@ public class TurretController {
 
     public static double ENCODER_TICKS_PER_REV = 8192.0;
 
-    public static double SERVO_AT_ZERO = 0.39795;
+    // Midpoint of the backlash extremes 0.3907 / 0.3960 measured 6 Dec.
+    public static double SERVO_AT_ZERO = 0.39335;
 
     public static int SERVO_SIGN = -1;
 
@@ -112,7 +113,8 @@ public class TurretController {
     }
 
     public static boolean LASH_COMPENSATE = true;
-    public static double LASH_DEG = 7.97;
+    // 0.3960 - 0.3907 of servo travel x TURRET_TRAVEL_DEG, measured 6 Dec.
+    public static double LASH_DEG = 3.95;
     private int lashDir = +1;
 
     public int getLashDir() { return lashDir; }

@@ -538,6 +538,12 @@ public class RobotSetup extends LinearOpMode {
                 new Knob("MechController", "pollenGateTimer", "%.0f ms", 250, 50, 0, 15000,
                         () -> MechController.pollenGateTimer,
                         v -> MechController.pollenGateTimer = (long) v),
+                new Knob("MechController", "SCOOP_DITHER_DEG", "%.1f deg", 1.0, 0.5, 0, 45,
+                        () -> MechController.SCOOP_DITHER_DEG,
+                        v -> MechController.SCOOP_DITHER_DEG = v),
+                new Knob("MechController", "SCOOP_DITHER_MS", "%.0f ms", 20, 5, 20, 1000,
+                        () -> MechController.SCOOP_DITHER_MS,
+                        v -> MechController.SCOOP_DITHER_MS = (long) v),
             };
             case BEDS: return new Knob[] {
                 new Knob("MechController", "BED_POLLEN_ENGAGED", "%.3f", 0.010, 0.002, 0, 1,
@@ -749,11 +755,11 @@ public class RobotSetup extends LinearOpMode {
                                     "gatePollen" };
         servoPos = new double[] {
                 TurretController.SERVO_AT_ZERO,
-                HoodMap.POLLEN_POS_AT_55,
-                HoodMap.NECTAR_POS_AT_55,
+                HoodMap.POLLEN_INIT_POS,
+                HoodMap.NECTAR_INIT_POS,
                 MechController.FLOWER_REST,
-                MechController.bedPollenPos(false),
-                MechController.bedNectarPos(false),
+                MechController.bedPollenPos(true),
+                MechController.bedNectarPos(true),
                 MechController.pollenGatePosition };
         servoLo = new Double[servos.length];
         servoHi = new Double[servos.length];
@@ -1378,6 +1384,7 @@ public class RobotSetup extends LinearOpMode {
 
     private void service() {
         serviceHoming();
+        serviceScoopStep();
         serviceFlowerShot();
         serviceCellShot();
         serviceDirectionFallback();
@@ -1524,7 +1531,7 @@ public class RobotSetup extends LinearOpMode {
             case HOOD_POLLEN:
             case HOOD_NECTAR:    return "jog to 55 deg then A   Y = mark/measure";
             case DEPLOY:         return "A = run the deploy sequence  (MOVES INTAKE)";
-            case SCOOP:          return "A = REST   B = SCOOP   Y = mark/measure";
+            case SCOOP:          return "A = REST   B = SCOOP + shake   Y = mark/measure";
             case BEDS:           return "A = command   B = next pattern";
             case INDEX:
             case FEED:           return "A = run selected row   B = stop  (MOVES BELT)";
@@ -2160,6 +2167,16 @@ public class RobotSetup extends LinearOpMode {
                 telemetry.addData("span", "%.3f%s", span,
                         span < 0.05 ? "   !! barely moves"
                                     : span > 0.80 ? "   !! near full travel" : "");
+                double dith = (MechController.FLOWER_REST - MechController.FLOWER_SCOOP)
+                        / MechController.FLOWER_TRAVEL_DEG * MechController.SCOOP_DITHER_DEG;
+                telemetry.addData("dither", "%.1f deg = %+.4f every %d ms  ->  %.4f .. %.4f",
+                        MechController.SCOOP_DITHER_DEG, dith,
+                        MechController.SCOOP_DITHER_MS, MechController.FLOWER_SCOOP,
+                        MechController.FLOWER_SCOOP + dith);
+                // The only number that says whether the servo can feel it.
+                double us = Math.abs(dith) * 1800.0;
+                telemetry.addData("dither pulse", "%.1f us%s", us,
+                        us < 10.0 ? "   !! at or under servo deadband -- raise deg" : "");
                 telemetry.addLine("Creep out, STOP when the scoop hits its stop.");
                 telemetry.addLine("A buzzing servo at rest is held against a stop.");
                 break;
@@ -2589,7 +2606,13 @@ public class RobotSetup extends LinearOpMode {
 
     private void driveScoop() {
         robot.flowerIntake.setPosition(scoopAtPickup
-                ? MechController.FLOWER_SCOOP : MechController.FLOWER_REST);
+                ? MechController.scoopDitherPos() : MechController.FLOWER_REST);
+    }
+
+    // Held down, the scoop must be re-written every loop or the dither
+    // is a single step the servo never gets told to repeat.
+    private void serviceScoopStep() {
+        if (step == Step.SCOOP && scoopAtPickup) driveScoop();
     }
 
     private void startFeed() {

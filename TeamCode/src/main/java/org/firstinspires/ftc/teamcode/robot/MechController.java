@@ -53,10 +53,10 @@ public class MechController {
     public static long INDEX_RUN_MS = 500;
     public static long INDEX_TIMEOUT_MS = 1500;
     public static final int MAX_CONVEYOR_ROTATION = 300;
-    public static double BED_POLLEN_ENGAGED    = 0.360;
-    public static double BED_POLLEN_DISENGAGED = 0.170;
-    public static double BED_NECTAR_ENGAGED    = 0.230;
-    public static double BED_NECTAR_DISENGAGED = 0.500;
+    public static double BED_POLLEN_ENGAGED    = 0.7800;
+    public static double BED_POLLEN_DISENGAGED = 0.5400;
+    public static double BED_NECTAR_ENGAGED    = 0.2700;
+    public static double BED_NECTAR_DISENGAGED = 0.4400;
 
     public static long REVERSE_INTAKE_TIME_MS = 700;
     private static final long SENSOR_CLEAR_TIMEOUT_MS = 1800;
@@ -92,15 +92,19 @@ public class MechController {
     public static double SHOOTER_READY_TOLERANCE = 0.95;
     public static boolean REQUIRE_HOMED = true;
     public static boolean HIVE_CONTINUOUS = true;
-    public static double FLOWER_REST = 0.530, FLOWER_SCOOP = 0.430;
+    public static double FLOWER_REST = 0.3900, FLOWER_SCOOP = 0.2800;
+
+    // REST is scoop up (0 deg), SCOOP is scoop down (180 deg).
+    public static double FLOWER_TRAVEL_DEG = 180.0;
+    public static boolean SCOOP_DITHER = true;
+    public static double SCOOP_DITHER_DEG = 40.0;
+    public static long SCOOP_DITHER_MS = 120;
 
     // Gates pollen out of the nectar tunnel. Held at GATE all game, dropped
     // to REST only while a nectar that was accepted goes through.
-    public static double pollenGatePosition = 0.5;
-    public static double pollenRestPosition = 0.5;
+    public static double pollenGatePosition = 0.3100;
+    public static double pollenRestPosition = 0.5267;
     public static long pollenGateTimer = 5000;
-
-    public static double FLOWER_PREDEPLOY = 0.820;
 
     // Solved for the 21.5 in rim at FLOWER_COLLECT_IN, 70 deg arrival.
     public static double FLOWER_HOOD_DEG = 75.3;
@@ -282,12 +286,9 @@ public class MechController {
         gateOpenUntilMs = 0;
         robot.gatePollen.setPosition(pollenGatePosition);
 
-        if (armAlreadyDeployed) {
-            deployDone = true;
-            robot.flowerIntake.setPosition(FLOWER_REST);
-        } else {
-            robot.flowerIntake.setPosition(FLOWER_PREDEPLOY);
-        }
+        // flowerIntake is deliberately NOT commanded here. It moves only
+        // after the arm deploys, through scoopTo/serviceScoop.
+        deployDone = armAlreadyDeployed;
     }
 
     public MechState getCurrentState() { return currentState; }
@@ -1466,12 +1467,26 @@ public class MechController {
         boolean nearEnough = noPose || (know && r <= FLOWER_DEPLOY_IN);
         boolean wellClear  = noPose ? false : (!know || r > FLOWER_RETRACT_IN);
 
+        boolean atFlower = noPose || (know && r <= FLOWER_INTAKE_IN);
+
         if (collecting && nearEnough) {
-            robot.flowerIntake.setPosition(FLOWER_SCOOP);
+            robot.flowerIntake.setPosition(atFlower ? scoopDitherPos() : FLOWER_SCOOP);
         } else if (wellClear) {
             robot.flowerIntake.setPosition(FLOWER_REST);
         }
     }
+
+    // Shakes the scoop over SCOOP_DITHER_DEG of its travel so balls drop
+    // out of the flower. Runs only inside FLOWER_INTAKE_IN.
+    public static double scoopDitherPos() {
+        if (!SCOOP_DITHER || SCOOP_DITHER_MS <= 0) return FLOWER_SCOOP;
+        double span = FLOWER_REST - FLOWER_SCOOP;
+        if (span == 0 || FLOWER_TRAVEL_DEG <= 0) return FLOWER_SCOOP;
+        double back = span / FLOWER_TRAVEL_DEG * SCOOP_DITHER_DEG;
+        boolean lifted = ((System.currentTimeMillis() / SCOOP_DITHER_MS) & 1L) == 1L;
+        return lifted ? FLOWER_SCOOP + back : FLOWER_SCOOP;
+    }
+
 
     public boolean isDeployed() { return deployDone; }
 
@@ -1590,7 +1605,8 @@ public class MechController {
             telemetry.addData("FLOWER", f == null
                     ? "not in any flower zone"
                     : String.format("%.0f,%.0f   %.1f in   %s", f[0], f[1], fr,
-                            fr <= FLOWER_INTAKE_IN ? "scoop+intake"
+                            fr <= FLOWER_INTAKE_IN
+                              ? (SCOOP_DITHER ? "scoop+intake SHAKING" : "scoop+intake")
                           : fr <= FLOWER_DEPLOY_IN ? "scoop only"
                           : fr >  FLOWER_RETRACT_IN ? "folded" : "holding"));
         }
