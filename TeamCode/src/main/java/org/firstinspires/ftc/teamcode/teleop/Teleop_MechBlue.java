@@ -73,6 +73,12 @@ public class Teleop_MechBlue extends OpMode {
     @Override public void init_loop() {
         turret.update();
         telemetry.addData("Turret", turret.getHomeMessage());
+        telemetry.addData("cmd", "%+.1f deg", turret.getCommandedDeg());
+        telemetry.addData("servo pos", "%.4f   (zero %.4f, travel %.0f, limit %.0f)",
+                TurretController.servoPositionFor(turret.getCommandedDeg()),
+                TurretController.SERVO_AT_ZERO,
+                TurretController.TURRET_TRAVEL_DEG,
+                TurretController.TURRET_LIMIT_DEG);
         telemetry.update();
     }
 

@@ -92,7 +92,7 @@ public class MechController {
     public static double SHOOTER_READY_TOLERANCE = 0.95;
     public static boolean REQUIRE_HOMED = true;
     public static boolean HIVE_CONTINUOUS = true;
-    public static double FLOWER_REST = 0.3900, FLOWER_SCOOP = 0.2800;
+    public static double FLOWER_REST = 0.1640, FLOWER_SCOOP = 0.0600;
 
     // REST is scoop up (0 deg), SCOOP is scoop down (180 deg).
     public static double FLOWER_TRAVEL_DEG = 180.0;
@@ -104,7 +104,7 @@ public class MechController {
     // to REST only while a nectar that was accepted goes through.
     public static double pollenGatePosition = 0.3100;
     public static double pollenRestPosition = 0.5267;
-    public static long pollenGateTimer = 5000;
+    public static long pollenGateTimer = 3000;
 
     // Solved for the 21.5 in rim at FLOWER_COLLECT_IN, 70 deg arrival.
     public static double FLOWER_HOOD_DEG = 75.3;
@@ -908,12 +908,18 @@ public class MechController {
         conveyorPollen(nectarOnly ? 0 : 1);
         conveyorNectar((streamNectar || nectarOnly) ? 1 : 0);
 
-        boolean ready = turret.isSettled()
+        boolean atSpeed = turret.isSettled()
                 && (nectarOnly
                         ? shooterAtSpeed(BallToShoot.NECTAR)
                         : shooterAtSpeed(BallToShoot.POLLEN)
                           && (!streamNectar || shooterAtSpeed(BallToShoot.NECTAR)));
-        if (ready) {
+
+        // Spin up once, then run straight through to the last ball. Every
+        // ball pulls the wheel under tolerance and every re-aim restarts the
+        // settle timer, so gating each loop on atSpeed stopped the belt
+        // between shots. The volley closes in haltFlow when the count hits 0.
+        if (atSpeed) volleyOpen = true;
+        if (volleyOpen) {
             if (activeConveyor != ConveyorType.NONE) flowAnchorValid = false;
             activeConveyor = ConveyorType.NONE;
             conveyorTargetPosition = -1;
@@ -928,11 +934,10 @@ public class MechController {
             robot.conveyorMot.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             robot.conveyorMot.setPower(CONVEYOR_POWER);
         } else {
+            // Spin-up only. Once volleyOpen latches, this never runs again
+            // until haltFlow closes the volley.
             flowing = false;
             robot.conveyorMot.setPower(0);
-            // Mid-volley the wheel drops under tolerance on every ball, so
-            // this branch runs while the ball is going through. Syncing here
-            // threw that exit away before it could be counted.
             if (!flowAnchorValid) { syncExitBaseline(); return; }
         }
 
@@ -945,6 +950,7 @@ public class MechController {
     private int flowAnchorTicks = 0;
     private boolean flowAnchorValid = false;
 
+    private boolean volleyOpen = false;
     private long flowStartMs = 0;
     private long beltResumeMs = 0;
     private boolean dipArmP = false, dipArmN = false;
@@ -1005,6 +1011,7 @@ public class MechController {
 
     private void haltFlow() {
         nectarOnly = false;
+        volleyOpen = false;
         dipArmP = false; dipArmN = false;
         syncExitBaseline();
         flowAnchorValid = false;
@@ -1181,15 +1188,20 @@ public class MechController {
     private boolean shotOwnsBelt() { return shotPhase == ShotPhase.FEEDING; }
 
     private void updateConveyor() {
-        boolean pollen = USE_TUNNEL_SENSORS
+        // The four bed sensors are I2C, so bulk caching does not cover them.
+        // Reading them when the answer is discarded cost four round trips a
+        // loop in every state, driving included.
+        boolean idle = flowing || shotOwnsBelt()
+                || activeConveyor != ConveyorType.NONE
+                || !isIndexableIntake(currentState)
+                || totalBalls() >= 4;
+
+        boolean pollen = !idle && USE_TUNNEL_SENSORS
                 && vision.ballCheck(robot.sensorPollenL, robot.sensorPollenR);
-        boolean nectar = USE_TUNNEL_SENSORS
+        boolean nectar = !idle && USE_TUNNEL_SENSORS
                 && vision.ballCheck(robot.sensorNectarL, robot.sensorNectarR);
 
-        if (flowing || shotOwnsBelt()
-                || activeConveyor != ConveyorType.NONE
-                || !isIntakeState(currentState)
-                || totalBalls() >= 4) {
+        if (idle) {
             pollenBedSeen = pollen;
             nectarBedSeen = nectar;
             return;
@@ -1393,6 +1405,14 @@ public class MechController {
     private long clearSinceMs = 0;
     private boolean countArmed = true;
 
+    // Every edge the sensor reported, counted or not. If this climbs and
+    // BALLS does not, the debounce is eating it; if neither climbs, the
+    // sensor never saw the ball.
+    private int intakeEdges = 0, intakeBlocked = 0;
+    public int getIntakeEdges()   { return intakeEdges; }
+    public int getIntakeBlocked() { return intakeBlocked; }
+    public boolean isCountArmed() { return countArmed; }
+
     private int debounceIntake(int color) {
         long now = System.currentTimeMillis();
         if (color == 0) {
@@ -1402,16 +1422,18 @@ public class MechController {
             return 0;
         }
         clearSinceMs = 0;
-        if (color != seenColor) { seenColor = color; seenRun = 1; } else seenRun++;
+        if (color != seenColor) { seenColor = color; seenRun = 1; intakeEdges++; } else seenRun++;
         if (countArmed && seenRun >= COUNT_SEEN_FRAMES) {
             countArmed = false;
             return color;
         }
+        if (seenRun == 1) intakeBlocked++;
         return 0;
     }
 
     private void resetIntakeDebounce() {
         seenRun = 0; seenColor = 0; clearSinceMs = 0; countArmed = true;
+        intakeEdges = 0; intakeBlocked = 0;
     }
     public static final int NECTAR_TUNNEL_CAPACITY = 3;
     public static final int POLLEN_TUNNEL_CAPACITY = 4;
@@ -1429,6 +1451,12 @@ public class MechController {
         return s == MechState.INTAKE_FIELD || s == MechState.INTAKE_FLOWER
                 || s == MechState.INTAKE_FLOWER_SHOOT_HIVE
                 || s == MechState.INTAKE_FLOWER_SHOOT_FLOWER;
+    }
+
+    // Indexing is for intake only. While shooting the belt runs straight
+    // through, so the two must never both own it.
+    private static boolean isIndexableIntake(MechState s) {
+        return s == MechState.INTAKE_FIELD || s == MechState.INTAKE_FLOWER;
     }
     public static boolean BALL_VISION_BY_STATE = true;
 
@@ -1588,6 +1616,9 @@ public class MechController {
                 loopMsAvg, loopMsAvg > 0 ? 1000.0 / loopMsAvg : 0, loopMsWorst);
 
         if (isIntakeState(currentState)) {
+            telemetry.addData("COUNT ", "edges %d  blocked %d  %s  gate %.0fmm  clear %dms",
+                    intakeEdges, intakeBlocked, countArmed ? "ARMED" : "spent",
+                    VisionController.DISTANCE_INTAKE_MM, COUNT_CLEAR_MS);
             telemetry.addData("SENSE ", "%s  %s", vision.intakeRaw(),
                     countArmed ? "armed" : "waiting for clear");
         }

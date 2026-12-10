@@ -112,6 +112,7 @@ public class RobotSetup extends LinearOpMode {
     private double[] servoPos;
     private Double[] servoLo, servoHi;
     private Integer turretLoTicks = null, turretHiTicks = null;
+    private Double impliedTravelDeg = null;
 
     private TurretController turret;
     private boolean homing = false;
@@ -1372,10 +1373,16 @@ public class RobotSetup extends LinearOpMode {
         // APPLY it, do not just record it.
         TurretController.ENCODER_SIGN = encoderSign;
 
+        // Same ticks read the other way: trust ENCODER_TICKS_PER_REV and the
+        // servo units moved, and TURRET_TRAVEL_DEG falls out.
+        impliedTravelDeg = Math.abs(dDeg) / Math.abs(dPos);
+
         note = String.format(Locale.US,
-                "%d ticks (%.1f deg). ENCODER_SIGN=%+d, implied ticks/rev=%.0f. "
+                "%d ticks (%.1f deg). ENCODER_SIGN=%+d, implied ticks/rev=%.0f, "
+                + "implied TRAVEL=%.0f (in code %.0f). "
                 + "Now press A to record SERVO_SIGN: that was a %s step, so CW = %s.",
                 dTicks, dDeg, encoderSign, encoderTicksPerRev,
+                impliedTravelDeg, TurretController.TURRET_TRAVEL_DEG,
                 sdir > 0 ? "PLUS" : "MINUS",
                 sdir > 0 ? "+1" : "-1");
     }
@@ -1849,6 +1856,18 @@ public class RobotSetup extends LinearOpMode {
                         deg, turretLoTicks, turretHiTicks);
                 telemetry.addData("vs TURRET_LIMIT_DEG", "%.0f deg of travel allowed",
                         2 * TurretController.TURRET_LIMIT_DEG);
+                // Measured degrees over measured servo units. Does not use
+                // TURRET_TRAVEL_DEG, so it can be used to correct it.
+                if (servoLo[0] != null && servoHi[0] != null) {
+                    double units = Math.abs(servoHi[0] - servoLo[0]);
+                    if (units > 1e-6) {
+                        double implied = deg / units;
+                        telemetry.addData("implied TRAVEL", "%.0f deg/unit   (in code %.0f)%s",
+                                implied, TurretController.TURRET_TRAVEL_DEG,
+                                Math.abs(implied - TurretController.TURRET_TRAVEL_DEG) > 25
+                                        ? "   !! aim scale is wrong" : "");
+                    }
+                }
             } else {
                 telemetry.addLine("  A and B record the ENCODER too -- that span");
                 telemetry.addLine("  is the one that repeats. Approach each stop");

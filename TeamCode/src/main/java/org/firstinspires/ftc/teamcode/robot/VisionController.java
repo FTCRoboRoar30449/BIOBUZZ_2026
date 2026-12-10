@@ -234,9 +234,9 @@ public class VisionController {
 
     // ---- colour sensors ---------------------------------------------------
 
-    // The four conveyor bed sensors only. The ball sits right on them, so
-    // this is far tighter than the intake pair's gate.
-    public static double DISTANCE_BED_MM = 5.0;
+    // The four conveyor bed sensors only. Distance, no colour: a ball on
+    // the bed is already sorted, so the index does not care which it is.
+    public static double DISTANCE_BED_MM = 13.0;
 
     public boolean ballCheck(RevColorSensorV3 sensorL, RevColorSensorV3 sensorR) {
         return sensorL.getDistance(DistanceUnit.MM) < DISTANCE_BED_MM
