@@ -47,6 +47,14 @@ public class RobotHardware {
     public final RevColorSensorV3 sensorPollenL;
     public final RevColorSensorV3 sensorPollenR;
 
+    private final java.util.List<LynxModule> hubs;
+
+    // Both hubs refresh on the next read, so a sample taken straight after
+    // this call is one snapshot with one timestamp.
+    public void clearBulkCache() {
+        for (LynxModule hub : hubs) hub.clearBulkCache();
+    }
+
     public final DigitalChannel magneticLimitSwitch;
     public final WebcamName camera;
     public final Limelight3A limeLight;
@@ -138,8 +146,10 @@ public class RobotHardware {
         limeLight = hwMap.get(Limelight3A.class, "limeLight");                   // USB 3
 
         // Without this every encoder read is its own round trip to the hub.
-
-        for (LynxModule hub : hwMap.getAll(LynxModule.class)) {
+        // AUTO, not MANUAL: RobotSetup reads encoders without going through
+        // MechController, and under MANUAL nothing would ever clear for it.
+        hubs = hwMap.getAll(LynxModule.class);
+        for (LynxModule hub : hubs) {
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
         }
 

@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.robot;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 import java.util.Locale;
 
@@ -92,13 +93,13 @@ public class MechController {
     public static double SHOOTER_READY_TOLERANCE = 0.95;
     public static boolean REQUIRE_HOMED = true;
     public static boolean HIVE_CONTINUOUS = true;
-    public static double FLOWER_REST = 0.1640, FLOWER_SCOOP = 0.0600;
+    public static double FLOWER_REST = 0.0600, FLOWER_SCOOP = 0.1640;
 
     // REST is scoop up (0 deg), SCOOP is scoop down (180 deg).
     public static double FLOWER_TRAVEL_DEG = 180.0;
     public static boolean SCOOP_DITHER = true;
-    public static double SCOOP_DITHER_DEG = 40.0;
-    public static long SCOOP_DITHER_MS = 120;
+    public static double SCOOP_DITHER_DEG = 25.0;
+    public static long SCOOP_DITHER_MS = 300;
 
     // Gates pollen out of the nectar tunnel. Held at GATE all game, dropped
     // to REST only while a nectar that was accepted goes through.
@@ -207,15 +208,19 @@ public class MechController {
         }
         lastLoopMs = nowMs;
 
+        // Force both hubs to refresh HERE, so the snapshot and nowMs are the
+        // same instant. Under AUTO the refresh moment is implicit and drifts
+        // between hubs, and rate is a derivative, so that drift is the noise.
+        robot.clearBulkCache();
+        final long sampleMs = System.currentTimeMillis();
+
         // One read each, so the dip detector and the at-speed gate agree.
-        // Position is timestamped HERE, with nowMs, not later in the loop:
-        // the gap between the bulk snapshot and the clock is what put loop
-        // jitter straight into the rate.
         vPollenTps = robot.pollenShootingMot.getVelocity();
         vNectarTps = robot.nectarShootingMot.getVelocity();
         rawPosP = robot.pollenShootingMot.getCurrentPosition();
         rawPosN = robot.nectarShootingMot.getCurrentPosition();
-        rawPosMs = nowMs;
+        rawPosMs = sampleMs;
+        servicePollenCurrent(sampleMs);
 
         turret.update();
 
@@ -699,6 +704,35 @@ public class MechController {
     public static long DIP_RESUME_IGNORE_MS = 120;
 
     public static double DIP_MAX_DT_S = 0.25;
+    // Floor as well as ceiling: see serviceExitDetect.
+    public static double DIP_MIN_DT_S = 0.020;
+
+    // Second channel for pollen: the PID fighting the ball shows up in
+    // current before it shows up in speed, and current does not care when
+    // the encoder was sampled. Confirms a dip, never raises one alone.
+    public static boolean DIP_USE_CURRENT = true;
+    public static double DIP_CURRENT_RISE_A = 2.0;
+    public static long DIP_CURRENT_WINDOW_MS = 250;
+    private double ampsP = 0, ampsBaseP = 0, ampsPeakP = 0;
+    private long lastAmpSpikeMs = 0;
+
+    private void servicePollenCurrent(long now) {
+        if (!DIP_USE_CURRENT) return;
+        ampsP = robot.pollenShootingMot.getCurrent(CurrentUnit.AMPS);
+        if (ampsBaseP == 0) ampsBaseP = ampsP;
+        double over = ampsP - ampsBaseP;
+        if (over > ampsPeakP) ampsPeakP = over;
+        if (over >= DIP_CURRENT_RISE_A) {
+            lastAmpSpikeMs = now;
+        } else {
+            // Only track the quiet level, or a ball would drag it up with it.
+            ampsBaseP = ampsBaseP * 0.97 + ampsP * 0.03;
+        }
+    }
+
+    private boolean ampsBackThisDip(long now) {
+        return !DIP_USE_CURRENT || (now - lastAmpSpikeMs) <= DIP_CURRENT_WINDOW_MS;
+    }
 
     private int posP = 0, posN = 0;
     private double rateP = 0, rateN = 0;
@@ -710,13 +744,17 @@ public class MechController {
 
     private void serviceExitDetect() {
         double dt = (rawPosMs - lastDipMs) / 1000.0;
+        // Too short an interval divides a small tick count by a tiny dt and
+        // invents a huge rate, and the NEXT sample then reads as a huge drop.
+        // Do not advance the anchor: let the interval grow instead.
+        if (dt > 0 && dt < DIP_MIN_DT_S) return;
         lastDipMs = rawPosMs;
         int pp = rawPosP, pn = rawPosN;
 
         // Latched for the whole volley, NOT the instantaneous flowing: a ball
         // pulls the wheel under SHOOTER_READY_TOLERANCE, which drops flowing
         // on the very loop the dip happens.
-        boolean live = flowAnchorValid && dt > 0 && dt <= DIP_MAX_DT_S;
+        boolean live = flowAnchorValid && dt >= DIP_MIN_DT_S && dt <= DIP_MAX_DT_S;
         if (!live) {
             posP = pp; posN = pn;
             pollenDepth = 0; nectarDepth = 0;
@@ -736,6 +774,13 @@ public class MechController {
         if (target <= 0) {
             if (pollen) { rateP = 0; histNP = 0; pendP = false; pollenDepth = 0; }
             else        { rateN = 0; histNN = 0; pendN = false; nectarDepth = 0; }
+            return true;
+        }
+        // Zero travel over a real interval means the hub returned the same
+        // snapshot twice, not a stopped wheel. Treating it as rate 0 was
+        // worth a full-scale phantom dip.
+        if (moved == 0) {
+            if (pollen) pendP = false; else pendN = false;
             return true;
         }
         double actual = moved / dt;
@@ -767,9 +812,12 @@ public class MechController {
             double ref = pollen ? pendRefP : pendRefN;
             double low = pollen ? pendLowP : pendLowN;
             if (pollen) pendP = false; else pendN = false;
-            if (ref - 0.5 * (low + actual) > DIP_CONFIRM_FRAC * thr) {
+            // Pollen must also have spiked the current. Nectar counts clean
+            // on speed alone, so it is left on one channel.
+            boolean amps = !pollen || ampsBackThisDip(now);
+            if (ref - 0.5 * (low + actual) > DIP_CONFIRM_FRAC * thr && amps) {
                 fired = true;
-                if (pollen) { pollenExits++; pollenExitsTotal++; lastCountP = now; }
+                if (pollen) { pollenExits++; pollenExitsTotal++; lastCountP = now; ampsPeakP = 0; }
                 else        { nectarExits++; nectarExitsTotal++; lastCountN = now; }
             }
         } else if (drop > thr
@@ -1577,6 +1625,9 @@ public class MechController {
                 pollenExits, nectarExits, pollenExitsTotal, nectarExitsTotal,
                 DIP_DROP_POLLEN, DIP_DROP_NECTAR,
                 COUNT_FLOW_BY_DIP ? "dip" : "belt");
+        telemetry.addData("AMPS  ", "P %.1fA  base %.1fA  peak +%.1fA  need +%.1fA  %s",
+                ampsP, ampsBaseP, ampsPeakP, DIP_CURRENT_RISE_A,
+                DIP_USE_CURRENT ? "confirming" : "off");
         telemetry.addData("DEPTH ", "P noise %.0f / fired %.0f of %.0f   N noise %.0f / fired %.0f of %.0f",
                 pollenDepthMax, pollenFireMax, DIP_DROP_POLLEN,
                 nectarDepthMax, nectarFireMax, DIP_DROP_NECTAR);

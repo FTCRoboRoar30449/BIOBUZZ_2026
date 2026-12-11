@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 import org.firstinspires.ftc.teamcode.field.Blue;
 import org.firstinspires.ftc.teamcode.field.Red;
@@ -191,6 +192,7 @@ public class RobotSetup extends LinearOpMode {
     private int dipPos = 0;
     private long dipLastMs = 0;
     private double dipRate = 0, dipNoiseDrop = 0, dipBallDrop = 0;
+    private double dipAmps = 0, dipAmpBase = 0, dipAmpBall = 0, dipAmpNoise = 0;
     public static double DIP_RECOVER_FRAC = 0.98;     // "back up" means within 2%
     public static long DIP_RECOVER_TIMEOUT_MS = 5000;
     public static long DIP_CAPTURE_MS = 2500;
@@ -602,6 +604,12 @@ public class RobotSetup extends LinearOpMode {
                 new Knob("MechController", "DIP_REFRACTORY_MS", "%.0f ms", 25, 5, 0, 2000,
                         () -> MechController.DIP_REFRACTORY_MS,
                         v -> MechController.DIP_REFRACTORY_MS = (long) v),
+                new Knob("MechController", "DIP_CURRENT_RISE_A", "%.1f A", 0.5, 0.1, 0, 20,
+                        () -> MechController.DIP_CURRENT_RISE_A,
+                        v -> MechController.DIP_CURRENT_RISE_A = v),
+                new Knob("MechController", "DIP_USE_CURRENT", "%.0f", 1, 1, 0, 1,
+                        () -> MechController.DIP_USE_CURRENT ? 1 : 0,
+                        v -> MechController.DIP_USE_CURRENT = v >= 0.5),
             };
             case TURRET: return new Knob[] {
                 new Knob("TurretController", "HOME_OFFSET_DEG", "%.1f deg", 5.0, 1.0, -190, 190,
@@ -1180,7 +1188,7 @@ public class RobotSetup extends LinearOpMode {
                 stopShooters(); note = "stopped";
                 break;
             case DIP:
-                resetSpread(); note = "spread reset";
+                resetSpread(); resetAmps(); note = "spread and amp peaks reset";
                 break;
             case COLOR:
                 for (int k = 0; k < 6; k++) resetColor(k);
@@ -1437,19 +1445,43 @@ public class RobotSetup extends LinearOpMode {
         // While idle it fills the NOISE figure, during a capture the BALL one.
         if (dipSpinning && step == Step.DIP) {
             long nowMs = System.currentTimeMillis();
-            int pos = dipMotor().getCurrentPosition();
-            double dt = (nowMs - dipLastMs) / 1000.0;
-            dipLastMs = nowMs;
-            if (dt > 0 && dt <= MechController.DIP_MAX_DT_S) {
-                double actual = Math.abs(pos - dipPos) / dt;
-                if (dipRate > 0) {
-                    double drop = dipRate - actual;
-                    if (dipCapture) { if (drop > dipBallDrop) dipBallDrop = drop; }
-                    else            { if (drop > dipNoiseDrop) dipNoiseDrop = drop; }
+            // Spin-up draws far more than a ball ever will, so nothing is
+            // measured until the wheel is actually near its target.
+            double tgt = RobotHardware.rpmToTicksPerSec(dipRpm);
+            boolean upToSpeed = tgt > 0 && dipMotor().getVelocity() > tgt * 0.90;
+
+            dipAmps = dipMotor().getCurrent(CurrentUnit.AMPS);
+            if (upToSpeed) {
+                if (dipAmpBase == 0) dipAmpBase = dipAmps;
+                double over = dipAmps - dipAmpBase;
+                if (dipCapture) { if (over > dipAmpBall)  dipAmpBall  = over; }
+                else {
+                    if (over > dipAmpNoise) dipAmpNoise = over;
+                    if (over < 1.0) dipAmpBase = dipAmpBase * 0.97 + dipAmps * 0.03;
                 }
-                dipRate = actual;
             }
-            dipPos = pos;
+
+            // Let the interval grow rather than advancing the anchor: a tiny
+            // dt invents a huge rate, and the next sample then looks like a
+            // huge drop. That is where 1476 came from on a 1237 wheel.
+            double dt = (nowMs - dipLastMs) / 1000.0;
+            if (dt >= MechController.DIP_MIN_DT_S) {
+                int pos = dipMotor().getCurrentPosition();
+                int moved = Math.abs(pos - dipPos);
+                dipLastMs = nowMs;
+                // moved == 0 over a real interval is a repeated hub snapshot,
+                // not a stopped wheel.
+                if (upToSpeed && moved > 0 && dt <= MechController.DIP_MAX_DT_S) {
+                    double actual = moved / dt;
+                    if (dipRate > 0) {
+                        double drop = dipRate - actual;
+                        if (dipCapture) { if (drop > dipBallDrop) dipBallDrop = drop; }
+                        else            { if (drop > dipNoiseDrop) dipNoiseDrop = drop; }
+                    }
+                    dipRate = actual;
+                }
+                dipPos = pos;
+            }
         }
         if (dipCapture) {
             long nowMs = System.currentTimeMillis();
@@ -2218,6 +2250,14 @@ public class RobotSetup extends LinearOpMode {
                 telemetry.addData(dipNectar ? "nectar" : "pollen",
                         "%.0f ticks/s  of  %.0f", tps, target);
                 telemetry.addData("spread (2.5s)", "%.0f   [%.0f .. %.0f]", spread, vMin, vMax);
+                telemetry.addData("amps", "%.2f A   base %.2f   ball peak +%.2f   noise peak +%.2f",
+                        dipAmps, dipAmpBase, dipAmpBall, dipAmpNoise);
+                if (dipAmpBall > 0 || dipAmpNoise > 0) {
+                    telemetry.addData("-> DIP_CURRENT_RISE_A", "%.1f   (now %.1f)%s",
+                            0.5 * (dipAmpBall + dipAmpNoise),
+                            MechController.DIP_CURRENT_RISE_A,
+                            dipAmpBall <= dipAmpNoise ? "   !! ball is not above noise" : "");
+                }
                 telemetry.addLine("");
                 if (dipCapture) {
                     telemetry.addData("MEASURING", "low %.0f of %.0f   drop %.0f",
@@ -2725,6 +2765,12 @@ public class RobotSetup extends LinearOpMode {
 
     private void resetSpread() {
         vMin = 1e9; vMax = -1e9; spreadResetMs = System.currentTimeMillis();
+    }
+
+    // NOT folded into resetSpread: that one re-runs every 2.5 s on its own,
+    // and these peaks have to survive a whole hand-fed ball.
+    private void resetAmps() {
+        dipAmpBase = 0; dipAmpBall = 0; dipAmpNoise = 0;
     }
 
     // ---- dump --------------------------------------------------------------

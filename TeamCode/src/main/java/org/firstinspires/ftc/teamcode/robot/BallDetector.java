@@ -52,7 +52,10 @@ public class BallDetector implements VisionProcessor {
     public static double MAX_AREA_PX = 60000;
     public static double MIN_CIRCULARITY = 0.55;
 
-    public static boolean SIZE_CHECK = true;
+    // Off: it predicts pixel area from the ground-plane range, and at the
+    // 25 deg camera pitch that range is ill-conditioned far out. A on
+    // step 14 turns it back on.
+    public static boolean SIZE_CHECK = false;
     public static double SIZE_TOL_LO = 0.35;
     public static double SIZE_TOL_HI = 2.50;
 
