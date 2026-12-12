@@ -83,6 +83,8 @@ public class BallDetector implements VisionProcessor {
 
     public static double C270_DIAGONAL_FOV_DEG = RobotHardware.C270_DIAGONAL_FOV_DEG;
 
+    public static boolean CAMERA_UPSIDE_DOWN = true;
+
     private int imgW = 640, imgH = 480;
     private double fx, fy, cx, cy;
 
@@ -129,6 +131,14 @@ public class BallDetector implements VisionProcessor {
 
     @Override
     public Object processFrame(Mat frame, long captureTimeNanos) {
+        // In place and first, so the stream, the contours and groundPoint
+        // all see the same corrected frame. -1 flips both axes = 180 deg.
+        if (CAMERA_UPSIDE_DOWN) Core.flip(frame, frame, -1);
+
+        // The processor stays enabled so the flip always reaches the stream;
+        // only the expensive half is skipped when detection is off.
+        if (!accepting) return null;
+
         Imgproc.cvtColor(frame, hsv,
                 FRAME_IS_BGR ? Imgproc.COLOR_BGR2HSV : Imgproc.COLOR_RGB2HSV);
         sampleCentre(frame);
@@ -291,7 +301,7 @@ public class BallDetector implements VisionProcessor {
 
     // ---- what the FSM asks for -------------------------------------------
 
-    private boolean accepting = true;
+    private volatile boolean accepting = true;
 
     public void setAccepting(boolean on) {
         synchronized (lock) {

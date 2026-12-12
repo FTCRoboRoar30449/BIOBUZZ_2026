@@ -229,6 +229,7 @@ public class MechController {
         turret.update();
 
         vision.updateRaisedTarget();
+        vision.serviceDashboardStream();
         serviceBallVision();
 
         handleMechState(this.currentState);
@@ -1288,8 +1289,10 @@ public class MechController {
 
         boolean pollen = !idle && USE_TUNNEL_SENSORS
                 && vision.ballCheck(robot.sensorPollenL, robot.sensorPollenR);
+        if (!idle) { bedPmmL = vision.bedLastL(); bedPmmR = vision.bedLastR(); }
         boolean nectar = !idle && USE_TUNNEL_SENSORS
                 && vision.ballCheck(robot.sensorNectarL, robot.sensorNectarR);
+        if (!idle) { bedNmmL = vision.bedLastL(); bedNmmR = vision.bedLastR(); }
 
         if (idle) {
             pollenBedSeen = pollen;
@@ -1659,6 +1662,77 @@ public class MechController {
         return "ready";
     }
 
+    // Bare numbers only: the dashboard graphs a value it can parse. Keys
+    // are prefixed by unit so one plot never mixes scales:
+    // deg rpm tps in mm sv lvl n ms A tk.
+    public static boolean GRAPH_TELEMETRY = true;
+    private double bedPmmL = 999, bedPmmR = 999, bedNmmL = 999, bedNmmR = 999;
+
+    private void graphTelemetry() {
+        if (!GRAPH_TELEMETRY) return;
+        telemetry.addData("tps_P", vPollenTps);
+        telemetry.addData("tps_N", vNectarTps);
+        telemetry.addData("tps_Pset", targetPollenTps);
+        telemetry.addData("tps_Nset", targetNectarTps);
+
+        // Read back from the servo and wheel, so these hold on the flower
+        // path too, not just when lastPlan is a hive solution.
+        telemetry.addData("deg_hoodP", HoodMap.pollenDeg(robot.hoodPollen.getPosition()));
+        telemetry.addData("deg_hoodN", HoodMap.nectarDeg(robot.hoodNectar.getPosition()));
+        telemetry.addData("rpm_P", RobotHardware.ticksPerSecToRpm(vPollenTps));
+        telemetry.addData("rpm_N", RobotHardware.ticksPerSecToRpm(vNectarTps));
+        telemetry.addData("rpm_Pset", RobotHardware.ticksPerSecToRpm(targetPollenTps));
+        telemetry.addData("rpm_Nset", RobotHardware.ticksPerSecToRpm(targetNectarTps));
+        telemetry.addData("deg_turretCmd", turret.getCommandedDeg());
+        telemetry.addData("deg_turretEnc", turret.getMeasuredDeg());
+
+        // One turret, two solutions: the barrels sit either side of its axis.
+        if (lastPlan != null && lastPlan.valid) {
+            telemetry.addData("deg_turretPsol", lastPlan.pollen.turretDeg);
+            telemetry.addData("deg_turretNsol", lastPlan.nectar.turretDeg);
+            telemetry.addData("deg_hoodPsol", lastPlan.pollen.hoodDeg);
+            telemetry.addData("deg_hoodNsol", lastPlan.nectar.hoodDeg);
+            telemetry.addData("rpm_Psol", lastPlan.pollen.rpm);
+            telemetry.addData("rpm_Nsol", lastPlan.nectar.rpm);
+            telemetry.addData("in_rangeP", lastPlan.pollen.rangeIn);
+            telemetry.addData("in_rangeN", lastPlan.nectar.rangeIn);
+        }
+        telemetry.addData("in_x", poseX);
+        telemetry.addData("in_y", poseY);
+        telemetry.addData("deg_heading", poseHeadingDeg);
+        telemetry.addData("tps_dipP", pollenDepth);
+        telemetry.addData("tps_dipN", nectarDepth);
+        telemetry.addData("tps_dipThreshP", DIP_DROP_POLLEN);
+        telemetry.addData("A_pollen", ampsP);
+        telemetry.addData("tk_belt", robot.conveyorMot.getCurrentPosition());
+        telemetry.addData("ms_loop", loopMsAvg);
+        telemetry.addData("n_countP", countPollen);
+        telemetry.addData("n_countN", countNectar);
+
+        // Cached reads, not fresh ones: these are I2C and not bulk cached.
+        // Bed values hold their last value while the beds are not polled.
+        telemetry.addData("mm_intakeL", vision.intakeDistL());
+        telemetry.addData("mm_intakeR", vision.intakeDistR());
+        telemetry.addData("n_colL", vision.intakeColL());
+        telemetry.addData("n_colR", vision.intakeColR());
+        telemetry.addData("lvl_L", vision.intakeLvlL());
+        telemetry.addData("lvl_R", vision.intakeLvlR());
+        telemetry.addData("mm_bedPL", bedPmmL);
+        telemetry.addData("mm_bedPR", bedPmmR);
+        telemetry.addData("mm_bedNL", bedNmmL);
+        telemetry.addData("mm_bedNR", bedNmmR);
+        telemetry.addData("n_bedPseen", pollenBedSeen ? 1 : 0);
+        telemetry.addData("n_bedNseen", nectarBedSeen ? 1 : 0);
+        telemetry.addData("mm_bedGate", VisionController.DISTANCE_BED_MM);
+        telemetry.addData("mm_intakeGate", VisionController.DISTANCE_INTAKE_MM);
+
+        telemetry.addData("sv_flower", robot.flowerIntake.getPosition());
+        telemetry.addData("sv_bedP", robot.conveyorPollen.getPosition());
+        telemetry.addData("sv_bedN", robot.conveyorNectar.getPosition());
+        telemetry.addData("sv_gate", robot.gatePollen.getPosition());
+        telemetry.addData("n_gateOpen", isPollenGateOpen() ? 1 : 0);
+    }
+
     public void allTelemetry() {
         telemetry.addData("STATE ", "%s / %s", currentState, operationStatus);
         telemetry.addData("BALLS ", "P%d N%d = %d/4    shots %d",
@@ -1742,6 +1816,8 @@ public class MechController {
         if (!HoodMap.pollenRangeFits()) alerts += "[POLLEN HOOD CLAMPED] ";
         if (!HoodMap.nectarRangeFits()) alerts += "[NECTAR HOOD CLAMPED] ";
         if (!alerts.isEmpty()) telemetry.addData("!!    ", alerts.trim());
+
+        graphTelemetry();
 
         if (COMPACT_TELEMETRY) {
             telemetry.update();

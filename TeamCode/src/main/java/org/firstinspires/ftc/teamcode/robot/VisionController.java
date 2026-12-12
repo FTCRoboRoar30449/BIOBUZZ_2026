@@ -4,6 +4,8 @@ import android.graphics.Color;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -12,6 +14,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
 import java.util.List;
 
+@Config
 public class VisionController {
 
     private final RobotHardware robot;
@@ -46,6 +49,28 @@ public class VisionController {
 
     public static boolean ENABLE_C270_APRILTAG = false;
 
+    // Toggle from the dashboard. Streaming costs bandwidth and frame time,
+    // so it starts off and runs only while this is true.
+    public static boolean DASHBOARD_STREAM = false;
+    private boolean streamOn = false;
+
+    public void serviceDashboardStream() {
+        boolean want = DASHBOARD_STREAM && visionPortal != null;
+        if (want == streamOn) return;
+        streamOn = want;
+        if (want) {
+            FtcDashboard.getInstance().startCameraStream(visionPortal, 0);
+        } else {
+            FtcDashboard.getInstance().stopCameraStream();
+        }
+    }
+
+    public void stopDashboardStream() {
+        if (!streamOn) return;
+        streamOn = false;
+        FtcDashboard.getInstance().stopCameraStream();
+    }
+
     public void initAprilTag() {
         ballDetector = new BallDetector();
         VisionPortal.Builder b = new VisionPortal.Builder()
@@ -78,11 +103,11 @@ public class VisionController {
     public AprilTagProcessor getAprilTag() { return aprilTag; }
     public VisionPortal getVisionPortal() { return visionPortal; }
 
+    // The processor is never disabled: that would stop processFrame, and
+    // with it the upside-down correction the stream depends on.
     public void setBallDetectionEnabled(boolean on) {
         if (visionPortal == null || ballDetector == null || on == ballDetectionOn) return;
-        if (!on) ballDetector.setAccepting(false);
-        visionPortal.setProcessorEnabled(ballDetector, on);
-        if (on) ballDetector.setAccepting(true);
+        ballDetector.setAccepting(on);
         ballDetectionOn = on;
     }
 
@@ -238,10 +263,24 @@ public class VisionController {
     // the bed is already sorted, so the index does not care which it is.
     public static double DISTANCE_BED_MM = 13.0;
 
+    private double bedL = 999, bedR = 999;
+
     public boolean ballCheck(RevColorSensorV3 sensorL, RevColorSensorV3 sensorR) {
-        return sensorL.getDistance(DistanceUnit.MM) < DISTANCE_BED_MM
-                || sensorR.getDistance(DistanceUnit.MM) < DISTANCE_BED_MM;
+        bedL = sensorL.getDistance(DistanceUnit.MM);
+        bedR = sensorR.getDistance(DistanceUnit.MM);
+        return bedL < DISTANCE_BED_MM || bedR < DISTANCE_BED_MM;
     }
+
+    // Last pair ballCheck read. No extra bus traffic.
+    public double bedLastL() { return bedL; }
+    public double bedLastR() { return bedR; }
+
+    public double intakeDistL() { return distL; }
+    public double intakeDistR() { return distR; }
+    public int intakeColL()     { return colL; }
+    public int intakeColR()     { return colR; }
+    public int intakeLvlL()     { return lvlL; }
+    public int intakeLvlR()     { return lvlR; }
 
     // I2C, so not bulk cached: one distance and one RGB per sensor.
 
