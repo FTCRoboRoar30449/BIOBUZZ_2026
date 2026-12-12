@@ -6,6 +6,7 @@ import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PwmControl;
@@ -24,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+@Config
 @TeleOp(name = "Robot Setup", group = "calibration")
 public class RobotSetup extends LinearOpMode {
 
@@ -604,6 +606,9 @@ public class RobotSetup extends LinearOpMode {
                 new Knob("MechController", "DIP_REFRACTORY_MS", "%.0f ms", 25, 5, 0, 2000,
                         () -> MechController.DIP_REFRACTORY_MS,
                         v -> MechController.DIP_REFRACTORY_MS = (long) v),
+                new Knob("MechController", "DIP_MIN_BELT_FRAC", "%.2f", 0.05, 0.01, 0, 1.5,
+                        () -> MechController.DIP_MIN_BELT_FRAC,
+                        v -> MechController.DIP_MIN_BELT_FRAC = v),
                 new Knob("MechController", "DIP_CURRENT_RISE_A", "%.1f A", 0.5, 0.1, 0, 20,
                         () -> MechController.DIP_CURRENT_RISE_A,
                         v -> MechController.DIP_CURRENT_RISE_A = v),

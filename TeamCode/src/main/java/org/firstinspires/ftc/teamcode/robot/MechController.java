@@ -37,15 +37,19 @@ public class MechController {
     private boolean poseValid = false;
 
     // ---- conveyor / storage ----------------------------------------------
+    // One belt drives both tunnels at once, but each has its own pitch
+    // because the balls differ. Pollen 4 x 200 + 200 to the exit, nectar
+    // 3 x 250 + 250: a full magazine is 1000 ticks either way, and ONE
+    // ball in or out is a single pitch.
     public static int TICKS_PER_POLLEN_STORAGE = 200;
     public static int TICKS_PER_NECTAR_STORAGE = 250;
-    public static int TICKS_INDEX_POLLEN = 400;
-    public static int TICKS_INDEX_NECTAR = 500;
-    public static int TICKS_INDEX_BOTH = 500;
-    // Unused while COUNT_FLOW_BY_DIP is true.
-    public static int TICKS_TO_SHOOT_POLLEN = 800;
-    public static int TICKS_TO_SHOOT_NECTAR = 1000;
-    public static int TICKS_TO_SHOOT_BOTH = 1000;
+    public static int TICKS_INDEX_POLLEN = 200;
+    public static int TICKS_INDEX_NECTAR = 250;
+    // Both tunnels advance together, so the slower pitch governs.
+    public static int TICKS_INDEX_BOTH = 250;
+    public static int TICKS_TO_SHOOT_POLLEN = 200;
+    public static int TICKS_TO_SHOOT_NECTAR = 250;
+    public static int TICKS_TO_SHOOT_BOTH = 250;
 
     public static boolean FEED_BY_TICKS = false;
     public static long FEED_RUN_MS = 900;
@@ -691,7 +695,9 @@ public class MechController {
     // Pollen's wheel is the noisier of the two: idle spread measured 20-80
     // against nectar's flat 40, with a smaller ball dip of 180-200. 150
     // leaves only 30-50 of margin, so watch DEPTH for missed balls.
-    public static double DIP_DROP_POLLEN = 150;
+    // Below the smallest measured ball drop (138 on 10 Dec). The belt gate
+    // and the pair test do the rejecting, not this.
+    public static double DIP_DROP_POLLEN = 120;
     public static double DIP_DROP_NECTAR = 120;
     public static long DIP_REFRACTORY_MS = 250;
     // How much of the drop must still be there on the next sample. Raise to
@@ -710,11 +716,42 @@ public class MechController {
     // Second channel for pollen: the PID fighting the ball shows up in
     // current before it shows up in speed, and current does not care when
     // the encoder was sampled. Confirms a dip, never raises one alone.
-    public static boolean DIP_USE_CURRENT = true;
+    // OFF: measured 10 Dec, a ball moves the flywheel current by 0.00-0.34 A
+    // against 0.11-0.41 A of noise. The hub's current sense is too slow to
+    // see a few-millisecond event. Left in place behind the knob.
+    public static boolean DIP_USE_CURRENT = false;
     public static double DIP_CURRENT_RISE_A = 2.0;
     public static long DIP_CURRENT_WINDOW_MS = 250;
     private double ampsP = 0, ampsBaseP = 0, ampsPeakP = 0;
     private long lastAmpSpikeMs = 0;
+
+    // A ball cannot leave unless the belt carried it out. An electrical
+    // transient moves no belt, so this rejects that whole class of false
+    // dip using an encoder the flywheel cannot influence. 0 disables.
+    public static double DIP_MIN_BELT_FRAC = 0.60;
+    private int beltAtCountP = 0, beltAtCountN = 0;
+    private int beltShortP = 0, beltShortN = 0;
+
+    private int ticksPerBall(boolean pollen) {
+        if (pollen) return TICKS_TO_SHOOT_POLLEN;
+        return streamNectar ? TICKS_TO_SHOOT_BOTH : TICKS_TO_SHOOT_NECTAR;
+    }
+
+    private boolean beltMovedEnough(boolean pollen) {
+        if (DIP_MIN_BELT_FRAC <= 0) return true;
+        int per = ticksPerBall(pollen);
+        if (per <= 0) return true;
+        int since = Math.abs(robot.conveyorMot.getCurrentPosition()
+                - (pollen ? beltAtCountP : beltAtCountN));
+        if (since >= DIP_MIN_BELT_FRAC * per) return true;
+        if (pollen) beltShortP++; else beltShortN++;
+        return false;
+    }
+
+    private void markBeltCount(boolean pollen) {
+        int now = robot.conveyorMot.getCurrentPosition();
+        if (pollen) beltAtCountP = now; else beltAtCountN = now;
+    }
 
     private void servicePollenCurrent(long now) {
         if (!DIP_USE_CURRENT) return;
@@ -815,8 +852,10 @@ public class MechController {
             // Pollen must also have spiked the current. Nectar counts clean
             // on speed alone, so it is left on one channel.
             boolean amps = !pollen || ampsBackThisDip(now);
-            if (ref - 0.5 * (low + actual) > DIP_CONFIRM_FRAC * thr && amps) {
+            if (ref - 0.5 * (low + actual) > DIP_CONFIRM_FRAC * thr
+                    && amps && beltMovedEnough(pollen)) {
                 fired = true;
+                markBeltCount(pollen);
                 if (pollen) { pollenExits++; pollenExitsTotal++; lastCountP = now; ampsPeakP = 0; }
                 else        { nectarExits++; nectarExitsTotal++; lastCountN = now; }
             }
@@ -973,6 +1012,9 @@ public class MechController {
             conveyorTargetPosition = -1;
             if (!flowAnchorValid) {
                 flowAnchorTicks = robot.conveyorMot.getCurrentPosition();
+                beltAtCountP = flowAnchorTicks;
+                beltAtCountN = flowAnchorTicks;
+                beltShortP = 0; beltShortN = 0;
                 flowAnchorValid = true;
                 flowStartMs = System.currentTimeMillis();
             }
@@ -1625,9 +1667,9 @@ public class MechController {
                 pollenExits, nectarExits, pollenExitsTotal, nectarExitsTotal,
                 DIP_DROP_POLLEN, DIP_DROP_NECTAR,
                 COUNT_FLOW_BY_DIP ? "dip" : "belt");
-        telemetry.addData("AMPS  ", "P %.1fA  base %.1fA  peak +%.1fA  need +%.1fA  %s",
-                ampsP, ampsBaseP, ampsPeakP, DIP_CURRENT_RISE_A,
-                DIP_USE_CURRENT ? "confirming" : "off");
+        telemetry.addData("BELT G", "need %.0f%% of P%d N%d ticks   rejected P%d N%d   amps %s",
+                DIP_MIN_BELT_FRAC * 100, TICKS_TO_SHOOT_POLLEN, TICKS_TO_SHOOT_NECTAR,
+                beltShortP, beltShortN, DIP_USE_CURRENT ? "on" : "off");
         telemetry.addData("DEPTH ", "P noise %.0f / fired %.0f of %.0f   N noise %.0f / fired %.0f of %.0f",
                 pollenDepthMax, pollenFireMax, DIP_DROP_POLLEN,
                 nectarDepthMax, nectarFireMax, DIP_DROP_NECTAR);

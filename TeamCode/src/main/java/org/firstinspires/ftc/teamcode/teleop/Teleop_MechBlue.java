@@ -7,6 +7,7 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.acmerobotics.dashboard.config.Config;
 
 import org.firstinspires.ftc.teamcode.field.MatchState;
 import org.firstinspires.ftc.teamcode.field.Blue;
@@ -20,6 +21,7 @@ import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
 import org.firstinspires.ftc.teamcode.robot.TurretController;
 import org.firstinspires.ftc.teamcode.robot.VisionController;
 
+@Config
 @TeleOp(name = "TeleopMech BLUE", group = "Test")
 public class Teleop_MechBlue extends OpMode {
 
