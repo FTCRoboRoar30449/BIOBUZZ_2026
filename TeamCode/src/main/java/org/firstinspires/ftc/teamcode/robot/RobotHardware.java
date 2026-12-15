@@ -95,8 +95,9 @@ public class RobotHardware {
     public static final double C270_BEHIND_IN = 5.8615;  // 148.882 mm
     public static final double C270_HEIGHT_IN = 12.3146; // 312.790 mm
     // Raised from -40 for a longer seek reach.
-    public static final double C270_PITCH_DEG = -25.0;   // below horizontal
-    public static final double C270_DIAGONAL_FOV_DEG = 55.0;
+    // Fitted to step 14 readings at 24/36/48 in: rms 0.98 in over 7 points.
+    public static final double C270_PITCH_DEG = -26.25;  // below horizontal
+    public static final double C270_DIAGONAL_FOV_DEG = 43.75;
 
     public static final double INTAKE_RIGHT_IN  = 1.732;    //  44.000 mm
     public static final double INTAKE_BEHIND_IN = 10.181;   // 258.590 mm

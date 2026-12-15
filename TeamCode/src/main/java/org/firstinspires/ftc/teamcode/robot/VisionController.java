@@ -52,24 +52,41 @@ public class VisionController {
     // Toggle from the dashboard. Streaming costs bandwidth and frame time,
     // so it starts off and runs only while this is true.
     public static boolean DASHBOARD_STREAM = false;
+    // 0 = C270 through the VisionPortal, 1 = Limelight. The dashboard holds
+    // one stream at a time, so this selects rather than adds.
+    public static int DASHBOARD_CAM = 0;
+
     private boolean streamOn = false;
+    private int streamCam = -1;
 
     public void serviceDashboardStream() {
-        boolean want = DASHBOARD_STREAM && visionPortal != null;
-        if (want == streamOn) return;
+        int cam = DASHBOARD_CAM == 1 ? 1 : 0;
+        boolean have = cam == 1 ? robot.limeLight != null : visionPortal != null;
+        boolean want = DASHBOARD_STREAM && have;
+
+        if (want == streamOn && (!want || cam == streamCam)) return;
+
+        FtcDashboard.getInstance().stopCameraStream();
         streamOn = want;
-        if (want) {
-            FtcDashboard.getInstance().startCameraStream(visionPortal, 0);
+        streamCam = want ? cam : -1;
+        if (!want) return;
+
+        if (cam == 1) {
+            FtcDashboard.getInstance().startCameraStream(robot.limeLight, 0);
         } else {
-            FtcDashboard.getInstance().stopCameraStream();
+            FtcDashboard.getInstance().startCameraStream(visionPortal, 0);
         }
     }
 
     public void stopDashboardStream() {
         if (!streamOn) return;
         streamOn = false;
+        streamCam = -1;
         FtcDashboard.getInstance().stopCameraStream();
     }
+
+    public boolean isDashboardStreaming() { return streamOn; }
+    public int dashboardCam() { return streamCam; }
 
     public void initAprilTag() {
         ballDetector = new BallDetector();
@@ -340,6 +357,20 @@ public class VisionController {
         Color.RGBToHSV(r * 255 / max, g * 255 / max, b * 255 / max, hsv);
         int c = classify(hsv[0], hsv[1], hsv[2]);
         return (c != 0 && level >= MIN_LEVEL) ? c : 0;
+    }
+
+    // Same gates and the same normalisation readColorAt uses, callable
+    // without a VisionController. 0 none, 1 pollen, 2 red, 3 blue.
+    public static int colourOf(RevColorSensorV3 sensor) {
+        if (sensor == null) return 0;
+        if (sensor.getDistance(DistanceUnit.MM) >= DISTANCE_INTAKE_MM) return 0;
+        int r = sensor.red(), g = sensor.green(), b = sensor.blue();
+        int max = Math.max(r, Math.max(g, b));
+        if (max == 0) return 0;
+        float[] hsv = new float[3];
+        Color.RGBToHSV(r * 255 / max, g * 255 / max, b * 255 / max, hsv);
+        int c = classify(hsv[0], hsv[1], hsv[2]);
+        return (c != 0 && r + g + b >= MIN_LEVEL) ? c : 0;
     }
 
     public static int classify(float h, float s, float v) {

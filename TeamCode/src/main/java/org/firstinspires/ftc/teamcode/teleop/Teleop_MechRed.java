@@ -7,9 +7,7 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
-import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 
 import org.firstinspires.ftc.teamcode.field.MatchState;
 import org.firstinspires.ftc.teamcode.field.Red;
@@ -54,9 +52,6 @@ public class Teleop_MechRed extends OpMode {
     private String driveNote = "";   // so a button with no motion still reports
 
     @Override public void init() {
-        // Wrapped before RobotHardware, so MechController's output goes too.
-        telemetry = new MultipleTelemetry(telemetry,
-                FtcDashboard.getInstance().getTelemetry());
 
         robot   = new RobotHardware(hardwareMap, telemetry);
         shooter = new ShooterAdapter(ShooterAdapter.Alliance.RED);
@@ -81,6 +76,8 @@ public class Teleop_MechRed extends OpMode {
     @Override public void init_loop() {
         turret.update();
         vision.serviceDashboardStream();
+        updatePoseFromSource();
+        mech.dashboardField();
         telemetry.addData("Turret", turret.getHomeMessage());
         telemetry.addData("cmd", "%+.1f deg", turret.getCommandedDeg());
         telemetry.addData("servo pos", "%.4f   (zero %.4f, travel %.0f, limit %.0f)",

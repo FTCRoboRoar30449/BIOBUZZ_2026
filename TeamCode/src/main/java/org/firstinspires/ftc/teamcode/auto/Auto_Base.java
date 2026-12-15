@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.auto;
 
-import com.acmerobotics.dashboard.FtcDashboard;
-import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.pedropathing.api.Paths;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -174,9 +172,6 @@ public abstract class Auto_Base extends OpMode {
 
     @Override
     public void init() {
-        // Before RobotHardware, so MechController's output goes too.
-        telemetry = new MultipleTelemetry(telemetry,
-                FtcDashboard.getInstance().getTelemetry());
 
         robot   = new RobotHardware(hardwareMap, telemetry);
         shooter = new ShooterAdapter(alliance());
@@ -206,6 +201,9 @@ public abstract class Auto_Base extends OpMode {
     public void init_loop() {
         turret.update();
         vision.serviceDashboardStream();
+        if (follower != null) mech.updatePose(follower.pose().x(), follower.pose().y(),
+                Math.toDegrees(follower.pose().heading()));
+        mech.dashboardField();
         telemetry.addData("Turret", turret.getHomeMessage());
         telemetry.update();
     }

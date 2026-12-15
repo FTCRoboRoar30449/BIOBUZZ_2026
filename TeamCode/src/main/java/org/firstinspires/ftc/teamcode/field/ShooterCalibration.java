@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.field;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -11,6 +12,7 @@ import org.firstinspires.ftc.teamcode.robot.HoodMap;
 import org.firstinspires.ftc.teamcode.robot.MechController;
 import org.firstinspires.ftc.teamcode.robot.RobotHardware;
 import org.firstinspires.ftc.teamcode.robot.TurretController;
+import org.firstinspires.ftc.teamcode.robot.VisionController;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,6 +30,15 @@ public class ShooterCalibration extends LinearOpMode {
     public static String TURRET_SERVO   = "turretRot";
     public static String POLLEN_BED     = "conveyorPollen";
     public static String NECTAR_BED     = "conveyorNectar";
+    public static String INTAKE_MOTOR   = "intakeMot";
+    public static String GATE_SERVO     = "gatePollen";
+    public static String INTAKE_SENSOR_L = "sensorIntakeL";
+    public static String INTAKE_SENSOR_R = "sensorIntakeR";
+
+    // A full tunnel, so the volley sags the wheel the way a match does.
+    public static int MAG_POLLEN = 4;
+    public static int MAG_NECTAR = 3;
+    public static long MAG_FEED_MAX_MS = 9000;
 
     public static long FEED_SETTLE_MS = 150;
     // A is hold-to-run: counted strokes do not clear the tunnel. Releasing A
@@ -99,6 +110,73 @@ public class ShooterCalibration extends LinearOpMode {
     private DcMotorEx conveyorMotor;
     private Servo pollenBed, nectarBed;
     private Servo turretServo;
+    private DcMotorEx intakeMotor;
+    private Servo gateServo;
+
+    // Single: one hand-fed ball, the old behaviour. Magazine: load a full
+    // tunnel then empty it in one volley, which is what a match does and
+    // what the wheel sags under.
+    private boolean magazine = false;
+    private boolean intaking = false;
+    private boolean armed = false;
+    private long armedMs = 0;
+
+    public static long SPINUP_MAX_MS = 4000;
+
+    private boolean atSpeed() {
+        double now = actualRpm();
+        return targetRpm > 0 && Double.isFinite(now)
+                && now >= targetRpm * MechController.SHOOTER_READY_TOLERANCE;
+    }
+
+    private RevColorSensorV3 senseL, senseR;
+    private int loaded = 0, lastColour = 0;
+    private int seenRun = 0, seenColour = 0;
+    private long clearSinceMs = 0;
+    private boolean countArmed = true;
+
+    private int magLimit() { return nectar ? MAG_NECTAR : MAG_POLLEN; }
+
+    private static String colourName(int c) {
+        switch (c) {
+            case 1:  return "POLLEN";
+            case 2:  return "NECTAR_RED";
+            case 3:  return "NECTAR_BLUE";
+            default: return "nothing";
+        }
+    }
+
+    private void resetCount() {
+        loaded = 0; seenRun = 0; seenColour = 0;
+        clearSinceMs = 0; countArmed = true;
+    }
+
+    private boolean wanted(int c) {
+        return nectar ? (c == 2 || c == 3) : c == 1;
+    }
+
+    // Same two-sided debounce the match uses: one frame to count, a clear
+    // run in milliseconds to re-arm, so loop rate does not change the count.
+    private void serviceCount() {
+        int l = VisionController.colourOf(senseL);
+        int r = VisionController.colourOf(senseR);
+        int c = l != 0 ? l : r;
+        lastColour = c;
+
+        long now = System.currentTimeMillis();
+        if (c == 0) {
+            seenRun = 0; seenColour = 0;
+            if (clearSinceMs == 0) clearSinceMs = now;
+            else if (now - clearSinceMs >= MechController.COUNT_CLEAR_MS) countArmed = true;
+            return;
+        }
+        clearSinceMs = 0;
+        if (c != seenColour) { seenColour = c; seenRun = 1; } else seenRun++;
+        if (countArmed && seenRun >= MechController.COUNT_SEEN_FRAMES) {
+            countArmed = false;
+            if (wanted(c) && loaded < magLimit()) loaded++;
+        }
+    }
 
     @Override
     public void runOpMode() {
@@ -114,6 +192,14 @@ public class ShooterCalibration extends LinearOpMode {
         if (conveyorMotor != null) conveyorMotor.setDirection(RobotHardware.CONVEYOR_DIR);
         pollenBed   = tryServo(POLLEN_BED);
         nectarBed   = tryServo(NECTAR_BED);
+        intakeMotor = tryMotor(INTAKE_MOTOR);
+        senseL = trySensor(INTAKE_SENSOR_L);
+        senseR = trySensor(INTAKE_SENSOR_R);
+        gateServo   = tryServo(GATE_SERVO);
+        if (intakeMotor != null) {
+            intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        }
 
         telemetry.addLine("BioBuzz shooter calibration");
         telemetry.addLine(pollenMotor == null
@@ -140,6 +226,7 @@ public class ShooterCalibration extends LinearOpMode {
 
         boolean pUp=false, pDown=false, pLeft=false, pRight=false;
         boolean pA=false, pB=false, pX=false, pY=false, pRB=false, pBack=false, pLB=false;
+        boolean pStart=false;
 
         while (opModeIsActive()) {
             boolean up=gamepad1.dpad_up, down=gamepad1.dpad_down;
@@ -155,8 +242,43 @@ public class ShooterCalibration extends LinearOpMode {
             if (right && !pRight) adjust(+1, coarse);
 
             if (rb && !pRB) { spinning = !spinning; applyFlywheel(); }
-            if (a && !pA)   beginFire();
-            if (feeding && (!a || System.currentTimeMillis() - feedStartMs > FEED_MAX_MS)) {
+            if (gamepad1.start && !pStart) {
+                magazine = !magazine;
+                fitResult = magazine
+                        ? "MAGAZINE: LSB intake, hold A to empty the tunnel"
+                        : "SINGLE: one hand-fed ball per A";
+            }
+
+            // Gate shut for pollen, open for nectar, for both intake and
+            // shooting, so the tunnel matches the ball being measured.
+            serviceGate();
+
+            if (magazine) serviceCount();
+            boolean full = loaded >= magLimit();
+            boolean lsb = gamepad1.left_stick_button;
+            runIntake(magazine && lsb && !full);
+
+            // A arms the shot: spin up if needed, then feed the moment the
+            // wheel arrives. No separate RB press, and never a feed into a
+            // wheel that has not reached speed.
+            if (a && !pA && !feeding) {
+                armed = true;
+                armedMs = System.currentTimeMillis();
+                if (!spinning) { spinning = true; applyFlywheel(); }
+            }
+            if (!a) armed = false;
+            if (armed && !feeding) {
+                if (atSpeed()) {
+                    armed = false;
+                    beginFire();
+                } else if (System.currentTimeMillis() - armedMs > SPINUP_MAX_MS) {
+                    armed = false;
+                    fitResult = "spin-up timed out -- wheel never reached "
+                            + fmt(targetRpm) + " rpm";
+                }
+            }
+            long feedCap = magazine ? MAG_FEED_MAX_MS : FEED_MAX_MS;
+            if (feeding && (!a || System.currentTimeMillis() - feedStartMs > feedCap)) {
                 endFire(a);
             }
             if (b && !pB && measuredIn > 0) {
@@ -181,10 +303,13 @@ public class ShooterCalibration extends LinearOpMode {
 
             pUp=up; pDown=down; pLeft=left; pRight=right;
             pA=a; pB=b; pX=x; pY=y; pRB=rb; pBack=back; pLB=lb;
+            pStart=gamepad1.start;
 
             applyHood();
             draw();
         }
+        runIntake(false);
+        stopFeed();
         stopFlywheel();
     }
 
@@ -196,6 +321,7 @@ public class ShooterCalibration extends LinearOpMode {
                 nectar = !nectar;
                 targetRpm = nectar ? 3123.0 : 3813.0;
                 hoodDeg   = nectar ? 75.0   : 70.0;
+                resetCount();
                 break;
             case 1: hoodDeg = clamp(hoodDeg + 5.0 * dir, 55.0, 80.0); break;
             case 2: targetRpm = clamp(targetRpm + (coarse ? 100.0 : 25.0) * dir, 0.0, 6000.0);
@@ -218,16 +344,31 @@ public class ShooterCalibration extends LinearOpMode {
                    : "  from EXIT point"));
         telemetry.addLine(sel(4) + "Cd (pinned): " + String.format(Locale.US, "%.2f", cd));
         telemetry.addLine("");
-        telemetry.addLine("flywheel " + (spinning ? "SPINNING" : "stopped")
+        telemetry.addLine("flywheel " + (spinning ? (atSpeed() ? "AT SPEED" : "spinning up") : "stopped")
+                + (armed ? "   ARMED, will fire at speed" : "")
                 + (feeding ? "   BELT RUNNING" : "")
                 + "   samples " + samples.size());
+        telemetry.addLine("mode " + (magazine
+                ? "MAGAZINE  " + loaded + "/" + magLimit()
+                  + (loaded >= magLimit() ? "  FULL, A to fire"
+                     : intaking ? "  INTAKE RUNNING" : "  LSB = intake")
+                : "SINGLE") + "   (START swaps)");
+        if (magazine) {
+            telemetry.addLine("sensors " + (senseL == null && senseR == null
+                    ? "MISSING -- count will not move"
+                    : "see " + colourName(lastColour)));
+        }
+        telemetry.addLine("gate " + (gateServo == null ? "missing"
+                : nectar ? "REST, nectar may pass" : "SHUT, pollen tunnel"));
         telemetry.addLine("fit: " + fitResult);
         telemetry.addLine("");
         telemetry.addLine(turretServo == null
                 ? "TURRET NOT FOUND -- check it points straight before firing"
                 : "turret parked at zero: the ball goes straight ahead");
         telemetry.addLine("dpad up/dn pick  L/R change  trigger = coarse");
-        telemetry.addLine("RB spin  A HOLD to feed  B record  X undo  Y fit  LB Cd-sweep  back CSV");
+        telemetry.addLine("A HOLD = spin up then fire at speed   RB = spin only");
+        telemetry.addLine("B record  X undo  Y fit  LB Cd-sweep  back CSV");
+        telemetry.addLine("START single/magazine   LSB HOLD to intake");
         telemetry.update();
     }
 
@@ -242,6 +383,11 @@ public class ShooterCalibration extends LinearOpMode {
     private DcMotorEx tryMotor(String name) {
         try { return hardwareMap.get(DcMotorEx.class, name); } catch (Exception e) { return null; }
     }
+    private RevColorSensorV3 trySensor(String name) {
+        try { return hardwareMap.get(RevColorSensorV3.class, name); }
+        catch (Exception e) { return null; }
+    }
+
     private Servo tryServo(String name) {
         try { return hardwareMap.get(Servo.class, name); } catch (Exception e) { return null; }
     }
@@ -290,7 +436,7 @@ public class ShooterCalibration extends LinearOpMode {
             return;
         }
         if (!spinning) {
-            fitResult = "spin the flywheel first (RB) -- feeding a stopped wheel jams it";
+            fitResult = "wheel not spinning -- feeding a stopped wheel jams it";
             return;
         }
 
@@ -310,9 +456,29 @@ public class ShooterCalibration extends LinearOpMode {
         feeding = false;
         stopFeed();
         restBeds();
-        fitResult = (hitLimit ? "FEED STOPPED at the " + FEED_MAX_MS + " ms limit -- jammed?"
-                              : "fed " + (nectar ? "NECTAR" : "POLLEN"))
+        fitResult = (hitLimit ? "FEED STOPPED at the limit -- jammed?"
+                              : "fed " + (magazine ? loaded + " " : "")
+                                + (nectar ? "NECTAR" : "POLLEN"))
                 + String.format(Locale.US, " (%d ms)", ran);
+        if (magazine) resetCount();
+    }
+
+    private void serviceGate() {
+        if (gateServo == null) return;
+        gateServo.setPosition(nectar
+                ? MechController.pollenRestPosition
+                : MechController.pollenGatePosition);
+    }
+
+    private void runIntake(boolean on) {
+        if (intakeMotor == null || on == intaking) return;
+        intaking = on;
+        intakeMotor.setPower(on ? MechController.INTAKE_POWER : 0);
+        if (on) {
+            // Beds open so a ball can reach its tunnel while loading.
+            if (pollenBed != null) pollenBed.setPosition(MechController.bedPollenPos(!nectar));
+            if (nectarBed != null) nectarBed.setPosition(MechController.bedNectarPos(nectar));
+        }
     }
 
     private void stopFeed() {

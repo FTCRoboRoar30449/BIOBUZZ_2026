@@ -45,6 +45,17 @@ public class TurretController {
     private double commandedDeg = 0.0;
     private int encoderZeroTicks = 0;
     private boolean encoderZeroed = false;
+    // Turret angle the encoder was zeroed at: HOME_OFFSET_DEG when the
+    // switch set it, 0 when the stored servo zero did.
+    private double encoderZeroDeg = 0.0;
+
+    // Zeroing from the servo zero instead of the magnetic switch: drive
+    // to SERVO_AT_ZERO, wait for the encoder to go quiet, call that 0.
+    public static long ZERO_SETTLE_MS = 400;
+    public static int ZERO_SETTLE_TICKS = 3;
+    private boolean zeroSettling = false;
+    private long zeroQuietMs = 0;
+    private int zeroLastTicks = 0;
 
     private long phaseStartMs = 0;
     private double searchOffsetDeg = 0.0;
@@ -171,7 +182,7 @@ public class TurretController {
         if (!encoderZeroed) return Double.NaN;
         int ticks = robot.intakeMot.getCurrentPosition() - encoderZeroTicks;
         return ENCODER_SIGN * ticks * 360.0 / ENCODER_TICKS_PER_REV
-                + HOME_OFFSET_DEG;
+                + encoderZeroDeg;
     }
 
     public int getRawEncoderTicks() { return robot.intakeMot.getCurrentPosition(); }
@@ -220,6 +231,18 @@ public class TurretController {
 
     public void update() {
         long now = System.currentTimeMillis();
+        if (zeroSettling) {
+            int t = robot.intakeMot.getCurrentPosition();
+            if (Math.abs(t - zeroLastTicks) > ZERO_SETTLE_TICKS) {
+                zeroLastTicks = t;
+                zeroQuietMs = now;
+            } else if (now - zeroQuietMs >= ZERO_SETTLE_MS) {
+                zeroSettling = false;
+                commandedDeg = 0.0;
+                zeroEncoderHere(0.0);
+            }
+            return;
+        }
         switch (homeState) {
             case VERIFYING:
                 if (now - phaseStartMs < VERIFY_SETTLE_MS) break;
@@ -264,14 +287,35 @@ public class TurretController {
         SERVO_AT_ZERO = servoPosAtSwitch
                 - SERVO_SIGN * HOME_OFFSET_DEG / TURRET_TRAVEL_DEG;
         commandedDeg = HOME_OFFSET_DEG;
-        zeroEncoderHere();
+        zeroEncoderHere(HOME_OFFSET_DEG);
         homeState = HomeState.HOMED;
     }
 
-    private void zeroEncoderHere() {
+    private void zeroEncoderHere() { zeroEncoderHere(0.0); }
+
+    private void zeroEncoderHere(double atDeg) {
         encoderZeroTicks = robot.intakeMot.getCurrentPosition();
+        encoderZeroDeg = atDeg;
         encoderZeroed = true;
     }
+
+    // Set turret_meas 0 at the stored turret zero. No switch involved:
+    // the servo goes to SERVO_AT_ZERO and the encoder is zeroed only
+    // once it has stopped moving, so the reference is where it lands.
+    public void zeroAtServoZero() {
+        homeState = HomeState.HOMED;
+        phaseStartMs = System.currentTimeMillis();
+        searchOffsetDeg = 0.0;
+        searchStep = 0;
+        encoderZeroed = false;
+        servoTrim = 0.0;
+        setTurretDeg(0.0);
+        zeroSettling = true;
+        zeroQuietMs = System.currentTimeMillis();
+        zeroLastTicks = robot.intakeMot.getCurrentPosition();
+    }
+
+    public boolean isZeroing() { return zeroSettling; }
 
     public HomeState getHomeState() { return homeState; }
     public boolean isHomed() { return homeState == HomeState.HOMED; }

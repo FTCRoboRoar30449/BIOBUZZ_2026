@@ -114,9 +114,12 @@ public class BallDetector implements VisionProcessor {
         computeIntrinsics();
     }
 
+    private double fovUsed = -1;
+
     private void computeIntrinsics() {
         double diagPx = Math.hypot(imgW, imgH);
         double f = (diagPx / 2.0) / Math.tan(Math.toRadians(C270_DIAGONAL_FOV_DEG / 2.0));
+        fovUsed = C270_DIAGONAL_FOV_DEG;
         fx = f; fy = f;
         cx = imgW / 2.0;
         cy = imgH / 2.0;
@@ -134,6 +137,8 @@ public class BallDetector implements VisionProcessor {
         // In place and first, so the stream, the contours and groundPoint
         // all see the same corrected frame. -1 flips both axes = 180 deg.
         if (CAMERA_UPSIDE_DOWN) Core.flip(frame, frame, -1);
+        // So a dashboard FOV change lands without restarting the camera.
+        if (fovUsed != C270_DIAGONAL_FOV_DEG) computeIntrinsics();
 
         // The processor stays enabled so the flip always reaches the stream;
         // only the expensive half is skipped when detection is off.

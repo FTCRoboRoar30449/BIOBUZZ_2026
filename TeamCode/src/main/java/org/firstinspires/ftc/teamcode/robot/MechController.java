@@ -1,11 +1,16 @@
 package org.firstinspires.ftc.teamcode.robot;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.canvas.Canvas;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 import java.util.Locale;
 
+@Config
 public class MechController {
     public enum OperationStatus {
         NOT_STARTED, RUNNING, COMPLETED, ROBOT_FULL, FLOWER_EMPTY,
@@ -1666,108 +1671,228 @@ public class MechController {
     // are prefixed by unit so one plot never mixes scales:
     // deg rpm tps in mm sv lvl n ms A tk.
     public static boolean GRAPH_TELEMETRY = true;
+
+    // One packet per loop carries text, numbers and the field overlay. The
+    // dashboard keeps only the newest packet, so a second sender would make
+    // the panels alternate.
+    public static boolean DASHBOARD_FIELD = true;
+    public static double ROBOT_LEN_IN = 18.0, ROBOT_WID_IN = 18.0;
+    public static double ARROW_LEN_IN = 5.0;
+    private TelemetryPacket dash;
+
+    private void t(String key, Object value) {
+        telemetry.addData(key, value);
+        if (dash != null) dash.put(key.trim(), value);
+    }
+
+    private void t(String key, String fmt, Object... args) {
+        String v = String.format(Locale.US, fmt, args);
+        telemetry.addData(key, v);
+        if (dash != null) dash.put(key.trim(), v);
+    }
+
+    // The dashboard field is 144 in square centred on 0, so -72..+72.
+    // Pedro poses are 0..144 from a corner. Without this the robot lands
+    // a whole quadrant away.
+    public static double FIELD_OFFSET_IN = 72.0;
+
+    // Empty = leave the dashboard's own backdrop. Otherwise a square image
+    // under TeamCode/src/main/assets/images/, drawn before the robot.
+    public static String FIELD_IMAGE = "/images/biobuzz.png";
+    public static double FIELD_IMAGE_ROT_DEG = 0;
+
+    private static boolean haveFieldImage() {
+        return FIELD_IMAGE != null && !FIELD_IMAGE.isEmpty();
+    }
+
+    // The dashboard seeds every packet with its own season field and grid.
+    // Suppress that when we are drawing our own, or ours lands underneath
+    // whatever the client happens to ship.
+    public static TelemetryPacket newPacket() {
+        return new TelemetryPacket(!haveFieldImage());
+    }
+
+    // Images use the PAGE frame: origin top-left of the field square, +x
+    // right, +y down, inches. That is the dashboard's own default and does
+    // not depend on the canvas transform.
+    public static void drawFieldImage(Canvas f) {
+        if (!haveFieldImage()) return;
+        if (FIELD_IMAGE_ROT_DEG == 0) {
+            f.drawImage(FIELD_IMAGE, 0, 0, 144, 144);
+        } else {
+            f.drawImage(FIELD_IMAGE, 0, 0, 144, 144,
+                    Math.toRadians(FIELD_IMAGE_ROT_DEG), 72, 72, true);
+        }
+    }
+
+    // Pedro: 0,0 at the bottom-left of the field image, +x right, +y up.
+    // Dashboard canvas: 0,0 at the centre, +x up the screen, +y left.
+    public static double fieldCx(double pedroY) { return pedroY - FIELD_OFFSET_IN; }
+    public static double fieldCy(double pedroX) { return FIELD_OFFSET_IN - pedroX; }
+    public static double fieldCdeg(double headingDeg) { return headingDeg - 90.0; }
+
+    public static void strokeFieldCircle(Canvas f, double x, double y, double r) {
+        f.strokeCircle(fieldCx(y), fieldCy(x), r);
+    }
+
+    public static void drawRobotOn(Canvas f, double x, double y,
+                                   double headingDeg, boolean valid) {
+        f.setStroke(valid ? "#4CAF50" : "#9E9E9E").setStrokeWidth(1);
+        f.setTranslation(fieldCx(y), fieldCy(x));
+        f.setRotation(Math.toRadians(fieldCdeg(headingDeg)));
+        f.strokeRect(-ROBOT_LEN_IN / 2, -ROBOT_WID_IN / 2, ROBOT_LEN_IN, ROBOT_WID_IN);
+        double tip = ROBOT_LEN_IN / 2 + ARROW_LEN_IN;
+        double barb = ARROW_LEN_IN * 0.9;
+        f.strokeLine(0, 0, tip, 0);
+        f.strokeLine(tip, 0, tip - barb, barb * 0.6);
+        f.strokeLine(tip, 0, tip - barb, -barb * 0.6);
+        f.setRotation(0);
+        f.setTranslation(0, 0);
+    }
+
+    private void drawField() {
+        if (dash == null) return;
+        Canvas f = dash.fieldOverlay();
+        drawFieldImage(f);
+        drawRobotOn(f, poseX, poseY, poseHeadingDeg, poseValid);
+    }
+
+    // One-liner for opmodes that have a pose but no MechController.
+    public static void sendField(double x, double y, double headingDeg) {
+        if (!DASHBOARD_FIELD) return;
+        TelemetryPacket pk = newPacket();
+        pk.put("in_x", x);
+        pk.put("in_y", y);
+        pk.put("deg_heading", headingDeg);
+        Canvas f = pk.fieldOverlay();
+        drawFieldImage(f);
+        drawRobotOn(f, x, y, headingDeg, true);
+        FtcDashboard.getInstance().sendTelemetryPacket(pk);
+    }
+
+    // For INIT, where loop() and so allTelemetry have not run yet.
+    public void dashboardField() {
+        if (!DASHBOARD_FIELD) return;
+        dash = newPacket();
+        dash.put("in_x", poseX);
+        dash.put("in_y", poseY);
+        dash.put("deg_heading", poseHeadingDeg);
+        dash.put("n_poseValid", poseValid ? 1 : 0);
+        drawField();
+        FtcDashboard.getInstance().sendTelemetryPacket(dash);
+        dash = null;
+    }
     private double bedPmmL = 999, bedPmmR = 999, bedNmmL = 999, bedNmmR = 999;
 
     private void graphTelemetry() {
         if (!GRAPH_TELEMETRY) return;
-        telemetry.addData("tps_P", vPollenTps);
-        telemetry.addData("tps_N", vNectarTps);
-        telemetry.addData("tps_Pset", targetPollenTps);
-        telemetry.addData("tps_Nset", targetNectarTps);
+        t("tps_P", vPollenTps);
+        t("tps_N", vNectarTps);
+        t("tps_Pset", targetPollenTps);
+        t("tps_Nset", targetNectarTps);
 
         // Read back from the servo and wheel, so these hold on the flower
         // path too, not just when lastPlan is a hive solution.
-        telemetry.addData("deg_hoodP", HoodMap.pollenDeg(robot.hoodPollen.getPosition()));
-        telemetry.addData("deg_hoodN", HoodMap.nectarDeg(robot.hoodNectar.getPosition()));
-        telemetry.addData("rpm_P", RobotHardware.ticksPerSecToRpm(vPollenTps));
-        telemetry.addData("rpm_N", RobotHardware.ticksPerSecToRpm(vNectarTps));
-        telemetry.addData("rpm_Pset", RobotHardware.ticksPerSecToRpm(targetPollenTps));
-        telemetry.addData("rpm_Nset", RobotHardware.ticksPerSecToRpm(targetNectarTps));
-        telemetry.addData("deg_turretCmd", turret.getCommandedDeg());
-        telemetry.addData("deg_turretEnc", turret.getMeasuredDeg());
+        t("deg_hoodP", HoodMap.pollenDeg(robot.hoodPollen.getPosition()));
+        t("deg_hoodN", HoodMap.nectarDeg(robot.hoodNectar.getPosition()));
+        t("rpm_P", RobotHardware.ticksPerSecToRpm(vPollenTps));
+        t("rpm_N", RobotHardware.ticksPerSecToRpm(vNectarTps));
+        t("rpm_Pset", RobotHardware.ticksPerSecToRpm(targetPollenTps));
+        t("rpm_Nset", RobotHardware.ticksPerSecToRpm(targetNectarTps));
+        t("deg_turretCmd", turret.getCommandedDeg());
+        t("deg_turretEnc", turret.getMeasuredDeg());
 
         // One turret, two solutions: the barrels sit either side of its axis.
         if (lastPlan != null && lastPlan.valid) {
-            telemetry.addData("deg_turretPsol", lastPlan.pollen.turretDeg);
-            telemetry.addData("deg_turretNsol", lastPlan.nectar.turretDeg);
-            telemetry.addData("deg_hoodPsol", lastPlan.pollen.hoodDeg);
-            telemetry.addData("deg_hoodNsol", lastPlan.nectar.hoodDeg);
-            telemetry.addData("rpm_Psol", lastPlan.pollen.rpm);
-            telemetry.addData("rpm_Nsol", lastPlan.nectar.rpm);
-            telemetry.addData("in_rangeP", lastPlan.pollen.rangeIn);
-            telemetry.addData("in_rangeN", lastPlan.nectar.rangeIn);
+            t("deg_turretPsol", lastPlan.pollen.turretDeg);
+            t("deg_turretNsol", lastPlan.nectar.turretDeg);
+            t("deg_hoodPsol", lastPlan.pollen.hoodDeg);
+            t("deg_hoodNsol", lastPlan.nectar.hoodDeg);
+            t("rpm_Psol", lastPlan.pollen.rpm);
+            t("rpm_Nsol", lastPlan.nectar.rpm);
+            t("in_rangeP", lastPlan.pollen.rangeIn);
+            t("in_rangeN", lastPlan.nectar.rangeIn);
         }
-        telemetry.addData("in_x", poseX);
-        telemetry.addData("in_y", poseY);
-        telemetry.addData("deg_heading", poseHeadingDeg);
-        telemetry.addData("tps_dipP", pollenDepth);
-        telemetry.addData("tps_dipN", nectarDepth);
-        telemetry.addData("tps_dipThreshP", DIP_DROP_POLLEN);
-        telemetry.addData("A_pollen", ampsP);
-        telemetry.addData("tk_belt", robot.conveyorMot.getCurrentPosition());
-        telemetry.addData("ms_loop", loopMsAvg);
-        telemetry.addData("n_countP", countPollen);
-        telemetry.addData("n_countN", countNectar);
+        t("in_x", poseX);
+        t("in_y", poseY);
+        t("deg_heading", poseHeadingDeg);
+        t("n_poseValid", poseValid ? 1 : 0);
+        t("tps_dipP", pollenDepth);
+        t("tps_dipN", nectarDepth);
+        t("tps_dipThreshP", DIP_DROP_POLLEN);
+        t("A_pollen", ampsP);
+        t("tk_belt", robot.conveyorMot.getCurrentPosition());
+        t("ms_loop", loopMsAvg);
+        t("n_countP", countPollen);
+        t("n_countN", countNectar);
 
         // Cached reads, not fresh ones: these are I2C and not bulk cached.
         // Bed values hold their last value while the beds are not polled.
-        telemetry.addData("mm_intakeL", vision.intakeDistL());
-        telemetry.addData("mm_intakeR", vision.intakeDistR());
-        telemetry.addData("n_colL", vision.intakeColL());
-        telemetry.addData("n_colR", vision.intakeColR());
-        telemetry.addData("lvl_L", vision.intakeLvlL());
-        telemetry.addData("lvl_R", vision.intakeLvlR());
-        telemetry.addData("mm_bedPL", bedPmmL);
-        telemetry.addData("mm_bedPR", bedPmmR);
-        telemetry.addData("mm_bedNL", bedNmmL);
-        telemetry.addData("mm_bedNR", bedNmmR);
-        telemetry.addData("n_bedPseen", pollenBedSeen ? 1 : 0);
-        telemetry.addData("n_bedNseen", nectarBedSeen ? 1 : 0);
-        telemetry.addData("mm_bedGate", VisionController.DISTANCE_BED_MM);
-        telemetry.addData("mm_intakeGate", VisionController.DISTANCE_INTAKE_MM);
+        t("mm_intakeL", vision.intakeDistL());
+        t("mm_intakeR", vision.intakeDistR());
+        t("n_colL", vision.intakeColL());
+        t("n_colR", vision.intakeColR());
+        t("lvl_L", vision.intakeLvlL());
+        t("lvl_R", vision.intakeLvlR());
+        t("mm_bedPL", bedPmmL);
+        t("mm_bedPR", bedPmmR);
+        t("mm_bedNL", bedNmmL);
+        t("mm_bedNR", bedNmmR);
+        t("n_bedPseen", pollenBedSeen ? 1 : 0);
+        t("n_bedNseen", nectarBedSeen ? 1 : 0);
+        t("mm_bedGate", VisionController.DISTANCE_BED_MM);
+        t("mm_intakeGate", VisionController.DISTANCE_INTAKE_MM);
 
-        telemetry.addData("sv_flower", robot.flowerIntake.getPosition());
-        telemetry.addData("sv_bedP", robot.conveyorPollen.getPosition());
-        telemetry.addData("sv_bedN", robot.conveyorNectar.getPosition());
-        telemetry.addData("sv_gate", robot.gatePollen.getPosition());
-        telemetry.addData("n_gateOpen", isPollenGateOpen() ? 1 : 0);
+        // Nearest detected ball, for the range calibration on step 14.
+        BallDetector.Detection gd = vision.nearestWantedBall(allianceTeamNectar());
+        t("n_ballSeen", gd == null ? 0 : 1);
+        t("in_ballRange", gd == null ? 0 : gd.rangeIn);
+        t("deg_ballBearing", gd == null ? 0 : gd.bearingDeg);
+        t("n_ballArea", gd == null ? 0 : gd.areaPx);
+
+        t("sv_flower", robot.flowerIntake.getPosition());
+        t("sv_bedP", robot.conveyorPollen.getPosition());
+        t("sv_bedN", robot.conveyorNectar.getPosition());
+        t("sv_gate", robot.gatePollen.getPosition());
+        t("n_gateOpen", isPollenGateOpen() ? 1 : 0);
     }
 
     public void allTelemetry() {
-        telemetry.addData("STATE ", "%s / %s", currentState, operationStatus);
-        telemetry.addData("BALLS ", "P%d N%d = %d/4    shots %d",
+        dash = DASHBOARD_FIELD ? newPacket() : null;
+        t("STATE ", "%s / %s", currentState, operationStatus);
+        t("BALLS ", "P%d N%d = %d/4    shots %d",
                 countPollen, countNectar, totalBalls(), shotsCompleted);
-        telemetry.addData("EXITS ", "now P%d N%d   total P%d N%d   trip P%.0f N%.0f   %s",
+        t("EXITS ", "now P%d N%d   total P%d N%d   trip P%.0f N%.0f   %s",
                 pollenExits, nectarExits, pollenExitsTotal, nectarExitsTotal,
                 DIP_DROP_POLLEN, DIP_DROP_NECTAR,
                 COUNT_FLOW_BY_DIP ? "dip" : "belt");
-        telemetry.addData("BELT G", "need %.0f%% of P%d N%d ticks   rejected P%d N%d   amps %s",
+        t("BELT G", "need %.0f%% of P%d N%d ticks   rejected P%d N%d   amps %s",
                 DIP_MIN_BELT_FRAC * 100, TICKS_TO_SHOOT_POLLEN, TICKS_TO_SHOOT_NECTAR,
                 beltShortP, beltShortN, DIP_USE_CURRENT ? "on" : "off");
-        telemetry.addData("DEPTH ", "P noise %.0f / fired %.0f of %.0f   N noise %.0f / fired %.0f of %.0f",
+        t("DEPTH ", "P noise %.0f / fired %.0f of %.0f   N noise %.0f / fired %.0f of %.0f",
                 pollenDepthMax, pollenFireMax, DIP_DROP_POLLEN,
                 nectarDepthMax, nectarFireMax, DIP_DROP_NECTAR);
-        telemetry.addData("WHY   ", whyLine());
+        t("WHY   ", whyLine());
         ShooterAdapter.Target seen = vision.getRaisedTarget();
         ShooterAdapter.Target guess = seen != null
                 ? null : shooter.hiveTargetForPosition(poseX, poseY);
-        telemetry.addData("WHERE ", "%s    %s",
+        t("WHERE ", "%s    %s",
                 poseValid ? String.format("%.0f,%.0f @%.0f",
                                           poseX, poseY, poseHeadingDeg)
                           : "POSE NOT SET",
                 seen != null ? seen + " (tag)"
                              : (guess == null ? "none (no hive zone)"
                                               : guess + " (by zone)"));
-        telemetry.addData("VISION", "%d tags [%s] %d ours   lock %d/%d   flower %d  pipe %d",
+        t("VISION", "%d tags [%s] %d ours   lock %d/%d   flower %d  pipe %d",
                 vision.getRawTagCount(),
                 vision.getLastRawIds().isEmpty() ? "-" : vision.getLastRawIds(),
                 vision.getVisibleTagCount(),
                 vision.getCandidateFrames(), VisionController.REQUIRED_STABLE_FRAMES,
                 vision.getFlowerPollenCount(), vision.getCurrentPipeline());
-        telemetry.addData("GATE  ", "%s  %.3f",
+        t("GATE  ", "%s  %.3f",
                 isPollenGateOpen() ? "OPEN for nectar" : "gated",
                 isPollenGateOpen() ? pollenRestPosition : pollenGatePosition);
-        telemetry.addData("BELT  ", "beds P:%s N:%s   idx %s%s",
+        t("BELT  ", "beds P:%s N:%s   idx %s%s",
                 pollenBedSeen ? "BALL" : "-", nectarBedSeen ? "BALL" : "-",
                 activeConveyor,
                 activeConveyor != ConveyorType.NONE
@@ -1775,23 +1900,23 @@ public class MechController {
                         : (totalBalls() >= 4 ? " BLOCKED:full"
                            : flowing ? " BLOCKED:flowing" : ""));
         double tEnc = turret.getMeasuredDeg();
-        telemetry.addData("TURRET", "cmd %+.1f   enc %s   %s",
+        t("TURRET", "cmd %+.1f   enc %s   %s",
                 turret.getCommandedDeg(),
                 Double.isNaN(tEnc) ? "-" : String.format(Locale.US, "%+.1f", tEnc),
                 turret.isSettled() ? "settled" : "moving");
-        telemetry.addData("LOOP  ", "%.1fms  %.0fHz   worst %.0f",
+        t("LOOP  ", "%.1fms  %.0fHz   worst %.0f",
                 loopMsAvg, loopMsAvg > 0 ? 1000.0 / loopMsAvg : 0, loopMsWorst);
 
         if (isIntakeState(currentState)) {
-            telemetry.addData("COUNT ", "edges %d  blocked %d  %s  gate %.0fmm  clear %dms",
+            t("COUNT ", "edges %d  blocked %d  %s  gate %.0fmm  clear %dms",
                     intakeEdges, intakeBlocked, countArmed ? "ARMED" : "spent",
                     VisionController.DISTANCE_INTAKE_MM, COUNT_CLEAR_MS);
-            telemetry.addData("SENSE ", "%s  %s", vision.intakeRaw(),
+            t("SENSE ", "%s  %s", vision.intakeRaw(),
                     countArmed ? "armed" : "waiting for clear");
         }
         if (currentState == MechState.INTAKE_FIELD) {
             BallDetector.Detection d = vision.nearestWantedBall(allianceTeamNectar());
-            telemetry.addData("BALL", d == null
+            t("BALL", d == null
                     ? "none in view"
                     : String.format("%s  %.0f in  %+.0f deg", d.type, d.rangeIn, d.bearingDeg));
         }
@@ -1800,7 +1925,7 @@ public class MechController {
                 || currentState == MechState.INTAKE_FLOWER_SHOOT_FLOWER) {
             double[] f = shooter.flowerTargetForPosition(poseX, poseY);
             double fr = flowerRangeIn();
-            telemetry.addData("FLOWER", f == null
+            t("FLOWER", f == null
                     ? "not in any flower zone"
                     : String.format("%.0f,%.0f   %.1f in   %s", f[0], f[1], fr,
                             fr <= FLOWER_INTAKE_IN
@@ -1815,38 +1940,47 @@ public class MechController {
         if (!deployDone)                alerts += "[ARM STOWED] ";
         if (!HoodMap.pollenRangeFits()) alerts += "[POLLEN HOOD CLAMPED] ";
         if (!HoodMap.nectarRangeFits()) alerts += "[NECTAR HOOD CLAMPED] ";
-        if (!alerts.isEmpty()) telemetry.addData("!!    ", alerts.trim());
+        if (!alerts.isEmpty()) t("!!    ", alerts.trim());
 
         graphTelemetry();
 
         if (COMPACT_TELEMETRY) {
+            sendDash();
             telemetry.update();
             return;
         }
 
         // ---- full diagnostic page ------------------------------------------
         telemetry.addLine();
-        telemetry.addData("GATE  ", "%s   %.1f in/s  %.1f deg/s  %s",
+        t("GATE  ", "%s   %.1f in/s  %.1f deg/s  %s",
                 inFiringPosition() ? "in zone" : "no zone/target",
                 speedInPerSec, turnDegPerSec,
                 isSteadyEnoughToFire() ? "steady" : "MOVING");
         if (lastPlan != null && lastPlan.valid) {
-            telemetry.addData("POLLEN", "%.1f in  hood %.0f  %.0f rpm  turret %.1f",
+            t("POLLEN", "%.1f in  hood %.0f  %.0f rpm  turret %.1f",
                     lastPlan.pollen.rangeIn, lastPlan.pollen.hoodDeg,
                     lastPlan.pollen.rpm, lastPlan.pollen.turretDeg);
-            telemetry.addData("NECTAR", "%.1f in  hood %.0f  %.0f rpm  turret %.1f",
+            t("NECTAR", "%.1f in  hood %.0f  %.0f rpm  turret %.1f",
                     lastPlan.nectar.rangeIn, lastPlan.nectar.hoodDeg,
                     lastPlan.nectar.rpm, lastPlan.nectar.turretDeg);
-            telemetry.addData("MODE  ", "%s   yaw %.1f", lastPlan.mode, lastPlan.yawDeg);
+            t("MODE  ", "%s   yaw %.1f", lastPlan.mode, lastPlan.yawDeg);
         } else {
-            telemetry.addData("PLAN  ", "none");
+            t("PLAN  ", "none");
         }
-        telemetry.addData("CELL  ", "%d N + %d P = %d/%d",
+        t("CELL  ", "%d N + %d P = %d/%d",
                 cellNectarIn, cellPollenIn, cellPoints(), CELL_TIP_THRESHOLD);
-        if (!shotNote.isEmpty()) telemetry.addData("NOTE  ", shotNote);
+        if (!shotNote.isEmpty()) t("NOTE  ", shotNote);
         turret.addTelemetry(telemetry);
         // Do not call pinpoint.update() here; PedroPathing/localizer owns it.
         robot.addPinpointTelemetry(telemetry);
+        sendDash();
         telemetry.update();
+    }
+
+    private void sendDash() {
+        if (dash == null) return;
+        drawField();
+        FtcDashboard.getInstance().sendTelemetryPacket(dash);
+        dash = null;
     }
 }
