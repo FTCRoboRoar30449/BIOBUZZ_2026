@@ -1934,6 +1934,13 @@ public class MechController {
     }
     private double bedPmmL = 999, bedPmmR = 999, bedNmmL = 999, bedNmmR = 999;
 
+    // Last polled value, not a fresh read: the beds are only read while
+    // indexing, so these hold between passes rather than costing I2C.
+    public double bedPollenMmL() { return bedPmmL; }
+    public double bedPollenMmR() { return bedPmmR; }
+    public double bedNectarMmL() { return bedNmmL; }
+    public double bedNectarMmR() { return bedNmmR; }
+
     private void graphTelemetry() {
         if (!GRAPH_TELEMETRY) return;
         t("tps_P", vPollenTps);

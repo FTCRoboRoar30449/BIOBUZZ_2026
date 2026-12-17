@@ -685,19 +685,24 @@ public class RobotSetup extends LinearOpMode {
     private void csSensors(TelemetryPacket pk) {
         pk.put("mm_intakeL", vision.intakeDistL());
         pk.put("mm_intakeR", vision.intakeDistR());
-        pk.put("mm_bedL", vision.bedLastL());
-        pk.put("mm_bedR", vision.bedLastR());
         // 0 none, 1 pollen, 2 nectar red, 3 nectar blue -- the detection
         // and which ball it was, in one channel.
         pk.put("c_intakeL", vision.intakeColL());
         pk.put("c_intakeR", vision.intakeColR());
-        // Reference lines for the four distances above.
+        // Reference lines for the distances above.
         pk.put("mm_intakeGate", VisionController.DISTANCE_INTAKE_MM);
         pk.put("mm_bedGate", VisionController.DISTANCE_BED_MM);
-        // passEps counts balls the distance channel saw, passFall the ones no
-        // frame could classify. passFall near passEps means colour is failing
-        // at speed rather than the ball being missed.
         if (csMechOn) {
+            // bedLastL/R hold whichever pair was polled last, so pollen and
+            // nectar came out on one pair of channels. These are the four the
+            // controller cached, each on its own.
+            pk.put("mm_bedPL", csMech().bedPollenMmL());
+            pk.put("mm_bedPR", csMech().bedPollenMmR());
+            pk.put("mm_bedNL", csMech().bedNectarMmL());
+            pk.put("mm_bedNR", csMech().bedNectarMmR());
+            // passEps counts balls the distance channel saw, passFall the ones
+            // no frame could classify. passFall near passEps means colour is
+            // failing at speed rather than the ball being missed.
             pk.put("n_passOpen", csMech().isPassOpen() ? 1 : 0);
             pk.put("n_passEps", csMech().getPassEpisodes());
             pk.put("n_passFall", csMech().getPassFallbacks());
