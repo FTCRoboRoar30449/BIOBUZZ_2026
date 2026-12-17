@@ -18,18 +18,18 @@ public class Auto_BlueS3 extends Auto_Base {
         return new Step[] {
             shootLeg(Blue.START, Blue.SHOOT_NEAR),
             turnLeg(Blue.SHOOT_NEAR, Blue.GARDEN_VIA),
-            new Step(leg(turnPoint(Blue.SHOOT_NEAR, Blue.GARDEN_VIA), Blue.GARDEN_VIA), MechState.INTAKE_FIELD, null),
-            new Step(leg(Blue.GARDEN_VIA, Blue.GARDEN), null, null),
+            travelTo(Blue.GARDEN_VIA, MechState.INTAKE_FIELD, null),
+            travelTo(Blue.GARDEN, null, null),
             sweep(),
             driveTo(Blue.GARDEN_VIA, null, null),
             turnTowards(Blue.SHOOT_NEAR),
             shootTo(Blue.SHOOT_NEAR),
-            new Step(leg(Blue.SHOOT_NEAR, Blue.FLOWER_NEAR_TURN), MechState.INTAKE_FLOWER, null),
-            new Step(leg(Blue.FLOWER_NEAR_TURN, Blue.FLOWER_NEAR), null, null),
-            new Step(leg(Blue.FLOWER_NEAR, Blue.FLOWER_NEAR_TURN), null, null),
+            travelTo(Blue.FLOWER_NEAR_TURN, MechState.INTAKE_FLOWER, null),
+            travelTo(Blue.FLOWER_NEAR, null, null),
+            travelTo(Blue.FLOWER_NEAR_TURN, null, null),
             shootLeg(Blue.FLOWER_NEAR_TURN, Blue.SHOOT_NEAR),
             turnLeg(Blue.SHOOT_NEAR, Blue.PARK),
-            new Step(curve(turnPoint(Blue.SHOOT_NEAR, Blue.PARK), Blue.C_SHOOT_PARK, Blue.PARK), MechState.IDLE),
+            curveTo(Blue.C_SHOOT_PARK, Blue.PARK, null, MechState.IDLE),
         };
     }
 }

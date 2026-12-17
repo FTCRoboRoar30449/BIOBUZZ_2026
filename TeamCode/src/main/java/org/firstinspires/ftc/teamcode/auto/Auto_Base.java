@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.auto;
 
+import com.acmerobotics.dashboard.config.Config;
+
 import com.pedropathing.api.Paths;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -20,6 +22,7 @@ import org.firstinspires.ftc.teamcode.robot.TurretController;
 import org.firstinspires.ftc.teamcode.robot.VisionController;
 import org.firstinspires.ftc.teamcode.robot.BallSeek;
 
+@Config
 public abstract class Auto_Base extends OpMode {
 
     protected interface PathSource { Path build(); }
@@ -29,6 +32,9 @@ public abstract class Auto_Base extends OpMode {
         final MechState onStart, onArrive;
         final boolean repeat;
         final boolean waitForMech;
+        String label;
+
+        Step named(String l) { this.label = l; return this; }
 
         public Step(Path path, MechState onArrive) { this(path, null, onArrive); }
 
@@ -50,23 +56,55 @@ public abstract class Auto_Base extends OpMode {
         }
     }
 
+    // Every path starts from where the robot actually is, not from the
+    // nominal pose the route names. With interpolated heading a nominal
+    // start commands a heading jump at the path start; the nominal pose
+    // stays as the route's documentation and the no-follower fallback.
+    protected Pose here(Pose nominal) {
+        return follower != null ? follower.pose() : nominal;
+    }
+
+    protected static String at(Pose p) {
+        return String.format(java.util.Locale.US, "%.0f,%.0f@%.0f",
+                p.x(), p.y(), Math.toDegrees(p.heading()));
+    }
+
     protected Step shootLeg(Pose a, Pose b) {
-        Path p = leg(a, b);
-        return new Step(() -> p, MechState.SHOOTING_HIVE, null, false, true);
+        return new Step(() -> leg(here(a), b), MechState.SHOOTING_HIVE, null, false, true)
+                .named("shootLeg -> " + at(b));
     }
 
     protected Step shootCurve(Pose a, Pose control, Pose b) {
-        Path p = curve(a, control, b);
-        return new Step(() -> p, MechState.SHOOTING_HIVE, null, false, true);
+        return new Step(() -> curve(here(a), control, b),
+                MechState.SHOOTING_HIVE, null, false, true)
+                .named("shootCurve -> " + at(b));
+    }
+
+    protected Step travelTo(Pose to, MechState onStart, MechState onArrive) {
+        return new Step(() -> leg(follower.pose(), to), onStart, onArrive, false)
+                .named("travelTo " + at(to));
+    }
+
+    protected Step curveTo(Pose control, Pose to, MechState onStart, MechState onArrive) {
+        return new Step(() -> curve(follower.pose(), control, to), onStart, onArrive, false)
+                .named("curveTo " + at(to));
+    }
+
+    protected Step curveTangentTo(Pose control, Pose to, MechState onStart, MechState onArrive) {
+        return new Step(() -> curveTangent(follower.pose(), control, to),
+                onStart, onArrive, false)
+                .named("curveTangentTo " + at(to));
     }
 
     protected Step shootTo(Pose to) {
         return new Step(() -> legConst(follower.pose(), to),
-                MechState.SHOOTING_HIVE, null, false, true);
+                MechState.SHOOTING_HIVE, null, false, true)
+                .named("shootTo " + at(to));
     }
 
     protected Step driveTo(Pose to, MechState onStart, MechState onArrive) {
-        return new Step(() -> legConst(follower.pose(), to), onStart, onArrive, false);
+        return new Step(() -> legConst(follower.pose(), to), onStart, onArrive, false)
+                .named("driveTo " + at(to));
     }
 
     protected static Path legConst(Pose a, Pose b) {
@@ -103,12 +141,14 @@ public abstract class Auto_Base extends OpMode {
     }
 
     protected Step turnLeg(Pose a, Pose b) {
-        return new Step(leg(a, turnPoint(a, b)), null, null);
+        return new Step(() -> leg(here(a), turnPoint(here(a), b)), null, null, false)
+                .named("turnLeg -> " + at(b));
     }
 
     protected Step turnTowards(Pose to) {
         return new Step(() -> legConst(follower.pose(), turnPoint(follower.pose(), to)),
-                null, null, false);
+                null, null, false)
+                .named("turnTowards " + at(to));
     }
 
     public static double MECH_WAIT_MAX_S = 5.0;
@@ -141,7 +181,9 @@ public abstract class Auto_Base extends OpMode {
     private boolean entered = false;
     private long emptySince = 0;
 
-    public static boolean CONSTANT_HEADING = true;
+    // Interpolated heading on the travel legs now that the localiser is
+    // tuned. Shots and parks go through legConst and stay snapped.
+    public static boolean CONSTANT_HEADING = false;
 
     protected static Path leg(Pose a, Pose b) {
         if (CONSTANT_HEADING) return Paths.line(a, b).linear(b, b);
@@ -161,6 +203,14 @@ public abstract class Auto_Base extends OpMode {
     protected abstract ShooterAdapter.Alliance alliance();
     protected abstract Pose startPose();
     protected abstract Step[] buildSteps();
+
+    // Odometry Push keeps MatchState's pose live, so SEED_FROM_PUSH lets a
+    // slice start from wherever the robot was pushed to.
+    private Pose seedPose() {
+        if (!SEED_FROM_PUSH || MatchState.savedAtMs == 0) return startPose();
+        return new Pose(MatchState.poseX, MatchState.poseY,
+                Math.toRadians(MatchState.headingDeg));
+    }
 
     private void saveMatchState(Pose e) {
         MatchState.save(
@@ -185,15 +235,19 @@ public abstract class Auto_Base extends OpMode {
         mech.initPositions();
         mech.countPollen = preloadPollen();
         mech.countNectar = preloadNectar();
-        turret.assumeHomed();
+        turret.zeroAtServoZero();
 
         follower = Constants.create(hardwareMap);
-        if (follower != null) follower.setPose(startPose());
+        if (follower != null) follower.setPose(seedPose());
 
         steps = buildSteps();
         telemetry.addLine(follower == null
                 ? "FOLLOWER IS NULL -- no drivetrain, mech only"
                 : "ready, " + steps.length + " steps");
+        if (STEP_MODE) telemetry.addLine("STEP_MODE: A releases each step");
+        if (FIRST_STEP != 0 || LAST_STEP >= 0)
+            telemetry.addData("Slice", FIRST_STEP + " .. "
+                    + (LAST_STEP < 0 ? "end" : String.valueOf(LAST_STEP)));
         telemetry.update();
     }
 
@@ -212,6 +266,8 @@ public abstract class Auto_Base extends OpMode {
     public void start() {
         opModeTimer.reset();
         pathTimer.reset();
+        stepHeld = STEP_MODE;
+        pStepA = gamepad1.a;
     }
 
     @Override
@@ -224,6 +280,7 @@ public abstract class Auto_Base extends OpMode {
         }
         follower.update();
         feedPose();
+        serviceStepGate();
         advance();
         mech.update();
 
@@ -232,7 +289,8 @@ public abstract class Auto_Base extends OpMode {
             routeReleased = true;
         }
 
-        telemetry.addData("Step", index + " / " + steps.length);
+        telemetry.addData("Step", index + " / " + steps.length + "  " + stepLabel());
+        if (STEP_MODE) telemetry.addData("Gate", stepHeld ? "HELD -- press A" : "running");
         telemetry.addData("Path s", "%.1f", pathTimer.seconds());
         telemetry.addData("Match s", "%.1f", opModeTimer.seconds());
         mech.allTelemetry();
@@ -245,8 +303,43 @@ public abstract class Auto_Base extends OpMode {
         vision.setPose(p.x(), p.y(), headingDeg);
     }
 
+    // ---- step testing ------------------------------------------------------
+    // FIRST_STEP/LAST_STEP run a slice of the route; STEP_MODE holds before
+    // each one until A. Paths build from the live pose, so a slice started
+    // anywhere on the field runs the same shape it would mid-route.
+    public static int FIRST_STEP = 0;
+    public static int LAST_STEP = -1;
+    public static boolean STEP_MODE = false;
+    public static boolean SEED_FROM_PUSH = false;
+    private boolean stepHeld = false;
+    private boolean pStepA = false;
+
+    protected String stepLabel() {
+        if (index >= steps.length) return "done";
+        String l = steps[index].label;
+        return l == null ? "step " + index : l;
+    }
+
+    // Polled every loop so a press during a running path is not mistaken for
+    // a stale level when the next step asks for the gate.
+    private void serviceStepGate() {
+        boolean a = gamepad1.a;
+        if (a && !pStepA) stepHeld = false;
+        pStepA = a;
+    }
+
+    private boolean stepGateOpen() {
+        return !STEP_MODE || !stepHeld;
+    }
+
     private void advance() {
+        if (index < FIRST_STEP) {
+            index = FIRST_STEP;
+            entered = false; launched = false;
+        }
         if (index >= steps.length) return;
+        if (LAST_STEP >= 0 && index > LAST_STEP) { index = steps.length; return; }
+        if (!launched && !stepGateOpen()) return;
         Step s = steps[index];
 
         if (!launched) {
@@ -281,6 +374,7 @@ public abstract class Auto_Base extends OpMode {
         mech.armDeploy();
         entered = false;
         mechWaitStart = 0;
+        stepHeld = STEP_MODE;
     }
 
     // ---- ball sweep --------------------------------------------------------
@@ -301,7 +395,7 @@ public abstract class Auto_Base extends OpMode {
                     vision.nearestWantedBall(mech.allianceTeamNectar()));
             if (to == null) return null;
             return leg(here, to);
-        }, MechState.INTAKE_FIELD, null, true);
+        }, MechState.INTAKE_FIELD, null, true).named("sweep");
     }
 
     @Override
@@ -312,3 +406,4 @@ public abstract class Auto_Base extends OpMode {
         if (vision != null) vision.stop();
     }
 }
+

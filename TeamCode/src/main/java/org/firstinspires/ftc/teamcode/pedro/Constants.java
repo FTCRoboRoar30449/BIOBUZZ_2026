@@ -40,15 +40,18 @@ public class Constants {
         c.offsetUnits.set(DistanceUnit.INCH);
     });
 
+    /*
     public static boolean USE_SOFT_HEADING = true;
     public static double HEADING_SOFT_GAIN = 5.0;
-    public static double HEADING_SOFT_BAND_DEG = 10.0;
+    public static double HEADING_SOFT_BAND_DEG = 10.0
+    */
+
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
                 Controller primaryTranslationalForward = Controller.proportional(3.008118886648733);
                 Controller secondaryTranslationalForward = Controller.proportional(1.111419550199705);
-                Controller primaryTranslationalLateral = Controller.proportional(0.00001);
-                Controller secondaryTranslationalLateral = Controller.proportional(0.00001);
+                Controller primaryTranslationalLateral = Controller.proportional(2.9);
+                Controller secondaryTranslationalLateral = Controller.proportional(1.0);
 
                 c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
                 c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));

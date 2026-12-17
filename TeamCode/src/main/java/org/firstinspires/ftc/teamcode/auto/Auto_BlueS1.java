@@ -18,13 +18,19 @@ public class Auto_BlueS1 extends Auto_Base {
         return new Step[] {
             shootLeg(Blue.START, Blue.SHOOT_NEAR),
             turnLeg(Blue.SHOOT_NEAR, Blue.GARDEN_VIA),
-            new Step(leg(turnPoint(Blue.SHOOT_NEAR, Blue.GARDEN_VIA), Blue.GARDEN_VIA), null),
-            new Step(leg(Blue.GARDEN_VIA, Blue.GARDEN_APPROACH), null),
-            new Step(leg(Blue.GARDEN_APPROACH, Blue.GARDEN), MechState.INTAKE_FIELD, null),
-            turnLeg(Blue.GARDEN, Blue.SHOOT_MID),
-            shootCurve(turnPoint(Blue.GARDEN, Blue.SHOOT_MID), Blue.C_GARDEN_SHOOT, Blue.SHOOT_MID),
-            turnLeg(Blue.SHOOT_MID, Blue.PARK),
-            new Step(leg(turnPoint(Blue.SHOOT_MID, Blue.PARK), Blue.PARK), MechState.IDLE),
+            travelTo(Blue.GARDEN_VIA, MechState.INTAKE_FIELD, null),
+            travelTo(Blue.GARDEN_APPROACH, null, null),
+            travelTo(Blue.GARDEN, null, null),
+            driveTo(Blue.GARDEN_APPROACH, null, null),
+            // Back up the east side: the direct garden-to-SHOOT_MID line
+            // clips the hive corner.
+            turnTowards(Blue.PRE_SCO_MID),
+            travelTo(Blue.PRE_SCO_MID, null, null),
+            shootTo(Blue.SHOOT_MID),
+            // Back out east first: BLUE parks lower-right, and the direct
+            // line from the scoring shot cuts the hive corner.
+            travelTo(Blue.PRE_SCO_MID, null, null),
+            driveTo(Blue.PARK, null, MechState.IDLE),
         };
     }
 }

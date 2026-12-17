@@ -43,18 +43,16 @@ public class MechController {
 
     // ---- conveyor / storage ----------------------------------------------
     // One belt drives both tunnels at once, but each has its own pitch
-    // because the balls differ. Pollen 4 x 200 + 200 to the exit, nectar
-    // 3 x 250 + 250: a full magazine is 1000 ticks either way, and ONE
-    // ball in or out is a single pitch.
-    public static int TICKS_PER_POLLEN_STORAGE = 200;
-    public static int TICKS_PER_NECTAR_STORAGE = 250;
-    public static int TICKS_INDEX_POLLEN = 200;
-    public static int TICKS_INDEX_NECTAR = 250;
+    // because the balls differ. ONE ball in or out is a single pitch.
+    public static int TICKS_PER_POLLEN_STORAGE = 250;
+    public static int TICKS_PER_NECTAR_STORAGE = 300;
+    public static int TICKS_INDEX_POLLEN = 250;
+    public static int TICKS_INDEX_NECTAR = 300;
     // Both tunnels advance together, so the slower pitch governs.
-    public static int TICKS_INDEX_BOTH = 250;
-    public static int TICKS_TO_SHOOT_POLLEN = 200;
-    public static int TICKS_TO_SHOOT_NECTAR = 250;
-    public static int TICKS_TO_SHOOT_BOTH = 250;
+    public static int TICKS_INDEX_BOTH = 300;
+    public static int TICKS_TO_SHOOT_POLLEN = 250;
+    public static int TICKS_TO_SHOOT_NECTAR = 300;
+    public static int TICKS_TO_SHOOT_BOTH = 300;
 
     public static boolean FEED_BY_TICKS = false;
     public static long FEED_RUN_MS = 900;
@@ -240,6 +238,7 @@ public class MechController {
         handleMechState(this.currentState);
         serviceDeploy(nowMs);
         serviceBedDrop(nowMs);
+        serviceSettlePulse(nowMs);
         serviceScoop();
         serviceIntakeLimit();
         servicePollenGate();
@@ -266,7 +265,7 @@ public class MechController {
         robot.conveyorMot.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         activeConveyor = ConveyorType.NONE;
         conveyorTargetPosition = -1;
-        if (!flowing) setBedsUp();
+        if (!flowing && settleType == ConveyorType.NONE) setBedsUp();
     }
 
     public static boolean DEPLOY_AFTER_FIRST_PATH = true;
@@ -310,6 +309,10 @@ public class MechController {
 
     public void setState(MechState newState) {
         if (newState == null || newState == currentState) return;
+        // A ball still in the gate when intake ends never sees its episode
+        // close, so bank it here: auto hands off mid-pass, and cell shot's Y
+        // is momentary.
+        if (isIntakeState(currentState) && !isIntakeState(newState)) flushPass();
         onStateExit(currentState, newState);
         previousState = currentState;
         currentState = newState;
@@ -408,15 +411,19 @@ public class MechController {
                         operationStatus = OperationStatus.TIMED_OUT; stopIntake();
                     }
                 } else if (isWrongNectar(color) || nectarTunnelFull(color)) {
+                    cancelPass();
                     reversingWrongBall = true; reverseStartMs = now; robot.intakeMot.setPower(-INTAKE_POWER);
                 } else {
                     robot.intakeMot.setPower(INTAKE_POWER);
-                    int settled = debounceIntake(color);
+                    int settled = countIntake(color, now);
                     if (settled != 0) {
-                        if (settled == 1) countPollen++;
-                        else if (settled == allianceTeamNectar()) {
+                        if (settled == 1) {
+                            countPollen++;
+                            armSettle(ConveyorType.POLLEN, countPollen);
+                        } else if (settled == allianceTeamNectar()) {
                             countNectar++;
                             openPollenGate();
+                            armSettle(ConveyorType.NECTAR, countNectar);
                         }
                         lastCountMs = now;
                     }
@@ -489,15 +496,19 @@ public class MechController {
                     robot.intakeMot.setPower(-INTAKE_POWER);
                     if (color == 0) rejectingFlowerNectar = false;
                 } else if (isWrongNectar(color) || nectarTunnelFull(color)) {
+                    cancelPass();
                     rejectingFlowerNectar = true; robot.intakeMot.setPower(-INTAKE_POWER);
                 } else {
                     robot.intakeMot.setPower(INTAKE_POWER);
-                    int settled = debounceIntake(color);
+                    int settled = countIntake(color, now);
                     if (settled != 0) {
-                        if (settled == 1) countPollen++;
-                        else if (settled == allianceTeamNectar()) {
+                        if (settled == 1) {
+                            countPollen++;
+                            armSettle(ConveyorType.POLLEN, countPollen);
+                        } else if (settled == allianceTeamNectar()) {
                             countNectar++;
                             openPollenGate();
+                            armSettle(ConveyorType.NECTAR, countNectar);
                         }
                         lastCountMs = now;
                     }
@@ -1281,6 +1292,8 @@ public class MechController {
         return false;
     }
 
+    public String getShotNote() { return shotNote; }
+
     private boolean shotOwnsBelt() { return shotPhase == ShotPhase.FEEDING; }
 
     private void updateConveyor() {
@@ -1289,6 +1302,7 @@ public class MechController {
         // loop in every state, driving included.
         boolean idle = flowing || shotOwnsBelt()
                 || activeConveyor != ConveyorType.NONE
+                || settleType != ConveyorType.NONE
                 || !isIndexableIntake(currentState)
                 || totalBalls() >= 4;
 
@@ -1352,6 +1366,58 @@ public class MechController {
         }
         bedDropActive = false;
         setBedsUp();
+    }
+
+    // ---- settle pulse on the last two balls ------------------------------
+    // On top of the normal bed rules: as the 2nd-to-last and the last ball
+    // of a tunnel are counted, that bed alone drops for SETTLE_DROP_MS,
+    // comes back up, then the belt runs one storage pitch to seat the stack.
+    public static boolean SETTLE_PULSE_ENABLED = true;
+    public static long SETTLE_DROP_MS = 3000;
+    private ConveyorType settleType = ConveyorType.NONE;
+    private long settleUntilMs = 0;
+    private boolean settleRunPending = false;
+
+    private void armSettle(ConveyorType type, int count) {
+        if (!SETTLE_PULSE_ENABLED) return;
+        int cap = (type == ConveyorType.POLLEN)
+                ? POLLEN_TUNNEL_CAPACITY : NECTAR_TUNNEL_CAPACITY;
+        if (count != cap - 1 && count != cap) return;
+        settleType = type;
+        settleUntilMs = System.currentTimeMillis() + SETTLE_DROP_MS;
+        settleRunPending = true;
+    }
+
+    public boolean settlePulseActive() { return settleType != ConveyorType.NONE; }
+
+    public long settleRemainingMs() {
+        return settleType == ConveyorType.NONE
+                ? 0 : Math.max(0, settleUntilMs - System.currentTimeMillis());
+    }
+
+    private void serviceSettlePulse(long nowMs) {
+        if (settleType == ConveyorType.NONE) return;
+        boolean pollen = settleType == ConveyorType.POLLEN;
+        // Intake ended: put the bed back and drop the pulse, or a shot would
+        // feed into a bed this was still holding down.
+        if (!isIntakeState(currentState)) {
+            if (pollen) conveyorPollen(1); else conveyorNectar(1);
+            settleType = ConveyorType.NONE; settleRunPending = false;
+            return;
+        }
+        if (nowMs < settleUntilMs) {
+            // Defer rather than fight a volley that is already feeding.
+            if (flowing || shotOwnsBelt()) { settleUntilMs = nowMs + SETTLE_DROP_MS; return; }
+            if (pollen) conveyorPollen(0); else conveyorNectar(0);
+            return;
+        }
+        if (pollen) conveyorPollen(1); else conveyorNectar(1);
+        if (!settleRunPending) { settleType = ConveyorType.NONE; return; }
+        // Wait for the belt rather than cutting a feed or an index short.
+        if (flowing || shotOwnsBelt() || activeConveyor != ConveyorType.NONE) return;
+        startConveyor(settleType);
+        settleRunPending = false;
+        settleType = ConveyorType.NONE;
     }
 
     // ---- driver-commanded index -----------------------------------------
@@ -1478,12 +1544,20 @@ public class MechController {
         gateOpenUntilMs = System.currentTimeMillis() + pollenGateTimer;
     }
 
+    // 0 = follow the sensed colour, 1 = hold gated, 2 = hold open. Cell shot
+    // sets it from the ball knob; a match leaves it at 0.
+    public static int GATE_FORCE = 0;
+
     private void servicePollenGate() {
-        boolean open = System.currentTimeMillis() < gateOpenUntilMs;
-        robot.gatePollen.setPosition(open ? pollenRestPosition : pollenGatePosition);
+        robot.gatePollen.setPosition(isPollenGateOpen()
+                ? pollenRestPosition : pollenGatePosition);
     }
 
-    public boolean isPollenGateOpen() { return System.currentTimeMillis() < gateOpenUntilMs; }
+    public boolean isPollenGateOpen() {
+        if (GATE_FORCE == 1) return false;
+        if (GATE_FORCE == 2) return true;
+        return System.currentTimeMillis() < gateOpenUntilMs;
+    }
 
     // The bumpers do not touch the counts.
     public static boolean USE_INTAKE_COLOR = true;
@@ -1532,6 +1606,82 @@ public class MechController {
     private void resetIntakeDebounce() {
         seenRun = 0; seenColor = 0; clearSinceMs = 0; countArmed = true;
         intakeEdges = 0; intakeBlocked = 0;
+        // The episode is stale, but the tallies are not: cell shot's Y is
+        // momentary, so zeroing them here would clear the diagnostic on
+        // every press.
+        passOpen = false; passCounted = false;
+    }
+
+    // ---- dip episode ------------------------------------------------------
+    // The colour ADC integrates over a window while the proximity channel
+    // does not, so a ball at full intake speed can leave a blended read that
+    // classifies as nothing while the distance still dips. An episode spans
+    // one dip: any frame that classifies wins, and an episode that ended with
+    // no colour at all counts as PASS_FALLBACK.
+    public static boolean PASS_EPISODE_ENABLED = true;
+    public static int PASS_FALLBACK = 1;
+    public static long PASS_MIN_MS = 25;
+    public static double PASS_EXIT_MARGIN_MM = 5.0;
+
+    private boolean passOpen = false, passCounted = false;
+    private long passStartMs = 0;
+    private int passEpisodes = 0, passFallbacks = 0;
+
+    public boolean isPassOpen()   { return passOpen; }
+    public int getPassEpisodes()  { return passEpisodes; }
+    public int getPassFallbacks() { return passFallbacks; }
+
+    private void cancelPass() { passOpen = false; passCounted = false; }
+
+    // A fallback is a guess, so it never invents a ball the tunnel cannot
+    // hold: a phantom count would leave the shot sequence firing at nothing.
+    private boolean passFallbackAllowed(long now) {
+        return PASS_EPISODE_ENABLED && passOpen && !passCounted
+                && PASS_FALLBACK != 0 && countArmed
+                && now - passStartMs >= PASS_MIN_MS
+                && countPollen < POLLEN_TUNNEL_CAPACITY;
+    }
+
+    // Counts an episode that intake ended before the ball cleared the gate.
+    private void flushPass() {
+        long now = System.currentTimeMillis();
+        boolean take = passFallbackAllowed(now);
+        cancelPass();
+        if (!take) return;
+        passFallbacks++;
+        countArmed = false; clearSinceMs = 0;
+        // No armSettle here: intake is ending, and a pulse that outlived it
+        // would only have to be cancelled on the next loop.
+        countPollen++;
+        lastCountMs = now;
+    }
+
+    // Wraps debounceIntake, so a ball that classifies counts exactly as before
+    // and the fallback only ever fires for a dip that classified in no frame.
+    private int countIntake(int color, long now) {
+        int settled = debounceIntake(color);
+        if (!PASS_EPISODE_ENABLED || !USE_INTAKE_COLOR) return settled;
+        if (settled != 0) passCounted = true;
+
+        double near = Math.min(vision.intakeDistL(), vision.intakeDistR());
+        if (!passOpen) {
+            if (near < VisionController.DISTANCE_INTAKE_MM) {
+                passOpen = true; passStartMs = now; passCounted = settled != 0;
+                passEpisodes++;
+            }
+            return settled;
+        }
+        if (near < VisionController.DISTANCE_INTAKE_MM + PASS_EXIT_MARGIN_MM) {
+            return settled;
+        }
+
+        // Ball has left the gate: this is the last chance to count it.
+        boolean fallback = passFallbackAllowed(now);
+        cancelPass();
+        if (!fallback) return settled;
+        passFallbacks++;
+        countArmed = false; clearSinceMs = 0;
+        return PASS_FALLBACK;
     }
     public static final int NECTAR_TUNNEL_CAPACITY = 3;
     public static final int POLLEN_TUNNEL_CAPACITY = 4;
@@ -1842,6 +1992,12 @@ public class MechController {
         t("n_bedNseen", nectarBedSeen ? 1 : 0);
         t("mm_bedGate", VisionController.DISTANCE_BED_MM);
         t("mm_intakeGate", VisionController.DISTANCE_INTAKE_MM);
+        // dipEps counts balls the distance channel saw; dipFall counts the
+        // ones no frame could classify. dipFall near dipEps means colour is
+        // failing at speed, not that the ball was missed.
+        t("n_passOpen", passOpen ? 1 : 0);
+        t("n_passEps", passEpisodes);
+        t("n_passFall", passFallbacks);
 
         // Nearest detected ball, for the range calibration on step 14.
         BallDetector.Detection gd = vision.nearestWantedBall(allianceTeamNectar());

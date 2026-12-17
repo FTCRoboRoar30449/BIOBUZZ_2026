@@ -32,18 +32,18 @@ public final class Red {
 
     public static final Pose SHOOT_NEAR       = SHOOT_CLOSE_AUD;
     public static final Pose SHOOT_MID        = SHOOT_CLOSE_SCO;
-    public static final Pose SHOOT_FAR        = SHOOT_CLOSE_SCO;
 
     // ---- collecting ----
+    // One garden per alliance, and they are a 180 deg pair: RED's is the
+    // bottom-left corner, BLUE's the top-right. The other two corners are
+    // bare tile -- GARDEN_FAR and GARDEN_VIA_FAR pointed at one of them.
     public static final Pose GARDEN_TURN      = at(48.0,  16.0,  90);
     public static final Pose FLOWER_NEAR_TURN = at(40.0,  36.0, 180);
     public static final Pose GARDEN_VIA       = at(32.0,  26.5,  90);
-    public static final Pose GARDEN_VIA_FAR   = at(35.0, 124.5,  90);
 
     public static final Pose GARDEN_APPROACH  = at(11.5,  24.0,  90);
     public static final Pose GARDEN           = at( 8.5,  11.5,  90);
     public static final Pose GARDEN_SWEEP     = at(20.0,   8.0, 180);
-    public static final Pose GARDEN_FAR       = at(10.7, 133.2,  90);
 
     public static final Pose FLOWER_NEAR      = at(18.5,  48.0, 180);
     public static final Pose FLOWER_RED_AUD   = at( 18.5,  48.0, 180);
@@ -53,13 +53,14 @@ public final class Red {
     public static final Pose FLOWER_FAR       = at(48.0, 125.5,  90);
 
     // ---- parks ----
+    // RED's park zone is the upper-left bracket, x 0-11.6, y 96.7-120.1.
+    // BLUE's is its 180 deg rotation, lower-right. PARK_SOUTH (10.6, 42.8)
+    // was in neither and is gone; PRE_*_PARK are waypoints, not parks.
     public static final Pose PARK             = at(12.0,  97.0,  99.3);
     public static final Pose PARK_FAR         = at(12.0, 115.0, 220);
-    public static final Pose PARK_SOUTH       = at(10.6,  42.8, 180);
 
     public static final Pose PRE_AUD_PARK     = at(14.0,  22.0,  90);
     public static final Pose PRE_SCO_MID      = at(29.0, 103.0, -90);
-    public static final Pose PRE_SCO_PARK     = at(14.0,  45.0, -90);
 
     // ---- bezier control points ----
     public static final Pose C_START_GARDEN   = at(56.0,  20.0,   0);

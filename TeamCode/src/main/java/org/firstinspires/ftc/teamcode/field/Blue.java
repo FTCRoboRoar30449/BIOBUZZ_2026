@@ -42,21 +42,20 @@ public final class Blue {
 
     public static final Pose SHOOT_NEAR       = SHOOT_CLOSE_AUD;
     public static final Pose SHOOT_MID        = SHOOT_CLOSE_SCO;
-    public static final Pose SHOOT_FAR        = SHOOT_CLOSE_SCO;
 
+    // GARDEN_TURN and GARDEN_VIA take the route up the outside at x >= 96;
+    // GARDEN_MID is the last of them, level with the garden itself.
     public static final Pose GARDEN_TURN      = new Pose( 96.0,  20.0, Math.toRadians(-90));
     public static final Pose FLOWER_NEAR_TURN = new Pose( 93.0,  24.0, Math.toRadians(270));
     public static final Pose GARDEN_VIA       = new Pose(120.0,  46.0, Math.toRadians(-90));
-    public static final Pose GARDEN_VIA_FAR   = new Pose(120.0, 104.0, Math.toRadians(-90));
+    public static final Pose GARDEN_MID       = new Pose(120.0, 104.0, Math.toRadians(-90));
 
     public static final Pose GARDEN_APPROACH  = rotate(Red.GARDEN_APPROACH);
     public static final Pose GARDEN           = rotate(Red.GARDEN);
     public static final Pose GARDEN_SWEEP     = rotate(Red.GARDEN_SWEEP);
-    public static final Pose GARDEN_FAR       = rotate(Red.GARDEN_FAR);
 
     public static final Pose PRE_AUD_PARK     = new Pose(130.0, 22.0, Math.toRadians(90));
     public static final Pose PRE_SCO_MID      = new Pose(115.0, 103.0, Math.toRadians(-90));
-    public static final Pose PRE_SCO_PARK     = new Pose(130.0, 45.0, Math.toRadians(-90));
 
     public static final Pose FLOWER_NEAR      = new Pose(96.0,  18.5, Math.toRadians(270));
     public static final Pose FLOWER_RED_AUD   = new Pose(18.5, 48.0, Math.toRadians(180));
@@ -65,12 +64,15 @@ public final class Blue {
     public static final Pose FLOWER_BLU_SCO   = new Pose(125.5, 96.0, Math.toRadians(0));
     public static final Pose FLOWER_FAR       = new Pose(125.5, 96.0, Math.toRadians(0));
 
-    public static final Pose PARK             = new Pose(132.0, 97.0, Math.toRadians(-90));
-    public static final Pose PARK_FAR         = mirror(Red.PARK_FAR);
-    public static final Pose PARK_SOUTH       = mirror(Red.PARK_SOUTH);
+    // Park zones are a 180 deg pair like the gardens, not mirrors: BLUE's
+    // bracket is lower-right, x 132.6-144, y 24.1-47.8. The old mirrored
+    // PARK (132, 97) sat outside it.
+    public static final Pose PARK             = rotate(Red.PARK);
+    public static final Pose PARK_FAR         = rotate(Red.PARK_FAR);
 
     public static final Pose C_START_GARDEN   = mirror(Red.C_START_GARDEN);
-    public static final Pose C_GARDEN_PARK    = mirror(Red.C_GARDEN_PARK);
+    // Garden and park both rotate, so their control point does too.
+    public static final Pose C_GARDEN_PARK    = rotate(Red.C_GARDEN_PARK);
     public static final Pose C_GARDEN_SHOOT   = mirror(Red.C_GARDEN_SHOOT);
     public static final Pose C_SHOOT_PARK     = mirror(Red.C_SHOOT_PARK);
     public static final Pose C_START_FLOWER   = mirror(Red.C_START_FLOWER);

@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.auto;
 
-import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
@@ -8,7 +7,6 @@ import org.firstinspires.ftc.teamcode.field.Red;
 import org.firstinspires.ftc.teamcode.robot.MechState;
 import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
 
-@Config
 @Autonomous(name = "RED S preload shoot park", group = "Red")
 public class RED_S_Shoot_PreL_Park_field extends Auto_Base {
 
@@ -19,8 +17,8 @@ public class RED_S_Shoot_PreL_Park_field extends Auto_Base {
     protected Step[] buildSteps() {
         return new Step[] {
             shootLeg(Red.START_FAR, Red.SHOOT_CLOSE_SCO),
-            new Step(leg(Red.SHOOT_CLOSE_SCO, Red.PRE_SCO_MID), MechState.IDLE),
-            new Step(leg(Red.PRE_SCO_MID, Red.PRE_SCO_PARK), MechState.IDLE),
+            travelTo(Red.PRE_SCO_MID, null, null),
+            driveTo(Red.PARK, null, MechState.IDLE),
         };
     }
 }

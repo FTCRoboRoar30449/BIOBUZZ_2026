@@ -7,6 +7,9 @@ import org.firstinspires.ftc.teamcode.field.Red;
 import org.firstinspires.ftc.teamcode.robot.MechState;
 import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
 
+// RED's garden is the bottom-left corner, diagonally opposite START_FAR, so
+// the far cycle collects with the camera sweep and the scoring flower
+// instead of driving the length of the field for it.
 @Autonomous(name = "Auto RED S2 far cycle", group = "Red")
 public class Auto_RedS2 extends Auto_Base {
 
@@ -17,16 +20,16 @@ public class Auto_RedS2 extends Auto_Base {
     protected Step[] buildSteps() {
         return new Step[] {
             shootLeg(Red.START_FAR, Red.SHOOT_MID),
-            turnLeg(Red.SHOOT_MID, Red.GARDEN_VIA_FAR),
-            new Step(leg(turnPoint(Red.SHOOT_MID, Red.GARDEN_VIA_FAR), Red.GARDEN_VIA_FAR), MechState.INTAKE_FIELD, null),
-            new Step(leg(Red.GARDEN_VIA_FAR, Red.GARDEN_FAR), null, null),
             sweep(),
-            driveTo(Red.GARDEN_VIA_FAR, null, null),
             turnTowards(Red.SHOOT_MID),
             shootTo(Red.SHOOT_MID),
-            new Step(leg(Red.SHOOT_MID, Red.FLOWER_FAR), MechState.INTAKE_FLOWER, null),
-            shootLeg(Red.FLOWER_FAR, Red.SHOOT_MID),
-            new Step(curve(Red.SHOOT_MID, Red.C_SHOOT_SOUTH, Red.PARK_SOUTH), MechState.IDLE),
+            turnTowards(Red.FLOWER_FAR),
+            travelTo(Red.FLOWER_FAR, MechState.INTAKE_FLOWER, null),
+            turnTowards(Red.SHOOT_MID),
+            shootTo(Red.SHOOT_MID),
+            travelTo(Red.PRE_SCO_MID, null, null),
+            turnTowards(Red.PARK),
+            driveTo(Red.PARK, null, MechState.IDLE),
         };
     }
 }

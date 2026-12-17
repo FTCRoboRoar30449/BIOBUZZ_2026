@@ -18,13 +18,17 @@ public class Auto_RedS1 extends Auto_Base {
         return new Step[] {
             shootLeg(Red.START, Red.SHOOT_NEAR),
             turnLeg(Red.SHOOT_NEAR, Red.GARDEN_VIA),
-            new Step(leg(turnPoint(Red.SHOOT_NEAR, Red.GARDEN_VIA), Red.GARDEN_VIA), null),
-            new Step(leg(Red.GARDEN_VIA, Red.GARDEN_APPROACH), null),
-            new Step(leg(Red.GARDEN_APPROACH, Red.GARDEN), MechState.INTAKE_FIELD, null),
-            turnLeg(Red.GARDEN, Red.SHOOT_MID),
-            shootCurve(turnPoint(Red.GARDEN, Red.SHOOT_MID), Red.C_GARDEN_SHOOT, Red.SHOOT_MID),
-            turnLeg(Red.SHOOT_MID, Red.PARK),
-            new Step(leg(turnPoint(Red.SHOOT_MID, Red.PARK), Red.PARK), MechState.IDLE),
+            travelTo(Red.GARDEN_VIA, MechState.INTAKE_FIELD, null),
+            travelTo(Red.GARDEN_APPROACH, null, null),
+            travelTo(Red.GARDEN, null, null),
+            driveTo(Red.GARDEN_APPROACH, null, null),
+            // Back up the west side: the direct garden-to-SHOOT_MID line
+            // clips the hive corner near y = 91.
+            turnTowards(Red.PRE_SCO_MID),
+            travelTo(Red.PRE_SCO_MID, null, null),
+            shootTo(Red.SHOOT_MID),
+            turnTowards(Red.PARK),
+            driveTo(Red.PARK, null, MechState.IDLE),
         };
     }
 }

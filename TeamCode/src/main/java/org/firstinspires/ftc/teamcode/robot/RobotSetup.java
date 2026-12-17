@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.robot;
 
-import android.graphics.Color;
-
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
@@ -319,10 +317,21 @@ public class RobotSetup extends LinearOpMode {
     public static int csBall = 0;
     public static double csYaw = 90.0;
     private boolean csLive = false;
-    private boolean csFeeding = false;
-    private long csFeedMs = 0;
     private ShooterAdapter csShooter = null;
     private int csShooterFor = -1;
+    // The match controller, rebuilt when the alliance knob moves because
+    // ShooterAdapter's alliance is final.
+    private MechController mech = null;
+    private int csMechFor = -1;
+
+    private MechController csMech() {
+        if (mech == null || csMechFor != csAlliance) {
+            mech = new MechController(robot, vision, csShooter(), turret);
+            csMechFor = csAlliance;
+            csMechOn = false;
+        }
+        return mech;
+    }
     // Six stands spread over the 15-46 in table, named by nominal pollen
     // range. Back distance is range + AXIS_FWD - setback, all in line with
     // the cell so the pollen turret sits at 0.00 and lash cannot spend.
@@ -339,128 +348,19 @@ public class RobotSetup extends LinearOpMode {
             { 22.0, 26.5, 31.0, 35.5, 40.0, 44.5 };
 
     // Hand corrections on top of the solved shot, recorded with the row.
-    public static double csHoodAdj = 0, csRpmAdj = 0, csTurretAdj = 0;
     public static int csMissed = 0;
     private final ArrayList<String> csRows = new ArrayList<>();
-    private long csLastFeedMs = 0;
 
-    // Magazine mode: load a full tunnel, then empty it in one volley, which
-    // is the load the wheel actually sags under in a match.
-    public static int CS_MAG_POLLEN = 4;
-    public static int CS_MAG_NECTAR = 3;
-    public static long CS_SPINUP_MAX_MS = 4000;
-    public static long CS_MAG_FEED_MAX_MS = 9000;
+    // Magazine mode empties the tunnel in one continuous burst, which is
+    // the load the wheel actually sags under in a match. Capacity and the
+    // timeouts come from MechController, not from here.
     public static boolean CS_GRAPH = true;
     public static boolean CS_GRAPH_SENSORS = true;
     public static boolean CS_FIELD = true;
     public static int csMode = 0;
-    private int csLoaded = 0, csLastColour = 0, csSeenRun = 0, csSeenColour = 0;
-    private long csClearMs = 0;
-    private boolean csCountArmed = true;
-    private boolean csIntaking = false;
-    private boolean csArmed = false;
-    private long csArmedMs = 0;
-    private boolean csAutoFeed = false;
-    private long csAutoFeedMs = 0;
     // Lowest flywheel velocity seen while the belt ran: the sag the volley
     // actually caused, not the recovered speed at record time.
     private double csTpsMin = 0;
-
-    private int csMagLimit() { return csBall == 0 ? CS_MAG_POLLEN : CS_MAG_NECTAR; }
-
-    private static String csColourName(int c) {
-        switch (c) {
-            case 1:  return "POLLEN";
-            case 2:  return "NECTAR_RED";
-            case 3:  return "NECTAR_BLUE";
-            default: return "nothing";
-        }
-    }
-
-    // Index the ball into storage the moment the intake sensors count it,
-    // the same tick distance the match uses.
-    public static boolean CS_INDEX = true;
-    private boolean csIndexing = false;
-    private long csIndexMs = 0;
-    private int csSeenEdges = 0;
-
-    private void csIndex() {
-        if (!CS_INDEX || csFeeding || csAutoFeed || csIndexing) return;
-        int ticks = csBall == 0 ? MechController.TICKS_PER_POLLEN_STORAGE
-                                : MechController.TICKS_PER_NECTAR_STORAGE;
-        if (ticks <= 0) { note = "storage ticks are 0 -- set them on step 7"; return; }
-        robot.conveyorMot.setTargetPosition(
-                robot.conveyorMot.getCurrentPosition() + ticks);
-        robot.conveyorMot.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        robot.conveyorMot.setPower(MechController.CONVEYOR_POWER);
-        csIndexMs = System.currentTimeMillis();
-        csIndexing = true;
-    }
-
-    private void csIndexService() {
-        if (!csIndexing) return;
-        if (robot.conveyorMot.isBusy()
-                && System.currentTimeMillis() - csIndexMs < MechController.INDEX_TIMEOUT_MS) {
-            return;
-        }
-        csIndexStop();
-    }
-
-    private void csIndexStop() {
-        if (!csIndexing) return;
-        csIndexing = false;
-        robot.conveyorMot.setPower(0);
-        robot.conveyorMot.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-    }
-
-    private void csResetCount() {
-        csLoaded = 0; csSeenRun = 0; csSeenColour = 0;
-        csClearMs = 0; csCountArmed = true; csSeenEdges = 0;
-    }
-
-    private boolean csWanted(int c) {
-        return csBall == 0 ? c == 1 : (c == 2 || c == 3);
-    }
-
-    // The same two-sided debounce the match uses, so the count does not
-    // depend on loop rate.
-    private void csCount() {
-        // The match path, so intakeRaw() shows why a ball was missed.
-        int c = vision.ballColor(robot.sensorIntakeL, robot.sensorIntakeR);
-        csLastColour = c;
-        if (c != 0) csSeenEdges++;
-
-        long now = System.currentTimeMillis();
-        if (c == 0) {
-            csSeenRun = 0; csSeenColour = 0;
-            if (csClearMs == 0) csClearMs = now;
-            else if (now - csClearMs >= MechController.COUNT_CLEAR_MS) csCountArmed = true;
-            return;
-        }
-        csClearMs = 0;
-        if (c != csSeenColour) { csSeenColour = c; csSeenRun = 1; } else csSeenRun++;
-        if (csCountArmed && csSeenRun >= MechController.COUNT_SEEN_FRAMES) {
-            csCountArmed = false;
-            if (csWanted(c) && csLoaded < csMagLimit()) { csLoaded++; csIndex(); }
-        }
-    }
-
-    // Gate shut for pollen, open for nectar, for intake and shooting alike.
-    private void csGate() {
-        robot.gatePollen.setPosition(clamp01(csBall == 1
-                ? MechController.pollenRestPosition
-                : MechController.pollenGatePosition));
-    }
-
-    private void csIntake(boolean on) {
-        if (on == csIntaking) return;
-        csIntaking = on;
-        robot.intakeMot.setPower(on ? MechController.INTAKE_POWER : 0);
-        if (on) {
-            conveyorPollenBed(csBall == 0);
-            conveyorNectarBed(csBall == 1);
-        }
-    }
 
     private boolean csAtSpeed(ShooterAdapter.Shot s) {
         double want = RobotHardware.rpmToTicksPerSec(csRpm(s));
@@ -517,14 +417,14 @@ public class RobotSetup extends LinearOpMode {
         ShooterAdapter.Shot s = csShot();
         if (!s.valid) { note = "nothing to record -- no solution"; return; }
         Pose p = csPose();
-        int fired = csMode == 1 ? csMagLimit() : 1;
+        int fired = csFired();
         csRows.add(String.format(Locale.US,
                 "%s,%s,%.2f,%.2f,%.1f,%.1f,%.0f,%+.1f,%+.1f,%d,%d,%d",
                 csBall == 0 ? "POLLEN" : "NECTAR",
                 csMode == 1 ? "MAGAZINE" : "SINGLE",
                 p.x(), p.y(), csYaw,
                 csHood(s), csRpm(s),
-                s.turretDeg + csTurretAdj, turret.getMeasuredDeg(),
+                s.turretDeg, turret.getMeasuredDeg(),
                 fired, csMissed,
                 Math.round(csTpsMin > 0 ? csTpsMin : csMotor().getVelocity())));
         note = "recorded " + (fired - csMissed) + " of " + fired
@@ -535,126 +435,141 @@ public class RobotSetup extends LinearOpMode {
         return csBall == 0 ? robot.pollenShootingMot : robot.nectarShootingMot;
     }
 
+    // A hands the volley to SHOOTING_HIVE: the match code aims, waits for
+    // the wheel, feeds and recovers. Nothing is commanded here.
     private void csStart() {
         ShooterAdapter.Shot s = csShot();
         if (!s.valid) {
             note = "no solution: range outside 15-46 in, or under 89%";
             return;
         }
-        csMotor().setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        if (csMech().countPollen + csMech().countNectar <= 0) {
+            note = "nothing loaded -- hold Y to intake first";
+            return;
+        }
+        csTpsMin = 0;
         csLive = true;
-        csArmed = true;
-        csArmedMs = System.currentTimeMillis();
-        note = String.format(Locale.US,
-                "spinning up: hood %.1f  %.0f rpm  turret %+.1f -- fires at speed",
-                csHood(s), csRpm(s), s.turretDeg + csTurretAdj);
+        csBallsAtStart = csMech().countPollen + csMech().countNectar;
+        note = csMode == 1 ? "volley: SHOOTING_HIVE continuous"
+                           : "single shot: SHOOTING_HIVE sequence";
     }
 
+    // B also clears the tunnel count, so a volley that jammed does not
+    // carry a phantom ball into the next row.
     private void csStop() {
         csLive = false;
-        csArmed = false;
-        csAutoFeed = false;
-        csFeed(false);
-        csIntake(false);
-        csIndexStop();
-        csResetCount();
+        csMech().setState(MechState.IDLE);
+        csMech().update();
+        csMech().countPollen = 0;
+        csMech().countNectar = 0;
+        csBallsAtStart = 0;
         stopShooters();
     }
 
-    private void csFeed(boolean on) {
-        if (on == csFeeding) return;
-        if (on) csIndexStop();
-        csFeeding = on;
-        if (on) {
-            conveyorPollenBed(csBall == 0);
-            conveyorNectarBed(csBall == 1);
-            robot.conveyorMot.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            robot.conveyorMot.setPower(MechController.CONVEYOR_POWER);
-            csFeedMs = System.currentTimeMillis();
-            csTpsMin = csMotor().getVelocity();
-        } else {
-            robot.conveyorMot.setPower(0);
-            conveyorPollenBed(false);
-            conveyorNectarBed(false);
-            if (csFeedMs > 0) {
-                csLastFeedMs = System.currentTimeMillis() - csFeedMs;
-                note = "belt ran " + csLastFeedMs + " ms -- that is your FEED_RUN_MS";
-                csFeedMs = 0;
-            }
+    // CELLSHOT drives the match controller instead of its own copy of the
+    // intake, index and shot sequences, so what is calibrated here is what
+    // runs in a match. Y = INTAKE_FIELD, A = SHOOTING_HIVE, B = IDLE.
+    private int csBallsAtStart = 0;
+    private boolean csMechOn = false;
+    private boolean csSavedContinuous = true;
+    private boolean csSavedFireDuringIntake = true;
+    private boolean csSavedPreSpin = true;
+    private int csSavedGateForce = 0;
+
+    private void csMechEnter() {
+        if (csMechOn) return;
+        csMechOn = true;
+        csSavedContinuous = MechController.HIVE_CONTINUOUS;
+        csSavedFireDuringIntake = MechController.FIRE_DURING_FIELD_INTAKE;
+        csSavedPreSpin = MechController.PRE_SPIN_ENABLED;
+        csSavedGateForce = MechController.GATE_FORCE;
+        // Volleys here are commanded, never started by driving past a cell.
+        MechController.FIRE_DURING_FIELD_INTAKE = false;
+        // Y intakes only: A is what spins the wheel, so a spin-up timed here
+        // is the spin-up a match sees from a standing start.
+        MechController.PRE_SPIN_ENABLED = false;
+        // The teleops and autos assume the stored zero at init; do the same
+        // here, or REQUIRE_HOMED blocks SHOOTING_HIVE. This waits for the
+        // servo to arrive before zeroing, which assumeHomed() does not.
+        // initPositions writes the turret servo directly, so zero after it,
+        // the same order Auto_Base and the teleops use.
+        csMech().initPositions(true);
+        if (!turret.isHomed()) {
+            turret.zeroAtServoZero();
+            note = "turret moving to the stored zero";
         }
+        csMech().setState(MechState.IDLE);
+    }
+
+    private void csMechExit() {
+        if (!csMechOn) return;
+        csMechOn = false;
+        MechController.HIVE_CONTINUOUS = csSavedContinuous;
+        MechController.FIRE_DURING_FIELD_INTAKE = csSavedFireDuringIntake;
+        MechController.PRE_SPIN_ENABLED = csSavedPreSpin;
+        MechController.GATE_FORCE = csSavedGateForce;
+        csMech().setState(MechState.IDLE);
+        csMech().update();
+        csMech().stopAll();
+        csLive = false;
     }
 
     private void serviceCellShot() {
-        if (step != Step.CELLSHOT) {
-            csFeed(false); csIntake(false); csIndexStop();
-            csArmed = false; csAutoFeed = false;
-            return;
-        }
-        csIndexService();
-        csGate();
-        ShooterAdapter.Shot s = csShot();
-        boolean full = csLoaded >= csMagLimit();
-        // Y holds the intake in both modes. A fires on its own once the
-        // wheel is at speed, so the belt needs no button.
-        csCount();
-        csIntake(gamepad1.y && !(csMode == 1 && full) && !csAutoFeed);
-        if (csMode == 1 && full && csIntaking) {
-            csIntake(false);
-            note = "magazine FULL (" + csLoaded + ") -- A to fire the volley";
+        if (step != Step.CELLSHOT) { csMechExit(); return; }
+        csMechEnter();
+
+        // MAGAZINE empties the tunnel in one continuous burst; SINGLE runs
+        // the one-ball AIM/SPIN_UP/FEED/RECOVER sequence.
+        MechController.HIVE_CONTINUOUS = (csMode == 1);
+        // Gate follows the ball knob here rather than the sensed colour.
+        MechController.GATE_FORCE = (csBall == 1) ? 2 : 1;
+
+        Pose p = csPose();
+        csMech().updatePose(p.x(), p.y(), csYaw);
+
+        if (csLive) {
+            csMech().setState(MechState.SHOOTING_HIVE);
+        } else if (gamepad1.y) {
+            csBallsAtStart = 0;
+            csMech().setState(MechState.INTAKE_FIELD);
+        } else {
+            csMech().setState(MechState.IDLE);
         }
 
-        long now = System.currentTimeMillis();
-        if (csArmed && !csAutoFeed) {
-            if (s.valid && csAtSpeed(s)) {
-                csArmed = false;
-                csAutoFeed = true;
-                csAutoFeedMs = now;
-                csFeed(true);
-                note = "at speed -- firing " + (csMode == 1 ? csLoaded + " " : "")
-                        + (csBall == 0 ? "POLLEN" : "NECTAR");
-            } else if (now - csArmedMs > CS_SPINUP_MAX_MS) {
-                csArmed = false;
-                note = "spin-up timed out -- wheel never reached target";
-            }
-        }
-        if (csAutoFeed) {
-            long cap = csMode == 1 ? CS_MAG_FEED_MAX_MS : MechController.FEED_RUN_MS;
-            if (now - csAutoFeedMs >= cap) {
-                csAutoFeed = false;
-                csFeed(false);
-                csResetCount();
-            }
-        } else {
-            csFeed(false);
-        }
-        if (csFeeding) {
+        csMech().update();
+
+        if (csLive) {
             double tps = csMotor().getVelocity();
-            if (tps < csTpsMin) csTpsMin = tps;
+            if (csTpsMin == 0 || tps < csTpsMin) csTpsMin = tps;
+            // SHOOTING_HIVE keeps firing while balls remain, so SINGLE has
+            // to stop itself after one has left.
+            int left = csMech().countPollen + csMech().countNectar;
+            if (csMode == 0 && left < csBallsAtStart) {
+                csLive = false;
+                csMech().setState(MechState.IDLE);
+                note = "one away -- START to record";
+            } else if (left <= 0) {
+                csLive = false;
+                csMech().setState(MechState.IDLE);
+                note = "tunnel empty -- START to record";
+            }
         }
-
-        if (!s.valid) {
-            if (csLive) { csStop(); note = "lost the solution -- change the stand"; }
-            return;
-        }
-        if (csBall == 0) {
-            robot.hoodPollen.setPosition(clamp01(HoodMap.pollenPos(csHood(s))));
-        } else {
-            robot.hoodNectar.setPosition(clamp01(HoodMap.nectarPos(csHood(s))));
-        }
-        if (!homing) {
-            if (!turret.isZeroing()) turret.setTurretDeg(s.turretDeg + csTurretAdj);
-            turret.update();
-        }
-        if (csLive) csMotor().setVelocity(RobotHardware.rpmToTicksPerSec(csRpm(s)));
     }
 
-    private double csHood(ShooterAdapter.Shot s) {
-        return HoodMap.clampHood(s.hoodDeg + csHoodAdj);
-    }
+    // solve() already folds in hoodTrim and AIM_TRIM_DEG, so these are the
+    // numbers the match will fire with. Adjust via those trims and
+    // SHOOTER_EFF, never a CELLSHOT-only offset the match cannot see.
+    private double csHood(ShooterAdapter.Shot s) { return s.hoodDeg; }
 
-    private double csRpm(ShooterAdapter.Shot s) {
-        double r = s.rpm + csRpmAdj;
-        return r < 0 ? 0 : r;
+    private double csRpm(ShooterAdapter.Shot s) { return s.rpm; }
+
+    // What the volley will actually put out: the tunnel, not a knob.
+    private int csFired() {
+        if (csMode == 0) return 1;
+        int left = csMech().countPollen + csMech().countNectar;
+        // Mid or post volley: what has actually left. Before one: the load
+        // sitting in the tunnel, so the row previews correctly.
+        return csBallsAtStart > 0 ? csBallsAtStart - left : left;
     }
 
     private void drawCellShot() {
@@ -673,7 +588,7 @@ public class RobotSetup extends LinearOpMode {
         } else {
             telemetry.addLine(String.format(Locale.US,
                     "hood %.1f   rpm %.0f   turret %+.1f",
-                    csHood(s), csRpm(s), s.turretDeg + csTurretAdj));
+                    csHood(s), csRpm(s), s.turretDeg));
             double meas = turret.getMeasuredDeg();
             telemetry.addLine(turret.isZeroing()
                     ? "turret_meas --   moving to zero, hold on"
@@ -681,7 +596,7 @@ public class RobotSetup extends LinearOpMode {
                     ? "turret_meas --   set the 'zero turret_meas' knob to 1"
                     : String.format(Locale.US, "turret_meas %+.1f", meas));
             telemetry.addLine(String.format(Locale.US, "fired %d   missed %d",
-                    csMode == 1 ? csMagLimit() : 1, csMissed));
+                    csFired(), csMissed));
             telemetry.addLine(String.format(Locale.US,
                     "tps %.0f   ticks_s(min) %.0f   want %.0f   %s",
                     csMotor().getVelocity(), csTpsMin,
@@ -689,20 +604,19 @@ public class RobotSetup extends LinearOpMode {
                     !csLive ? "stopped" : csAtSpeed(s) ? "AT SPEED" : "spinning up"));
         }
         telemetry.addLine("");
-        telemetry.addLine("load " + csLoaded + "/" + csMagLimit()
-                + (csMode == 1 && csLoaded >= csMagLimit() ? " FULL"
-                        : csIntaking ? " INTAKING" : "")
-                + "   sees " + csColourName(csLastColour)
-                + "   edges " + csSeenEdges
-                + "   gate " + (csBall == 1 ? "REST" : "SHUT"));
-        // If edges climbs and load does not, the ball is the wrong colour
-        // for csBall; if neither climbs, the sensor never saw it.
+        telemetry.addLine("load P" + csMech().countPollen + " N" + csMech().countNectar
+                + "/4   state " + csMech().getCurrentState()
+                + "   " + csMech().getOperationStatus());
+        // If edges climbs and load does not, the ball is the wrong colour;
+        // if neither climbs, the sensor never saw it.
+        telemetry.addLine("edges " + csMech().getIntakeEdges()
+                + "   eaten " + csMech().getIntakeBlocked()
+                + "   " + (csMech().isCountArmed() ? "ARMED" : "waiting for clear"));
+        telemetry.addLine("passes " + csMech().getPassEpisodes()
+                + "   guessed " + csMech().getPassFallbacks()
+                + (csMech().isPassOpen() ? "   IN GATE" : ""));
         telemetry.addLine(vision.intakeRaw());
-        telemetry.addLine("belt " + (csAutoFeed ? "VOLLEY" : csFeeding ? "MANUAL"
-                        : csIndexing ? "INDEXING" : "stopped")
-                + (csArmed ? "   ARMED" : "")
-                + "   cam " + (!VisionController.DASHBOARD_STREAM ? "off"
-                        : VisionController.DASHBOARD_CAM == 1 ? "LIMELIGHT" : "C270"));
+        telemetry.addLine(csMech().getShotNote());
         telemetry.addLine("");
         drawKnobs();
         telemetry.addLine("");
@@ -720,80 +634,74 @@ public class RobotSetup extends LinearOpMode {
 
         if (CS_GRAPH) {
             double tps = csMotor().getVelocity();
-            pk.put("deg_hood", s.valid ? csHood(s) : 0);
-            pk.put("rpm_want", s.valid ? csRpm(s) : 0);
-            pk.put("rpm_have", RobotHardware.ticksPerSecToRpm(tps));
+            // The CSV row itself, so a graph cursor reads off a whole row.
+            pk.put("row_ball", csBall);
+            pk.put("row_mode", csMode);
+            pk.put("row_x", p.x());
+            pk.put("row_y", p.y());
+            pk.put("row_heading", csYaw);
+            pk.put("row_hood", s.valid ? csHood(s) : 0);
+            pk.put("row_rpm", s.valid ? csRpm(s) : 0);
+            pk.put("row_turret", s.valid ? s.turretDeg : 0);
+            pk.put("row_turret_meas", turret.getMeasuredDeg());
+            pk.put("row_fired", csFired());
+            pk.put("row_missed", csMissed);
+            pk.put("row_ticks_s", csTpsMin);
+            pk.put("row_count", csRows.size());
+
+            // Spin-up: want, have, and the sag the volley caused. The gate
+            // is in ticks/s, so rpm would only be the same numbers scaled.
             pk.put("tps_want", s.valid ? RobotHardware.rpmToTicksPerSec(csRpm(s)) : 0);
             pk.put("tps_have", tps);
-            pk.put("tps_min", csTpsMin);
-            // Solved, then what each hood servo is actually holding.
-            pk.put("deg_hood_solved", s.valid ? s.hoodDeg : 0);
+
+            // row_hood is the commanded angle; these are what each hood is
+            // holding, so the idle one shows too.
             pk.put("deg_hoodPollen", HoodMap.pollenDeg(robot.hoodPollen.getPosition()));
             pk.put("deg_hoodNectar", HoodMap.nectarDeg(robot.hoodNectar.getPosition()));
-            pk.put("sv_hoodPollen", robot.hoodPollen.getPosition());
-            pk.put("sv_hoodNectar", robot.hoodNectar.getPosition());
             pk.put("deg_hood_clamp", csBall == 0 ? HoodMap.POLLEN_MAX_DEG
                                                  : HoodMap.NECTAR_MAX_DEG);
 
-            pk.put("deg_turret_solved", s.valid ? s.turretDeg : 0);
-            pk.put("deg_turret_cmd", s.valid ? s.turretDeg + csTurretAdj : 0);
-            pk.put("deg_turret_meas", turret.getMeasuredDeg());
             pk.put("deg_turret_slip", turret.getSlipDeg());
-            pk.put("deg_turret_servo", TurretController.turretDegFor(
-                    robot.turretRot.getPosition()));
-            pk.put("sv_turret", robot.turretRot.getPosition());
             pk.put("sv_turretTrim", turret.getServoTrim());
             pk.put("tk_turret", robot.intakeMot.getCurrentPosition());
             pk.put("tk_conveyor", robot.conveyorMot.getCurrentPosition());
-            pk.put("tk_shootPollen", robot.pollenShootingMot.getCurrentPosition());
-            pk.put("tk_shootNectar", robot.nectarShootingMot.getCurrentPosition());
-            pk.put("tps_shootPollen", robot.pollenShootingMot.getVelocity());
-            pk.put("tps_shootNectar", robot.nectarShootingMot.getVelocity());
-            pk.put("n_indexing", csIndexing ? 1 : 0);
-            pk.put("in_x", p.x());
-            pk.put("in_y", p.y());
-            pk.put("deg_heading", csYaw);
-            pk.put("n_loaded", csLoaded);
-            pk.put("n_missed", csMissed);
-            pk.put("n_rows", csRows.size());
-            pk.put("sv_hood", !s.valid ? 0 : csBall == 0
-                    ? HoodMap.pollenPos(csHood(s)) : HoodMap.nectarPos(csHood(s)));
-            pk.put("sv_gate", csBall == 1 ? MechController.pollenRestPosition
-                                          : MechController.pollenGatePosition);
-            if (CS_GRAPH_SENSORS) {
-                csSensor(pk, "intakeL", robot.sensorIntakeL);
-                csSensor(pk, "intakeR", robot.sensorIntakeR);
-                csSensor(pk, "bedPollenL", robot.sensorPollenL);
-                csSensor(pk, "bedPollenR", robot.sensorPollenR);
-                csSensor(pk, "bedNectarL", robot.sensorNectarL);
-                csSensor(pk, "bedNectarR", robot.sensorNectarR);
-            }
+
+            pk.put("n_pollen", csMech().countPollen);
+            pk.put("n_nectar", csMech().countNectar);
+            pk.put("n_edges", csMech().getIntakeEdges());
+            pk.put("n_eaten", csMech().getIntakeBlocked());
+            pk.put("n_armed", csMech().isCountArmed() ? 1 : 0);
+            pk.put("n_flowing", csMech().isFlowing() ? 1 : 0);
+            if (CS_GRAPH_SENSORS) csSensors(pk);
         }
         if (CS_FIELD) csDrawField(pk, s, p);
         FtcDashboard.getInstance().sendTelemetryPacket(pk);
     }
 
-    // One read set per sensor: distance, level, hue, saturation and the
-    // class the gates give it. CS_GRAPH_COLOUR drops the colour channels
-    // if the extra I2C traffic slows the loop.
-    public static boolean CS_GRAPH_COLOUR = true;
-
-    private void csSensor(TelemetryPacket pk, String name, RevColorSensorV3 sn) {
-        double mm = sn.getDistance(DistanceUnit.MM);
-        pk.put("mm_" + name, mm);
-        if (!CS_GRAPH_COLOUR) return;
-        int r = sn.red(), g = sn.green(), b = sn.blue();
-        int level = r + g + b;
-        int max = Math.max(r, Math.max(g, b));
-        float[] hsv = new float[3];
-        if (max > 0) Color.RGBToHSV(r * 255 / max, g * 255 / max, b * 255 / max, hsv);
-        int c = (max > 0 && mm < VisionController.DISTANCE_INTAKE_MM
-                 && level >= VisionController.MIN_LEVEL)
-                ? VisionController.classify(hsv[0], hsv[1], hsv[2]) : 0;
-        pk.put("lvl_" + name, level);
-        pk.put("hue_" + name, max > 0 ? hsv[0] : -1);
-        pk.put("sat_" + name, max > 0 ? hsv[1] : 0);
-        pk.put("c_" + name, c);
+    // Values the controller already read this loop. Reading the sensors
+    // again here cost a dozen I2C round trips a loop, and at intake speed
+    // a ball is only in front of the sensor for one or two loops -- that
+    // is what was eating the counts.
+    private void csSensors(TelemetryPacket pk) {
+        pk.put("mm_intakeL", vision.intakeDistL());
+        pk.put("mm_intakeR", vision.intakeDistR());
+        pk.put("mm_bedL", vision.bedLastL());
+        pk.put("mm_bedR", vision.bedLastR());
+        // 0 none, 1 pollen, 2 nectar red, 3 nectar blue -- the detection
+        // and which ball it was, in one channel.
+        pk.put("c_intakeL", vision.intakeColL());
+        pk.put("c_intakeR", vision.intakeColR());
+        // Reference lines for the four distances above.
+        pk.put("mm_intakeGate", VisionController.DISTANCE_INTAKE_MM);
+        pk.put("mm_bedGate", VisionController.DISTANCE_BED_MM);
+        // passEps counts balls the distance channel saw, passFall the ones no
+        // frame could classify. passFall near passEps means colour is failing
+        // at speed rather than the ball being missed.
+        if (csMechOn) {
+            pk.put("n_passOpen", csMech().isPassOpen() ? 1 : 0);
+            pk.put("n_passEps", csMech().getPassEpisodes());
+            pk.put("n_passFall", csMech().getPassFallbacks());
+        }
     }
 
     private void csDrawField(TelemetryPacket pk, ShooterAdapter.Shot s, Pose p) {
@@ -1020,16 +928,27 @@ public class RobotSetup extends LinearOpMode {
                 new Knob("here", "mode", "%.0f  (0=SINGLE 1=MAGAZINE)", 1, 1, 0, 1,
                         () -> csMode,
                         v -> { csMode = (int) v; csStop(); }),
-                new Knob("here", "mag pollen", "%.0f balls", 1, 1, 1, 6,
-                        () -> CS_MAG_POLLEN, v -> CS_MAG_POLLEN = (int) v),
-                new Knob("here", "mag nectar", "%.0f balls", 1, 1, 1, 6,
-                        () -> CS_MAG_NECTAR, v -> CS_MAG_NECTAR = (int) v),
-                new Knob("here", "hood adj", "%+.1f deg", 1.0, 0.5, -20, 20,
-                        () -> csHoodAdj, v -> csHoodAdj = v),
-                new Knob("here", "rpm adj", "%+.0f rpm", 50, 10, -1500, 1500,
-                        () -> csRpmAdj, v -> csRpmAdj = v),
-                new Knob("here", "turret adj", "%+.1f deg", 1.0, 0.2, -45, 45,
-                        () -> csTurretAdj, v -> csTurretAdj = v),
+                new Knob("MechController", "SHOOTER_READY_TOLERANCE", "%.2f", 0.01, 0.005, 0.70, 1.0,
+                        () -> MechController.SHOOTER_READY_TOLERANCE,
+                        v -> MechController.SHOOTER_READY_TOLERANCE = v),
+                new Knob("MechController", "COUNT_CLEAR_MS", "%.0f ms", 10, 5, 20, 500,
+                        () -> MechController.COUNT_CLEAR_MS,
+                        v -> MechController.COUNT_CLEAR_MS = (long) v),
+                new Knob("VisionController", "DISTANCE_BED_MM", "%.0f mm", 5, 1, 10, 150,
+                        () -> VisionController.DISTANCE_BED_MM,
+                        v -> VisionController.DISTANCE_BED_MM = v),
+                new Knob("VisionController", "DISTANCE_INTAKE_MM", "%.0f mm", 5, 1, 10, 150,
+                        () -> VisionController.DISTANCE_INTAKE_MM,
+                        v -> VisionController.DISTANCE_INTAKE_MM = v),
+                new Knob("MechController", "PASS_FALLBACK", "%.0f  0=off 1=pollen", 1, 1, 0, 1,
+                        () -> (double) MechController.PASS_FALLBACK,
+                        v -> MechController.PASS_FALLBACK = (int) v),
+                new Knob("MechController", "PASS_MIN_MS", "%.0f ms", 5, 5, 0, 300,
+                        () -> (double) MechController.PASS_MIN_MS,
+                        v -> MechController.PASS_MIN_MS = (long) v),
+                new Knob("MechController", "PASS_EXIT_MARGIN_MM", "%.0f mm", 1, 1, 0, 40,
+                        () -> MechController.PASS_EXIT_MARGIN_MM,
+                        v -> MechController.PASS_EXIT_MARGIN_MM = v),
                 new Knob("here", "missed balls", "%.0f of the volley", 1, 1, 0, 6,
                         () -> csMissed, v -> csMissed = (int) v),
                 // The magnetic switch is unreliable, so turret_meas gets
@@ -1184,6 +1103,9 @@ public class RobotSetup extends LinearOpMode {
             push();
             draw();
         }
+        // Cell shot overrides statics the teleops share, so restore them even
+        // when the op mode is stopped from inside CELLSHOT.
+        csMechExit();
         stopEverything();
         if (vision != null) vision.stopDashboardStream();
         if (vision != null) vision.stop();
@@ -1959,8 +1881,8 @@ public class RobotSetup extends LinearOpMode {
             case BALLS:          return "Y=capture  B=clear  X=BGR/RGB  A=size chk";
             case FLOWERSHOT:     return "A=spin up  X=ball  Y HOLD=belt  B=stop"
                                       + "   (SHOOTS A BALL)";
-            case CELLSHOT:       return "A=fire at speed  Y=hold intake  X=ball"
-                                      + "  B=stop  START=record";
+            case CELLSHOT:       return "Y=hold INTAKE_FIELD  A=SHOOTING_HIVE"
+                                      + "  B=stop+clear  X=ball  START=record";
             case DUMP:           return "paste into source -- NOTHING IS SAVED";
             default:             return "bumpers coarse   triggers fine";
         }
@@ -3144,10 +3066,7 @@ public class RobotSetup extends LinearOpMode {
 
     private void stopEverything() {
         csLive = false;
-        csArmed = false;
-        csAutoFeed = false;
-        csFeed(false);
-        csIntake(false);
+        csMechExit();
         fsLive = false;
         fsFeed(false);
         robot.intakeMot.setPower(0);
@@ -3277,3 +3196,4 @@ public class RobotSetup extends LinearOpMode {
     private static Step next(Step s) { Step[] v = Step.values(); return v[(s.ordinal()+1)%v.length]; }
     private static Step prev(Step s) { Step[] v = Step.values(); return v[(s.ordinal()+v.length-1)%v.length]; }
 }
+

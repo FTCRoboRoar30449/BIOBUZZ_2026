@@ -65,7 +65,7 @@ public class Teleop_MechRed extends OpMode {
         mech.initPositions(MatchState.isFresh(Red.ALLIANCE) && MatchState.deployed);
         mech.armDeploy();
 
-        turret.assumeHomed();
+        turret.zeroAtServoZero();
 
         follower = Constants.create(hardwareMap);
 
@@ -167,7 +167,7 @@ public class Teleop_MechRed extends OpMode {
         boolean bk2 = gamepad2.back && !p2bk, st2 = gamepad2.start && !p2st;
         if (bk2) { mech.countPollen = 0; mech.countNectar = 0; mech.resetDipEvidence();
                    vision.resetIntakeMin(); }
-        if (st2) turret.assumeHomed();
+        if (st2) turret.zeroAtServoZero();
         p2bk = gamepad2.back; p2st = gamepad2.start;
 
         double trim = gamepad2.right_stick_x;
@@ -465,3 +465,4 @@ public class Teleop_MechRed extends OpMode {
                 "drive %.0f in to %s  #%d  busyAfterFollow=%s",
                 move, d.type, seekIssues, follower.isBusy());
     }}
+

@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.auto;
 
 import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.field.Blue;
@@ -16,16 +15,12 @@ public class Auto_Blue extends Auto_Base {
 
     @Override
     protected Step[] buildSteps() {
-        Path toTurn   = leg(turnPoint(Blue.SHOOT_CLOSE_AUD, Blue.GARDEN_TURN),
-                            Blue.GARDEN_TURN);
-        Path toVia    = leg(Blue.GARDEN_TURN, Blue.GARDEN_VIA);
-        Path toGarden = leg(Blue.GARDEN_VIA, Blue.GARDEN_SWEEP);
         return new Step[] {
             shootLeg(Blue.START, Blue.SHOOT_CLOSE_AUD),
             turnLeg(Blue.SHOOT_CLOSE_AUD, Blue.GARDEN_TURN),
-            new Step(toTurn, MechState.INTAKE_FIELD, null),
-            new Step(toVia, null, null),
-            new Step(toGarden, null, null),
+            travelTo(Blue.GARDEN_TURN, MechState.INTAKE_FIELD, null),
+            travelTo(Blue.GARDEN_VIA, null, null),
+            travelTo(Blue.GARDEN_SWEEP, null, null),
             sweep(),
             driveTo(Blue.PARK, null, MechState.IDLE),
         };

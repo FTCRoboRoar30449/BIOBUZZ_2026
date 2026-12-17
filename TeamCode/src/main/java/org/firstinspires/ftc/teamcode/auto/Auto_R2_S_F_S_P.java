@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.auto;
 
 import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.field.Red;
@@ -16,12 +15,14 @@ public class Auto_R2_S_F_S_P extends Auto_Base {
 
     @Override
     protected Step[] buildSteps() {
-        Path toFlower = curve(Red.START_FAR, Red.C_START_FLOWER, Red.FLOWER_FAR);
-        Path toPark = curveTangent(Red.SHOOT_FAR, Red.C_FAR_PARK, Red.PARK_FAR);
         return new Step[] {
-            new Step(toFlower, MechState.INTAKE_FLOWER, null),
-            shootCurve(Red.FLOWER_FAR, Red.C_FLOWER_SHOOT, Red.SHOOT_FAR),
-            new Step(toPark, MechState.IDLE),
+            shootLeg(Red.START_FAR, Red.SHOOT_MID),
+            turnTowards(Red.FLOWER_FAR),
+            travelTo(Red.FLOWER_FAR, MechState.INTAKE_FLOWER, null),
+            turnTowards(Red.SHOOT_MID),
+            shootTo(Red.SHOOT_MID),
+            travelTo(Red.PRE_SCO_MID, null, null),
+            driveTo(Red.PARK_FAR, null, MechState.IDLE),
         };
     }
 }

@@ -18,18 +18,18 @@ public class Auto_RedS3 extends Auto_Base {
         return new Step[] {
             shootLeg(Red.START, Red.SHOOT_NEAR),
             turnLeg(Red.SHOOT_NEAR, Red.GARDEN_VIA),
-            new Step(leg(turnPoint(Red.SHOOT_NEAR, Red.GARDEN_VIA), Red.GARDEN_VIA), MechState.INTAKE_FIELD, null),
-            new Step(leg(Red.GARDEN_VIA, Red.GARDEN), null, null),
+            travelTo(Red.GARDEN_VIA, MechState.INTAKE_FIELD, null),
+            travelTo(Red.GARDEN, null, null),
             sweep(),
             driveTo(Red.GARDEN_VIA, null, null),
             turnTowards(Red.SHOOT_NEAR),
             shootTo(Red.SHOOT_NEAR),
-            new Step(leg(Red.SHOOT_NEAR, Red.FLOWER_NEAR_TURN), MechState.INTAKE_FLOWER, null),
-            new Step(leg(Red.FLOWER_NEAR_TURN, Red.FLOWER_NEAR), null, null),
-            new Step(leg(Red.FLOWER_NEAR, Red.FLOWER_NEAR_TURN), null, null),
+            travelTo(Red.FLOWER_NEAR_TURN, MechState.INTAKE_FLOWER, null),
+            travelTo(Red.FLOWER_NEAR, null, null),
+            travelTo(Red.FLOWER_NEAR_TURN, null, null),
             shootLeg(Red.FLOWER_NEAR_TURN, Red.SHOOT_NEAR),
             turnLeg(Red.SHOOT_NEAR, Red.PARK),
-            new Step(curve(turnPoint(Red.SHOOT_NEAR, Red.PARK), Red.C_SHOOT_PARK, Red.PARK), MechState.IDLE),
+            curveTo(Red.C_SHOOT_PARK, Red.PARK, null, MechState.IDLE),
         };
     }
 }
