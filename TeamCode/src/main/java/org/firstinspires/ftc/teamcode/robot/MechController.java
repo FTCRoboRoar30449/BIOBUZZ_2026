@@ -535,6 +535,7 @@ public class MechController {
 
                 ShooterAdapter.Target tgt = vision.getRaisedTarget();
                 if (tgt == null) tgt = shooter.hiveTargetForPosition(poseX, poseY);
+                targetSeen = tgt != null;
                 if (tgt == null) {
                     stopFeedConveyor();
                     shotPhase = ShotPhase.IDLE;
@@ -938,6 +939,7 @@ public class MechController {
         if (hive) {
             ShooterAdapter.Target tgt = vision.getRaisedTarget();
             if (tgt == null) tgt = shooter.hiveTargetForPosition(poseX, poseY);
+            targetSeen = tgt != null;
             if (tgt == null) {
                 shotNote = "holding fire: no CELL in view, not in a hive zone";
                 haltFlow(); return;
@@ -1296,6 +1298,46 @@ public class MechController {
 
     private boolean shotOwnsBelt() { return shotPhase == ShotPhase.FEEDING; }
 
+    private boolean targetSeen = false;
+
+    private static boolean isShootingState(MechState s) {
+        return s == MechState.SHOOTING_HIVE
+                || s == MechState.SHOOTING_FLOWER_POLLEN
+                || s == MechState.SHOOTING_FLOWER_NECTAR
+                || s == MechState.INTAKE_FLOWER_SHOOT_HIVE
+                || s == MechState.INTAKE_FLOWER_SHOOT_FLOWER;
+    }
+
+    // Names the one gate holding the belt, in the order the shot path checks
+    // them. Several of those branches leave the wheels spinning with no
+    // timeout, so "spinning but not feeding" otherwise looks the same however
+    // it was caused. Reads only state this loop already computed.
+    public String beltBlockReason() {
+        if (flowing || shotOwnsBelt()) return "feeding";
+        if (!isShootingState(currentState)) return "not shooting";
+        if (REQUIRE_HOMED && !turret.isHomed()) return "turret not homed";
+        if (!poseValid) return "no pose";
+        if (totalBalls() <= 0) return "tunnel empty";
+        if (!targetSeen) return "no CELL: pose not in a hive zone";
+        if (shotNote != null && shotNote.startsWith("holding fire:")) return shotNote;
+        if (FIRE_ONLY_WHEN_STEADY && !isSteadyEnoughToFire()) {
+            return String.format(Locale.US, "moving %.1f in/s", speedInPerSec);
+        }
+        if (!turret.isSettled()) return "turret settling";
+        if (activeConveyor != ConveyorType.NONE) return "belt indexing";
+
+        BallToShoot b = HIVE_CONTINUOUS
+                ? (nectarOnly ? BallToShoot.NECTAR : BallToShoot.POLLEN)
+                : activeShotBall;
+        if (b == BallToShoot.NONE) return "no barrel armed";
+        if (!shooterAtSpeed(b)) {
+            double have = (b == BallToShoot.NECTAR) ? vNectarTps : vPollenTps;
+            double want = (b == BallToShoot.NECTAR) ? targetNectarTps : targetPollenTps;
+            return String.format(Locale.US, "%s wheel %.0f/%.0f tps", b, have, want);
+        }
+        return "clear";
+    }
+
     private void updateConveyor() {
         // The four bed sensors are I2C, so bulk caching does not cover them.
         // Reading them when the answer is discarded cost four round trips a
@@ -1613,51 +1655,39 @@ public class MechController {
     }
 
     // ---- dip episode ------------------------------------------------------
-    // The colour ADC integrates over a window while the proximity channel
-    // does not, so a ball at full intake speed can leave a blended read that
-    // classifies as nothing while the distance still dips. An episode spans
-    // one dip: any frame that classifies wins, and an episode that ended with
-    // no colour at all counts as PASS_FALLBACK.
+    // Measurement only: nothing here counts a ball. An episode spans one
+    // distance dip, so passUnclassified is the number of balls that went past
+    // with the proximity channel seeing them and no frame reading a colour.
     public static boolean PASS_EPISODE_ENABLED = true;
-    public static int PASS_FALLBACK = 1;
     public static long PASS_MIN_MS = 25;
     public static double PASS_EXIT_MARGIN_MM = 5.0;
 
     private boolean passOpen = false, passCounted = false;
     private long passStartMs = 0;
-    private int passEpisodes = 0, passFallbacks = 0;
+    private int passEpisodes = 0, passUnclassified = 0;
 
-    public boolean isPassOpen()   { return passOpen; }
-    public int getPassEpisodes()  { return passEpisodes; }
-    public int getPassFallbacks() { return passFallbacks; }
+    public boolean isPassOpen()      { return passOpen; }
+    public int getPassEpisodes()     { return passEpisodes; }
+    public int getPassUnclassified() { return passUnclassified; }
+
+    // Deliberately not reset on a state change, or cell shot's momentary Y
+    // would clear the tally on every press. This is the per-trial zero.
+    public void resetPassTally() { passEpisodes = 0; passUnclassified = 0; }
 
     private void cancelPass() { passOpen = false; passCounted = false; }
 
-    // A fallback is a guess, so it never invents a ball the tunnel cannot
-    // hold: a phantom count would leave the shot sequence firing at nothing.
-    private boolean passFallbackAllowed(long now) {
-        return PASS_EPISODE_ENABLED && passOpen && !passCounted
-                && PASS_FALLBACK != 0 && countArmed
-                && now - passStartMs >= PASS_MIN_MS
-                && countPollen < POLLEN_TUNNEL_CAPACITY;
-    }
-
-    // Counts an episode that intake ended before the ball cleared the gate.
-    private void flushPass() {
-        long now = System.currentTimeMillis();
-        boolean take = passFallbackAllowed(now);
+    private void closePass(long now) {
+        if (passOpen && !passCounted && now - passStartMs >= PASS_MIN_MS) {
+            passUnclassified++;
+        }
         cancelPass();
-        if (!take) return;
-        passFallbacks++;
-        countArmed = false; clearSinceMs = 0;
-        // No armSettle here: intake is ending, and a pulse that outlived it
-        // would only have to be cancelled on the next loop.
-        countPollen++;
-        lastCountMs = now;
     }
 
-    // Wraps debounceIntake, so a ball that classifies counts exactly as before
-    // and the fallback only ever fires for a dip that classified in no frame.
+    private void flushPass() { closePass(System.currentTimeMillis()); }
+
+    // Counting is debounceIntake's alone. This only tracks the dip either
+    // side of it, so a pass with no colour in any frame can be counted as a
+    // miss rather than guessed at.
     private int countIntake(int color, long now) {
         int settled = debounceIntake(color);
         if (!PASS_EPISODE_ENABLED || !USE_INTAKE_COLOR) return settled;
@@ -1669,19 +1699,10 @@ public class MechController {
                 passOpen = true; passStartMs = now; passCounted = settled != 0;
                 passEpisodes++;
             }
-            return settled;
+        } else if (near >= VisionController.DISTANCE_INTAKE_MM + PASS_EXIT_MARGIN_MM) {
+            closePass(now);
         }
-        if (near < VisionController.DISTANCE_INTAKE_MM + PASS_EXIT_MARGIN_MM) {
-            return settled;
-        }
-
-        // Ball has left the gate: this is the last chance to count it.
-        boolean fallback = passFallbackAllowed(now);
-        cancelPass();
-        if (!fallback) return settled;
-        passFallbacks++;
-        countArmed = false; clearSinceMs = 0;
-        return PASS_FALLBACK;
+        return settled;
     }
     public static final int NECTAR_TUNNEL_CAPACITY = 3;
     public static final int POLLEN_TUNNEL_CAPACITY = 4;
@@ -2004,7 +2025,7 @@ public class MechController {
         // failing at speed, not that the ball was missed.
         t("n_passOpen", passOpen ? 1 : 0);
         t("n_passEps", passEpisodes);
-        t("n_passFall", passFallbacks);
+        t("n_passUnres", passUnclassified);
 
         // Nearest detected ball, for the range calibration on step 14.
         BallDetector.Detection gd = vision.nearestWantedBall(allianceTeamNectar());
@@ -2132,6 +2153,7 @@ public class MechController {
         }
         t("CELL  ", "%d N + %d P = %d/%d",
                 cellNectarIn, cellPollenIn, cellPoints(), CELL_TIP_THRESHOLD);
+        t("BLOCKED", beltBlockReason());
         if (!shotNote.isEmpty()) t("NOTE  ", shotNote);
         turret.addTelemetry(telemetry);
         // Do not call pinpoint.update() here; PedroPathing/localizer owns it.

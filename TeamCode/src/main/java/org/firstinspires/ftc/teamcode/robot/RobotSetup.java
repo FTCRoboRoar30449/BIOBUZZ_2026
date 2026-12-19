@@ -613,9 +613,11 @@ public class RobotSetup extends LinearOpMode {
                 + "   eaten " + csMech().getIntakeBlocked()
                 + "   " + (csMech().isCountArmed() ? "ARMED" : "waiting for clear"));
         telemetry.addLine("passes " + csMech().getPassEpisodes()
-                + "   guessed " + csMech().getPassFallbacks()
+                + "   no colour " + csMech().getPassUnclassified()
                 + (csMech().isPassOpen() ? "   IN GATE" : ""));
         telemetry.addLine(vision.intakeRaw());
+        // Why the belt is not running. "clear" means nothing is holding it.
+        telemetry.addLine("BLOCKED  " + csMech().beltBlockReason());
         telemetry.addLine(csMech().getShotNote());
         telemetry.addLine("");
         drawKnobs();
@@ -705,7 +707,7 @@ public class RobotSetup extends LinearOpMode {
             // failing at speed rather than the ball being missed.
             pk.put("n_passOpen", csMech().isPassOpen() ? 1 : 0);
             pk.put("n_passEps", csMech().getPassEpisodes());
-            pk.put("n_passFall", csMech().getPassFallbacks());
+            pk.put("n_passUnres", csMech().getPassUnclassified());
         }
     }
 
@@ -945,9 +947,6 @@ public class RobotSetup extends LinearOpMode {
                 new Knob("VisionController", "DISTANCE_INTAKE_MM", "%.0f mm", 5, 1, 10, 150,
                         () -> VisionController.DISTANCE_INTAKE_MM,
                         v -> VisionController.DISTANCE_INTAKE_MM = v),
-                new Knob("MechController", "PASS_FALLBACK", "%.0f  0=off 1=pollen", 1, 1, 0, 1,
-                        () -> (double) MechController.PASS_FALLBACK,
-                        v -> MechController.PASS_FALLBACK = (int) v),
                 new Knob("MechController", "PASS_MIN_MS", "%.0f ms", 5, 5, 0, 300,
                         () -> (double) MechController.PASS_MIN_MS,
                         v -> MechController.PASS_MIN_MS = (long) v),
