@@ -1,3 +1,11 @@
+# RoboRoar 30449 BIOBUZZ 2026
+
+Open this folder in Android Studio. See the [intake test guide](INTAKE_INDEXER_STRATEGY_TEST.md) for controls and bench checks. Match intake and Strategy V3 share their defaults in `IntakeProfile.java`.
+
+For match testing, try three alliance nectar followed by pollen, then a separate run with an opponent nectar. Check that the third nectar clears, the fourth accepted ball finishes indexing, and rejected balls do not increment the count. Confirm feed begins only when the shooter is ready.
+
+The team debug keystore is excluded. Use the existing team key locally for updates to a robot already signed with it. Fresh builds otherwise use the Android debug key.
+
 ## NOTICE
 
 This repository contains the public FTC SDK for the BIOBUZZ (2026-2027) competition season.

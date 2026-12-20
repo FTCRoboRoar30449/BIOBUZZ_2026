@@ -114,6 +114,10 @@ public class RobotHardware {
             new YawPitchRollAngles(AngleUnit.DEGREES, 180, C270_PITCH_DEG, 0, 0);
 
     public RobotHardware(HardwareMap hwMap, Telemetry telemetry) {
+        this(hwMap, telemetry, true);
+    }
+
+    RobotHardware(HardwareMap hwMap, Telemetry telemetry, boolean useCameras) {
         this.telemetry = telemetry;
 
         conveyorMot = hwMap.get(DcMotor.class, "conveyorMot");                   // C3
@@ -143,8 +147,8 @@ public class RobotHardware {
         magneticLimitSwitch = hwMap.get(DigitalChannel.class, "magneticLimitSwitch"); // digital C0
         magneticLimitSwitch.setMode(DigitalChannel.Mode.INPUT);
 
-        camera = hwMap.get(WebcamName.class, "Webcam 1");                        // USB 2
-        limeLight = hwMap.get(Limelight3A.class, "limeLight");                   // USB 3
+        camera = useCameras ? hwMap.get(WebcamName.class, "Webcam 1") : null;    // USB 2
+        limeLight = useCameras ? hwMap.get(Limelight3A.class, "limeLight") : null; // USB 3
 
         // Without this every encoder read is its own round trip to the hub.
         // AUTO, not MANUAL: RobotSetup reads encoders without going through
@@ -188,7 +192,7 @@ public class RobotHardware {
         widen(gatePollen);
     }
 
-    private static void widen(Servo s) {
+    static void widen(Servo s) {
         if (s instanceof ServoImplEx) {
             ((ServoImplEx) s).setPwmRange(new PwmControl.PwmRange(500, 2500));
         }

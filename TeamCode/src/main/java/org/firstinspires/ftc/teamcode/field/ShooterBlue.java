@@ -108,6 +108,15 @@ public final class ShooterBlue {
     }
 
     public static Shot solve(Ball ball, Target tgt, double x, double y, double robotYawDeg) {
+        return solveInternal(ball,tgt,x,y,robotYawDeg,false);
+    }
+
+    /** Angle-only lookup. The table index clamps at either end. Never authorizes feed. */
+    public static Shot preview(Ball ball, Target tgt, double x, double y, double robotYawDeg) {
+        return solveInternal(ball,tgt,x,y,robotYawDeg,true);
+    }
+
+    private static Shot solveInternal(Ball ball, Target tgt, double x, double y, double robotYawDeg, boolean preview) {
         final double psi = Math.toRadians(robotYawDeg);
         final double lat = (ball == Ball.POLLEN) ? -AXIS_LAT : AXIS_LAT;
 
@@ -123,21 +132,31 @@ public final class ShooterBlue {
         double range = dAxis + setbackIn(ball, 70.0);
         double hood  = hoodAt(ball, index(range));
         range = dAxis + setbackIn(ball, hood);
-        if (range < TABLE_MIN_IN || range > TABLE_MAX_IN) return Shot.invalid();
+        if (!preview && (range < TABLE_MIN_IN || range > TABLE_MAX_IN)) return Shot.invalid();
 
         final int i = index(range);
-        hood = HoodMap.clampHood(hoodAt(ball, i)
-                + (ball == Ball.NECTAR ? ShooterRed.HOOD_TRIM_NECTAR
-                                       : ShooterRed.HOOD_TRIM_POLLEN));
+        hood = hoodAt(ball, i);
         final double v = speedAt(ball, i);
         final double conf = (ball == Ball.POLLEN) ? POLLEN_MAKE[i] : NECTAR_MAKE[i];
-        if (conf < MIN_CONFIDENCE_PCT) return Shot.invalid();
+        if (!preview && conf < MIN_CONFIDENCE_PCT) return Shot.invalid();
 
         final double eff = RobotHardware.shooterEfficiency(ball == Ball.NECTAR);
-        final double rpm = 60.0 * v / (Math.PI * RobotHardware.SHOOTER_WHEEL_DIA_M * eff);
+        double rpm = 60.0 * v / (Math.PI * RobotHardware.SHOOTER_WHEEL_DIA_M * eff);
         final double bearingDeg = Math.toDegrees(bearing);
-        return new Shot(true, wrap180(ShooterRed.AIM_SIGN * (robotYawDeg - bearingDeg) + ShooterRed.AIM_TRIM_DEG),
-                hood, rpm, range, bearingDeg, conf);
+        double pivot = ShooterRed.AIM_SIGN * wrap180(robotYawDeg - bearingDeg);
+        boolean nectar = ball == Ball.NECTAR;
+        if (preview) {
+            hood = HoodMap.clampHood(hood + (nectar ? ShooterRed.HOOD_TRIM_NECTAR : ShooterRed.HOOD_TRIM_POLLEN));
+            return new Shot(false,wrap180(pivot + ShooterRed.AIM_TRIM_DEG),hood,0,range,bearingDeg,conf);
+        }
+        CellShotFit fit = CellShotFit.apply(nectar,goalX(tgt)-x,goalY(tgt)-y,psi,hood,rpm,pivot);
+        if (fit != null) {
+            hood = fit.hood;
+            rpm = fit.rpm;
+            pivot = fit.pivot;
+        }
+        hood = HoodMap.clampHood(hood + (nectar ? ShooterRed.HOOD_TRIM_NECTAR : ShooterRed.HOOD_TRIM_POLLEN));
+        return new Shot(true,wrap180(pivot + ShooterRed.AIM_TRIM_DEG),hood,rpm,range,bearingDeg,conf);
     }
 
     public static double[] sidewaysYawDeg(Target tgt, double x, double y) {

@@ -32,7 +32,8 @@ android {
             } else {
                 keyAlias 'androiddebugkey'
                 keyPassword 'android'
-                storeFile rootProject.file('libs/ftc.debug.keystore')
+                storeFile(rootProject.file('libs/ftc.debug.keystore').exists() ?
+                    rootProject.file('libs/ftc.debug.keystore') : signingConfigs.debug.storeFile)
                 storePassword 'android'
             }
         }
@@ -40,7 +41,8 @@ android {
         debug {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
-            storeFile rootProject.file('libs/ftc.debug.keystore')
+            storeFile(rootProject.file('libs/ftc.debug.keystore').exists() ?
+                    rootProject.file('libs/ftc.debug.keystore') : signingConfigs.debug.storeFile)
             storePassword 'android'
         }
     }

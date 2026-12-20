@@ -18,12 +18,16 @@ import org.firstinspires.ftc.teamcode.robot.MechController;
 import org.firstinspires.ftc.teamcode.robot.MechState;
 import org.firstinspires.ftc.teamcode.robot.RobotHardware;
 import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.robot.HivePoseSync;
 import org.firstinspires.ftc.teamcode.robot.TurretController;
 import org.firstinspires.ftc.teamcode.robot.VisionController;
 
 @Config
 @TeleOp(name = "TeleopMech RED", group = "Test")
 public class Teleop_MechRed extends OpMode {
+    // Enable before INIT after verifying the box trials on this robot.
+    public static boolean USE_BOX_CALIBRATION = false;
+    private String boxStatus = "Factory model";
 
     private double seedX, seedY, seedH;
     private boolean seeded = false;
@@ -38,7 +42,6 @@ public class Teleop_MechRed extends OpMode {
     private boolean p2a, p2x, p2b, p2y, p2du, p2dd, p2dl, p2dr;
     private boolean p2lb, p2rb, p2bk, p2st, p2lt, p2rt, p2lsb;
 
-    public static double PRECISION_SCALE = 0.35;
     public static double STICK_CANCEL = 0.15;
 
     public static boolean FIELD_CENTRIC = true;
@@ -55,12 +58,15 @@ public class Teleop_MechRed extends OpMode {
 
         robot   = new RobotHardware(hardwareMap, telemetry);
         shooter = new ShooterAdapter(ShooterAdapter.Alliance.RED);
+        if (USE_BOX_CALIBRATION) boxStatus = shooter.loadBoxes(new java.io.File(
+                org.firstinspires.ftc.robotcore.internal.system.AppUtil.FIRST_FOLDER, "RoboRoarLogs"));
         vision  = new VisionController(robot, shooter);
         turret  = new TurretController(robot);
         mech    = new MechController(robot, vision, shooter, turret);
+        mech.startRunLog();
 
         vision.initAprilTag();
-        vision.startHiveAprilTagPipeline();
+        vision.beginHivePreview(true);
         mech.setState(MechState.START);
         mech.initPositions(MatchState.isFresh(Red.ALLIANCE) && MatchState.deployed);
         mech.armDeploy();
@@ -74,8 +80,10 @@ public class Teleop_MechRed extends OpMode {
     }
 
     @Override public void init_loop() {
+        telemetry.addData("Shot model", boxStatus);
         turret.update();
-        vision.serviceDashboardStream();
+        telemetry.addData("Limelight", vision.hiveCameraStatus());
+        telemetry.addLine("Menu > Camera Stream | tap for snapshot");
         updatePoseFromSource();
         mech.dashboardField();
         telemetry.addData("Turret", turret.getHomeMessage());
@@ -89,6 +97,7 @@ public class Teleop_MechRed extends OpMode {
     }
 
     @Override public void start() {
+        vision.endHivePreview();
         if (MatchState.isFresh(Red.ALLIANCE)) {
             mech.countPollen = MatchState.countPollen;
             mech.countNectar = MatchState.countNectar;
@@ -109,7 +118,6 @@ public class Teleop_MechRed extends OpMode {
     }
 
     @Override public void loop() {
-        updatePoseFromSource();
 
         // you do not want to be lining up by hand.
         boolean a1 = gamepad1.a && !p1a;
@@ -176,13 +184,29 @@ public class Teleop_MechRed extends OpMode {
         }
 
         serviceDrive();
+        boolean fixIdle = follower != null && !follower.isBusy() && autoTarget == null && macroFinal == null
+                && !seeking && !lastSticks && Math.abs(trim)<=.2 && mech.getState()==MechState.IDLE
+                && !gamepad2.left_bumper && !gamepad2.right_bumper && !mech.practiceIndexBusy() && mech.isSteadyEnoughToFire();
+        hiveSync.update(gamepad1.dpad_right,fixIdle,false,follower,robot,turret,shooter);
+        telemetry.addData("Limelight",vision.hiveCameraStatus());
+        telemetry.addData("Hive XY",hiveSync.status());
+        updatePoseFromSource(); // use the pose after follower.update()
+        mech.setHiveDriveState(follower != null, autoTarget != null || macroFinal != null
+                || seeking || lastSticks || (follower != null && follower.isBusy()));
+        mech.updateDriveStandby(lastSticks, gamepad2.b);
+        mech.logControls(gamepad1, gamepad2);
         mech.update();
+        if (mech.isDriveStandby()) telemetry.addData("STANDBY", mech.hiveShotStatus());
+        if (mech.getCurrentState() == MechState.SHOOTING_HIVE) {
+            telemetry.addData("HIVE", mech.hiveShotStatus());
+            telemetry.addData("Aim", mech.hiveAimStatus());
+        }
         telemetry.addData("Mode", "%s%s", FIELD_CENTRIC ? "FIELD centric" : "robot centric",
                 driveNote.isEmpty() ? "" : "   " + driveNote);
         telemetry.addData("Drive", autoTarget != null
                 ? "AUTO -> " + autoTarget + "   (stick to take over)"
                 : seeking ? "BALL SEEK   (release RB to take over)"
-                : gamepad1.left_trigger > 0.5 ? "manual, PRECISION" : "manual");
+                : "manual");
         if (mech.bedsDropped()) {
             telemetry.addData("BEDS", "DOWN  %.1f s left", mech.bedDropRemainingMs() / 1000.0);
         }
@@ -237,7 +261,9 @@ public class Teleop_MechRed extends OpMode {
 
     @Override public void stop() {
         if (vision != null) vision.stopDashboardStream();
-        if (mech != null) mech.stopAll();
+        if (mech != null) {
+            try { mech.stopAll(); } finally { mech.closeRunLog(); }
+        }
         if (vision != null) vision.stop();
     }
 
@@ -250,6 +276,7 @@ public class Teleop_MechRed extends OpMode {
     public static long SEEK_REISSUE_MS = 300;
     private long lastSeekMs = 0;
     private int seekIssues = 0;
+    private final HivePoseSync hiveSync = new HivePoseSync();
     private boolean lastSticks = false;
     public static long MACRO_SETTLE_MS = 400;
     private long autoTargetMs = 0;
@@ -297,6 +324,10 @@ public class Teleop_MechRed extends OpMode {
         }
         if (autoTarget != null
                 && System.currentTimeMillis() - macroStartMs > MACRO_MAX_S * 1000) {
+            if (mech.getCurrentState() == MechState.SHOOTING_HIVE) {
+                mech.setState(MechState.IDLE);
+                driveNote = "Drive timed out. Hive shot cancelled.";
+            }
             autoTarget = null;
             macroFinal = null;
             follower.manual(0, 0, 0);
@@ -316,8 +347,7 @@ public class Teleop_MechRed extends OpMode {
         }
 
         if (autoTarget == null && !seeking) {
-            double scale = gamepad1.left_trigger > 0.5 ? PRECISION_SCALE : 1.0;
-            follower.manual(ly * scale, lx * scale, rx * scale);
+            follower.manual(ly, lx, rx);
         }
         follower.update();
         p1rb = rb;

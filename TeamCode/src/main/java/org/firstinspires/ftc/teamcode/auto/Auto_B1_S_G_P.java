@@ -1,27 +1,11 @@
 package org.firstinspires.ftc.teamcode.auto;
 
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-
-import org.firstinspires.ftc.teamcode.field.Blue;
-import org.firstinspires.ftc.teamcode.robot.MechState;
+import org.firstinspires.ftc.teamcode.robot.CloseParkAuto;
 import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
 
-@Autonomous(name = "Auto BLUE garden park", group = "Blue")
-public class Auto_B1_S_G_P extends Auto_Base {
-
+@Autonomous(name = "BLUE 2 Audience close park", group = "Close Park")
+public final class Auto_B1_S_G_P extends CloseParkAuto {
     @Override protected ShooterAdapter.Alliance alliance() { return ShooterAdapter.Alliance.BLUE; }
-    @Override protected Pose startPose() { return Blue.START; }
-
-    @Override
-    protected Step[] buildSteps() {
-        return new Step[] {
-            shootLeg(Blue.START, Blue.SHOOT_CLOSE_AUD),
-            turnLeg(Blue.SHOOT_CLOSE_AUD, Blue.GARDEN_TURN),
-            travelTo(Blue.GARDEN_TURN, MechState.INTAKE_FIELD, null),
-            travelTo(Blue.GARDEN_VIA, null, null),
-            travelTo(Blue.GARDEN, null, null),
-            curveTangentTo(Blue.C_GARDEN_PARK, Blue.PARK, null, MechState.IDLE),
-        };
-    }
+    @Override protected boolean routeOne() { return false; }
 }

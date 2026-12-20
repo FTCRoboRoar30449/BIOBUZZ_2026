@@ -10,10 +10,14 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import java.io.IOException;
 import org.firstinspires.ftc.teamcode.field.Blue;
 import org.firstinspires.ftc.teamcode.field.MatchState;
 import org.firstinspires.ftc.teamcode.field.Red;
+import org.firstinspires.ftc.teamcode.field.ShooterBlue;
+import org.firstinspires.ftc.teamcode.field.ShooterRed;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.robot.HiveVolley;
 import org.firstinspires.ftc.teamcode.robot.MechController;
 import org.firstinspires.ftc.teamcode.robot.MechState;
 import org.firstinspires.ftc.teamcode.robot.RobotHardware;
@@ -31,7 +35,7 @@ public abstract class Auto_Base extends OpMode {
         final PathSource source;
         final MechState onStart, onArrive;
         final boolean repeat;
-        final boolean waitForMech;
+        final Pose shotGoal;
         String label;
 
         Step named(String l) { this.label = l; return this; }
@@ -39,20 +43,20 @@ public abstract class Auto_Base extends OpMode {
         public Step(Path path, MechState onArrive) { this(path, null, onArrive); }
 
         public Step(Path path, MechState onStart, MechState onArrive) {
-            this(() -> path, onStart, onArrive, false, false);
+            this(() -> path, onStart, onArrive, false, null);
         }
 
         public Step(PathSource source, MechState onStart, MechState onArrive, boolean repeat) {
-            this(source, onStart, onArrive, repeat, false);
+            this(source, onStart, onArrive, repeat, null);
         }
 
         public Step(PathSource source, MechState onStart, MechState onArrive,
-                    boolean repeat, boolean waitForMech) {
+                    boolean repeat, Pose shotGoal) {
             this.source = source;
             this.onStart = onStart;
             this.onArrive = onArrive;
             this.repeat = repeat;
-            this.waitForMech = waitForMech;
+            this.shotGoal = shotGoal;
         }
     }
 
@@ -69,15 +73,40 @@ public abstract class Auto_Base extends OpMode {
                 p.x(), p.y(), Math.toDegrees(p.heading()));
     }
 
+    protected HiveVolley.Settings close;
+    protected String shotError;
+
+    // Shift by the hive spacing, then rotate the opposite audience mark for
+    // scoring. A simple X mirror would also mirror the pollen barrel offset.
+    protected Pose closePoint(boolean scoring) {
+        double separation = ShooterBlue.goalX(ShooterBlue.Target.AUDIENCE_SIDE)
+                - ShooterRed.goalX(ShooterRed.Target.AUDIENCE_SIDE);
+        boolean blue = alliance() == ShooterAdapter.Alliance.BLUE;
+        double x = close.redX + (blue != scoring ? separation : 0);
+        return scoring ? new Pose(144-x, 144-close.y, -Math.PI/2)
+                       : new Pose(x, close.y, Math.PI/2);
+    }
+
+    protected boolean onShotMark(Pose p, Pose goal) {
+        return Math.hypot(p.x()-goal.x(), p.y()-goal.y()) <= 1.25
+                && Math.abs(Math.IEEEremainder(Math.toDegrees(p.heading()-goal.heading()),360)) <= 3;
+    }
+
+    protected boolean shotInterrupted(boolean steady) {
+        return !steady || !turret.isHomed() || !mech.hasMatchVolley()
+                || (mech.isOperationComplete() && !mech.matchFeedCompleted());
+    }
+
     protected Step shootLeg(Pose a, Pose b) {
-        return new Step(() -> leg(here(a), b), MechState.SHOOTING_HIVE, null, false, true)
-                .named("shootLeg -> " + at(b));
+        Pose goal = closePoint(b.y() > 72);
+        return new Step(() -> leg(here(a), goal), MechState.IDLE, null, false, goal)
+                .named("shootLeg -> " + at(goal));
     }
 
     protected Step shootCurve(Pose a, Pose control, Pose b) {
-        return new Step(() -> curve(here(a), control, b),
-                MechState.SHOOTING_HIVE, null, false, true)
-                .named("shootCurve -> " + at(b));
+        Pose goal = closePoint(b.y() > 72);
+        return new Step(() -> curve(here(a), control, goal), MechState.IDLE, null, false, goal)
+                .named("shootCurve -> " + at(goal));
     }
 
     protected Step travelTo(Pose to, MechState onStart, MechState onArrive) {
@@ -97,9 +126,9 @@ public abstract class Auto_Base extends OpMode {
     }
 
     protected Step shootTo(Pose to) {
-        return new Step(() -> legConst(follower.pose(), to),
-                MechState.SHOOTING_HIVE, null, false, true)
-                .named("shootTo " + at(to));
+        Pose goal = closePoint(to.y() > 72);
+        return new Step(() -> legConst(follower.pose(), goal), MechState.IDLE, null, false, goal)
+                .named("shootTo " + at(goal));
     }
 
     protected Step driveTo(Pose to, MechState onStart, MechState onArrive) {
@@ -151,18 +180,7 @@ public abstract class Auto_Base extends OpMode {
                 .named("turnTowards " + at(to));
     }
 
-    public static double MECH_WAIT_MAX_S = 5.0;
-    private long mechWaitStart = 0;
-
-    private boolean mechDone() {
-        long now = System.currentTimeMillis();
-        if (mechWaitStart == 0) mechWaitStart = now;
-        if (mech.isOperationComplete() || (now - mechWaitStart) / 1000.0 > MECH_WAIT_MAX_S) {
-            mechWaitStart = 0;
-            return true;
-        }
-        return false;
-    }
+    private MatchRoute shotRoute;
 
     protected RobotHardware robot;
     protected MechController mech;
@@ -228,6 +246,12 @@ public abstract class Auto_Base extends OpMode {
         vision  = new VisionController(robot, shooter);
         turret  = new TurretController(robot);
         mech    = new MechController(robot, vision, shooter, turret);
+        mech.enableAutoShots();
+        try {
+            close = HiveVolley.readAutoShot(hardwareMap.appContext.getAssets().open(HiveVolley.CSV));
+        } catch (IOException e) {
+            shotError = "Check " + HiveVolley.CSV + " - " + e.getMessage();
+        }
 
         vision.initAprilTag();
         vision.startHiveAprilTagPipeline();
@@ -240,7 +264,7 @@ public abstract class Auto_Base extends OpMode {
         follower = Constants.create(hardwareMap);
         if (follower != null) follower.setPose(seedPose());
 
-        steps = buildSteps();
+        steps = shotError == null ? buildSteps() : new Step[0];
         telemetry.addLine(follower == null
                 ? "FOLLOWER IS NULL -- no drivetrain, mech only"
                 : "ready, " + steps.length + " steps");
@@ -258,6 +282,8 @@ public abstract class Auto_Base extends OpMode {
         if (follower != null) mech.updatePose(follower.pose().x(), follower.pose().y(),
                 Math.toDegrees(follower.pose().heading()));
         mech.dashboardField();
+        telemetry.addLine("Auto intake 0% | arm stowed");
+        telemetry.addData("Pollen shot", shotError == null ? close+" | 0 deg pivot" : shotError);
         telemetry.addData("Turret", turret.getHomeMessage());
         telemetry.update();
     }
@@ -272,6 +298,11 @@ public abstract class Auto_Base extends OpMode {
 
     @Override
     public void loop() {
+        if (shotError != null) {
+            telemetry.addData("Stopped", shotError);
+            telemetry.update();
+            return;
+        }
         if (follower == null) {
             telemetry.addLine("FOLLOWER IS NULL -- mech only, cannot drive");
             mech.update();
@@ -282,7 +313,7 @@ public abstract class Auto_Base extends OpMode {
         feedPose();
         serviceStepGate();
         advance();
-        mech.update();
+        if (shotError == null) mech.update();
 
         if (index >= steps.length && !routeReleased) {
             follower.manual(0, 0, 0);
@@ -290,6 +321,7 @@ public abstract class Auto_Base extends OpMode {
         }
 
         telemetry.addData("Step", index + " / " + steps.length + "  " + stepLabel());
+        if (shotRoute != null) telemetry.addData("Pollen shot", shotRoute.phase+" | "+mech.hiveShotStatus());
         if (STEP_MODE) telemetry.addData("Gate", stepHeld ? "HELD -- press A" : "running");
         telemetry.addData("Path s", "%.1f", pathTimer.seconds());
         telemetry.addData("Match s", "%.1f", opModeTimer.seconds());
@@ -355,26 +387,64 @@ public abstract class Auto_Base extends OpMode {
                 }
                 if (s.onArrive != null) mech.setState(s.onArrive);
                 index++; entered = false;
-                emptySince = 0; mechWaitStart = 0;
+                emptySince = 0;
                 return;
             }
             emptySince = 0;
             follower.follow(p);
+            if (s.shotGoal != null) {
+                vision.startHiveAprilTagPipeline();
+                shotRoute = new MatchRoute(true, false);
+            }
             launched = true;
             pathTimer.reset();
             return;
         }
 
-        if (follower.isBusy()) return;
-        if (s.waitForMech && !mechDone()) return;
+        if (s.shotGoal != null) {
+            if (!finishShot(s.shotGoal)) return;
+            shotRoute = null;
+        } else if (follower.isBusy()) return;
         launched = false;
         if (s.repeat) return;
         if (s.onArrive != null) mech.setState(s.onArrive);
         index++;
-        mech.armDeploy();
         entered = false;
-        mechWaitStart = 0;
         stepHeld = STEP_MODE;
+    }
+
+    // A shooting leg first reaches its mark. Never start the timed belt on the way there.
+    private boolean finishShot(Pose goal) {
+        boolean steady = mech.isSteadyEnoughToFire();
+        ShooterAdapter.Target expected = goal.y()>72 ? ShooterAdapter.Target.SCORING_SIDE
+                                                     : ShooterAdapter.Target.AUDIENCE_SIDE;
+        ShooterAdapter.Target seen = vision.getRaisedTarget();
+        MatchRoute.Phase before = shotRoute.phase;
+        double now = pathTimer.seconds();
+        if (before == MatchRoute.Phase.SHOOT && shotInterrupted(steady)) {
+            shotRoute.abort(now, "Shot interrupted - "+mech.hiveShotStatus());
+        } else {
+            shotRoute.tick(now, follower.isBusy(), onShotMark(follower.pose(),goal), steady,
+                    turret.isHomed(), mech.matchFeedCompleted(), seen!=null && seen!=expected);
+        }
+        if (before != shotRoute.phase) {
+            if (shotRoute.phase == MatchRoute.Phase.SETTLE) {
+                follower.manual(0,0,0);
+            } else if (shotRoute.phase == MatchRoute.Phase.SHOOT) {
+                String blocked = mech.startMatchVolley(close);
+                if (blocked != null) shotRoute.abort(now, blocked);
+            }
+        }
+        if (!shotRoute.finished()) return false;
+        mech.setState(MechState.IDLE);
+        if (shotRoute.phase == MatchRoute.Phase.ABORT) {
+            shotError = shotRoute.note;
+            follower.manual(0,0,0);
+            follower.update();
+            mech.stopAll();
+            return false;
+        }
+        return true;
     }
 
     // ---- ball sweep --------------------------------------------------------

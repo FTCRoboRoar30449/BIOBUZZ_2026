@@ -97,7 +97,19 @@ public final class ShooterAdapter {
                 ? Target.SCORING_SIDE : Target.AUDIENCE_SIDE);
     }
 
+    // Only Robot Setup sets these on its own adapter. Never shared with match op modes.
+    private Target setupTarget;
+    private Ball setupLane;
+    private Shot setupShot;
+
+    void setupTrial(Target target, Ball lane, Shot shot) {
+        setupTarget = target;
+        setupLane = lane;
+        setupShot = shot;
+    }
+
     public Target hiveTargetForPosition(double x, double y) {
+        if (setupTarget != null) return setupTarget;
         if (hiveZones[0].contains(x, y)) return Target.SCORING_SIDE;
         if (hiveZones[1].contains(x, y)) return Target.AUDIENCE_SIDE;
         return null;
@@ -156,6 +168,33 @@ public final class ShooterAdapter {
         return convert(ShooterBlue.plan(blue(t), x, y, yawDeg));
     }
 
+    // The barrels sit on opposite sides of the turret. At the same pose only
+    // one barrel may be inside its calibrated range.
+    public FirePlan planForLoad(Target t, double x, double y, double yawDeg,
+                                int pollenCount, int nectarCount) {
+        boolean pollen = pollenCount > 0, nectar = nectarCount > 0;
+        if ((!pollen && !nectar) || t == null || !Double.isFinite(x)
+                || !Double.isFinite(y) || !Double.isFinite(yawDeg)) return FirePlan.invalid();
+        // A tag on the other side must never redirect a calibration shot.
+        if (setupTarget != null && t != setupTarget) return FirePlan.invalid();
+        if (setupShot != null && (pollen == nectar || setupLane != (pollen ? Ball.POLLEN : Ball.NECTAR)))
+            return FirePlan.invalid();
+        if (pollen && nectar) return planHere(t, x, y, yawDeg);
+        Shot s = solve(nectar ? Ball.NECTAR : Ball.POLLEN, t, x, y, yawDeg);
+        if (!s.valid || !Double.isFinite(s.rpm) || s.rpm <= 0
+                || !Double.isFinite(s.turretDeg) || !Double.isFinite(s.hoodDeg)) return FirePlan.invalid();
+        // Preserve the normal range and confidence check above, even in manual mode.
+        if (setupShot != null) {
+            if (!setupShot.valid || !(setupShot.rpm >= 100 && setupShot.rpm <= 6500)
+                    || !Double.isFinite(setupShot.turretDeg)
+                    || !(setupShot.hoodDeg >= HoodMap.HOOD_MIN_DEG && setupShot.hoodDeg <= HoodMap.HOOD_MAX_DEG))
+                return FirePlan.invalid();
+            s = setupShot;
+        }
+        return new FirePlan(true, FireMode.SEQUENTIAL, yawDeg, Double.NaN,
+                pollen ? s : Shot.invalid(), nectar ? s : Shot.invalid());
+    }
+
     public FirePlan planHere(Target t, double x, double y, double yawDeg) {
         Shot p = solve(Ball.POLLEN, t, x, y, yawDeg);
         Shot n = solve(Ball.NECTAR, t, x, y, yawDeg);
@@ -165,6 +204,11 @@ public final class ShooterAdapter {
                 ? ShooterRed.inDualZone(red(t), x, y, yawDeg)
                 : ShooterBlue.inDualZone(blue(t), x, y, yawDeg);
 
+        // A shared aim cannot express different measured barrel corrections.
+        if (boxes != null && dual) {
+            dual = p.turretDeg == originalShot(Ball.POLLEN,t,x,y,yawDeg).turretDeg
+                    && n.turretDeg == originalShot(Ball.NECTAR,t,x,y,yawDeg).turretDeg;
+        }
         double shared = Double.NaN;
         if (dual) {
             shared = alliance == Alliance.RED
@@ -189,7 +233,49 @@ public final class ShooterAdapter {
         return convert(ShooterBlue.planFor(blue(t), blueMode(m), x, y, yawDeg));
     }
 
+    private BoxCalibration boxes;
+    // Per-OpMode fine adjustment, never persisted to the calibration table.
+    double driveTrim;
+
+    public String loadBoxes(java.io.File folder) {
+        boxes = null;
+        BoxCalibration data = new BoxCalibration();
+        try {
+            data.load(new java.io.File(folder, BoxCalibration.FILE));
+        } catch (java.io.IOException | SecurityException e) { return "CSV unavailable, defaults active"; }
+        boxes = data;
+        return "Hits RED P/N " + data.count(Alliance.RED,Ball.POLLEN) + "/" + data.count(Alliance.RED,Ball.NECTAR)
+                + " BLUE P/N " + data.count(Alliance.BLUE,Ball.POLLEN) + "/" + data.count(Alliance.BLUE,Ball.NECTAR);
+    }
+
     public Shot solve(Ball b, Target t, double x, double y, double yawDeg) {
+        Shot raw = originalShot(b,t,x,y,yawDeg);
+        Shot result=boxes == null ? raw : boxes.predict(alliance,b,raw);
+        if (!result.valid || driveTrim==0) return result;
+        return new Shot(true,result.turretDeg+driveTrim,result.hoodDeg,result.rpm,
+                result.rangeIn,result.bearingDeg,result.confidencePct);
+    }
+
+    Shot previewAngles(Ball b, Target t, double x, double y, double yaw, boolean anchored,
+                       Shot tuned, double hoodTrim, double pivotTrim) {
+        double hood=65+hoodTrim, pivot=Double.NaN;
+        if (anchored && Double.isFinite(x) && Double.isFinite(y) && Double.isFinite(yaw)) {
+            if (tuned.valid) {
+                hood=tuned.hoodDeg;
+                pivot=tuned.turretDeg;
+            } else if (alliance==Alliance.RED) {
+                ShooterRed.Shot p=ShooterRed.preview(redBall(b),red(t),x,y,yaw);
+                if(p.rangeIn>0){hood=p.hoodDeg+hoodTrim; pivot=p.turretDeg+pivotTrim;}
+            } else {
+                ShooterBlue.Shot p=ShooterBlue.preview(blueBall(b),blue(t),x,y,yaw);
+                if(p.rangeIn>0){hood=p.hoodDeg+hoodTrim; pivot=p.turretDeg+pivotTrim;}
+            }
+        }
+        hood=b==Ball.POLLEN?HoodMap.clampPollen(hood):HoodMap.clampNectar(hood);
+        return new Shot(false,tuned.valid?pivot:pivot+driveTrim,hood,0,0,0,0);
+    }
+
+    private Shot originalShot(Ball b, Target t, double x, double y, double yawDeg) {
         if (alliance == Alliance.RED) {
             return convert(ShooterRed.solve(redBall(b), red(t), x, y, yawDeg));
         }

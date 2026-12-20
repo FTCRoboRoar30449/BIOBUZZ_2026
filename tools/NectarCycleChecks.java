@@ -1,0 +1,171 @@
+package org.firstinspires.ftc.teamcode.robot;
+
+/** Run with assertions enabled. Times are synthetic milliseconds. */
+public final class NectarCycleChecks {
+    private static void tick(NectarCycle c, long now, int count, double rpm, boolean y) {
+        c.update(now, false, true, false, false, count, 0, rpm, y, 40, 40);
+    }
+
+    public static void main(String[] args) {
+        if (!NectarCycleChecks.class.desiredAssertionStatus()) throw new AssertionError("Use java -ea");
+        for (int goal = 1; goal <= 3; goal++) {
+            NectarCycle c = new NectarCycle();
+            c.goal = goal;
+            c.start(0, 40, 40);
+            tick(c, 1, 0, 0, true);
+            assert c.intake == .9 && c.belt == 1.0 && c.target == 0 && c.wheelPower == 0;
+            for (int i = 0; i < goal; i++) {
+                int at = 100 + i*1000;
+                c.update(at, true, false, true, true, i, 0, 0, false, 40, 40);
+                assert c.bedUp;
+                assert c.intake == .2 && c.wheelPower == -.2 && c.gateOpen;
+                tick(c, at+200, i+1, 0, false);
+                assert c.bedUp && c.gateOpen && c.intake == .9 && c.confirmed == i;
+                c.update(at+850, false, true, false, false, i+1, 0, 0, true, 40, 11);
+                assert c.bedUp && !c.gateOpen && c.confirmed == i+1;
+                tick(c, at+900, i+1, 0, false);
+            }
+            long t = (goal-1)*1000 + 950;
+            assert c.intake == 0 && c.belt == 1.0;
+            tick(c, t+124, goal, 0, false);
+            assert c.belt == 1 && c.wheelPower == -.2;
+            tick(c, t+125, goal, 0, false);
+            assert c.belt == 0 && c.wheelPower == -.2;
+            tick(c, t+300, goal, 0, false);
+            assert c.phase == NectarCycle.Phase.STAGED && c.belt == 0;
+            tick(c, t+310, goal, 0, false);
+            assert c.target == 0;
+            tick(c, t+499, goal, 0, false);
+            assert c.intake == 0 && c.belt == 0 && c.wheelPower == -.2;
+            tick(c, t+500, goal, 0, false);
+            assert c.wheelPower == 0;
+            tick(c, t+750, goal, 0, true);
+            assert c.target == 3123 && c.belt == 0;
+            tick(c, t+800, goal, 3100, false);
+            tick(c, t+990, goal, 2000, false);
+            tick(c, t+1000, goal, 3100, false);
+            tick(c, t+1249, goal, 3100, false);
+            assert c.belt == 0 && c.intake == 0;
+            tick(c, t+1250, goal, 3100, false);
+            assert c.belt == 1.0 && c.intake == .9 && c.target == 3123;
+            tick(c, t+2949, goal, 3100, false);
+            assert c.phase == NectarCycle.Phase.FEED && c.belt == 1.0;
+            tick(c, t+2950, goal, 3100, false);
+            assert c.phase == NectarCycle.Phase.DONE && c.target == 0 && c.belt == 0 && c.intake == 0;
+        }
+        NectarCycle c = new NectarCycle();
+        assert c.goal == 3 && c.bedMm == 18 && c.rpm == 3123 && c.feedMs == 1700;
+        assert c.cruise == 90 && c.slow == 20 && c.trigger == 22 && c.slowMs == 200;
+        assert c.index == 100 && c.reverse == 20 && c.advanceMs == 125 && c.gateMs == 1000;
+        NectarGate gate = new NectarGate();
+        gate.observe(true, false, 0, c.gateMs);
+        assert !gate.open(0);
+        gate.observe(true, true, 100, c.gateMs);
+        gate.observe(true, true, 850, c.gateMs);
+        assert gate.open(850) && gate.open(1099) && !gate.open(1100);
+        gate.observe(false, false, 1101, c.gateMs);
+        gate.observe(true, true, 1200, c.gateMs);
+        assert gate.open(1200);
+        gate.reset();
+        assert !gate.open(1201);
+        c.goal = 2;
+        // Replay a long wait for ball one with no second ball to push it.
+        c.start(0, 40, 40);
+        tick(c, 1, 0, 0, false);
+        assert !c.bedUp;
+        c.update(100, true, false, true, true, 0, 0, 0, false, 40, 40);
+        tick(c, 5900, 1, 0, false);
+        assert c.bedUp && c.gateOpen && c.confirmed == 0 && c.belt == 1;
+        c.update(6000, false, true, false, false, 1, 0, 0, false, 11, 40);
+        tick(c, 6124, 1, 0, false);
+        assert c.bedUp && !c.gateOpen && c.confirmed == 1;
+        tick(c, 6125, 1, 0, true);
+        assert !c.bedUp && c.phase == NectarCycle.Phase.COLLECT && c.target == 0;
+        tick(c, 15000, 1, 0, false);
+        assert c.phase == NectarCycle.Phase.FAULT && c.confirmed == 1 && c.lastSide.equals("L");
+        assert c.intake == 0 && c.belt == 0 && !c.gateOpen;
+        c.start(0, 40, 40);
+        assert c.confirmed == 0 && Double.isNaN(c.lastBedMm);
+        c.update(331, false, true, false, false, 1, 0, 0, false, 48.5, 6.36);
+        c.stop();
+        assert c.confirmed == 1 && c.lastSide.equals("R") && c.lastBedMm == 6.36;
+        tick(c, 350, 1, 3100, true);
+        assert c.phase == NectarCycle.Phase.IDLE && c.target == 0 && c.belt == 0;
+        c.resetHistory();
+        assert c.confirmed == 0 && c.requested == 0 && Double.isNaN(c.lastBedMm);
+        assert IntakeProfile.CRUISE == .90 && IntakeProfile.INDEXER == .8;
+        c.goal = 1;
+        c.start(0, 40, 40);
+        c.update(100, false, true, false, false, 0, 1, 0, false, 40, 40);
+        assert c.phase == NectarCycle.Phase.FAULT && c.belt == 0;
+        c.start(0, 40, 40);
+        c.update(10, true, false, true, true, 0, 0, 0, false, 40, 40);
+        c.update(1100, true, false, true, false, 0, 0, 0, false, 40, 40);
+        assert c.gateOpen && c.intake == .9;
+        c.update(2000, false, true, false, false, 1, 0, 0, true, Double.NaN, -1);
+        assert c.gateOpen && c.belt == 1.0 && c.target == 0;
+        tick(c, 14999, 1, 0, true);
+        assert c.gateOpen && c.intake == .9;
+        tick(c, 15000, 1, 0, false);
+        assert !c.gateOpen && c.intake == 0 && c.belt == 0;
+        assert c.phase == NectarCycle.Phase.FAULT;
+        c.start(0, 40, 40);
+        c.update(100, false, true, false, false, 1, 0, 0, false, 10, 40);
+        tick(c, 400, 1, 0, false);
+        tick(c, 500, 1, 0, true);
+        assert c.phase == NectarCycle.Phase.SPIN_UP && c.wheelPower == 0 && c.target == 3123;
+        tick(c, 6500, 1, 0, false);
+        assert c.phase == NectarCycle.Phase.FAULT && c.target == 0 && c.belt == 0;
+        c.start(0, 40, 40);
+        c.update(10, true, false, true, true, 0, 0, 0, false, 40, 40);
+        c.stop();
+        assert !c.gateOpen && c.intake == 0 && c.wheelPower == 0 && c.belt == 0;
+        c.start(0, 10, 40);
+        assert c.phase == NectarCycle.Phase.IDLE && c.intake == 0;
+        c.goal = 2;
+        c.start(0, 40, 40);
+        c.update(10, true, false, true, true, 0, 0, 0, false, 10, 40);
+        assert c.gateOpen && c.confirmed == 1;
+        c.update(100, false, true, false, false, 1, 0, 0, false, 10, 10);
+        c.update(200, false, true, false, false, 2, 0, 0, false, 40, 10);
+        assert c.confirmed == 1 && c.gateOpen && c.intake > 0;
+        tick(c, 300, 2, 0, false);
+        c.update(400, false, true, false, false, 2, 0, 0, false, 11, 40);
+        assert c.confirmed == 2 && !c.gateOpen && c.phase == NectarCycle.Phase.ADVANCE;
+        for (int row = 0; row < 12; row++) {
+            assert NectarCycle.liveSetting(row) == (row < 5 || row == 6 || row == 7);
+        }
+        c.goal = 1;
+        c.start(0, 40, 40);
+        c.update(10, true, false, true, true, 0, 0, 0, false, 40, 40);
+        c.slow = 25;
+        c.update(50, true, false, true, true, 0, 0, 0, false, 40, 40);
+        assert c.intake == .25 && c.gateOpen;
+        tick(c, 200, 1, 0, false);
+        c.cruise = 75;
+        c.index = 85;
+        c.reverse = 15;
+        tick(c, 900, 1, 0, false);
+        assert c.intake == .75 && c.belt == .85 && c.wheelPower == -.15;
+        assert c.gateOpen && c.requested == 1 && c.confirmed == 0;
+        c.advanceMs = 350;
+        c.update(1000, false, true, false, false, 1, 0, 0, false, 10, 40);
+        tick(c, 1349, 1, 0, false);
+        assert !c.gateOpen && c.belt == .85 && c.confirmed == 1;
+        tick(c, 1350, 1, 0, false);
+        assert c.phase == NectarCycle.Phase.STAGED && c.belt == 0;
+        assert c.wheelPower == -.15;
+        c.stop();
+        tick(c, 1360, 1, 0, false);
+        assert c.wheelPower == 0 && c.intake == 0 && c.belt == 0;
+        IntakeProfile.ReverseHold hold = new IntakeProfile.ReverseHold();
+        assert !hold.active(1000);
+        hold.begin(1000);
+        assert hold.active(1000 + IntakeProfile.ADVANCE_MS);
+        assert hold.active(1499) && !hold.active(1500);
+        hold.begin(2000);
+        hold.cancel();
+        assert !hold.active(2001);
+        System.out.println("Nectar cycle checks passed");
+    }
+}

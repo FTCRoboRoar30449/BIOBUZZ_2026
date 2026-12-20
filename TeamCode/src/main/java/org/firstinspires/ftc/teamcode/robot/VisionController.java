@@ -18,7 +18,12 @@ import java.util.List;
 public class VisionController {
 
     private final RobotHardware robot;
-    private final ShooterAdapter shooter;
+    private ShooterAdapter shooter;
+
+    void setSetupShooter(ShooterAdapter shooter) {
+        this.shooter = shooter;
+        resetRaisedCellFilter();
+    }
     private AprilTagProcessor aprilTag;
     private VisionPortal visionPortal;
     private BallDetector ballDetector;
@@ -57,12 +62,45 @@ public class VisionController {
     public static int DASHBOARD_CAM = 0;
 
     private boolean streamOn = false;
+    private boolean matchMode;
+    private HiveSnapshot preview;
+
+    // The Driver Station requests individual frames only during INIT.
+    public void beginHivePreview(boolean match) {
+        matchMode = match;
+        startHiveAprilTagPipeline();
+        preview = new HiveSnapshot();
+        org.firstinspires.ftc.robotcore.external.stream.CameraStreamServer
+                .getInstance().setSource(preview);
+    }
+
+    public void endHivePreview() {
+        if (preview == null) return;
+        preview.close();
+        org.firstinspires.ftc.robotcore.external.stream.CameraStreamServer
+                .getInstance().setSource(null);
+        preview = null;
+    }
+
+    public String hiveCameraStatus() {
+        if (!robot.limeLight.isConnected()) return "Offline";
+        LLResult r = robot.limeLight.getLatestResult();
+        if (r == null) return "Waiting for camera";
+        if (r.getPipelineIndex() != HIVE_PIPELINE) return "Wrong pipeline " + r.getPipelineIndex();
+        long age = r.getStaleness();
+        if (age < 0 || age > 150) return "Stale " + age + " ms";
+        List<LLResultTypes.FiducialResult> tags = r.getFiducialResults();
+        if (!r.isValid() || tags == null || tags.isEmpty()) return "No tags | " + age + " ms";
+        StringBuilder ids = new StringBuilder("Tags ");
+        for (LLResultTypes.FiducialResult tag : tags) ids.append(tag.getFiducialId()).append(' ');
+        return ids.append("| ").append(age).append(" ms").toString();
+    }
     private int streamCam = -1;
 
     public void serviceDashboardStream() {
         int cam = DASHBOARD_CAM == 1 ? 1 : 0;
         boolean have = cam == 1 ? robot.limeLight != null : visionPortal != null;
-        boolean want = DASHBOARD_STREAM && have;
+        boolean want = !matchMode && DASHBOARD_STREAM && have;
 
         if (want == streamOn && (!want || cam == streamCam)) return;
 
@@ -267,6 +305,7 @@ public class VisionController {
     }
 
     public void stop() {
+        endHivePreview();
         if (visionPortal != null) {
             visionPortal.close();
             visionPortal = null;
@@ -283,9 +322,13 @@ public class VisionController {
     private double bedL = 999, bedR = 999;
 
     public boolean ballCheck(RevColorSensorV3 sensorL, RevColorSensorV3 sensorR) {
+        return ballCheck(sensorL, sensorR, DISTANCE_BED_MM);
+    }
+
+    public boolean ballCheck(RevColorSensorV3 sensorL, RevColorSensorV3 sensorR, double thresholdMm) {
         bedL = sensorL.getDistance(DistanceUnit.MM);
         bedR = sensorR.getDistance(DistanceUnit.MM);
-        return bedL < DISTANCE_BED_MM || bedR < DISTANCE_BED_MM;
+        return (bedL >= 0 && bedL < thresholdMm) || (bedR >= 0 && bedR < thresholdMm);
     }
 
     // Last pair ballCheck read. No extra bus traffic.
@@ -304,7 +347,7 @@ public class VisionController {
     // Open ramp, nothing near it, so the gate is long on purpose: a wider
     // window is more loops to catch the ball in. MIN_LEVEL is off until the
     // empty ramp is seen to false-trigger; SENSE shows the level to set it.
-    public static double DISTANCE_INTAKE_MM = 75.0;
+    public static double DISTANCE_INTAKE_MM = IntakeProfile.ENTER_MM;
     public static int MIN_LEVEL = 0;
 
     private double distL = 999, distR = 999;
@@ -335,7 +378,7 @@ public class VisionController {
             return String.format(java.util.Locale.US, "%.0fmm FAR", d);
         }
         return String.format(java.util.Locale.US, "%.0fmm L%d h%.0f s%.2f %s",
-                d, lvl, hsv[0], hsv[1], c == 0 ? "NO MATCH" : ("c" + c));
+                d, lvl, hsv[0], hsv[1], colorName(c));
     }
 
     private int combineColors(int left, int right, double distL, double distR) {
