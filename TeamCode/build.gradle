@@ -24,6 +24,11 @@ android {
     }
 }
 
+repositories {
+    maven { url 'https://repo.dairy.foundation/releases/' }
+}
+
 dependencies {
     implementation project(':FtcRobotController')
+    implementation 'com.pedropathing:revhub:3.0.2'
 }

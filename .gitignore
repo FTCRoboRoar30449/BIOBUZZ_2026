@@ -79,3 +79,7 @@ lint/generated/
 lint/outputs/
 lint/tmp/
 # lint/reports/
+
+# Local hardware assets and Graphify output
+/Robot Hardware/
+/graphify-out/
