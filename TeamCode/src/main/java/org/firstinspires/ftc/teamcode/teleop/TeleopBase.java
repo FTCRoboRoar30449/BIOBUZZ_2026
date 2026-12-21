@@ -8,7 +8,6 @@ import org.firstinspires.ftc.teamcode.robot.DriveOpMode;
 
 public abstract class TeleopBase extends DriveOpMode {
     private DriveController controller;
-    private boolean resetHeld;
 
     protected abstract boolean blueAlliance();
 
@@ -28,7 +27,6 @@ public abstract class TeleopBase extends DriveOpMode {
     public void init() {
         super.init();
         controller = new DriveController(blueAlliance() ? Math.PI : 0.0);
-        resetHeld = false;
     }
 
     @Override
@@ -37,18 +35,9 @@ public abstract class TeleopBase extends DriveOpMode {
     }
 
     @Override
-    protected double powerLimit() {
-        return DriveController.powerLimit(gamepad1.left_trigger);
-    }
-
-    @Override
     protected DrivePowers request(Pose pose) {
         telemetry.addData("Alliance", blueAlliance() ? "Blue" : "Red");
-        if (gamepad1.y && !resetHeld) {
-            controller.resetForward(pose.heading());
-        }
-        resetHeld = gamepad1.y;
         return controller.command(gamepad1.left_stick_x, gamepad1.left_stick_y,
-                gamepad1.right_stick_x, gamepad1.left_trigger, pose.heading());
+                gamepad1.right_stick_x, pose.heading());
     }
 }

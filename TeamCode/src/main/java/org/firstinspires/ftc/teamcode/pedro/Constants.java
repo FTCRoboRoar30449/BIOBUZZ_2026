@@ -20,7 +20,7 @@ public final class Constants {
         c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
         c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
         c.manualBrakeMode.set(true);
-        // Write the requested endpoints even after a very small stick or trigger change.
+        // Write the requested endpoints even after a very small stick change.
         c.powerThreshold.set(0.0);
     });
 
