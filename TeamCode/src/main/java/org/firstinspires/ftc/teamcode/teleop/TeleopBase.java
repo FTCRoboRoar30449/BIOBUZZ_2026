@@ -1,54 +1,331 @@
 package org.firstinspires.ftc.teamcode.teleop;
 
+import com.pedropathing.api.Paths;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.math.Pose;
 
 import org.firstinspires.ftc.teamcode.robot.DriveController;
 import org.firstinspires.ftc.teamcode.robot.DriveOpMode;
-import org.firstinspires.ftc.teamcode.robot.intake.IntakeHardware;
+import org.firstinspires.ftc.teamcode.calibration.field.Blue;
+import org.firstinspires.ftc.teamcode.calibration.field.MatchState;
+import org.firstinspires.ftc.teamcode.calibration.field.Red;
+import org.firstinspires.ftc.teamcode.calibration.robot.BallSeek;
+import org.firstinspires.ftc.teamcode.calibration.robot.MechController;
+import org.firstinspires.ftc.teamcode.calibration.robot.MechState;
+import org.firstinspires.ftc.teamcode.calibration.robot.RobotHardware;
+import org.firstinspires.ftc.teamcode.calibration.robot.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.calibration.robot.TurretController;
+import org.firstinspires.ftc.teamcode.calibration.robot.VisionController;
 
+/** The 2590c9c two-gamepad layout, shared by both alliances. */
 public abstract class TeleopBase extends DriveOpMode {
-    private DriveController controller;
-    private IntakeHardware intake;
-
     protected abstract boolean blueAlliance();
 
-    @Override
-    protected Pose initialPose() {
-        // V1 standalone TeleopMech starts. Both alliances face field +Y.
-        return new Pose(blueAlliance() ? 88 : 56, 12, Math.PI / 2);
-    }
+    private DriveController controller;
+    private MechController mech;
+    private VisionController vision;
+    private ShooterAdapter shooter;
+    private TurretController turret;
+    private Pose startPose;
+    private boolean p1rb, seeking, driving;
+    private String autoTarget;
+    private long autoTargetMs, macroStartMs, lastSeekMs;
+    private static final long MACRO_SETTLE_MS = 400;
+    private static final long SEEK_REISSUE_MS = 300;
 
-    @Override
-    public void init_loop() {
-        super.init_loop();
-        telemetry.addData("Alliance", blueAlliance() ? "Blue" : "Red");
-        telemetry.addLine("Start with intake deployed and holders empty. Hold RB to collect.");
-    }
+    private boolean p1a, p1b, p1y, p1du, p1dd, p1dl;
+    private boolean p2a, p2x, p2y, p2du, p2dd, p2dl, p2dr;
+    private boolean p2lb, p2rb, p2bk, p2st, p2lt, p2rt, p2lsb;
 
-    @Override
-    public void init() {
+    @Override protected Pose initialPose() { return startPose; }
+
+    @Override public void init() {
         super.init();
-        controller = new DriveController(blueAlliance() ? Math.PI : 0.0);
-        intake = new IntakeHardware(hardwareMap, blueAlliance());
+        boolean blue = blueAlliance();
+        controller = new DriveController(blue ? Math.PI : 0);
+        startPose = blue ? Blue.START : Red.START;
+        RobotHardware robot = new RobotHardware(hardwareMap, telemetry);
+        shooter = new ShooterAdapter(blue
+                ? ShooterAdapter.Alliance.BLUE : ShooterAdapter.Alliance.RED);
+        vision = new VisionController(robot, shooter);
+        turret = new TurretController(robot);
+        mech = new MechController(robot, vision, shooter, turret);
+        vision.initAprilTag();
+        vision.startHiveAprilTagPipeline();
+        mech.initPositions(true);
+        turret.zeroAtServoZero();
+        if (MatchState.isFresh(blue ? Blue.ALLIANCE : Red.ALLIANCE)) {
+            startPose = new Pose(MatchState.poseX, MatchState.poseY, Math.toRadians(MatchState.headingDeg));
+            mech.countPollen = MatchState.countPollen;
+            mech.countNectar = MatchState.countNectar;
+            mech.cellPollenIn = MatchState.cellPollenIn;
+            mech.cellNectarIn = MatchState.cellNectarIn;
+            MatchState.clear();
+        }
+        mech.setState(MechState.IDLE);
     }
 
-    @Override
-    protected void updateMechanisms(boolean driveEnabled) {
-        if (intake == null) return;
-        if (driveEnabled) intake.update(gamepad1.right_bumper, telemetry);
-        else intake.stop();
-    }
-
-    @Override
-    protected boolean brakeHeld() {
-        return gamepad1.b;
-    }
-
-    @Override
-    protected DrivePowers request(Pose pose) {
+    @Override public void init_loop() {
+        super.init_loop();
+        turret.update();
         telemetry.addData("Alliance", blueAlliance() ? "Blue" : "Red");
-        return controller.command(gamepad1.left_stick_x, gamepad1.left_stick_y,
-                gamepad1.right_stick_x, pose.heading());
+        telemetry.addData("Turret", turret.getHomeMessage());
+        telemetry.addLine("Arm deployed | G1 B drives to Garden | G2 B cancels");
     }
+
+    @Override public void start() { captureButtons(); }
+
+    private void captureButtons() {
+        // Buttons held at START must be released before commanding motion or shots.
+        p1a = gamepad1.a; p1b = gamepad1.b; p1y = gamepad1.y;
+        p1rb = gamepad1.right_bumper;
+        p1du = gamepad1.dpad_up; p1dd = gamepad1.dpad_down; p1dl = gamepad1.dpad_left;
+        p2du = gamepad2.dpad_up; p2dd = gamepad2.dpad_down;
+        p2dr = gamepad2.dpad_right; p2dl = gamepad2.dpad_left;
+        p2lb = gamepad2.left_bumper; p2rb = gamepad2.right_bumper;
+        p2bk = gamepad2.back; p2st = gamepad2.start; p2lsb = gamepad2.left_stick_button;
+        p2a = gamepad2.a; p2x = gamepad2.x; p2y = gamepad2.y;
+        p2lt = gamepad2.left_trigger > .5; p2rt = gamepad2.right_trigger > .5;
+    }
+
+    @Override protected double powerLimit() {
+        return gamepad1.left_trigger > .5 ? .35 : 1;
+    }
+
+    @Override protected boolean brakeHeld() { return gamepad2.b; }
+
+    @Override protected DrivePowers request(Pose pose) {
+        mech.updatePose(pose.x(), pose.y(), Math.toDegrees(pose.heading()));
+        vision.setPose(pose.x(), pose.y(), Math.toDegrees(pose.heading()));
+        telemetry.addData("Alliance", blueAlliance() ? "Blue" : "Red");
+        boolean a1 = gamepad1.a && !p1a;
+        boolean b1 = gamepad1.b && !p1b;
+        boolean y1 = gamepad1.y && !p1y;
+        if (a1) { driveToNearestShoot(); mech.setState(MechState.SHOOTING_HIVE); }
+        if (y1) driveToPose(blueAlliance() ? Blue.PARK : Red.PARK, "PARK");
+        if (b1) { driveToPose(blueAlliance() ? Blue.GARDEN : Red.GARDEN, "GARDEN"); mech.setState(MechState.INTAKE_FIELD); }
+        p1a = gamepad1.a; p1b = gamepad1.b; p1y = gamepad1.y;
+
+        boolean du1 = gamepad1.dpad_up && !p1du;
+        boolean dd1 = gamepad1.dpad_down && !p1dd;
+        boolean dl1 = gamepad1.dpad_left && !p1dl;
+        if (du1) mech.addPartnerPollen();
+        if (dd1) mech.addPartnerNectar();
+        if (dl1) mech.resetCellCount();
+        p1du = gamepad1.dpad_up; p1dd = gamepad1.dpad_down; p1dl = gamepad1.dpad_left;
+
+        boolean a2 = gamepad2.a && !p2a;
+        boolean x2 = gamepad2.x && !p2x, y2 = gamepad2.y && !p2y;
+        if (a2) mech.setState(MechState.SHOOTING_HIVE);
+        else if (x2) mech.setState(MechState.INTAKE_FIELD);
+        else if (y2) { driveToNearestFlower(); mech.setState(MechState.INTAKE_FLOWER); }
+        p2a = gamepad2.a; p2x = gamepad2.x; p2y = gamepad2.y;
+
+        boolean lt2 = gamepad2.left_trigger > 0.5;
+        boolean rt2 = gamepad2.right_trigger > 0.5;
+        if (lt2 && !p2lt) mech.setState(MechState.SHOOTING_FLOWER_POLLEN);
+        if (rt2 && !p2rt) mech.setState(MechState.SHOOTING_FLOWER_NECTAR);
+        p2lt = lt2; p2rt = rt2;
+
+        // ---- index: what replaces the colour-sensor edge ----------------
+        boolean lb2 = gamepad2.left_bumper && !p2lb;
+        boolean rb2 = gamepad2.right_bumper && !p2rb;
+        if (lb2) mech.indexPollen();
+        if (rb2) mech.indexNectar();
+        p2lb = gamepad2.left_bumper; p2rb = gamepad2.right_bumper;
+
+        // ---- bed drop: jam clearing -------------------------------------
+        boolean lsb2 = gamepad2.left_stick_button && !p2lsb;
+        if (lsb2) mech.dropBedsMomentarily();
+        p2lsb = gamepad2.left_stick_button;
+
+        // ---- count corrections ------------------------------------------
+        boolean du2 = gamepad2.dpad_up && !p2du, dr2 = gamepad2.dpad_right && !p2dr;
+        boolean dd2 = gamepad2.dpad_down && !p2dd, dl2 = gamepad2.dpad_left && !p2dl;
+        if (du2 && mech.countNectar + mech.countPollen < 4) mech.countPollen++;
+        if (dr2) mech.countPollen = clampCount(mech.countPollen - 1);
+        if (dd2 && mech.countNectar < 3 && mech.countNectar + mech.countPollen < 4) mech.countNectar++;
+        if (dl2) mech.countNectar = clampCount(mech.countNectar - 1);
+        p2du = gamepad2.dpad_up; p2dr = gamepad2.dpad_right;
+        p2dd = gamepad2.dpad_down; p2dl = gamepad2.dpad_left;
+
+        boolean bk2 = gamepad2.back && !p2bk, st2 = gamepad2.start && !p2st;
+        if (bk2) { mech.countPollen = 0; mech.countNectar = 0; mech.resetDipEvidence();
+                   vision.resetIntakeMin(); }
+        if (st2) turret.zeroAtServoZero();
+        p2bk = gamepad2.back; p2st = gamepad2.start;
+
+        double trim = gamepad2.right_stick_x;
+        if (Math.abs(trim) > 0.2) {
+            turret.setTurretDeg(turret.getCommandedDeg() + trim * 2.0);
+        }
+
+        long now = System.currentTimeMillis();
+        DrivePowers input = controller.command(gamepad1.left_stick_x, gamepad1.left_stick_y,
+                gamepad1.right_stick_x, pose.heading());
+        driving = Math.hypot(input.forward(), input.strafe()) > .15 || Math.abs(input.turn()) > .15;
+        boolean rb = gamepad1.right_bumper;
+        if ((driving && autoTarget != null) || (seeking && (!rb || driving
+                || mech.getState() != MechState.INTAKE_FIELD || mech.countPollen + mech.countNectar >= 4))
+                || (autoTarget != null && now - macroStartMs > MACRO_MAX_S * 1000)) {
+            if (autoTarget != null && mech.getState() == MechState.SHOOTING_HIVE)
+                mech.setState(MechState.IDLE);
+            autoTarget = null;
+            macroFinal = null;
+            seeking = false;
+            follower.stop();
+            follower.drivetrain.stop();
+        }
+        serviceMacroStage();
+        if (autoTarget != null && macroFinal == null && !follower.following()
+                && now - autoTargetMs > MACRO_SETTLE_MS) autoTarget = null;
+
+        if (rb && !p1rb && autoTarget == null) mech.setState(MechState.INTAKE_FIELD);
+        p1rb = rb;
+        if (rb && !driving && autoTarget == null && mech.getState() == MechState.INTAKE_FIELD
+                && !follower.following() && now - lastSeekMs >= SEEK_REISSUE_MS
+                && mech.countPollen + mech.countNectar < 4) {
+            lastSeekMs = now;
+            Pose to = BallSeek.targetFor(pose, vision.nearestWantedBall(mech.allianceTeamNectar()));
+            seeking = to != null;
+            if (seeking) follower.follow(Paths.line(pose, to).linear(pose, to));
+        }
+        if (autoTarget != null || seeking) return DrivePowers.zero();
+        double scale = powerLimit();
+        return new DrivePowers(input.forward()*scale, input.strafe()*scale, input.turn()*scale);
+    }
+
+    @Override protected void updateMechanisms(boolean enabled) {
+        if (mech == null) return;
+        if (!enabled) {
+            telemetry.addData("Inventory", "Pollen %d | Nectar %d", mech.countPollen, mech.countNectar);
+            telemetry.addData("Last intake", mech.lastIntakeEvent());
+            autoTarget = null;
+            macroFinal = null;
+            seeking = false;
+            captureButtons();
+            mech.cancelPractice();
+            return;
+        }
+        mech.setHiveDriveState(true, driving || follower.following() || autoTarget != null || seeking);
+        mech.update();
+        telemetry.addData("Inventory", "Pollen %d | Nectar %d", mech.countPollen, mech.countNectar);
+        telemetry.addData("Last intake", mech.lastIntakeEvent());
+        if (mech.getState() == MechState.INTAKE_FIELD || mech.getState() == MechState.INTAKE_FLOWER)
+            telemetry.addData("Entrance", mech.intakeSensors());
+        telemetry.addData("Mode", "%s | %s", mech.getState(), autoTarget == null
+                ? (seeking ? "Seeking" : "Manual") : autoTarget);
+        telemetry.addData("Intake", "%s | gate %s", mech.intakeStatus(), mech.isPollenGateOpen() ? "open" : "closed");
+        telemetry.addData("Shot", mech.hiveShotStatus());
+    }
+
+    @Override public void stop() {
+        super.stop();
+        if (vision != null) {
+            vision.stopDashboardStream();
+            vision.stop();
+        }
+    }
+
+    public static double TURN_COST_IN_PER_DEG = 0.35;
+    public static double CLOSE_BONUS_IN = 20.0;
+    public static double MACRO_MAX_S = 5.0;
+    public static double MACRO_TURN_FIRST_DEG = 45.0;
+    public static double MACRO_TURN_LEG_IN = 8.0;
+
+    private Pose macroFinal = null;
+
+    static double wrapRad(double r) {
+        while (r > Math.PI) r -= 2 * Math.PI;
+        while (r <= -Math.PI) r += 2 * Math.PI;
+        return r;
+    }
+
+    private void driveToPose(Pose to, String name) {
+        if (follower == null) return;
+        Pose here = follower.pose();
+        seeking = false;
+        autoTarget = name;
+        autoTargetMs = System.currentTimeMillis();
+        macroStartMs = autoTargetMs;
+
+        double dh = Math.abs(Math.toDegrees(wrapRad(to.heading() - here.heading())));
+        double gap = Math.hypot(to.x() - here.x(), to.y() - here.y());
+        if (gap < .25) {
+            macroFinal = null;
+            follower.hold(to);
+            return;
+        }
+        if (dh > MACRO_TURN_FIRST_DEG && gap > MACRO_TURN_LEG_IN * 2) {
+            double f = MACRO_TURN_LEG_IN / gap;
+            Pose mid = new Pose(here.x() + (to.x() - here.x()) * f,
+                                here.y() + (to.y() - here.y()) * f,
+                                to.heading());
+            macroFinal = to;
+            follower.follow(Paths.line(here, mid).linear(to, to));
+            return;
+        }
+        macroFinal = null;
+        follower.follow(Paths.line(here, to).linear(to, to));
+    }
+
+    private void serviceMacroStage() {
+        if (macroFinal == null || follower == null || follower.isBusy()) return;
+        if (System.currentTimeMillis() - autoTargetMs <= MACRO_SETTLE_MS) return;
+        Pose to = macroFinal;
+        macroFinal = null;
+        follower.follow(Paths.line(follower.pose(), to).linear(to, to));
+        autoTargetMs = System.currentTimeMillis();
+    }
+
+    private void driveToNearestShoot() {
+        if (follower == null) return;
+        Pose here = follower.pose();
+        ShooterAdapter.Target tgt = vision.getRaisedTarget();
+        if (tgt == null) tgt = shooter.hiveTargetForPosition(here.x(), here.y());
+        Pose[] opts;
+        String[] names;
+        if (tgt == ShooterAdapter.Target.AUDIENCE_SIDE) {
+            opts = new Pose[] { (blueAlliance() ? Blue.SHOOT_CLOSE_AUD : Red.SHOOT_CLOSE_AUD), (blueAlliance() ? Blue.SHOOT_AUD_MID : Red.SHOOT_AUD_MID),
+                                (blueAlliance() ? Blue.SHOOT_AUD_WEST : Red.SHOOT_AUD_WEST), (blueAlliance() ? Blue.SHOOT_AUD_EAST : Red.SHOOT_AUD_EAST) };
+            names = new String[] { "AUD_CLOSE", "AUD_MID", "AUD_W", "AUD_E" };
+        } else if (tgt == ShooterAdapter.Target.SCORING_SIDE) {
+            opts = new Pose[] { (blueAlliance() ? Blue.SHOOT_CLOSE_SCO : Red.SHOOT_CLOSE_SCO), (blueAlliance() ? Blue.SHOOT_SCO_MID : Red.SHOOT_SCO_MID),
+                                (blueAlliance() ? Blue.SHOOT_SCO_WEST : Red.SHOOT_SCO_WEST), (blueAlliance() ? Blue.SHOOT_SCO_EAST : Red.SHOOT_SCO_EAST) };
+            names = new String[] { "SCO_CLOSE", "SCO_MID", "SCO_W", "SCO_E" };
+        } else {
+            opts = new Pose[] { (blueAlliance() ? Blue.SHOOT_CLOSE_AUD : Red.SHOOT_CLOSE_AUD), (blueAlliance() ? Blue.SHOOT_CLOSE_SCO : Red.SHOOT_CLOSE_SCO) };
+            names = new String[] { "AUD_CLOSE", "SCO_CLOSE" };
+        }
+        int best = 0;
+        double bestC = Double.MAX_VALUE;
+        for (int i = 0; i < opts.length; i++) {
+            double d = Math.hypot(opts[i].x() - here.x(), opts[i].y() - here.y());
+            double dh = Math.abs(Math.toDegrees(wrapRad(
+                    opts[i].heading() - here.heading())));
+            double c = d + dh * TURN_COST_IN_PER_DEG + (i == 0 ? -CLOSE_BONUS_IN : 0);
+            if (c < bestC) { bestC = c; best = i; }
+        }
+        driveToPose(opts[best], names[best]);
+    }
+
+    private void driveToNearestFlower() {
+        if (follower == null) return;
+        Pose here = follower.pose();
+        Pose[] opts = { (blueAlliance() ? Blue.FLOWER_RED_AUD : Red.FLOWER_RED_AUD), (blueAlliance() ? Blue.FLOWER_RED_SCO : Red.FLOWER_RED_SCO),
+                        (blueAlliance() ? Blue.FLOWER_BLU_AUD : Red.FLOWER_BLU_AUD), (blueAlliance() ? Blue.FLOWER_BLU_SCO : Red.FLOWER_BLU_SCO) };
+        String[] names = { "FLW_R_AUD", "FLW_R_SCO", "FLW_B_AUD", "FLW_B_SCO" };
+        int best = 0;
+        double bestC = Double.MAX_VALUE;
+        for (int i = 0; i < opts.length; i++) {
+            double d = Math.hypot(opts[i].x() - here.x(), opts[i].y() - here.y());
+            double dh = Math.abs(Math.toDegrees(wrapRad(
+                    opts[i].heading() - here.heading())));
+            double c = d + dh * TURN_COST_IN_PER_DEG;
+            if (c < bestC) { bestC = c; best = i; }
+        }
+        driveToPose(opts[best], names[best]);
+    }
+
+    private static int clampCount(int v) { return v < 0 ? 0 : (v > 4 ? 4 : v); }
 }

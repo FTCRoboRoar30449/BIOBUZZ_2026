@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.robot;
 
 import com.pedropathing.drivetrain.DrivePowers;
+import com.pedropathing.follower.Follower;
 import com.pedropathing.localization.MotionState;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Velocity;
@@ -12,6 +13,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public abstract class DriveOpMode extends OpMode {
+    protected Follower follower;
     private Mecanum drive;
     private PinpointLocalizer localizer;
     private GoBildaPinpointDriver pinpoint;
@@ -21,9 +23,6 @@ public abstract class DriveOpMode extends OpMode {
 
     protected abstract Pose initialPose();
     protected abstract DrivePowers request(Pose pose);
-
-    /** Give TeleOp one mechanism update per cycle, including brakes, faults and Stop. */
-    protected void updateMechanisms(boolean driveEnabled) {}
 
     protected double powerLimit() {
         return 1.0;
@@ -35,10 +34,12 @@ public abstract class DriveOpMode extends OpMode {
 
     @Override
     public void init() {
-        drive = new Mecanum(hardwareMap, Constants.DRIVE);
+        follower = Constants.create(hardwareMap);
+        follower.holdEnd.set(true);
+        drive = (Mecanum) follower.drivetrain;
         drive.stop();
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, Constants.PINPOINT.name.get());
-        localizer = new PinpointLocalizer(hardwareMap, Constants.PINPOINT);
+        localizer = (PinpointLocalizer) follower.localizer;
         poseInitialized = false;
         lastUpdate = 0;
         hold.reset();
@@ -51,7 +52,8 @@ public abstract class DriveOpMode extends OpMode {
     }
 
     private MotionState updatePose() {
-        localizer.update();
+        if (follower.holding() || follower.following()) follower.update();
+        else localizer.update();
         GoBildaPinpointDriver.DeviceStatus status = pinpoint.getDeviceStatus();
         telemetry.addData("Pinpoint", status);
         if (status != GoBildaPinpointDriver.DeviceStatus.READY) {
@@ -89,7 +91,24 @@ public abstract class DriveOpMode extends OpMode {
         }
 
         double limit = powerLimit();
-        DrivePowers command = hold.update(drive, state, request(state.pose()), limit, dt);
+        DrivePowers input = request(state.pose());
+        if (follower.following()) {
+            updateMechanisms(true);
+            return;
+        }
+        if (input.forward() == 0 && input.strafe() == 0 && input.turn() == 0) {
+            if (!follower.holding()) {
+                hold.reset();
+                drive.stop();
+                follower.hold(state.pose());
+            }
+            telemetry.addLine("Pedro position hold");
+            updateMechanisms(true);
+            return;
+        }
+        // Manual motion keeps V2's existing push compensation.
+        if (follower.holding()) follower.stop();
+        DrivePowers command = hold.update(drive, state, input, limit, dt);
         if (!Double.isFinite(command.forward()) || !Double.isFinite(command.strafe())
                 || !Double.isFinite(command.turn())) {
             stopDrive();
@@ -106,10 +125,13 @@ public abstract class DriveOpMode extends OpMode {
                 drive.wheelPowers[0], drive.wheelPowers[1], drive.wheelPowers[2], drive.wheelPowers[3]);
     }
 
+    protected void updateMechanisms(boolean enabled) {}
+
     private void stopDrive() {
+        follower.stop();
         drive.stop();
-        hold.reset();
         updateMechanisms(false);
+        hold.reset();
     }
 
     @Override

@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.calibration.robot;
 
+import org.firstinspires.ftc.teamcode.robot.IntakeCycle;
+
+
 import android.graphics.Color;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
@@ -347,22 +350,44 @@ public class VisionController {
     // Open ramp, nothing near it, so the gate is long on purpose: a wider
     // window is more loops to catch the ball in. MIN_LEVEL is off until the
     // empty ramp is seen to false-trigger; SENSE shows the level to set it.
-    public static double DISTANCE_INTAKE_MM = IntakeProfile.ENTER_MM;
+    public static double DISTANCE_INTAKE_MM = IntakeCycle.TRIGGER_MM;
     public static int MIN_LEVEL = 0;
 
     private double distL = 999, distR = 999;
+    private double rawL, rawR;
+
+    String entranceSummary(boolean leftArmed, boolean rightArmed) {
+        return String.format(java.util.Locale.US, "L %.0f %s | R %.0f %s mm",
+                rawL, leftArmed ? colorName(colL) : "STARTUP",
+                rawR, rightArmed ? colorName(colR) : "STARTUP");
+    }
     private int colL = 0, colR = 0, lvlL = 0, lvlR = 0;
     private double minSeenL = 999, minSeenR = 999;
     private final float[] hsvL = new float[3], hsvR = new float[3];
 
     public int ballColor(RevColorSensorV3 sensorL, RevColorSensorV3 sensorR) {
-        distL = sensorL.getDistance(DistanceUnit.MM);
-        distR = sensorR.getDistance(DistanceUnit.MM);
+        return ballColor(sensorL, sensorR, null, null);
+    }
+
+    int ballColor(RevColorSensorV3 sensorL, RevColorSensorV3 sensorR,
+                  IntakeCycle cycle, Runnable stopRoller) {
+        rawL = distL = sensorL.getDistance(DistanceUnit.MM);
+        rawR = distR = sensorR.getDistance(DistanceUnit.MM);
+        if (cycle != null) {
+            cycle.distances(distL, distR, DISTANCE_INTAKE_MM,
+                    DISTANCE_INTAKE_MM + MechController.PASS_EXIT_MARGIN_MM);
+            if (cycle.waiting()) stopRoller.run();
+            // Ignore stale startup readings for routing and inventory as well.
+            if (!cycle.leftArmed() || !IntakeCycle.valid(distL)) distL = Double.POSITIVE_INFINITY;
+            if (!cycle.rightArmed() || !IntakeCycle.valid(distR)) distR = Double.POSITIVE_INFINITY;
+        }
         colL = readColorAt(sensorL, distL, hsvL, true);
         colR = readColorAt(sensorR, distR, hsvR, false);
         if (distL < minSeenL) minSeenL = distL;
         if (distR < minSeenR) minSeenR = distR;
-        return combineColors(colL, colR, distL, distR);
+        int color = combineColors(colL, colR, distL, distR);
+        if (cycle != null && color != 0) cycle.recognize();
+        return color;
     }
 
     public void resetIntakeMin() { minSeenL = 999; minSeenR = 999; }

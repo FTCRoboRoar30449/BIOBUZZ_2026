@@ -535,9 +535,8 @@ public class RobotSetup extends LinearOpMode {
         stopShooters();
     }
 
-    // CELLSHOT drives the match controller instead of its own copy of the
-    // intake, index and shot sequences, so what is calibrated here is what
-    // runs in a match. Y = INTAKE_FIELD, A = SHOOTING_HIVE, B = IDLE.
+    // INDEX and CELLSHOT share the bench mechanisms and match roller cycle.
+    // Y = INTAKE_FIELD, A on CELLSHOT = SHOOTING_HIVE, B = IDLE.
     private int csBallsAtStart = 0;
     private boolean csMechOn = false;
     private boolean csSavedContinuous = true;
@@ -609,7 +608,7 @@ public class RobotSetup extends LinearOpMode {
         // MAGAZINE empties the tunnel in one continuous burst; SINGLE runs
         // the one-ball AIM/SPIN_UP/FEED/RECOVER sequence.
         MechController.HIVE_CONTINUOUS = csLive && !csSingleTrial;
-        // Exercise the same timed nectar routing used in TeleOp.
+        // Keep automatic nectar routing enabled on the bench.
         MechController.GATE_FORCE = 0;
 
         if (!csLive) csShooter().setupTrial(null, null, null);
@@ -835,7 +834,7 @@ public class RobotSetup extends LinearOpMode {
         String value() { return String.format(Locale.US, fmt, get.get()); }
     }
 
-    // Both pages edit the match controller directly. Keep tick and shot rows first.
+    // Both pages edit the setup controller directly. Keep tick and shot rows first.
     private final Knob[] intakeSettings = {
                 new Knob("MechController", "INTAKE_POWER", "%.2f", 0.05, 0.01, 0, 1,
                         () -> MechController.INTAKE_POWER,
@@ -843,15 +842,12 @@ public class RobotSetup extends LinearOpMode {
                 new Knob("MechController", "CONVEYOR_POWER", "%.2f", 0.05, 0.01, 0, 1,
                         () -> MechController.CONVEYOR_POWER,
                         v -> MechController.CONVEYOR_POWER = v),
-                new Knob("MechController", "SLOW_POWER", "%.2f", 0.05, 0.01, 0, 1,
-                        () -> MechController.SLOW_POWER,
-                        v -> MechController.SLOW_POWER = v),
-                new Knob("MechController", "SLOW_AT_MM", "%.0f mm", 5, 1, 1, 100,
-                        () -> MechController.SLOW_AT_MM,
-                        v -> MechController.SLOW_AT_MM = v),
-                new Knob("MechController", "SLOW_MS", "%.0f ms", 50, 5, 0, 3000,
-                        () -> MechController.SLOW_MS,
-                        v -> MechController.SLOW_MS = (long) v),
+                new Knob("VisionController", "DISTANCE_INTAKE_MM", "%.0f mm", 5, 1, 10, 150,
+                        () -> VisionController.DISTANCE_INTAKE_MM,
+                        v -> VisionController.DISTANCE_INTAKE_MM = v),
+                new Knob("MechController", "PASS_EXIT_MARGIN_MM", "%.0f mm", 1, 1, 0, 40,
+                        () -> MechController.PASS_EXIT_MARGIN_MM,
+                        v -> MechController.PASS_EXIT_MARGIN_MM = v),
                 new Knob("MechController", "BED_ADVANCE_MS", "%.0f ms", 50, 5, 0, 3000,
                         () -> MechController.BED_ADVANCE_MS,
                         v -> MechController.BED_ADVANCE_MS = (long) v),
@@ -861,21 +857,9 @@ public class RobotSetup extends LinearOpMode {
                 new Knob("MechController", "FULL_HOLD_POWER", "%.2f", 0.05, 0.01, 0, 1,
                         () -> MechController.FULL_HOLD_POWER,
                         v -> MechController.FULL_HOLD_POWER = v),
-                new Knob("MechController", "NECTAR_INTAKE_POWER", "%.2f", 0.05, 0.01, 0, 1,
-                        () -> MechController.NECTAR_INTAKE_POWER,
-                        v -> MechController.NECTAR_INTAKE_POWER = v),
                 new Knob("MechController", "NECTAR_CONVEYOR_POWER", "%.2f", 0.05, 0.01, 0, 1,
                         () -> MechController.NECTAR_CONVEYOR_POWER,
                         v -> MechController.NECTAR_CONVEYOR_POWER = v),
-                new Knob("MechController", "NECTAR_SLOW_POWER", "%.2f", 0.05, 0.01, 0, 1,
-                        () -> MechController.NECTAR_SLOW_POWER,
-                        v -> MechController.NECTAR_SLOW_POWER = v),
-                new Knob("MechController", "NECTAR_SLOW_AT_MM", "%.0f mm", 5, 1, 1, 100,
-                        () -> MechController.NECTAR_SLOW_AT_MM,
-                        v -> MechController.NECTAR_SLOW_AT_MM = v),
-                new Knob("MechController", "NECTAR_SLOW_MS", "%.0f ms", 50, 5, 0, 3000,
-                        () -> MechController.NECTAR_SLOW_MS,
-                        v -> MechController.NECTAR_SLOW_MS = (long) v),
                 new Knob("MechController", "NECTAR_ADVANCE_MS", "%.0f ms", 50, 5, 0, 3000,
                         () -> MechController.NECTAR_ADVANCE_MS,
                         v -> MechController.NECTAR_ADVANCE_MS = (long) v),
@@ -1748,7 +1732,7 @@ public class RobotSetup extends LinearOpMode {
                 dipChain = true;
                 robot.conveyorMot.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
                 robot.conveyorMot.setPower(dipNectar ? MechController.NECTAR_CONVEYOR_POWER : MechController.CONVEYOR_POWER);
-                robot.intakeMot.setPower(dipNectar ? MechController.NECTAR_INTAKE_POWER : MechController.INTAKE_POWER);
+                robot.intakeMot.setPower(IntakeProfile.ASSIST);
                 if (dipNectar) conveyorNectarBed(true); else conveyorPollenBed(true);
                 note = String.format(Locale.US,
                         "intake + belt running, baseline %.0f ticks/s", dipBaseline);
@@ -2062,7 +2046,7 @@ public class RobotSetup extends LinearOpMode {
             case DEPLOY:         return "A = run the deploy sequence  (MOVES INTAKE)";
             case SCOOP:          return "A = REST   B = SCOOP + shake   Y = mark/measure";
             case BEDS:           return "A = command   B = next pattern";
-            case INDEX:          return "Hold Y=intake (deploy first)  A=tick rows  B=stop/reset";
+            case INDEX:          return "Hold Y=intake after deploy  A=tick rows  B=stop/reset";
             case FEED:           return "A = run selected row   B = stop  (MOVES BELT)";
             case SHOOTER:        return "A=pollen  B=nectar  Y=FULL POWER  X=stop";
             case DIP:            return "A=spin  B=STOP ALL  X=reset  Y=run chain + measure";
@@ -2072,7 +2056,7 @@ public class RobotSetup extends LinearOpMode {
             case BALLS:          return "Y=capture  B=clear  X=BGR/RGB  A=size chk";
             case FLOWERSHOT:     return "A=spin up  X=ball  Y HOLD=belt  B=stop"
                                       + "   (SHOOTS A BALL)";
-            case CELLSHOT:       return "Hold Y=intake | A=shoot (count optional)"
+            case CELLSHOT:       return "Hold Y=intake after deploy | A=shoot"
                                       + "  B=stop+clear  X=ball  START=record";
             case DUMP:           return "paste into source -- NOTHING IS SAVED";
             default:             return "bumpers coarse   triggers fine";
@@ -2694,6 +2678,7 @@ public class RobotSetup extends LinearOpMode {
         Knob[] k = knobs(step);
         int first = 0, end = k.length;
         if (step == Step.INDEX || step == Step.CELLSHOT) {
+            if (mech != null && mech.waitingForColor()) telemetry.addLine("Waiting for color | release Y to cancel");
             first = Math.max(0, Math.min(sel - 2, k.length - 6));
             end = Math.min(first + 6, k.length);
             telemetry.addData("Row", "%d/%d  power 0-1 | pollenGateTimer = nectar hold", sel + 1, k.length);
