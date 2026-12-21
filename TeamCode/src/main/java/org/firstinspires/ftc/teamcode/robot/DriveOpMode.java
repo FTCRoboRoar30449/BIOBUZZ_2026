@@ -22,6 +22,9 @@ public abstract class DriveOpMode extends OpMode {
     protected abstract Pose initialPose();
     protected abstract DrivePowers request(Pose pose);
 
+    /** Give TeleOp one mechanism update per cycle, including brakes, faults and Stop. */
+    protected void updateMechanisms(boolean driveEnabled) {}
+
     protected double powerLimit() {
         return 1.0;
     }
@@ -94,6 +97,7 @@ public abstract class DriveOpMode extends OpMode {
             return;
         }
         drive.drive(command, true);
+        updateMechanisms(true);
         Pose target = hold.target();
         telemetry.addData("Hold target", "%.1f, %.1f in | %.1f deg",
                 target.x(), target.y(), Math.toDegrees(target.heading()));
@@ -105,6 +109,7 @@ public abstract class DriveOpMode extends OpMode {
     private void stopDrive() {
         drive.stop();
         hold.reset();
+        updateMechanisms(false);
     }
 
     @Override
