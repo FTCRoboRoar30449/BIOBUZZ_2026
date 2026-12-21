@@ -4,11 +4,12 @@ package org.firstinspires.ftc.teamcode.robot.intake;
 public final class IntakeConstants {
     private IntakeConstants() {}
 
-    public static final double CRUISE = 0.70;
+    public static final double CRUISE = 0.60;
+    public static final double REJECT_POWER = 0.70;
     public static final double SLOW = 0.20;
     public static final double CONVEYOR = 1.0;
     public static final double SLOW_MM = 22, ENTER_MM = 18, CLEAR_MM = 24;
-    public static final long SLOW_MS = 200, FINAL_ADVANCE_MS = 125;
+    public static final long SLOW_MS = 300, FINAL_ADVANCE_MS = 125;
 
     public static final double POLLEN_GATE = 0.3100, NECTAR_GATE = 0.5267;
     public static final long GATE_MS = 1000, REJECT_MS = 700, CLEAR_TIMEOUT_MS = 1800;

@@ -10,7 +10,8 @@ public final class IntakeController {
     private final BallColor allianceNectar;
     private State state = State.IDLE;
     private BallColor pending = BallColor.UNKNOWN;
-    private int pollen, nectar;
+    private int pollen, nectar, unknown;
+    private String faultReason = "";
     private boolean near, inside;
     private long slowUntil, gateUntil, deadline;
     private double roller, belt;
@@ -22,7 +23,9 @@ public final class IntakeController {
     public State state() { return state; }
     public int pollen() { return pollen; }
     public int nectar() { return nectar; }
-    public int total() { return pollen + nectar; }
+    public int unknown() { return unknown; }
+    public int total() { return pollen + nectar + unknown; }
+    public String faultReason() { return faultReason; }
     public double rollerPower() { return roller; }
     public double beltPower() { return belt; }
     public boolean fourthEntering() { return inside && total() == TOTAL_CAPACITY - 1; }
@@ -37,9 +40,10 @@ public final class IntakeController {
         roller = belt = 0;
     }
 
-    public void fault() {
+    public void fault(String reason) {
         stop();
         state = State.CHECK_INTAKE;
+        faultReason = reason;
     }
 
     public void update(long now, boolean held, double leftMm, double rightMm, BallColor color) {
@@ -60,20 +64,20 @@ public final class IntakeController {
 
         double distance = Math.min(leftMm, rightMm);
         if (Double.isNaN(distance) || distance < 0) {
-            fault();
+            fault("Invalid entrance distance");
             return;
         }
         boolean clear = distance >= CLEAR_MM;
         if (state == State.REJECT) {
             if (now < deadline) {
-                roller = -CRUISE;
+                roller = -REJECT_POWER;
                 return;
             }
             state = State.WAIT_CLEAR;
             deadline = now + CLEAR_TIMEOUT_MS;
         }
         if (state == State.WAIT_CLEAR && !clear) {
-            if (now >= deadline) fault();
+            if (now >= deadline) fault("Entrance blocked after reverse");
             return;
         }
 
@@ -101,7 +105,7 @@ public final class IntakeController {
                 // Opponent, full Nectar lane, or unreadable ball still at the entrance.
                 stop();
                 state = State.REJECT;
-                roller = -CRUISE;
+                roller = -REJECT_POWER;
                 deadline = now + REJECT_MS;
                 return;
             }
@@ -109,12 +113,11 @@ public final class IntakeController {
         if (clear) {
             near = false;
             if (inside) {
-                if (pending == BallColor.UNKNOWN) {
-                    fault(); // A missed pass cannot safely be counted as Pollen.
-                    return;
-                }
+                // A fast pass can clear before RGB resolves. Reserve one slot without
+                // guessing the color or latching a stop on a now-clear entrance.
                 if (pending == BallColor.POLLEN) pollen++;
-                else nectar++;
+                else if (pending == allianceNectar) nectar++;
+                else unknown++;
                 inside = false;
                 pending = BallColor.UNKNOWN;
                 if (total() == TOTAL_CAPACITY) {
@@ -128,7 +131,7 @@ public final class IntakeController {
                 }
             }
         } else if (inside && (now >= deadline || (pending == allianceNectar && !gateOpen(now)))) {
-            fault();
+            fault(pending == allianceNectar ? "Nectar gate timed out" : "Entrance did not clear");
             return;
         }
         roller = now < slowUntil ? SLOW : CRUISE;

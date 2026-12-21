@@ -86,7 +86,7 @@ public final class IntakeHardware {
                 if (!beds.update(now, belt.getCurrentPosition(),
                         poll && present(pollenL, pollenR, POLLEN_BED_MM),
                         poll && present(nectarL, nectarR, NECTAR_BED_MM))) {
-                    control.fault();
+                    control.fault("Conveyor index timed out");
                     applyMotorsAndGate(now);
                     beds.reset();
                     bothUp = true;
@@ -94,13 +94,13 @@ public final class IntakeHardware {
             }
             positionBeds(bothUp);
             if (control.state() == IntakeController.State.CHECK_INTAKE) {
-                telemetry.addLine("Release RB and check the intake, belt and counts");
+                telemetry.addData("Intake stopped", "%s. Release RB to reset.", control.faultReason());
             }
         }
         telemetry.addData("Intake", "%s  roller %.0f%%  belt %.0f%%", control.state(),
                 100 * control.rollerPower(), 100 * control.beltPower());
-        telemetry.addData("Inventory (estimated)", "Pollen %d  Nectar %d  Total %d/%d",
-                control.pollen(), control.nectar(), control.total(), TOTAL_CAPACITY);
+        telemetry.addData("Inventory (estimated)", "Pollen %d  Nectar %d  Unknown %d  Total %d/%d",
+                control.pollen(), control.nectar(), control.unknown(), control.total(), TOTAL_CAPACITY);
     }
 
     private void applyMotorsAndGate(long now) {
