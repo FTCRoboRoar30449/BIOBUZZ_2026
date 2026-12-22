@@ -26,7 +26,9 @@ public class BallDetector implements VisionProcessor {
         public final double rangeIn, bearingDeg;
         public final double areaPx;
 
-        Detection(BallType t, double fx, double fy, double r, double b, double a) {
+        public final long frameMs;
+        Detection(BallType t, double fx, double fy, double r, double b, double a, long frameMs) {
+            this.frameMs = frameMs;
             type = t; fieldX = fx; fieldY = fy; rangeIn = r; bearingDeg = b; areaPx = a;
         }
     }
@@ -141,6 +143,10 @@ public class BallDetector implements VisionProcessor {
         // The processor stays enabled so the flip always reaches the stream;
         // only the expensive half is skipped when detection is off.
         if (!accepting) return null;
+        long nowNs = System.nanoTime();
+        // Use capture time when the webcam supplies the same monotonic clock.
+        long frameMs = (captureTimeNanos > 0 && captureTimeNanos <= nowNs
+                && nowNs - captureTimeNanos < 60000000000L ? captureTimeNanos : nowNs) / 1000000L;
 
         Imgproc.cvtColor(frame, hsv,
                 FRAME_IS_BGR ? Imgproc.COLOR_BGR2HSV : Imgproc.COLOR_RGB2HSV);
@@ -149,15 +155,15 @@ public class BallDetector implements VisionProcessor {
 
         Core.inRange(hsv, YELLOW_LO, YELLOW_HI, mask);
         int pollenPx = Core.countNonZero(mask);
-        collect(mask, BallType.POLLEN, found);
+        collect(mask, BallType.POLLEN, found, frameMs);
 
         Core.inRange(hsv, RED1_LO, RED1_HI, m1);
         Core.inRange(hsv, RED2_LO, RED2_HI, m2);
         Core.bitwise_or(m1, m2, mask);
-        collect(mask, BallType.NECTAR_RED, found);
+        collect(mask, BallType.NECTAR_RED, found, frameMs);
 
         Core.inRange(hsv, BLUE_LO, BLUE_HI, mask);
-        collect(mask, BallType.NECTAR_BLUE, found);
+        collect(mask, BallType.NECTAR_BLUE, found, frameMs);
 
         Collections.sort(found, new Comparator<Detection>() {
             @Override public int compare(Detection a, Detection b) {
@@ -230,7 +236,7 @@ public class BallDetector implements VisionProcessor {
 
     public Reject rejectsFor(BallType t) { return rejects[t.ordinal()]; }
 
-    private void collect(Mat binary, BallType type, List<Detection> out) {
+    private void collect(Mat binary, BallType type, List<Detection> out, long frameMs) {
         Reject rj = rejects[type.ordinal()];
         rj.contours = rj.area = rj.circ = rj.horizon = rj.size = rj.kept = 0;
         Mat k = Imgproc.getStructuringElement(Imgproc.MORPH_ELLIPSE, new Size(5, 5));
@@ -273,7 +279,7 @@ public class BallDetector implements VisionProcessor {
             double range = Math.hypot(g[0], g[1]);
             double bearing = Math.toDegrees(Math.atan2(g[1], g[0]));
             double[] f = toField(g[0], g[1]);
-            out.add(new Detection(type, f[0], f[1], range, bearing, area));
+            out.add(new Detection(type, f[0], f[1], range, bearing, area, frameMs));
         }
     }
 

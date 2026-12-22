@@ -152,6 +152,7 @@ public abstract class Auto_Base extends OpMode {
     private long mechWaitStart = 0;
 
     private boolean mechDone() {
+        if (mech.storageBusy() || mech.isShotLoading()) { mechWaitStart = 0; return false; }
         long now = System.currentTimeMillis();
         if (mechWaitStart == 0) mechWaitStart = now;
         if (mech.isOperationComplete() || (now - mechWaitStart) / 1000.0 > MECH_WAIT_MAX_S) {
@@ -294,10 +295,16 @@ public abstract class Auto_Base extends OpMode {
         advance();
         mech.setHiveDriveState(true, follower.following());
         mech.update();
+        if (launched && index < steps.length && steps[index].repeat && !mech.canSeek()) {
+            follower.hold(follower.pose());
+            launched = false;
+            emptySince = 0;
+        }
 
         if (index >= steps.length && !routeReleased) {
             if (!follower.holding()) follower.hold(follower.pose());
             mech.setState(MechState.IDLE);
+            if (mech.storageBusy()) return;
             mech.stopAll();
             routeReleased = true;
         }
@@ -397,15 +404,22 @@ public abstract class Auto_Base extends OpMode {
     public static double SWEEP_BUDGET_S = 8.0;
 
     protected Step sweep() {
+        final BallSeek seeker = new BallSeek();
         final ElapsedTime budget = new ElapsedTime();
         final boolean[] fresh = { true };
         return new Step(() -> {
             if (fresh[0]) { budget.reset(); fresh[0] = false; }
             if (mech.countPollen + mech.countNectar >= SWEEP_MAX_BALLS) return null;
             if (budget.seconds() > SWEEP_BUDGET_S) return null;
+            if (!mech.canSeek()) {
+                seeker.reset("intake");
+                return null;
+            }
             Pose here = follower.pose();
-            Pose to = BallSeek.targetFor(here,
-                    vision.nearestWantedBall(mech.allianceTeamNectar()));
+            long now = System.nanoTime() / 1000000L;
+            Pose to = seeker.target(here, vision.getBallDetector().getDetections(),
+                    mech.allianceTeamNectar(), mech.countNectar < 3, now);
+            telemetry.addData("Seek", seeker.status(now));
             if (to == null) return null;
             return leg(here, to);
         }, MechState.INTAKE_FIELD, null, true).named("sweep");

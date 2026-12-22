@@ -10,9 +10,9 @@ Start with [TeleopBase](teleop/TeleopBase.java) for the two alliances, [Auto_Bas
 | robot | Hardware, drive, hold, intake, inventory, shooting, turret, vision and logging |
 | teleop | TeleopBase and Red and Blue driver controls |
 | test | [Hold Position](test/HoldPosition.java), a stationary autonomous test |
-| calibration | [Robot Setup](calibration/RobotSetup.java) and [Intake Tuner](calibration/IntakeTuner.java) |
+| calibration | [Robot Setup](calibration/RobotSetup.java) |
 
-For intake changes, follow the button in the OpMode into MechController. Robot Setup uses separate INDEX and CELLSHOT update methods. Keep those overrides scoped to calibration. Step 29 uses the same baseline shot tables as match play. Manual trials only override the selected lane in Robot Setup.
+[IntakeController](robot/IntakeController.java) owns collection timing and outputs for TeleOp, autonomous, INDEX and CELLSHOT. [MechController](robot/MechController.java) reads sensors, applies outputs, updates inventory and queues shots. The left sensor detects below 50 mm and clears at 55 mm. The right detects below 20 mm and clears at 25 mm. Hold GP2 X in TeleOp or GP1 Y in INDEX and CELLSHOT. Release stops the roller and lets accepted balls finish storage. B cancels immediately. INDEX and CELLSHOT expose shared settings. CELLSHOT forces the selected route. Step 29 uses the same baseline shot tables as match play. Manual trials only override the selected lane in Robot Setup.
 
 For a crescent sweep, enter the measured robot center X, Y and heading at every position. Check the alliance, target side and ball type. Use AUTO for a baseline, or edit RPM, hood and turret for a manual trial. After a completed feed, set missed balls and press START before the next trial. Each Robot Setup run creates one CSV under FIRST/CellShot on the Control Hub. BACK also includes the rows in DUMP. The file records commanded settings, the last measured turret angle during feed and minimum wheel ticks per second during feed. Verify the displayed feed count against actual balls before recording.
 

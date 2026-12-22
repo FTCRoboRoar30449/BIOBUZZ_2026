@@ -29,11 +29,11 @@ public final class HoodMap {
     public static int POLLEN_SIGN = -1;
     public static int NECTAR_SIGN = +1;
 
-    public static double HOOD_INIT_DEG = 80.0;
-    public static double POLLEN_INIT_POS = pollenPos(HOOD_INIT_DEG);
-    public static double NECTAR_INIT_POS = nectarPos(HOOD_INIT_DEG);
-
     public static double HOOD_LASH_DEG = 0.5;
+
+    // Raw parking positions are independent of the calibrated shooting angles.
+    public static final double POLLEN_INIT_POS = 0.4908;
+    public static final double NECTAR_INIT_POS = 0.5239;
 
     public static double pollenPos(double hoodDeg) {
         double h = clampPollen(hoodDeg) + HOOD_LASH_DEG;

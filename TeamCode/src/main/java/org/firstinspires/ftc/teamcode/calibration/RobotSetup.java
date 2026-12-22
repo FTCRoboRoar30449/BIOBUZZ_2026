@@ -34,7 +34,7 @@ import org.firstinspires.ftc.teamcode.field.Red;
 import org.firstinspires.ftc.teamcode.field.ShooterRed;
 import org.firstinspires.ftc.teamcode.robot.BallDetector;
 import org.firstinspires.ftc.teamcode.robot.HoodMap;
-import org.firstinspires.ftc.teamcode.robot.IntakeProfile;
+import org.firstinspires.ftc.teamcode.robot.IntakeController;
 import org.firstinspires.ftc.teamcode.robot.MechController;
 import org.firstinspires.ftc.teamcode.robot.MechState;
 import org.firstinspires.ftc.teamcode.robot.RobotHardware;
@@ -249,7 +249,9 @@ public class RobotSetup extends LinearOpMode {
     }
 
     private void fsStart() {
+        if (fsLive) return;
         fsMotor().setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        csMech().beginShotLoad();
         fsLive = true;
         note = String.format(Locale.US, "%s at %.0f rpm, hood %.1f -- hold Y to feed",
                 fsBall == 0 ? "pollen" : "nectar", fsRpm(),
@@ -257,6 +259,7 @@ public class RobotSetup extends LinearOpMode {
     }
 
     private void fsStop() {
+        if (fsLive) csMech().cancelShotLoad();
         fsLive = false;
         fsFeed(false);
         stopShooters();
@@ -279,6 +282,7 @@ public class RobotSetup extends LinearOpMode {
 
     private void serviceFlowerShot() {
         if (step != Step.FLOWERSHOT) { fsFeed(false); return; }
+        if (fsLive && csMech().serviceShotLoad()) return;
         fsFeed(fsLive && gamepad1.y);
         double hood = MechController.FLOWER_HOOD_DEG;
         if (fsBall == 0) {
@@ -304,10 +308,11 @@ public class RobotSetup extends LinearOpMode {
         double have = fsMotor().getVelocity();
         telemetry.addLine(String.format(Locale.US,
                 "flywheel %s   %.0f of %.0f ticks/s   %s",
-                fsLive ? "SPINNING" : "stopped", have, want,
+                !fsLive ? "stopped" : mech.isShotLoading() ? "LOADING" : "SPINNING", have, want,
                 !fsLive ? "" : Math.abs(have - want) <= want * 0.02
                         ? "AT SPEED" : "spinning up"));
-        telemetry.addLine("belt " + (fsFeeding ? "RUNNING (hold Y)" : "stopped"));
+        telemetry.addLine("belt " + (fsLive && mech.isShotLoading() ? "REVERSING"
+                : fsFeeding ? "RUNNING (hold Y)" : "stopped"));
         telemetry.addLine(String.format(Locale.US,
                 "stand %.2f in from the flower centre, square to it",
                 RobotHardware.FLOWER_COLLECT_IN));
@@ -329,6 +334,7 @@ public class RobotSetup extends LinearOpMode {
     public static int csBall = 0;
     public static double csYaw = 90.0;
     private boolean csLive = false;
+    private boolean csQueued;
     private boolean csSingleTrial, csFeedCompleted;
     private long csDeadlineMs;
     private boolean csCustomPose;
@@ -546,7 +552,8 @@ public class RobotSetup extends LinearOpMode {
         csSingleTrial = csMode == 0 || selected <= 0 || other > 0;
         csBeginRow(s);
         csFeedCompleted = false;
-        csDeadlineMs = System.nanoTime() / 1000000L + (csSingleTrial ? 12000 : 20000);
+        csDeadlineMs = System.nanoTime() / 1000000L + IntakeController.REVERSE_MS
+                + (csSingleTrial ? 12000 : 20000);
         stopShooters();
         csShooter().setupTrial(csTarget(), csBall == 0 ? ShotPlanner.Ball.POLLEN : ShotPlanner.Ball.NECTAR,
                 csManual[csBall]);
@@ -565,8 +572,8 @@ public class RobotSetup extends LinearOpMode {
         csPendingFired = 0;
         csLive = false;
         csFeedCompleted = false;
-        csMech().setState(MechState.IDLE);
-        csMech().update();
+        csQueued = false;
+        csMech().cancelPractice();
         csMech().countPollen = 0;
         csMech().countNectar = 0;
         csBallsAtStart = 0;
@@ -578,7 +585,6 @@ public class RobotSetup extends LinearOpMode {
     private int csBallsAtStart = 0;
     private boolean csMechOn = false;
     private boolean csSavedContinuous = true;
-    private boolean csSavedFireDuringIntake = true;
     private boolean csSavedPreSpin = true;
     private int csSavedGateForce = 0;
 
@@ -589,11 +595,8 @@ public class RobotSetup extends LinearOpMode {
         if (csMechOn) return;
         csMechOn = true;
         csSavedContinuous = MechController.HIVE_CONTINUOUS;
-        csSavedFireDuringIntake = MechController.FIRE_DURING_FIELD_INTAKE;
         csSavedPreSpin = MechController.PRE_SPIN_ENABLED;
         csSavedGateForce = MechController.GATE_FORCE;
-        // Volleys here are commanded, never started by driving past a cell.
-        MechController.FIRE_DURING_FIELD_INTAKE = false;
         // Y uses reverse assist only. A starts forward spin-up.
         MechController.PRE_SPIN_ENABLED = false;
         if (step == Step.INDEX) {
@@ -618,12 +621,10 @@ public class RobotSetup extends LinearOpMode {
         csMechOn = false;
         csPendingFired = 0;
         MechController.HIVE_CONTINUOUS = csSavedContinuous;
-        MechController.FIRE_DURING_FIELD_INTAKE = csSavedFireDuringIntake;
         MechController.PRE_SPIN_ENABLED = csSavedPreSpin;
         MechController.GATE_FORCE = csSavedGateForce;
-        mech.setState(MechState.IDLE);
-        mech.update();
-        mech.stopAll();
+        csQueued = false;
+        mech.cancelPractice();
         if (csShooter != null) csShooter.setupTrial(null, null, null);
         csLive = false;
     }
@@ -631,18 +632,27 @@ public class RobotSetup extends LinearOpMode {
     private void serviceCellShot() {
         if (!gamepad1.y) waitForYRelease = false;
         if (gamepad1.b || gamepad1.x || feedRunning || csLive) waitForYRelease = gamepad1.y;
-        boolean intake = gamepad1.y && !waitForYRelease;
+        boolean intake = gamepad1.y && !waitForYRelease && !csQueued;
         if (step == Step.INDEX) {
-            if (!intake) { csMechExit(); return; }
+            if (!intake && (!csMechOn || !mech.storageBusy())) {
+                csMechExit();
+                // INDEX can idle before its first Y press, without a MechController update.
+                robot.hoodPollen.setPosition(HoodMap.POLLEN_INIT_POS);
+                robot.hoodNectar.setPosition(HoodMap.NECTAR_INIT_POS);
+                return;
+            }
             csMechEnter();
             MechController.GATE_FORCE = 0;
-            mech.setState(MechState.INTAKE_FIELD);
-            mech.updateIndexIntake();
+            mech.setState(intake ? MechState.INTAKE_FIELD : MechState.IDLE);
+            mech.update();
             return;
         }
         if (step != Step.CELLSHOT) { csMechExit(); return; }
         csMechEnter();
-
+        if (csQueued && !mech.storageBusy()) {
+            csQueued = false;
+            csStart();
+        }
         // MAGAZINE empties the tunnel in one continuous burst; SINGLE runs
         // the one-ball AIM/SPIN_UP/FEED/RECOVER sequence.
         MechController.HIVE_CONTINUOUS = csLive && !csSingleTrial;
@@ -664,8 +674,7 @@ public class RobotSetup extends LinearOpMode {
             csMech().setState(MechState.IDLE);
         }
 
-        if (intake && !csLive) mech.updateCellShotIntake(csBall == 1);
-        else mech.update();
+        mech.update();
 
         if (csLive) {
             if (robot.conveyorMot.getPower() > 0) {
@@ -739,7 +748,7 @@ public class RobotSetup extends LinearOpMode {
                     csMotor().getVelocity(), csTpsMin,
                     RobotHardware.rpmToTicksPerSec(csRpm(s)),
                     !csLive ? (csMotor().getPower() < 0 ? "reverse assist" : "idle")
-                            : csAtSpeed(s) ? "AT SPEED" : "spinning up"));
+                            : mech.isShotLoading() ? "LOADING" : csAtSpeed(s) ? "AT SPEED" : "spinning up"));
         }
         telemetry.addLine("");
         telemetry.addLine("load P" + csMech().countPollen + " N" + csMech().countNectar
@@ -747,13 +756,8 @@ public class RobotSetup extends LinearOpMode {
                 + "   " + csMech().getOperationStatus());
         // If edges climbs and load does not, the ball is the wrong colour;
         // if neither climbs, the sensor never saw it.
-        telemetry.addLine("edges " + csMech().getIntakeEdges()
-                + "   eaten " + csMech().getIntakeBlocked()
-                + "   " + (csMech().isCountArmed() ? "ARMED" : "waiting for clear"));
-        telemetry.addLine("passes " + csMech().getPassEpisodes()
-                + "   no colour " + csMech().getPassUnclassified()
-                + "   guessed " + csMech().getPassFallbacks()
-                + (csMech().isPassOpen() ? "   IN GATE" : ""));
+        telemetry.addData("Storage", csMech().intakeStatus() + (csQueued ? " -> shot" : ""));
+        telemetry.addData("Rejected", csMech().getRejected());
         telemetry.addLine(vision.intakeRaw());
         drawIntake();
         // Why the belt is not running. "clear" means nothing is holding it.
@@ -812,9 +816,6 @@ public class RobotSetup extends LinearOpMode {
 
             pk.put("n_pollen", csMech().countPollen);
             pk.put("n_nectar", csMech().countNectar);
-            pk.put("n_edges", csMech().getIntakeEdges());
-            pk.put("n_eaten", csMech().getIntakeBlocked());
-            pk.put("n_armed", csMech().isCountArmed() ? 1 : 0);
             pk.put("n_flowing", csMech().isFlowing() ? 1 : 0);
             if (CS_GRAPH_SENSORS) csSensors(pk);
         }
@@ -839,13 +840,14 @@ public class RobotSetup extends LinearOpMode {
         pk.put("c_intakeR", vision.intakeColR());
         // Reference lines for the four distances above.
         pk.put("mm_intakeGate", VisionController.DISTANCE_INTAKE_MM);
+        pk.put("mm_intakeGateR", IntakeController.RIGHT_TRIGGER_MM);
         pk.put("mm_bedGate", VisionController.DISTANCE_BED_MM);
         // passUnres tracks misses. passFall counts those accepted as pollen.
         if (csMechOn) {
             pk.put("n_passOpen", csMech().isPassOpen() ? 1 : 0);
             pk.put("n_passEps", csMech().getPassEpisodes());
             pk.put("n_passUnres", csMech().getPassUnclassified());
-            pk.put("n_passFall", csMech().getPassFallbacks());
+            pk.put("n_rejected", csMech().getRejected());
         }
     }
 
@@ -884,39 +886,38 @@ public class RobotSetup extends LinearOpMode {
 
     // Both pages edit the setup controller directly. Keep tick and shot rows first.
     private final Knob[] intakeSettings = {
-                new Knob("MechController", "INTAKE_POWER", "%.2f", 0.05, 0.01, 0, 1,
-                        () -> MechController.INTAKE_POWER,
-                        v -> MechController.INTAKE_POWER = v),
-                new Knob("MechController", "CONVEYOR_POWER", "%.2f", 0.05, 0.01, 0, 1,
-                        () -> MechController.CONVEYOR_POWER,
-                        v -> MechController.CONVEYOR_POWER = v),
-                new Knob("VisionController", "DISTANCE_INTAKE_MM", "%.0f mm", 5, 1, 10, 150,
-                        () -> VisionController.DISTANCE_INTAKE_MM,
-                        v -> VisionController.DISTANCE_INTAKE_MM = v),
-                new Knob("MechController", "PASS_EXIT_MARGIN_MM", "%.0f mm", 1, 1, 0, 40,
-                        () -> MechController.PASS_EXIT_MARGIN_MM,
-                        v -> MechController.PASS_EXIT_MARGIN_MM = v),
-                new Knob("MechController", "BED_ADVANCE_MS", "%.0f ms", 50, 5, 0, 3000,
-                        () -> MechController.BED_ADVANCE_MS,
-                        v -> MechController.BED_ADVANCE_MS = (long) v),
-                new Knob("MechController", "SHOOTER_REVERSE_POWER", "%.2f", 0.05, 0.01, 0, 1,
-                        () -> MechController.SHOOTER_REVERSE_POWER,
-                        v -> MechController.SHOOTER_REVERSE_POWER = v),
-                new Knob("MechController", "FULL_HOLD_POWER", "%.2f", 0.05, 0.01, 0, 1,
-                        () -> MechController.FULL_HOLD_POWER,
-                        v -> MechController.FULL_HOLD_POWER = v),
-                new Knob("MechController", "NECTAR_CONVEYOR_POWER", "%.2f", 0.05, 0.01, 0, 1,
-                        () -> MechController.NECTAR_CONVEYOR_POWER,
-                        v -> MechController.NECTAR_CONVEYOR_POWER = v),
-                new Knob("MechController", "NECTAR_ADVANCE_MS", "%.0f ms", 50, 5, 0, 3000,
-                        () -> MechController.NECTAR_ADVANCE_MS,
-                        v -> MechController.NECTAR_ADVANCE_MS = (long) v),
-                new Knob("MechController", "NECTAR_REVERSE_POWER", "%.2f", 0.05, 0.01, 0, 1,
-                        () -> MechController.NECTAR_REVERSE_POWER,
-                        v -> MechController.NECTAR_REVERSE_POWER = v),
-                new Knob("MechController", "pollenGateTimer", "%.0f ms", 50, 5, 0, 3000,
-                        () -> MechController.pollenGateTimer,
-                        v -> MechController.pollenGateTimer = (long) v),
+            new Knob("IntakeController", "BED_DELAY_MS", "%.0f ms", 50, 5, 0, 3000,
+                    () -> IntakeController.BED_DELAY_MS, v -> IntakeController.BED_DELAY_MS = (long) v),
+            new Knob("IntakeController", "REVERSE_MS", "%.0f ms", 50, 5, 0, 3000,
+                    () -> IntakeController.REVERSE_MS, v -> IntakeController.REVERSE_MS = (long) v),
+            new Knob("IntakeController", "INDEX_TICKS", "%.0f ticks", 10, 1, 1, 1000,
+                    () -> IntakeController.INDEX_TICKS, v -> IntakeController.INDEX_TICKS = (int) v),
+            new Knob("IntakeController", "ROLLER_POWER", "%.2f", 0.05, 0.01, 0, 1,
+                    () -> IntakeController.ROLLER_POWER, v -> IntakeController.ROLLER_POWER = v),
+            new Knob("VisionController", "DISTANCE_INTAKE_MM", "%.0f mm", 5, 1, 1, 150,
+                    () -> VisionController.DISTANCE_INTAKE_MM, v -> VisionController.DISTANCE_INTAKE_MM = v),
+            new Knob("IntakeController", "RIGHT_TRIGGER_MM", "%.0f mm", 2, 1, 1, 100,
+                    () -> IntakeController.RIGHT_TRIGGER_MM, v -> IntakeController.RIGHT_TRIGGER_MM = v),
+            new Knob("IntakeController", "RIGHT_CLEAR_MM", "%.0f mm", 2, 1, 2, 150,
+                    () -> IntakeController.RIGHT_CLEAR_MM, v -> IntakeController.RIGHT_CLEAR_MM = v),
+            new Knob("IntakeController", "CLEAR_MM", "%.0f mm", 5, 1, 1, 150,
+                    () -> IntakeController.CLEAR_MM, v -> IntakeController.CLEAR_MM = v),
+            new Knob("IntakeController", "BELT_POWER", "%.2f", 0.05, 0.01, 0, 1,
+                    () -> IntakeController.BELT_POWER, v -> IntakeController.BELT_POWER = v),
+            new Knob("IntakeController", "SHOOTER_REVERSE", "%.2f", 0.05, 0.01, 0, 1,
+                    () -> IntakeController.SHOOTER_REVERSE, v -> IntakeController.SHOOTER_REVERSE = v),
+            new Knob("MechController", "pollenGateTimer", "%.0f ms", 50, 5, 0, 3000,
+                    () -> MechController.pollenGateTimer, v -> MechController.pollenGateTimer = (long) v),
+            new Knob("IntakeController", "REJECT_POWER", "%.2f", 0.05, 0.01, 0, 1,
+                    () -> IntakeController.REJECT_POWER, v -> IntakeController.REJECT_POWER = v),
+            new Knob("IntakeController", "REJECT_MS", "%.0f ms", 50, 5, 0, 3000,
+                    () -> IntakeController.REJECT_MS, v -> IntakeController.REJECT_MS = (long) v),
+            new Knob("IntakeController", "VOTE_MS", "%.0f ms", 25, 5, 10, 1000,
+                    () -> IntakeController.VOTE_MS, v -> IntakeController.VOTE_MS = (long) v),
+            new Knob("IntakeController", "BED_CLEAR_MM", "%.0f mm", 5, 1, 1, 150,
+                    () -> IntakeController.BED_CLEAR_MM, v -> IntakeController.BED_CLEAR_MM = v),
+            new Knob("VisionController", "DISTANCE_BED_MM", "%.0f mm", 5, 1, 1, 150,
+                    () -> VisionController.DISTANCE_BED_MM, v -> VisionController.DISTANCE_BED_MM = v),
     };
 
     private Knob[] knobs(Step s) {
@@ -984,12 +985,11 @@ public class RobotSetup extends LinearOpMode {
                 new Knob("MechController", "TICKS_PER_NECTAR_STORAGE", "%.0f", 10, 2, 0, 1000,
                         () -> MechController.TICKS_PER_NECTAR_STORAGE,
                         v -> MechController.TICKS_PER_NECTAR_STORAGE = (int) v),
-                new Knob("MechController", "COUNT_COOLDOWN_MS", "%.0f ms", 25, 5, 0, 2000,
-                        () -> MechController.COUNT_COOLDOWN_MS,
-                        v -> MechController.COUNT_COOLDOWN_MS = (long) v),
-                new Knob("MechController", "REVERSE_INTAKE_TIME_MS", "%.0f ms", 50, 10, 0, 3000,
-                        () -> MechController.REVERSE_INTAKE_TIME_MS,
-                        v -> MechController.REVERSE_INTAKE_TIME_MS = (long) v),
+                new Knob("here", "alliance", "%.0f  (0=RED 1=BLUE)", 1, 1, 0, 1,
+                        () -> csAlliance, v -> { if (csAlliance != (int) v) {
+                            csAlliance = (int) v; csManual[0] = csManual[1] = null;
+                            note = "alliance changed - reload and check counts";
+                        } }),
             };
             case FEED: return new Knob[] {
                 new Knob("MechController", "TICKS_INDEX_POLLEN", "%.0f", 25, 5, 0, 2000,
@@ -1144,24 +1144,6 @@ public class RobotSetup extends LinearOpMode {
                 new Knob("MechController", "SHOOTER_READY_TOLERANCE", "%.2f", 0.01, 0.005, 0.70, 1.0,
                         () -> MechController.SHOOTER_READY_TOLERANCE,
                         v -> MechController.SHOOTER_READY_TOLERANCE = v),
-                new Knob("MechController", "COUNT_CLEAR_MS", "%.0f ms", 10, 5, 20, 500,
-                        () -> MechController.COUNT_CLEAR_MS,
-                        v -> MechController.COUNT_CLEAR_MS = (long) v),
-                new Knob("VisionController", "DISTANCE_BED_MM", "%.0f mm", 5, 1, 10, 150,
-                        () -> VisionController.DISTANCE_BED_MM,
-                        v -> VisionController.DISTANCE_BED_MM = v),
-                new Knob("VisionController", "DISTANCE_INTAKE_MM", "%.0f mm", 5, 1, 10, 150,
-                        () -> VisionController.DISTANCE_INTAKE_MM,
-                        v -> VisionController.DISTANCE_INTAKE_MM = v),
-                new Knob("MechController", "PASS_FALLBACK", "%.0f  0=off 1=pollen", 1, 1, 0, 1,
-                        () -> (double) MechController.PASS_FALLBACK,
-                        v -> MechController.PASS_FALLBACK = (int) v),
-                new Knob("MechController", "PASS_MIN_MS", "%.0f ms", 5, 5, 0, 300,
-                        () -> (double) MechController.PASS_MIN_MS,
-                        v -> MechController.PASS_MIN_MS = (long) v),
-                new Knob("MechController", "PASS_EXIT_MARGIN_MM", "%.0f mm", 1, 1, 0, 40,
-                        () -> MechController.PASS_EXIT_MARGIN_MM,
-                        v -> MechController.PASS_EXIT_MARGIN_MM = v),
                 new Knob("here", "missed balls", "%.0f of the volley", 1, 1, 0, 6,
                         () -> csMissed, v -> csMissed = (int) v),
                 // The magnetic switch is unreliable, so turret_meas gets
@@ -1378,7 +1360,9 @@ public class RobotSetup extends LinearOpMode {
     // ---- adjust ------------------------------------------------------------
 
     private void adjust(int dir, boolean fine) {
-        if (step == Step.CELLSHOT && csLive) { note = "finish shot or B to stop before editing"; return; }
+        if (csLive || csQueued || (csMechOn && mech.storageBusy())) {
+            note = "finish storage/shot or B to stop before editing"; return;
+        }
         switch (step) {
             case HOME:
                 if ((sel % 3) == 0) {
@@ -1551,7 +1535,7 @@ public class RobotSetup extends LinearOpMode {
                 driveBeds(); note = "commanded " + BED_NAMES[bedPattern % 4];
                 break;
             case INDEX:
-                if (!gamepad1.y && !gamepad1.b && !gamepad1.x && !feedRunning) startIndex();
+                if (!gamepad1.y && !gamepad1.b && !gamepad1.x && !feedRunning && !csMechOn) startIndex();
                 break;
             case FEED:
                 if (!gamepad1.b && !feedRunning) startFeed();
@@ -1578,7 +1562,10 @@ public class RobotSetup extends LinearOpMode {
                 fsStart();
                 break;
             case CELLSHOT:
-                if (!gamepad1.y && !gamepad1.b && !gamepad1.x && !csLive) csStart();
+                if (!gamepad1.b && !gamepad1.x && !csLive) {
+                    if (csMech().storageBusy()) csQueued = true;
+                    else if (!gamepad1.y) csStart();
+                }
                 break;
             default: break;
         }
@@ -1774,7 +1761,7 @@ public class RobotSetup extends LinearOpMode {
                 dipChain = true;
                 robot.conveyorMot.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
                 robot.conveyorMot.setPower(dipNectar ? MechController.NECTAR_CONVEYOR_POWER : MechController.CONVEYOR_POWER);
-                robot.intakeMot.setPower(IntakeProfile.ASSIST);
+                robot.intakeMot.setPower(MechController.FEED_ASSIST);
                 if (dipNectar) conveyorNectarBed(true); else conveyorPollenBed(true);
                 note = String.format(Locale.US,
                         "intake + belt running, baseline %.0f ticks/s", dipBaseline);
@@ -2088,7 +2075,7 @@ public class RobotSetup extends LinearOpMode {
             case DEPLOY:         return "A = run the deploy sequence  (MOVES INTAKE)";
             case SCOOP:          return "A = REST   B = SCOOP + shake   Y = mark/measure";
             case BEDS:           return "A = command   B = next pattern";
-            case INDEX:          return "Hold Y=intake + Pollen bed engaged after deploy  A=tick rows  B=stop/reset";
+            case INDEX: return "Hold Y=intake  A=manual rows 1-2  B=stop/reset";
             case FEED:           return "A = run selected row   B = stop  (MOVES BELT)";
             case SHOOTER:        return "A=pollen  B=nectar  Y=FULL POWER  X=stop";
             case DIP:            return "A=spin  B=STOP ALL  X=reset  Y=run chain + measure";
@@ -2096,9 +2083,9 @@ public class RobotSetup extends LinearOpMode {
             case LIMELIGHT:      return "dpad U/D pipeline  A=FORCE  X=stream on/off"
                                       + "  Y=C270/Limelight";
             case BALLS:          return "Y=capture  B=clear  X=BGR/RGB  A=size chk";
-            case FLOWERSHOT:     return "A=spin up  X=ball  Y HOLD=belt  B=stop"
+            case FLOWERSHOT:     return "A=load + spin up  X=ball  Y HOLD=belt  B=stop"
                                       + "   (SHOOTS A BALL)";
-            case CELLSHOT:       return "Hold Y=intake + belt + reverse assist | A=shoot"
+            case CELLSHOT:       return "Hold Y=intake | detection starts belt + reverse | A=queue shot"
                                       + "  B=stop+clear  X=ball  START=record";
             case DUMP:           return "paste into source -- NOTHING IS SAVED";
             default:             return "bumpers coarse   triggers fine";
@@ -2723,7 +2710,10 @@ public class RobotSetup extends LinearOpMode {
             if (mech != null && mech.waitingForColor()) telemetry.addLine("Waiting for color | release Y to cancel");
             first = Math.max(0, Math.min(sel - 2, k.length - 6));
             end = Math.min(first + 6, k.length);
-            telemetry.addData("Row", "%d/%d  power 0-1 | pollenGateTimer = nectar hold", sel + 1, k.length);
+            String hint = step == Step.INDEX
+                    ? "Auto rows 4-6 | LB/RB coarse, LT/RT fine"
+                    : "power 0-1 | pollenGateTimer = nectar hold";
+            telemetry.addData("Row", "%d/%d  %s", sel + 1, k.length, hint);
         }
         for (int i = first; i < end; i++) {
             telemetry.addLine(String.format(Locale.US, "%s%-24s %s",
@@ -2770,9 +2760,12 @@ public class RobotSetup extends LinearOpMode {
                 break;
             }
             case INDEX:
+                telemetry.addData("Hood commands", "P %.4f | N %.4f",
+                        robot.hoodPollen.getPosition(), robot.hoodNectar.getPosition());
                 telemetry.addData("Load", "P%d N%d | belt %d ticks",
                         mech == null ? 0 : mech.countPollen, mech == null ? 0 : mech.countNectar,
                         robot.conveyorMot.getCurrentPosition());
+                if (mech != null) telemetry.addData("Storage", mech.intakeStatus());
                 drawIntake();
                 telemetry.addLine(vision.intakeRaw());
                 break;
@@ -2923,6 +2916,7 @@ public class RobotSetup extends LinearOpMode {
         }
     }
 
+    private long lastColorLog;
     private void drawColor() {
         RevColorSensorV3[] s = { robot.sensorIntakeL, robot.sensorIntakeR,
                                  robot.sensorPollenL, robot.sensorPollenR,
@@ -2949,9 +2943,16 @@ public class RobotSetup extends LinearOpMode {
         }
 
         // Rows 0,1 are the intake pair on the ramp; 2..5 are the bed sensors.
-        double gate = i < 2 ? VisionController.DISTANCE_INTAKE_MM
+        double gate = i == 0 ? VisionController.DISTANCE_INTAKE_MM
+                            : i == 1 ? IntakeController.RIGHT_TRIGGER_MM
                             : VisionController.DISTANCE_BED_MM;
-        boolean present = dist < gate;
+        boolean present = Double.isFinite(dist) && dist >= 0 && dist < gate;
+        long now = System.nanoTime() / 1000000L;
+        if (i < 2 && now - lastColorLog >= 250) {
+            lastColorLog = now;
+            android.util.Log.i("RoboRoar", "COLOR " + n[i] + " rawMm=" + dist
+                    + " threshold=" + gate + " rgb=" + r + "/" + g + "/" + bl);
+        }
         int verdict = present ? VisionController.classify(hsv[0], hsv[1], hsv[2]) : 0;
 
         telemetry.addData("distance", "%.1f mm   %s   (gate %.0f)",
@@ -3228,7 +3229,7 @@ public class RobotSetup extends LinearOpMode {
     }
 
     private void startIndex() {
-        if (sel > 1) { note = "A runs tick rows only. Hold Y for intake."; return; }
+        if (sel > 1) { note = "A runs manual rows 1-2 only. Hold Y for automatic indexing."; return; }
         csMechExit();
         if (sel == 0) runBelt(MechController.TICKS_PER_POLLEN_STORAGE, false);
         else runBelt(MechController.TICKS_PER_NECTAR_STORAGE, true);
@@ -3292,8 +3293,7 @@ public class RobotSetup extends LinearOpMode {
     private void stopEverything() {
         csLive = false;
         csMechExit();
-        fsLive = false;
-        fsFeed(false);
+        if (fsLive) fsStop();
         robot.intakeMot.setPower(0);
         deployRunning = false;
         stopDirectionMotors();
@@ -3336,7 +3336,7 @@ public class RobotSetup extends LinearOpMode {
                                    Step.FEED, Step.RANGE, Step.FLOWERSHOT,
                                    Step.FIRE, Step.DIP }) {
             for (Knob k : knobs(p)) {
-                if (!k.owner.equals("MechController")) continue;
+                if (!k.owner.equals("MechController") && !k.owner.equals("IntakeController") && !k.owner.equals("VisionController")) continue;
                 if (p == Step.FEED && k.name.endsWith("CONVEYOR_POWER")) continue;
                 if (k.name.equals("FIRE_ONLY_WHEN_STEADY")) continue;   // printed below
                 out.add(String.format(Locale.US, "%s = %s;", k.name, bare(k)));

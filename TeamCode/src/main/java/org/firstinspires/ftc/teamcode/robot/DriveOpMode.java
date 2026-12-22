@@ -89,8 +89,8 @@ public abstract class DriveOpMode extends OpMode {
             return;
         }
 
-        double limit = powerLimit();
         DrivePowers input = request(state.pose());
+        double limit = powerLimit();
         if (follower.following()) {
             updateMechanisms(true);
             return;
@@ -115,8 +115,9 @@ public abstract class DriveOpMode extends OpMode {
             return;
         }
         drive.drive(command, true);
-        updateMechanisms(true);
+        // A pickup can reset hold during updateMechanisms.
         Pose target = hold.target();
+        updateMechanisms(true);
         telemetry.addData("Hold target", "%.1f, %.1f in | %.1f deg",
                 target.x(), target.y(), Math.toDegrees(target.heading()));
         telemetry.addData("Power limit", "%.0f%%", 100 * limit);
@@ -125,6 +126,12 @@ public abstract class DriveOpMode extends OpMode {
     }
 
     protected void updateMechanisms(boolean enabled) {}
+
+    // Intake sensors are sampled after the drive command. Brake in that same loop.
+    protected void stopSeekMotion() {
+        drive.stop();
+        hold.reset();
+    }
 
     private void stopDrive() {
         follower.stop();

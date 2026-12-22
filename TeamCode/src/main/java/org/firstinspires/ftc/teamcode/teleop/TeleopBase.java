@@ -7,6 +7,7 @@ import org.firstinspires.ftc.teamcode.field.Blue;
 import org.firstinspires.ftc.teamcode.field.MatchState;
 import org.firstinspires.ftc.teamcode.field.Red;
 import org.firstinspires.ftc.teamcode.robot.BallSeek;
+import org.firstinspires.ftc.teamcode.robot.BallDetector;
 import org.firstinspires.ftc.teamcode.robot.DriveController;
 import org.firstinspires.ftc.teamcode.robot.DriveOpMode;
 import org.firstinspires.ftc.teamcode.robot.MechController;
@@ -18,6 +19,7 @@ import org.firstinspires.ftc.teamcode.robot.VisionController;
 
 /** The 2590c9c two-gamepad layout, shared by both alliances. */
 public abstract class TeleopBase extends DriveOpMode {
+    private boolean xHeldIntake;
     protected abstract boolean blueAlliance();
 
     private DriveController controller;
@@ -30,7 +32,7 @@ public abstract class TeleopBase extends DriveOpMode {
     private String autoTarget;
     private long autoTargetMs, macroStartMs, lastSeekMs;
     private static final long MACRO_SETTLE_MS = 400;
-    private static final long SEEK_REISSUE_MS = 300;
+    private final BallSeek seeker = new BallSeek();
 
     private boolean p1a, p1b, p1y, p1du, p1dd, p1dl;
     private boolean p2a, p2x, p2y, p2du, p2dd, p2dl, p2dr;
@@ -88,7 +90,7 @@ public abstract class TeleopBase extends DriveOpMode {
     }
 
     @Override protected double powerLimit() {
-        return gamepad1.left_trigger > .5 ? .35 : 1;
+        return gamepad1.left_trigger > .5 ? .35 : (seeking ? BallSeek.MAX_POWER : 1);
     }
 
     @Override protected boolean brakeHeld() { return gamepad2.b; }
@@ -115,18 +117,32 @@ public abstract class TeleopBase extends DriveOpMode {
 
         boolean a2 = gamepad2.a && !p2a;
         boolean x2 = gamepad2.x && !p2x, y2 = gamepad2.y && !p2y;
-        if (a2) mech.setState(MechState.SHOOTING_HIVE);
-        else if (x2) mech.setState(MechState.INTAKE_FIELD);
-        else if (y2) { driveToNearestFlower(); mech.setState(MechState.INTAKE_FLOWER); }
+        if (a2) {
+            xHeldIntake = false;
+            mech.setState(MechState.SHOOTING_HIVE);
+        } else if (y2) {
+            xHeldIntake = false;
+            driveToNearestFlower();
+            mech.setState(MechState.INTAKE_FLOWER);
+        } else if (!mech.shotPending() && (x2 || (gamepad2.x &&
+                mech.getOperationStatus() == MechController.OperationStatus.COMPLETED
+                && mech.countPollen + mech.countNectar < 4))) {
+            xHeldIntake = true;
+            mech.setState(MechState.INTAKE_FIELD);
+        } else if (!gamepad2.x && xHeldIntake) {
+            xHeldIntake = false;
+            if (mech.getState() == MechState.INTAKE_FIELD) mech.setState(MechState.IDLE);
+        }
         p2a = gamepad2.a; p2x = gamepad2.x; p2y = gamepad2.y;
 
         boolean lt2 = gamepad2.left_trigger > 0.5;
         boolean rt2 = gamepad2.right_trigger > 0.5;
+        if ((lt2 && !p2lt) || (rt2 && !p2rt)) xHeldIntake = false;
         if (lt2 && !p2lt) mech.setState(MechState.SHOOTING_FLOWER_POLLEN);
         if (rt2 && !p2rt) mech.setState(MechState.SHOOTING_FLOWER_NECTAR);
         p2lt = lt2; p2rt = rt2;
 
-        // ---- index: what replaces the colour-sensor edge ----------------
+        // Manual indexing is locked out while the automatic cycle owns the belt.
         boolean lb2 = gamepad2.left_bumper && !p2lb;
         boolean rb2 = gamepad2.right_bumper && !p2rb;
         if (lb2) mech.indexPollen();
@@ -164,10 +180,8 @@ public abstract class TeleopBase extends DriveOpMode {
                 gamepad1.right_stick_x, pose.heading());
         driving = Math.hypot(input.forward(), input.strafe()) > .15 || Math.abs(input.turn()) > .15;
         boolean rb = gamepad1.right_bumper;
-        if ((driving && autoTarget != null) || (seeking && (!rb || driving
-                || mech.getState() != MechState.INTAKE_FIELD || mech.countPollen + mech.countNectar >= 4))
-                || (autoTarget != null && now - macroStartMs > MACRO_MAX_S * 1000)) {
-            if (autoTarget != null && mech.getState() == MechState.SHOOTING_HIVE)
+        if (autoTarget != null && (driving || now - macroStartMs > MACRO_MAX_S * 1000)) {
+            if (mech.getState() == MechState.SHOOTING_HIVE)
                 mech.setState(MechState.IDLE);
             autoTarget = null;
             macroFinal = null;
@@ -181,15 +195,26 @@ public abstract class TeleopBase extends DriveOpMode {
 
         if (rb && !p1rb && autoTarget == null) mech.setState(MechState.INTAKE_FIELD);
         p1rb = rb;
-        if (rb && !driving && autoTarget == null && mech.getState() == MechState.INTAKE_FIELD
-                && !follower.following() && now - lastSeekMs >= SEEK_REISSUE_MS
-                && mech.countPollen + mech.countNectar < 4) {
-            lastSeekMs = now;
-            Pose to = BallSeek.targetFor(pose, vision.nearestWantedBall(mech.allianceTeamNectar()));
+        seeking = false;
+        if (rb && !driving && autoTarget == null && mech.canSeek() && !follower.following()) {
+            long ms = System.nanoTime() / 1000000L;
+            java.util.List<BallDetector.Detection> seen =
+                    vision.getBallDetector().getDetections();
+            Pose to = seeker.target(pose, seen, mech.allianceTeamNectar(), mech.countNectar < 3, ms);
             seeking = to != null;
-            if (seeking) follower.follow(Paths.line(pose, to).linear(pose, to));
+            String status = seeker.status(ms);
+            telemetry.addData("Seek", status);
+            if (ms - lastSeekMs >= 200) {
+                lastSeekMs = ms;
+                android.util.Log.i("RoboRoar", "SEEK detections=" + seen.size() + " " + status
+                        + (to == null ? "" : " endpoint=" + to.x() + "/" + to.y()
+                        + " gap=" + Math.hypot(to.x() - pose.x(), to.y() - pose.y())));
+            }
+            if (seeking) return BallSeek.command(pose, to, powerLimit());
+            return DrivePowers.zero();
         }
-        if (autoTarget != null || seeking) return DrivePowers.zero();
+        seeker.reset("searching");
+        if (autoTarget != null) return DrivePowers.zero();
         double scale = powerLimit();
         return new DrivePowers(input.forward()*scale, input.strafe()*scale, input.turn()*scale);
     }
@@ -202,12 +227,20 @@ public abstract class TeleopBase extends DriveOpMode {
             autoTarget = null;
             macroFinal = null;
             seeking = false;
+            seeker.reset("cancelled");
             captureButtons();
+            xHeldIntake = false;
             mech.cancelPractice();
             return;
         }
         mech.setHiveDriveState(true, driving || follower.following() || autoTarget != null || seeking);
         mech.update();
+        if (seeking && !mech.canSeek()) {
+            stopSeekMotion();
+            seeking = false;
+            seeker.reset("intake");
+            android.util.Log.i("RoboRoar", "SEEK stop " + mech.intakeStatus());
+        }
         telemetry.addData("Inventory", "Pollen %d | Nectar %d", mech.countPollen, mech.countNectar);
         telemetry.addData("Last intake", mech.lastIntakeEvent());
         if (mech.getState() == MechState.INTAKE_FIELD || mech.getState() == MechState.INTAKE_FLOWER)

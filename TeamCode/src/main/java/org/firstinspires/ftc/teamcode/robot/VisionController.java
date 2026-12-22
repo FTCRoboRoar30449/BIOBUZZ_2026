@@ -314,7 +314,7 @@ public class VisionController {
 
     // The four conveyor bed sensors only. Distance, no colour: a ball on
     // the bed is already sorted, so the index does not care which it is.
-    public static double DISTANCE_BED_MM = 13.0;
+    public static double DISTANCE_BED_MM = 40.0;
 
     private double bedL = 999, bedR = 999;
 
@@ -334,6 +334,8 @@ public class VisionController {
 
     public double intakeDistL() { return distL; }
     public double intakeDistR() { return distR; }
+    public double rawIntakeL() { return rawL; }
+    public double rawIntakeR() { return rawR; }
     public int intakeColL()     { return colL; }
     public int intakeColR()     { return colR; }
     public int intakeLvlL()     { return lvlL; }
@@ -341,10 +343,8 @@ public class VisionController {
 
     // I2C, so not bulk cached: one distance and one RGB per sensor.
 
-    // Open ramp, nothing near it, so the gate is long on purpose: a wider
-    // window is more loops to catch the ball in. MIN_LEVEL is off until the
-    // empty ramp is seen to false-trigger; SENSE shows the level to set it.
-    public static double DISTANCE_INTAKE_MM = IntakeCycle.TRIGGER_MM;
+    // Left ramp only. Right-side thresholds are in IntakeController.
+    public static double DISTANCE_INTAKE_MM = IntakeController.DEFAULT_TRIGGER_MM;
     public static int MIN_LEVEL = 0;
 
     private double distL = 999, distR = 999;
@@ -360,33 +360,32 @@ public class VisionController {
     private final float[] hsvL = new float[3], hsvR = new float[3];
 
     public int ballColor(RevColorSensorV3 sensorL, RevColorSensorV3 sensorR,
-                         IntakeCycle cycle, double exitMarginMm, Runnable stopRoller) {
+                         IntakeController intake, Runnable stopRoller) {
         rawL = distL = sensorL.getDistance(DistanceUnit.MM);
         rawR = distR = sensorR.getDistance(DistanceUnit.MM);
-        cycle.distances(distL, distR, DISTANCE_INTAKE_MM, DISTANCE_INTAKE_MM + exitMarginMm);
-        if (cycle.waiting()) stopRoller.run();
+        intake.distances(distL, distR, DISTANCE_INTAKE_MM, Math.max(DISTANCE_INTAKE_MM + 1, IntakeController.CLEAR_MM));
+        if (intake.crossingPending()) stopRoller.run();
         // Ignore stale startup readings for routing and inventory as well.
-        if (!cycle.leftArmed() || !IntakeCycle.valid(distL)) distL = Double.POSITIVE_INFINITY;
-        if (!cycle.rightArmed() || !IntakeCycle.valid(distR)) distR = Double.POSITIVE_INFINITY;
+        if (!intake.leftArmed() || !IntakeController.valid(distL)) distL = Double.POSITIVE_INFINITY;
+        if (!intake.rightArmed() || !IntakeController.valid(distR)) distR = Double.POSITIVE_INFINITY;
         colL = readColorAt(sensorL, distL, hsvL, true);
         colR = readColorAt(sensorR, distR, hsvR, false);
         if (distL < minSeenL) minSeenL = distL;
         if (distR < minSeenR) minSeenR = distR;
         int color = combineColors(colL, colR, distL, distR);
-        if (color != 0) cycle.recognize();
         return color;
     }
 
     public void resetIntakeMin() { minSeenL = 999; minSeenR = 999; }
 
     public String intakeRaw() {
-        return String.format(java.util.Locale.US, "L %s | R %s  near %.0f/%.0f  gate %.0fmm lvl %.0f",
-                one(distL, hsvL, colL, lvlL), one(distR, hsvR, colR, lvlR),
-                minSeenL, minSeenR, DISTANCE_INTAKE_MM, (double) MIN_LEVEL);
+        return String.format(java.util.Locale.US, "L %s | R %s  near %.0f/%.0f  gates %.0f/%.0fmm lvl %.0f",
+                one(rawL, hsvL, colL, lvlL, DISTANCE_INTAKE_MM), one(rawR, hsvR, colR, lvlR, IntakeController.RIGHT_TRIGGER_MM),
+                minSeenL, minSeenR, DISTANCE_INTAKE_MM, IntakeController.RIGHT_TRIGGER_MM, (double) MIN_LEVEL);
     }
 
-    private String one(double d, float[] hsv, int c, int lvl) {
-        if (d >= DISTANCE_INTAKE_MM) {
+    private String one(double d, float[] hsv, int c, int lvl, double threshold) {
+        if (d >= threshold) {
             return String.format(java.util.Locale.US, "%.0fmm FAR", d);
         }
         return String.format(java.util.Locale.US, "%.0fmm L%d h%.0f s%.2f %s",
@@ -403,7 +402,7 @@ public class VisionController {
     private int readColorAt(RevColorSensorV3 sensor, double distMm, float[] hsv, boolean isLeft) {
         hsv[0] = -1; hsv[1] = 0; hsv[2] = 0;
         if (isLeft) lvlL = 0; else lvlR = 0;
-        if (distMm >= DISTANCE_INTAKE_MM) return 0;
+        if (distMm >= (isLeft ? DISTANCE_INTAKE_MM : IntakeController.RIGHT_TRIGGER_MM)) return 0;
         int r = sensor.red(), g = sensor.green(), b = sensor.blue();
         int level = r + g + b;
         if (isLeft) lvlL = level; else lvlR = level;
