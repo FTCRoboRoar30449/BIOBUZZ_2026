@@ -4,14 +4,14 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.field.Blue;
 import org.firstinspires.ftc.teamcode.robot.MechState;
-import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.robot.ShotPlanner;
 
 // BLUE's garden is the top-right corner, right beside START_FAR, so unlike
 // RED's far cycle this one can collect from it.
 @Autonomous(name = "Auto BLUE S2 far cycle", group = "Blue")
 public class Auto_BlueS2 extends Auto_Base {
 
-    @Override protected ShooterAdapter.Alliance alliance() { return ShooterAdapter.Alliance.BLUE; }
+    @Override protected ShotPlanner.Alliance alliance() { return ShotPlanner.Alliance.BLUE; }
     @Override protected Pose startPose() { return Blue.START_FAR; }
 
     @Override

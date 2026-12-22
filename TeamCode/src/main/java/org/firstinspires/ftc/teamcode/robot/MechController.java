@@ -23,7 +23,7 @@ public class MechController {
     private final RobotHardware robot;
     private final Telemetry telemetry;
     private final VisionController vision;
-    private final ShooterAdapter shooter;
+    private final ShotPlanner shooter;
     private final TurretController turret;
 
     private MechState currentState = MechState.START;
@@ -148,7 +148,7 @@ public class MechController {
     public static int CELL_NECTAR_VALUE = 4;
     public static int CELL_POLLEN_VALUE = 3;
     public static int CELL_TIP_THRESHOLD = 24;
-    private ShooterAdapter.Target lastKnownTarget = null;
+    private ShotPlanner.Target lastKnownTarget = null;
 
     private int lastConveyorNectar = -1, lastConveyorPollen = -1;
     private ConveyorType activeConveyor = ConveyorType.NONE;
@@ -162,14 +162,14 @@ public class MechController {
     public static long COUNT_COOLDOWN_MS = 350;
 
     // ---- last computed plan, for telemetry --------------------------------
-    private ShooterAdapter.FirePlan lastPlan = null;
+    private ShotPlanner.FirePlan lastPlan = null;
     private String shotNote = "";
     private final HiveGuard hiveGuard = new HiveGuard();
     public static long HIVE_STEADY_MS = 150, HIVE_READY_MS = 80;
     private boolean hiveDriveBusy, hivePoseAvailable = true;
-    private ShooterAdapter.Target hiveTarget;
-    private ShooterAdapter.Target requiredHiveSide;
-    public void requireHiveSide(ShooterAdapter.Target side) { requiredHiveSide = side; }
+    private ShotPlanner.Target hiveTarget;
+    private ShotPlanner.Target requiredHiveSide;
+    public void requireHiveSide(ShotPlanner.Target side) { requiredHiveSide = side; }
     private int volleyId;
 
     public void setHiveDriveState(boolean available, boolean busy) {
@@ -181,19 +181,19 @@ public class MechController {
         return hiveDriveBusy || !steadyOrDisabled();
     }
 
-    private boolean canReach(ShooterAdapter.FirePlan plan) {
+    private boolean canReach(ShotPlanner.FirePlan plan) {
         return HiveGuard.reachable(plan, TurretController.TURRET_LIMIT_DEG);
     }
 
-    private String travelNote(ShooterAdapter.FirePlan plan) {
-        double angle = plan.mode == ShooterAdapter.FireMode.SIMULTANEOUS ? plan.sharedTurretDeg
+    private String travelNote(ShotPlanner.FirePlan plan) {
+        double angle = plan.mode == ShotPlanner.FireMode.SIMULTANEOUS ? plan.sharedTurretDeg
                 : plan.pollen.valid && Math.abs(plan.pollen.turretDeg) > TurretController.TURRET_LIMIT_DEG
                 ? plan.pollen.turretDeg : plan.nectar.turretDeg;
         return String.format(Locale.US, "Turn chassis: need %.1f deg, limit +/-%.1f",
                 angle, TurretController.TURRET_LIMIT_DEG);
     }
 
-    private static String laneAim(ShooterAdapter.Shot s) {
+    private static String laneAim(ShotPlanner.Shot s) {
         return !s.valid ? "-" : String.format(Locale.US, "%.2fin/%d/%.1fdeg/%.1fdeg",
                 s.rangeIn, Math.round(s.rangeIn), s.hoodDeg, s.turretDeg);
     }
@@ -202,7 +202,7 @@ public class MechController {
         if (lastPlan == null || !lastPlan.valid) return "No current plan";
         return hiveTarget + " " + lastPlan.mode + " P=" + laneAim(lastPlan.pollen)
                 + " N=" + laneAim(lastPlan.nectar)
-                + (lastPlan.mode == ShooterAdapter.FireMode.SIMULTANEOUS
+                + (lastPlan.mode == ShotPlanner.FireMode.SIMULTANEOUS
                 ? String.format(Locale.US, " shared=%.1f", lastPlan.sharedTurretDeg) : "");
     }
 
@@ -214,7 +214,7 @@ public class MechController {
     private double loopMsWorst = 0;
 
     public MechController(RobotHardware robot, VisionController vision,
-                          ShooterAdapter shooter, TurretController turret) {
+                          ShotPlanner shooter, TurretController turret) {
         this.robot = robot;
         this.telemetry = robot.telemetry;
         this.vision = vision;
@@ -237,7 +237,7 @@ public class MechController {
                 double d = Math.hypot(xIn - poseX, yIn - poseY);
                 double inst = d / dt;
                 speedInPerSec = speedInPerSec * 0.8 + inst * 0.2;
-                double dh = Math.abs(ShooterAdapter.wrap180(headingDeg - poseHeadingDeg));
+                double dh = Math.abs(ShotPlanner.wrap180(headingDeg - poseHeadingDeg));
                 turnDegPerSec = turnDegPerSec * 0.8 + (dh / dt) * 0.2;
             }
         }
@@ -495,7 +495,7 @@ public class MechController {
                 break;
 
             case INTAKE_FIELD: {
-                ShooterAdapter.Target seenCell = vision.getRaisedTarget();
+                ShotPlanner.Target seenCell = vision.getRaisedTarget();
                 if (seenCell != null && checkCellTipped(seenCell) && TIP_STOPS_INTAKE) {
                     haltFlow();
                     releaseWheels();
@@ -604,7 +604,7 @@ public class MechController {
                     shotNote = "no pose - OpMode must call updatePose()"; break;
                 }
 
-                ShooterAdapter.Target tgt = vision.getRaisedTarget();
+                ShotPlanner.Target tgt = vision.getRaisedTarget();
                 if (tgt == null) tgt = shooter.hiveTargetForPosition(poseX, poseY);
                 targetSeen = tgt != null;
                 if (tgt == null) {
@@ -625,7 +625,7 @@ public class MechController {
                     stopShooterMotors(); operationStatus = OperationStatus.COMPLETED; break;
                 }
 
-                ShooterAdapter.FirePlan plan =
+                ShotPlanner.FirePlan plan =
                         shooter.planForLoad(tgt, poseX, poseY, poseHeadingDeg, countPollen, countNectar);
                 hiveTarget = tgt;
                 lastPlan = plan;
@@ -640,13 +640,13 @@ public class MechController {
                     shotPhase = ShotPhase.IDLE;
                     stopShooterMotors(); stopFeedConveyor();
                     operationStatus = OperationStatus.NO_SHOT;
-                    ShooterAdapter.Shot ps = shooter.solve(
-                            ShooterAdapter.Ball.POLLEN, tgt, poseX, poseY, poseHeadingDeg);
-                    ShooterAdapter.Shot ns = shooter.solve(
-                            ShooterAdapter.Ball.NECTAR, tgt, poseX, poseY, poseHeadingDeg);
+                    ShotPlanner.Shot ps = shooter.solve(
+                            ShotPlanner.Ball.POLLEN, tgt, poseX, poseY, poseHeadingDeg);
+                    ShotPlanner.Shot ns = shooter.solve(
+                            ShotPlanner.Ball.NECTAR, tgt, poseX, poseY, poseHeadingDeg);
                     double gd = Math.hypot(shooter.goalX(tgt) - poseX,
                                            shooter.goalY(tgt) - poseY);
-                    ShooterAdapter.FirePlan would =
+                    ShotPlanner.FirePlan would =
                             shooter.plan(tgt, poseX, poseY, poseHeadingDeg);
                     shotNote = String.format(
                             "no shot: %s @ %.0f in  [P %s  N %s]  %s",
@@ -688,7 +688,7 @@ public class MechController {
 
                 if (shotPhase == ShotPhase.IDLE && shotsCompleted == 0) {
                     activeShotBall = requested;
-                    double turretDeg = ShooterAdapter.turretDegToPoint(
+                    double turretDeg = ShotPlanner.turretDegToPoint(
                             poseX, poseY, poseHeadingDeg, flower[0], flower[1])
                             + flowerAimTrim(requested == BallToShoot.NECTAR);
                     double rpm = requested == BallToShoot.NECTAR
@@ -711,7 +711,7 @@ public class MechController {
     private boolean inFiringPosition() {
         if (!poseValid || totalBalls() <= 0) return false;
         if (REQUIRE_HOMED && !turret.isHomed()) return false;
-        ShooterAdapter.Target tgt = vision.getRaisedTarget();
+        ShotPlanner.Target tgt = vision.getRaisedTarget();
         if (tgt == null) tgt = shooter.hiveTargetForPosition(poseX, poseY);
         return tgt != null && shooter.inHiveZone(tgt, poseX, poseY);
     }
@@ -732,22 +732,22 @@ public class MechController {
         if (totalBalls() <= 0 || !poseValid) { releaseWheels(); return; }
         if (REQUIRE_HOMED && !turret.isHomed()) { releaseWheels(); return; }
 
-        ShooterAdapter.Target tgt = vision.getRaisedTarget();
+        ShotPlanner.Target tgt = vision.getRaisedTarget();
         if (tgt == null) tgt = shooter.hiveTargetForPosition(poseX, poseY);
         if (tgt == null || !shooter.inHiveZone(tgt, poseX, poseY)) {
             if (!tryDriveStandby()) releaseWheels();
             return;
         }
 
-        ShooterAdapter.FirePlan plan = shooter.planForLoad(tgt, poseX, poseY, poseHeadingDeg, countPollen, countNectar);
+        ShotPlanner.FirePlan plan = shooter.planForLoad(tgt, poseX, poseY, poseHeadingDeg, countPollen, countNectar);
         if (!hivePoseAvailable || !canReach(plan)) { releaseWheels(); return; }
 
         // Aim and spin only; shotPhase does not advance.
         preSpinHoldUntilMs = 0;
         standbyActive = false;
         preSpinning = true;
-        ShooterAdapter.Shot s = countNectar > 0 ? plan.nectar : plan.pollen;
-        double turretDeg = (plan.mode == ShooterAdapter.FireMode.SIMULTANEOUS)
+        ShotPlanner.Shot s = countNectar > 0 ? plan.nectar : plan.pollen;
+        double turretDeg = (plan.mode == ShotPlanner.FireMode.SIMULTANEOUS)
                 ? plan.sharedTurretDeg : s.turretDeg;
         turret.setTurretDeg(turretDeg);
         if (countPollen > 0) {
@@ -1058,7 +1058,7 @@ public class MechController {
         double hoodDeg;
         double rpm;
         if (hive) {
-            ShooterAdapter.Target tgt = vision.getRaisedTarget();
+            ShotPlanner.Target tgt = vision.getRaisedTarget();
             if (tgt == null) tgt = shooter.hiveTargetForPosition(poseX, poseY);
             targetSeen = tgt != null;
             hiveTarget = tgt;
@@ -1079,7 +1079,7 @@ public class MechController {
                 if (TIP_STOPS_INTAKE) stopIntake();
                 return;
             }
-            ShooterAdapter.FirePlan plan =
+            ShotPlanner.FirePlan plan =
                     shooter.planForLoad(tgt, poseX, poseY, poseHeadingDeg, countPollen, countNectar);
             if (!plan.valid) {
                 double d = Math.hypot(shooter.goalX(tgt) - poseX,
@@ -1106,13 +1106,13 @@ public class MechController {
                 hoodDeg = plan.nectar.hoodDeg;
                 rpm = plan.nectar.rpm;
             } else {
-                turretDeg = (plan.mode == ShooterAdapter.FireMode.SIMULTANEOUS)
+                turretDeg = (plan.mode == ShotPlanner.FireMode.SIMULTANEOUS)
                         ? plan.sharedTurretDeg : plan.pollen.turretDeg;
                 hoodDeg = plan.pollen.hoodDeg;
                 rpm = plan.pollen.rpm;
             }
 
-            streamNectar = plan.mode == ShooterAdapter.FireMode.SIMULTANEOUS
+            streamNectar = plan.mode == ShotPlanner.FireMode.SIMULTANEOUS
                     && countNectar > 0 && !nectarOnly;
             if (streamNectar) {
                 robot.hoodNectar.setPosition(HoodMap.nectarPos(plan.nectar.hoodDeg));
@@ -1123,7 +1123,7 @@ public class MechController {
             double[] f = shooter.flowerTargetForPosition(poseX, poseY);
             if (f == null) { haltFlow(); return; }
             // Pollen only: the entry gate requires countPollen > 0.
-            turretDeg = ShooterAdapter.turretDegToPoint(
+            turretDeg = ShotPlanner.turretDegToPoint(
                     poseX, poseY, poseHeadingDeg, f[0], f[1]) + FLOWER_AIM_TRIM_POLLEN;
             hoodDeg = FLOWER_HOOD_DEG;
             rpm = FLOWER_POLLEN_RPM;
@@ -1281,7 +1281,7 @@ public class MechController {
     public boolean isFlowing() { return flowing; }
     private boolean flowing = false;
 
-    private boolean checkCellTipped(ShooterAdapter.Target tgt) {
+    private boolean checkCellTipped(ShotPlanner.Target tgt) {
         if (lastKnownTarget != null && tgt != lastKnownTarget) {
             resetCellCount();
             lastKnownTarget = tgt;
@@ -1307,34 +1307,34 @@ public class MechController {
     public void clearCellTipped() { cellTipped = false; }
     public boolean isCellTipped() { return cellTipped; }
 
-    private void issueAim(ShooterAdapter.FirePlan plan) {
+    private void issueAim(ShotPlanner.FirePlan plan) {
         boolean pairAvailable = countNectar > 0 && countPollen > 0;
-        if (plan.mode == ShooterAdapter.FireMode.SIMULTANEOUS && pairAvailable) {
+        if (plan.mode == ShotPlanner.FireMode.SIMULTANEOUS && pairAvailable) {
             activeShotBall = BallToShoot.BOTH;
             aimAndPrepareBoth(plan.sharedTurretDeg,
                     plan.pollen.hoodDeg, plan.pollen.rpm,
                     plan.nectar.hoodDeg, plan.nectar.rpm);
         } else {
             activeShotBall = countNectar > 0 ? BallToShoot.NECTAR : BallToShoot.POLLEN;
-            ShooterAdapter.Shot s = (activeShotBall == BallToShoot.NECTAR)
+            ShotPlanner.Shot s = (activeShotBall == BallToShoot.NECTAR)
                     ? plan.nectar : plan.pollen;
-            double turretDeg = (plan.mode == ShooterAdapter.FireMode.SIMULTANEOUS)
+            double turretDeg = (plan.mode == ShotPlanner.FireMode.SIMULTANEOUS)
                     ? plan.sharedTurretDeg : s.turretDeg;
             aimAndPrepare(activeShotBall, turretDeg, s.hoodDeg, s.rpm);
         }
     }
 
-    private void armFromPlan(ShooterAdapter.FirePlan plan, long now) {
+    private void armFromPlan(ShotPlanner.FirePlan plan, long now) {
         issueAim(plan);
         shotPhase = ShotPhase.AIM; shotPhaseStartMs = now; cycleStartMs = now;
     }
 
     private void reAim() {
         if (!poseValid) return;
-        ShooterAdapter.Target tgt = vision.getRaisedTarget();
+        ShotPlanner.Target tgt = vision.getRaisedTarget();
         if (tgt == null) tgt = shooter.hiveTargetForPosition(poseX, poseY);
         if (tgt == null) return;
-        ShooterAdapter.FirePlan plan = shooter.planForLoad(tgt, poseX, poseY, poseHeadingDeg, countPollen, countNectar);
+        ShotPlanner.FirePlan plan = shooter.planForLoad(tgt, poseX, poseY, poseHeadingDeg, countPollen, countNectar);
         if (!canReach(plan)) return;
         lastPlan = plan;
         issueAim(plan);
@@ -1378,7 +1378,7 @@ public class MechController {
             return;
         }
         boolean nectar = setupLane == BallToShoot.NECTAR;
-        ShooterAdapter.Target side = vision.getRaisedTarget();
+        ShotPlanner.Target side = vision.getRaisedTarget();
         if (side == null) side = shooter.hiveTargetForPosition(poseX, poseY);
         hiveTarget = side;
         lastPlan = shooter.planForLoad(side, poseX, poseY, poseHeadingDeg,
@@ -1392,7 +1392,7 @@ public class MechController {
             return;
         }
         if (shotPhase == ShotPhase.IDLE) {
-            ShooterAdapter.Shot shot = nectar ? lastPlan.nectar : lastPlan.pollen;
+            ShotPlanner.Shot shot = nectar ? lastPlan.nectar : lastPlan.pollen;
             activeShotBall = setupLane;
             aimAndPrepare(setupLane, shot.turretDeg, shot.hoodDeg, shot.rpm);
             shotPhase = ShotPhase.AIM;
@@ -2618,8 +2618,8 @@ public class MechController {
                 pollenDepthMax, pollenFireMax, DIP_DROP_POLLEN,
                 nectarDepthMax, nectarFireMax, DIP_DROP_NECTAR);
         t("WHY   ", whyLine());
-        ShooterAdapter.Target seen = vision.getRaisedTarget();
-        ShooterAdapter.Target guess = seen != null
+        ShotPlanner.Target seen = vision.getRaisedTarget();
+        ShotPlanner.Target guess = seen != null
                 ? null : shooter.hiveTargetForPosition(poseX, poseY);
         t("WHERE ", "%s    %s",
                 poseValid ? String.format("%.0f,%.0f @%.0f",

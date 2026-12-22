@@ -15,7 +15,7 @@ import org.firstinspires.ftc.teamcode.robot.BallSeek;
 import org.firstinspires.ftc.teamcode.robot.MechController;
 import org.firstinspires.ftc.teamcode.robot.MechState;
 import org.firstinspires.ftc.teamcode.robot.RobotHardware;
-import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.robot.ShotPlanner;
 import org.firstinspires.ftc.teamcode.robot.TurretController;
 import org.firstinspires.ftc.teamcode.robot.VisionController;
 
@@ -164,7 +164,7 @@ public abstract class Auto_Base extends OpMode {
     protected RobotHardware robot;
     protected MechController mech;
     protected VisionController vision;
-    protected ShooterAdapter shooter;
+    protected ShotPlanner shooter;
     protected TurretController turret;
     protected Follower follower;
 
@@ -197,7 +197,7 @@ public abstract class Auto_Base extends OpMode {
         return Paths.curve(a, control, b).tangent();
     }
 
-    protected abstract ShooterAdapter.Alliance alliance();
+    protected abstract ShotPlanner.Alliance alliance();
     protected abstract Pose startPose();
     protected abstract Step[] buildSteps();
 
@@ -211,7 +211,7 @@ public abstract class Auto_Base extends OpMode {
 
     private void saveMatchState(Pose e) {
         MatchState.save(
-                alliance() == ShooterAdapter.Alliance.RED ? Red.ALLIANCE : Blue.ALLIANCE,
+                alliance() == ShotPlanner.Alliance.RED ? Red.ALLIANCE : Blue.ALLIANCE,
                 e.x(), e.y(), Math.toDegrees(e.heading()),
                 mech.countPollen, mech.countNectar, mech.isDeployed(),
                 mech.cellPollenIn, mech.cellNectarIn);
@@ -221,7 +221,7 @@ public abstract class Auto_Base extends OpMode {
     public void init() {
 
         robot   = new RobotHardware(hardwareMap, telemetry);
-        shooter = new ShooterAdapter(alliance());
+        shooter = new ShotPlanner(alliance());
         vision  = new VisionController(robot, shooter);
         turret  = new TurretController(robot);
         mech    = new MechController(robot, vision, shooter, turret);

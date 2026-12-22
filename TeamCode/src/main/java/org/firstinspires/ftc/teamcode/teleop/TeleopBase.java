@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.robot.DriveOpMode;
 import org.firstinspires.ftc.teamcode.robot.MechController;
 import org.firstinspires.ftc.teamcode.robot.MechState;
 import org.firstinspires.ftc.teamcode.robot.RobotHardware;
-import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.robot.ShotPlanner;
 import org.firstinspires.ftc.teamcode.robot.TurretController;
 import org.firstinspires.ftc.teamcode.robot.VisionController;
 
@@ -23,7 +23,7 @@ public abstract class TeleopBase extends DriveOpMode {
     private DriveController controller;
     private MechController mech;
     private VisionController vision;
-    private ShooterAdapter shooter;
+    private ShotPlanner shooter;
     private TurretController turret;
     private Pose startPose;
     private boolean p1rb, seeking, driving;
@@ -44,8 +44,8 @@ public abstract class TeleopBase extends DriveOpMode {
         controller = new DriveController(blue ? Math.PI : 0);
         startPose = blue ? Blue.START : Red.START;
         RobotHardware robot = new RobotHardware(hardwareMap, telemetry);
-        shooter = new ShooterAdapter(blue
-                ? ShooterAdapter.Alliance.BLUE : ShooterAdapter.Alliance.RED);
+        shooter = new ShotPlanner(blue
+                ? ShotPlanner.Alliance.BLUE : ShotPlanner.Alliance.RED);
         vision = new VisionController(robot, shooter);
         turret = new TurretController(robot);
         mech = new MechController(robot, vision, shooter, turret);
@@ -280,15 +280,15 @@ public abstract class TeleopBase extends DriveOpMode {
     private void driveToNearestShoot() {
         if (follower == null) return;
         Pose here = follower.pose();
-        ShooterAdapter.Target tgt = vision.getRaisedTarget();
+        ShotPlanner.Target tgt = vision.getRaisedTarget();
         if (tgt == null) tgt = shooter.hiveTargetForPosition(here.x(), here.y());
         Pose[] opts;
         String[] names;
-        if (tgt == ShooterAdapter.Target.AUDIENCE_SIDE) {
+        if (tgt == ShotPlanner.Target.AUDIENCE_SIDE) {
             opts = new Pose[] { (blueAlliance() ? Blue.SHOOT_CLOSE_AUD : Red.SHOOT_CLOSE_AUD), (blueAlliance() ? Blue.SHOOT_AUD_MID : Red.SHOOT_AUD_MID),
                                 (blueAlliance() ? Blue.SHOOT_AUD_WEST : Red.SHOOT_AUD_WEST), (blueAlliance() ? Blue.SHOOT_AUD_EAST : Red.SHOOT_AUD_EAST) };
             names = new String[] { "AUD_CLOSE", "AUD_MID", "AUD_W", "AUD_E" };
-        } else if (tgt == ShooterAdapter.Target.SCORING_SIDE) {
+        } else if (tgt == ShotPlanner.Target.SCORING_SIDE) {
             opts = new Pose[] { (blueAlliance() ? Blue.SHOOT_CLOSE_SCO : Red.SHOOT_CLOSE_SCO), (blueAlliance() ? Blue.SHOOT_SCO_MID : Red.SHOOT_SCO_MID),
                                 (blueAlliance() ? Blue.SHOOT_SCO_WEST : Red.SHOOT_SCO_WEST), (blueAlliance() ? Blue.SHOOT_SCO_EAST : Red.SHOOT_SCO_EAST) };
             names = new String[] { "SCO_CLOSE", "SCO_MID", "SCO_W", "SCO_E" };

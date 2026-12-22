@@ -15,9 +15,9 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 public class VisionController {
 
     private final RobotHardware robot;
-    private ShooterAdapter shooter;
+    private ShotPlanner shooter;
 
-    public void setSetupShooter(ShooterAdapter shooter) {
+    public void setSetupShooter(ShotPlanner shooter) {
         this.shooter = shooter;
         resetRaisedCellFilter();
     }
@@ -35,14 +35,14 @@ public class VisionController {
     public static float NECTAR_R_S_MIN = 0.45f, NECTAR_R_V_MIN = 0.50f;
     public static float NECTAR_B_S_MIN = 0.60f, NECTAR_B_V_MIN = 0.50f;
 
-    private ShooterAdapter.Target raisedTarget = null;
-    private ShooterAdapter.Target candidate = null;
+    private ShotPlanner.Target raisedTarget = null;
+    private ShotPlanner.Target candidate = null;
     private int candidateFrames = 0;
     private int lostFrames = 0;
     private int lastSeenTagId = -1;
     private int lastTagCount = 0;
 
-    public VisionController(RobotHardware robot, ShooterAdapter shooter) {
+    public VisionController(RobotHardware robot, ShotPlanner shooter) {
         this.robot = robot;
         this.shooter = shooter;
     }
@@ -203,7 +203,7 @@ public class VisionController {
 
     // ---- raised-cell detection -------------------------------------------
 
-    public ShooterAdapter.Target updateRaisedTarget() {
+    public ShotPlanner.Target updateRaisedTarget() {
         LLResult result = robot.limeLight.getLatestResult();
         if (result == null) {
             noteLost();
@@ -230,11 +230,11 @@ public class VisionController {
 
         int scoringVotes = 0, audVotes = 0, seen = 0, firstId = -1;
         for (LLResultTypes.FiducialResult f : tags) {
-            ShooterAdapter.Target t = shooter.targetForTagId(f.getFiducialId());
+            ShotPlanner.Target t = shooter.targetForTagId(f.getFiducialId());
             if (t == null) continue;
             seen++;
             if (firstId < 0) firstId = f.getFiducialId();
-            if (t == ShooterAdapter.Target.SCORING_SIDE) scoringVotes++; else audVotes++;
+            if (t == ShotPlanner.Target.SCORING_SIDE) scoringVotes++; else audVotes++;
         }
         lastTagCount = seen;
 
@@ -242,8 +242,8 @@ public class VisionController {
         lastSeenTagId = firstId;
         lostFrames = 0;
 
-        ShooterAdapter.Target vote = scoringVotes >= audVotes
-                ? ShooterAdapter.Target.SCORING_SIDE : ShooterAdapter.Target.AUDIENCE_SIDE;
+        ShotPlanner.Target vote = scoringVotes >= audVotes
+                ? ShotPlanner.Target.SCORING_SIDE : ShotPlanner.Target.AUDIENCE_SIDE;
 
         if (vote == candidate) {
             if (candidateFrames < REQUIRED_STABLE_FRAMES) candidateFrames++;
@@ -274,7 +274,7 @@ public class VisionController {
     public String getLastRawIds() { return lastRawIds; }
     public int getRawTagCount() { return lastRawCount; }
 
-    public ShooterAdapter.Target getRaisedTarget() { return raisedTarget; }
+    public ShotPlanner.Target getRaisedTarget() { return raisedTarget; }
     public boolean isTargetKnown() { return raisedTarget != null; }
     public int getLastSeenTagId() { return lastSeenTagId; }
     public int getVisibleTagCount() { return lastTagCount; }

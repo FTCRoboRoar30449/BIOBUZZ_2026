@@ -4,7 +4,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.field.Red;
 import org.firstinspires.ftc.teamcode.robot.MechState;
-import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.robot.ShotPlanner;
 
 // RED's garden is the bottom-left corner, diagonally opposite START_FAR, so
 // the far cycle collects with the camera sweep and the scoring flower
@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
 @Autonomous(name = "Auto RED S2 far cycle", group = "Red")
 public class Auto_RedS2 extends Auto_Base {
 
-    @Override protected ShooterAdapter.Alliance alliance() { return ShooterAdapter.Alliance.RED; }
+    @Override protected ShotPlanner.Alliance alliance() { return ShotPlanner.Alliance.RED; }
     @Override protected Pose startPose() { return Red.START_FAR; }
 
     @Override

@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.robot;
 import org.firstinspires.ftc.teamcode.field.ShooterBlue;
 import org.firstinspires.ftc.teamcode.field.ShooterRed;
 
-public final class ShooterAdapter {
+public final class ShotPlanner {
 
     public enum Alliance { RED, BLUE }
     public enum Ball { POLLEN, NECTAR }
@@ -53,7 +53,7 @@ public final class ShooterAdapter {
     private final Zone[] flowerZones;
     private final Zone[] hiveZones;
 
-    public ShooterAdapter(Alliance alliance) {
+    public ShotPlanner(Alliance alliance) {
         this.alliance = alliance;
 
         flowerZones = new Zone[] {

@@ -2,9 +2,9 @@ package org.firstinspires.ftc.teamcode.robot;
 
 /** Hardware-independent checks. Keep geometric solutions intact for diagnostics. */
 final class HiveGuard {
-    static boolean reachable(ShooterAdapter.FirePlan p, double limit) {
+    static boolean reachable(ShotPlanner.FirePlan p, double limit) {
         if (p == null || !p.valid || !(limit > 0) || !Double.isFinite(limit)) return false;
-        if (p.mode == ShooterAdapter.FireMode.SIMULTANEOUS)
+        if (p.mode == ShotPlanner.FireMode.SIMULTANEOUS)
             return Math.abs(p.sharedTurretDeg) <= limit;
         // A sequential volley must be able to complete both loaded lanes.
         return (p.pollen.valid || p.nectar.valid)

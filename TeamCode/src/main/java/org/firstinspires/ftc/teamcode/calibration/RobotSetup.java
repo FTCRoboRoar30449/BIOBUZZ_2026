@@ -38,7 +38,7 @@ import org.firstinspires.ftc.teamcode.robot.IntakeProfile;
 import org.firstinspires.ftc.teamcode.robot.MechController;
 import org.firstinspires.ftc.teamcode.robot.MechState;
 import org.firstinspires.ftc.teamcode.robot.RobotHardware;
-import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.robot.ShotPlanner;
 import org.firstinspires.ftc.teamcode.robot.TurretController;
 import org.firstinspires.ftc.teamcode.robot.VisionController;
 
@@ -334,11 +334,11 @@ public class RobotSetup extends LinearOpMode {
     private boolean csCustomPose;
     private double csX, csY;
     // Absolute setpoints stay local to this op mode, independently for each lane.
-    private final ShooterAdapter.Shot[] csManual = new ShooterAdapter.Shot[2];
-    private ShooterAdapter csShooter = null;
+    private final ShotPlanner.Shot[] csManual = new ShotPlanner.Shot[2];
+    private ShotPlanner csShooter = null;
     private int csShooterFor = -1;
     // The match controller, rebuilt when the alliance knob moves because
-    // ShooterAdapter's alliance is final.
+    // ShotPlanner's alliance is final.
     private MechController mech = null;
     private int csMechFor = -1;
 
@@ -390,34 +390,34 @@ public class RobotSetup extends LinearOpMode {
     // actually caused, not the recovered speed at record time.
     private double csTpsMin = 0;
 
-    private boolean csAtSpeed(ShooterAdapter.Shot s) {
+    private boolean csAtSpeed(ShotPlanner.Shot s) {
         double want = RobotHardware.rpmToTicksPerSec(csRpm(s));
         return want > 0 && csMotor().getVelocity()
                 >= want * MechController.SHOOTER_READY_TOLERANCE;
     }
 
-    private ShooterAdapter csShooter() {
+    private ShotPlanner csShooter() {
         if (csShooter == null || csShooterFor != csAlliance) {
-            csShooter = new ShooterAdapter(csAlliance == 0
-                    ? ShooterAdapter.Alliance.RED : ShooterAdapter.Alliance.BLUE);
+            csShooter = new ShotPlanner(csAlliance == 0
+                    ? ShotPlanner.Alliance.RED : ShotPlanner.Alliance.BLUE);
             csShooterFor = csAlliance;
         }
         return csShooter;
     }
 
-    private ShooterAdapter.Target csTarget() {
+    private ShotPlanner.Target csTarget() {
         if (csCustomPose) {
-            ShooterAdapter.Target target = csShooter().hiveTargetForPosition(csX, csY);
+            ShotPlanner.Target target = csShooter().hiveTargetForPosition(csX, csY);
             if (target != null) return target;
-            return csY > 72 ? ShooterAdapter.Target.SCORING_SIDE : ShooterAdapter.Target.AUDIENCE_SIDE;
+            return csY > 72 ? ShotPlanner.Target.SCORING_SIDE : ShotPlanner.Target.AUDIENCE_SIDE;
         }
         if (csPreset == CS_MEASURED) {
-            ShooterAdapter.Target t = csShooter()
+            ShotPlanner.Target t = csShooter()
                     .hiveTargetForPosition(MatchState.poseX, MatchState.poseY);
-            return t == null ? ShooterAdapter.Target.AUDIENCE_SIDE : t;
+            return t == null ? ShotPlanner.Target.AUDIENCE_SIDE : t;
         }
-        return csPreset == 7 ? ShooterAdapter.Target.SCORING_SIDE
-                             : ShooterAdapter.Target.AUDIENCE_SIDE;
+        return csPreset == 7 ? ShotPlanner.Target.SCORING_SIDE
+                             : ShotPlanner.Target.AUDIENCE_SIDE;
     }
 
     // Pose pushed in by the Odometry Push opmode, so the row carries where
@@ -431,7 +431,7 @@ public class RobotSetup extends LinearOpMode {
         }
         if (csPreset < CS_BACK_IN.length) {
             // Pollen barrel in line with the cell: turret 0.00.
-            ShooterAdapter.Target t = csTarget();
+            ShotPlanner.Target t = csTarget();
             return new Pose(csShooter().goalX(t) - ShooterRed.AXIS_LAT,
                             csShooter().goalY(t) - CS_BACK_IN[csPreset],
                             Math.toRadians(csYaw));
@@ -448,34 +448,34 @@ public class RobotSetup extends LinearOpMode {
         csCustomPose = true;
     }
 
-    private ShooterAdapter.Shot csShot() {
-        ShooterAdapter.Shot auto = csAutoShot();
+    private ShotPlanner.Shot csShot() {
+        ShotPlanner.Shot auto = csAutoShot();
         return auto.valid && csManual[csBall] != null ? csManual[csBall] : auto;
     }
 
     private void csTune(int field, double value) {
         if (field == 0 && value == 0) { csManual[csBall] = null; note = "automatic solution"; return; }
-        ShooterAdapter.Shot base = csShot();
+        ShotPlanner.Shot base = csShot();
         if (!base.valid) { note = "choose a valid pose first"; return; }
         double rpm = field == 1 ? value : base.rpm;
         double hood = field == 2 ? value : base.hoodDeg;
         double angle = field == 3 ? value : base.turretDeg;
         double maxHood = Math.min(HoodMap.HOOD_MAX_DEG, csBall == 0 ? HoodMap.POLLEN_MAX_DEG : HoodMap.NECTAR_MAX_DEG);
-        csManual[csBall] = new ShooterAdapter.Shot(true, TurretController.clampTurret(angle),
+        csManual[csBall] = new ShotPlanner.Shot(true, TurretController.clampTurret(angle),
                 Math.max(HoodMap.HOOD_MIN_DEG, Math.min(maxHood, hood)),
                 Math.max(100, Math.min(6500, rpm)), base.rangeIn, base.bearingDeg, base.confidencePct);
         note = "manual for this ball | AUTO/MANUAL LB resets";
     }
 
-    private ShooterAdapter.Shot csAutoShot() {
+    private ShotPlanner.Shot csAutoShot() {
         Pose p = csPose();
         return csShooter().solve(
-                csBall == 0 ? ShooterAdapter.Ball.POLLEN : ShooterAdapter.Ball.NECTAR,
+                csBall == 0 ? ShotPlanner.Ball.POLLEN : ShotPlanner.Ball.NECTAR,
                 csTarget(), p.x(), p.y(), csYaw);
     }
 
     // Snapshot the commands at A. Only the miss count is entered after the trial.
-    private void csBeginRow(ShooterAdapter.Shot shot) {
+    private void csBeginRow(ShotPlanner.Shot shot) {
         Pose pose = csPose();
         csCommands = String.format(Locale.US, "%s,%s,%.2f,%.2f,%.1f,%.1f,%.0f,%+.1f",
                 csBall == 0 ? "POLLEN" : "NECTAR", csSingleTrial ? "SINGLE" : "MAGAZINE",
@@ -531,7 +531,7 @@ public class RobotSetup extends LinearOpMode {
     // A hands the volley to SHOOTING_HIVE: the match code aims, waits for
     // the wheel, feeds and recovers. Nothing is commanded here.
     private void csStart() {
-        ShooterAdapter.Shot s = csShot();
+        ShotPlanner.Shot s = csShot();
         if (!s.valid) {
             note = "no solution: range outside 15-46 in, or under 89%";
             return;
@@ -548,7 +548,7 @@ public class RobotSetup extends LinearOpMode {
         csFeedCompleted = false;
         csDeadlineMs = System.nanoTime() / 1000000L + (csSingleTrial ? 12000 : 20000);
         stopShooters();
-        csShooter().setupTrial(csTarget(), csBall == 0 ? ShooterAdapter.Ball.POLLEN : ShooterAdapter.Ball.NECTAR,
+        csShooter().setupTrial(csTarget(), csBall == 0 ? ShotPlanner.Ball.POLLEN : ShotPlanner.Ball.NECTAR,
                 csManual[csBall]);
         csTpsMin = 0;
         csLive = true;
@@ -694,9 +694,9 @@ public class RobotSetup extends LinearOpMode {
     }
 
     // The preview, dashboard and log use the same absolute setpoints as the trial.
-    private double csHood(ShooterAdapter.Shot s) { return s.hoodDeg; }
+    private double csHood(ShotPlanner.Shot s) { return s.hoodDeg; }
 
-    private double csRpm(ShooterAdapter.Shot s) { return s.rpm; }
+    private double csRpm(ShotPlanner.Shot s) { return s.rpm; }
 
     // What the volley will actually put out: the tunnel, not a knob.
     private int csFired() {
@@ -709,7 +709,7 @@ public class RobotSetup extends LinearOpMode {
 
     private void drawCellShot() {
         Pose p = csPose();
-        ShooterAdapter.Shot s = csShot();
+        ShotPlanner.Shot s = csShot();
         // Every line below is a column of the recorded row, in CSV order.
         telemetry.addLine(String.format(Locale.US, "%s %s   %s   %s   rows %d",
                 csAlliance == 0 ? "RED" : "BLUE", csCustomPose ? "CUSTOM" : CS_NAMES[csPreset],
@@ -771,7 +771,7 @@ public class RobotSetup extends LinearOpMode {
     // is the only way the overlay survives.
     private void csDash() {
         if (step != Step.CELLSHOT || (!CS_GRAPH && !CS_FIELD)) return;
-        ShooterAdapter.Shot s = csShot();
+        ShotPlanner.Shot s = csShot();
         Pose p = csPose();
         TelemetryPacket pk = MechController.newPacket();
 
@@ -849,7 +849,7 @@ public class RobotSetup extends LinearOpMode {
         }
     }
 
-    private void csDrawField(TelemetryPacket pk, ShooterAdapter.Shot s, Pose p) {
+    private void csDrawField(TelemetryPacket pk, ShotPlanner.Shot s, Pose p) {
         Canvas f = pk.fieldOverlay();
         MechController.drawFieldImage(f);
 
@@ -1225,7 +1225,7 @@ public class RobotSetup extends LinearOpMode {
         widen(robot.gatePollen);
 
         turret = new TurretController(robot);
-        vision = new VisionController(robot, new ShooterAdapter(ShooterAdapter.Alliance.RED));
+        vision = new VisionController(robot, new ShotPlanner(ShotPlanner.Alliance.RED));
         vision.initAprilTag();
         vision.startHiveAprilTagPipeline();
 

@@ -4,12 +4,12 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.field.Red;
 import org.firstinspires.ftc.teamcode.robot.MechState;
-import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.robot.ShotPlanner;
 
 @Autonomous(name = "Auto RED S1 garden run", group = "Red")
 public class Auto_RedS1 extends Auto_Base {
 
-    @Override protected ShooterAdapter.Alliance alliance() { return ShooterAdapter.Alliance.RED; }
+    @Override protected ShotPlanner.Alliance alliance() { return ShotPlanner.Alliance.RED; }
     @Override protected Pose startPose() { return Red.START; }
 
     @Override
