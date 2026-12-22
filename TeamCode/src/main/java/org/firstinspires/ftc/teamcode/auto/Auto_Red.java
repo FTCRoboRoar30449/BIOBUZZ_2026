@@ -2,9 +2,9 @@ package org.firstinspires.ftc.teamcode.auto;
 
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import org.firstinspires.ftc.teamcode.robot.field.Red;
-import org.firstinspires.ftc.teamcode.robot.mechanisms.MechState;
-import org.firstinspires.ftc.teamcode.robot.shooter.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.field.Red;
+import org.firstinspires.ftc.teamcode.robot.MechState;
+import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
 
 @Autonomous(name = "Auto RED garden sweep park", group = "Red")
 public class Auto_Red extends Auto_Base {

@@ -3,18 +3,18 @@ package org.firstinspires.ftc.teamcode.teleop;
 import com.pedropathing.api.Paths;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.math.Pose;
-import org.firstinspires.ftc.teamcode.robot.drive.DriveController;
-import org.firstinspires.ftc.teamcode.robot.drive.DriveOpMode;
-import org.firstinspires.ftc.teamcode.robot.field.Blue;
-import org.firstinspires.ftc.teamcode.robot.field.MatchState;
-import org.firstinspires.ftc.teamcode.robot.field.Red;
-import org.firstinspires.ftc.teamcode.robot.hardware.RobotHardware;
-import org.firstinspires.ftc.teamcode.robot.mechanisms.MechController;
-import org.firstinspires.ftc.teamcode.robot.mechanisms.MechState;
-import org.firstinspires.ftc.teamcode.robot.shooter.ShooterAdapter;
-import org.firstinspires.ftc.teamcode.robot.turret.TurretController;
-import org.firstinspires.ftc.teamcode.robot.vision.BallSeek;
-import org.firstinspires.ftc.teamcode.robot.vision.VisionController;
+import org.firstinspires.ftc.teamcode.field.Blue;
+import org.firstinspires.ftc.teamcode.field.MatchState;
+import org.firstinspires.ftc.teamcode.field.Red;
+import org.firstinspires.ftc.teamcode.robot.BallSeek;
+import org.firstinspires.ftc.teamcode.robot.DriveController;
+import org.firstinspires.ftc.teamcode.robot.DriveOpMode;
+import org.firstinspires.ftc.teamcode.robot.MechController;
+import org.firstinspires.ftc.teamcode.robot.MechState;
+import org.firstinspires.ftc.teamcode.robot.RobotHardware;
+import org.firstinspires.ftc.teamcode.robot.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.robot.TurretController;
+import org.firstinspires.ftc.teamcode.robot.VisionController;
 
 /** The 2590c9c two-gamepad layout, shared by both alliances. */
 public abstract class TeleopBase extends DriveOpMode {

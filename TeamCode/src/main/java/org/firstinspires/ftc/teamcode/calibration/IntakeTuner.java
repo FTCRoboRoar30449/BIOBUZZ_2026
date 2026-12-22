@@ -2,9 +2,9 @@ package org.firstinspires.ftc.teamcode.calibration;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import org.firstinspires.ftc.teamcode.robot.intake.IntakeCycle;
-import org.firstinspires.ftc.teamcode.robot.intake.IntakeRoller.Reading;
-import org.firstinspires.ftc.teamcode.robot.intake.IntakeRoller;
+import org.firstinspires.ftc.teamcode.robot.IntakeCycle;
+import org.firstinspires.ftc.teamcode.robot.IntakeRoller;
+import org.firstinspires.ftc.teamcode.robot.IntakeRoller.Reading;
 
 /** Stationary bench test of the match roller. */
 @TeleOp(name = "Intake Tuner", group = "calibration")

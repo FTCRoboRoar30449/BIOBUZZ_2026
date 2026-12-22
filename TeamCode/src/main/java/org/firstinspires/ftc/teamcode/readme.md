@@ -4,18 +4,13 @@ Start with [TeleopBase](teleop/TeleopBase.java) for the two alliances, [Auto_Bas
 
 | Package | Responsibility |
 | --- | --- |
-| teleop | Driver and operator controls, alliance entry points |
-| auto | Autonomous routes and the standalone Hold Position test |
-| calibration | Robot Setup and Intake Tuner |
+| auto | Auto_Base and 16 alliance routes |
+| field | Red and Blue field coordinates, match state, alliance shot solvers and CellShotFit |
 | pedro | Drive constants and hold tuning |
-| robot/drive | Field-centric control, drive loop and active hold |
-| robot/hardware | Hardware map and common motor conversions |
-| robot/field | Red and Blue coordinates and match state |
-| robot/intake | Distance cycle, intake power defaults, roller and Nectar gate |
-| robot/mechanisms | MechController, state transitions, inventory, timed feeds, interlocks and logs |
-| robot/shooter | Shot planning, alliance solvers, CellShot fitting and hood geometry |
-| robot/turret | Turret control and homing |
-| robot/vision | Camera processing, ball seeking and intake sensor readings |
+| robot | Hardware, drive, hold, intake, inventory, shooting, turret, vision and logging |
+| teleop | TeleopBase and Red and Blue driver controls |
+| test | [Hold Position](test/HoldPosition.java), a stationary autonomous test |
+| calibration | [Robot Setup](calibration/RobotSetup.java) and [Intake Tuner](calibration/IntakeTuner.java) |
 
 For intake changes, follow the button in the OpMode into MechController. Robot Setup uses separate INDEX and CELLSHOT update methods. Keep those overrides scoped to calibration. CellShot reads the close Pollen preset from the HiveShots.csv asset.
 
