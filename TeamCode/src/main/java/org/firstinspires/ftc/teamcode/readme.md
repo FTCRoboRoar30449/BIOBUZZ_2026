@@ -6,7 +6,7 @@ Start with [TeleopBase](teleop/TeleopBase.java) for the two alliances, [Auto_Bas
 | --- | --- |
 | auto | Auto_Base and 16 alliance routes |
 | field | Red and Blue field coordinates, match state, alliance shot solvers and CellShotFit |
-| pedro | Drive constants and hold tuning |
+| pedro | [Constants](pedro/Constants.java), [HoldTuning](pedro/HoldTuning.java) and [Tuning](pedro/Tuning.java) with [procedures](pedro/procedures) |
 | robot | Hardware, drive, hold, intake, inventory, shooting, turret, vision and logging |
 | teleop | TeleopBase and Red and Blue driver controls |
 | test | [Hold Position](test/HoldPosition.java), a stationary autonomous test |
