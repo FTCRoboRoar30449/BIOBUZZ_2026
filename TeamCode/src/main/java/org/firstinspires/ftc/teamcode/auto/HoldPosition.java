@@ -3,8 +3,7 @@ package org.firstinspires.ftc.teamcode.auto;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-
-import org.firstinspires.ftc.teamcode.robot.DriveOpMode;
+import org.firstinspires.ftc.teamcode.robot.drive.DriveOpMode;
 
 /** Stationary autonomous test. The origin is arbitrary because the target is captured at START. */
 @Autonomous(name = "Hold Position", group = "V2")

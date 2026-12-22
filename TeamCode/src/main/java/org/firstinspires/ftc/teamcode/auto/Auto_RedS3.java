@@ -2,10 +2,9 @@ package org.firstinspires.ftc.teamcode.auto;
 
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-
-import org.firstinspires.ftc.teamcode.calibration.field.Red;
-import org.firstinspires.ftc.teamcode.calibration.robot.MechState;
-import org.firstinspires.ftc.teamcode.calibration.robot.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.robot.field.Red;
+import org.firstinspires.ftc.teamcode.robot.mechanisms.MechState;
+import org.firstinspires.ftc.teamcode.robot.shooter.ShooterAdapter;
 
 @Autonomous(name = "Auto RED S3 full cycle", group = "Red")
 public class Auto_RedS3 extends Auto_Base {

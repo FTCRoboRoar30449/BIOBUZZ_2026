@@ -1,26 +1,23 @@
 package org.firstinspires.ftc.teamcode.auto;
 
 import com.acmerobotics.dashboard.config.Config;
-
 import com.pedropathing.api.Paths;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
-
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
-
-import org.firstinspires.ftc.teamcode.calibration.field.Blue;
-import org.firstinspires.ftc.teamcode.calibration.field.MatchState;
-import org.firstinspires.ftc.teamcode.calibration.field.Red;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.calibration.robot.MechController;
-import org.firstinspires.ftc.teamcode.calibration.robot.MechState;
-import org.firstinspires.ftc.teamcode.calibration.robot.RobotHardware;
-import org.firstinspires.ftc.teamcode.calibration.robot.ShooterAdapter;
-import org.firstinspires.ftc.teamcode.calibration.robot.TurretController;
-import org.firstinspires.ftc.teamcode.calibration.robot.VisionController;
-import org.firstinspires.ftc.teamcode.calibration.robot.BallSeek;
+import org.firstinspires.ftc.teamcode.robot.field.Blue;
+import org.firstinspires.ftc.teamcode.robot.field.MatchState;
+import org.firstinspires.ftc.teamcode.robot.field.Red;
+import org.firstinspires.ftc.teamcode.robot.hardware.RobotHardware;
+import org.firstinspires.ftc.teamcode.robot.mechanisms.MechController;
+import org.firstinspires.ftc.teamcode.robot.mechanisms.MechState;
+import org.firstinspires.ftc.teamcode.robot.shooter.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.robot.turret.TurretController;
+import org.firstinspires.ftc.teamcode.robot.vision.BallSeek;
+import org.firstinspires.ftc.teamcode.robot.vision.VisionController;
 
 @Config
 public abstract class Auto_Base extends OpMode {

@@ -2,10 +2,9 @@ package org.firstinspires.ftc.teamcode.auto;
 
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-
-import org.firstinspires.ftc.teamcode.calibration.field.Blue;
-import org.firstinspires.ftc.teamcode.calibration.robot.MechState;
-import org.firstinspires.ftc.teamcode.calibration.robot.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.robot.field.Blue;
+import org.firstinspires.ftc.teamcode.robot.mechanisms.MechState;
+import org.firstinspires.ftc.teamcode.robot.shooter.ShooterAdapter;
 
 // BLUE's garden is the top-right corner, right beside START_FAR, so unlike
 // RED's far cycle this one can collect from it.

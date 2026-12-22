@@ -2,10 +2,9 @@ package org.firstinspires.ftc.teamcode.auto;
 
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-
-import org.firstinspires.ftc.teamcode.calibration.field.Red;
-import org.firstinspires.ftc.teamcode.calibration.robot.MechState;
-import org.firstinspires.ftc.teamcode.calibration.robot.ShooterAdapter;
+import org.firstinspires.ftc.teamcode.robot.field.Red;
+import org.firstinspires.ftc.teamcode.robot.mechanisms.MechState;
+import org.firstinspires.ftc.teamcode.robot.shooter.ShooterAdapter;
 
 // RED's garden is the bottom-left corner, diagonally opposite START_FAR, so
 // the far cycle collects with the camera sweep and the scoring flower
