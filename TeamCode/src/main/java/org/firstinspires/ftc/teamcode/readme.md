@@ -5,14 +5,16 @@ Start with [TeleopBase](teleop/TeleopBase.java) for the two alliances, [Auto_Bas
 | Package | Responsibility |
 | --- | --- |
 | auto | Auto_Base and 16 alliance routes |
-| field | Red and Blue field coordinates, match state, alliance shot solvers and CellShotFit |
+| field | Red and Blue field coordinates, match state and alliance shot solvers |
 | pedro | [Constants](pedro/Constants.java), [HoldTuning](pedro/HoldTuning.java) and [Tuning](pedro/Tuning.java) with [procedures](pedro/procedures) |
 | robot | Hardware, drive, hold, intake, inventory, shooting, turret, vision and logging |
 | teleop | TeleopBase and Red and Blue driver controls |
 | test | [Hold Position](test/HoldPosition.java), a stationary autonomous test |
 | calibration | [Robot Setup](calibration/RobotSetup.java) and [Intake Tuner](calibration/IntakeTuner.java) |
 
-For intake changes, follow the button in the OpMode into MechController. Robot Setup uses separate INDEX and CELLSHOT update methods. Keep those overrides scoped to calibration. CellShot reads the close Pollen preset from the HiveShots.csv asset.
+For intake changes, follow the button in the OpMode into MechController. Robot Setup uses separate INDEX and CELLSHOT update methods. Keep those overrides scoped to calibration. Step 29 uses the same baseline shot tables as match play. Manual trials only override the selected lane in Robot Setup.
+
+For a crescent sweep, enter the measured robot center X, Y and heading at every position. Check the alliance, target side and ball type. Use AUTO for a baseline, or edit RPM, hood and turret for a manual trial. After a completed feed, set missed balls and press START before the next trial. Each Robot Setup run creates one CSV under FIRST/CellShot on the Control Hub. BACK also includes the rows in DUMP. The file records commanded settings, the last measured turret angle during feed and minimum wheel ticks per second during feed. Verify the displayed feed count against actual balls before recording.
 
 ## Creating your own OpModes
 

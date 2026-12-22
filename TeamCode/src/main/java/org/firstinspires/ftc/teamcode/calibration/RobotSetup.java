@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.calibration;
 
+import android.util.AtomicFile;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.canvas.Canvas;
 import com.acmerobotics.dashboard.config.Config;
@@ -16,18 +17,22 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.internal.system.AppUtil;
 import org.firstinspires.ftc.teamcode.field.Blue;
 import org.firstinspires.ftc.teamcode.field.MatchState;
 import org.firstinspires.ftc.teamcode.field.Red;
 import org.firstinspires.ftc.teamcode.field.ShooterRed;
 import org.firstinspires.ftc.teamcode.robot.BallDetector;
-import org.firstinspires.ftc.teamcode.robot.HiveVolley;
 import org.firstinspires.ftc.teamcode.robot.HoodMap;
 import org.firstinspires.ftc.teamcode.robot.IntakeProfile;
 import org.firstinspires.ftc.teamcode.robot.MechController;
@@ -330,7 +335,6 @@ public class RobotSetup extends LinearOpMode {
     private double csX, csY;
     // Absolute setpoints stay local to this op mode, independently for each lane.
     private final ShooterAdapter.Shot[] csManual = new ShooterAdapter.Shot[2];
-    private HiveVolley.Settings csPollenClose;
     private ShooterAdapter csShooter = null;
     private int csShooterFor = -1;
     // The match controller, rebuilt when the alliance knob moves because
@@ -365,7 +369,15 @@ public class RobotSetup extends LinearOpMode {
 
     // Hand corrections on top of the solved shot, recorded with the row.
     public static int csMissed = 0;
+    private static final String CS_HEADER = "ball,mode,x,y,heading,hood,rpm,turret,turret_meas,"
+            + "fired,missed,ticks_s,control,alliance,side";
     private final ArrayList<String> csRows = new ArrayList<>();
+    private File csFile;
+    private String csCommands, csContext;
+    private int csPendingFired;
+    private double csMeasured;
+    private boolean csSampled;
+
 
     // Magazine mode empties the tunnel in one continuous burst, which is
     // the load the wheel actually sags under in a match. Capacity and the
@@ -436,22 +448,9 @@ public class RobotSetup extends LinearOpMode {
         csCustomPose = true;
     }
 
-    // R18 puts the robot center 22 inches from the hive. Only a straight
-    // pollen magazine at this stand shares the Hive Drive close preset.
-    private boolean csUsePollenClose() {
-        return csPollenClose != null && csMode == 1 && csBall == 0 && !csCustomPose
-                && csPreset == 0 && csYaw == csPollenClose.headingDeg
-                && CS_BACK_IN[0] == csPollenClose.inches;
-    }
-
     private ShooterAdapter.Shot csShot() {
         ShooterAdapter.Shot auto = csAutoShot();
-        ShooterAdapter.Shot manual = csManual[csBall];
-        if (!auto.valid) return auto;
-        if (manual != null) return manual;
-        if (!csUsePollenClose()) return auto;
-        return new ShooterAdapter.Shot(true, csPollenClose.autoPivot, csPollenClose.hood,
-                csPollenClose.rpm, auto.rangeIn, auto.bearingDeg, auto.confidencePct);
+        return auto.valid && csManual[csBall] != null ? csManual[csBall] : auto;
     }
 
     private void csTune(int field, double value) {
@@ -475,24 +474,54 @@ public class RobotSetup extends LinearOpMode {
                 csTarget(), p.x(), p.y(), csYaw);
     }
 
+    // Snapshot the commands at A. Only the miss count is entered after the trial.
+    private void csBeginRow(ShooterAdapter.Shot shot) {
+        Pose pose = csPose();
+        csCommands = String.format(Locale.US, "%s,%s,%.2f,%.2f,%.1f,%.1f,%.0f,%+.1f",
+                csBall == 0 ? "POLLEN" : "NECTAR", csSingleTrial ? "SINGLE" : "MAGAZINE",
+                pose.x(), pose.y(), csYaw, shot.hoodDeg, shot.rpm, shot.turretDeg);
+        csContext = (csManual[csBall] == null ? "AUTO" : "MANUAL") + ","
+                + (csAlliance == 0 ? "RED" : "BLUE") + "," + csTarget();
+        csMeasured = Double.NaN;
+        csSampled = false;
+        csPendingFired = 0;
+        csMissed = 0;
+    }
+
     private void csRecord() {
-        ShooterAdapter.Shot s = csShot();
-        if (!s.valid) { note = "nothing to record -- no solution"; return; }
-        Pose p = csPose();
-        int fired = csFired();
-        if (fired <= 0 || csLive) { note = "finish a feed before recording"; return; }
-        csRows.add(String.format(Locale.US,
-                "%s,%s,%.2f,%.2f,%.1f,%.1f,%.0f,%+.1f,%+.1f,%d,%d,%d,%s,%s,%s",
-                csBall == 0 ? "POLLEN" : "NECTAR",
-                csSingleTrial ? "SINGLE" : "MAGAZINE",
-                p.x(), p.y(), csYaw,
-                csHood(s), csRpm(s),
-                s.turretDeg, turret.getMeasuredDeg(),
-                fired, csMissed,
-                Math.round(csTpsMin > 0 ? csTpsMin : csMotor().getVelocity()),
-                csManual[csBall] == null ? "AUTO" : "MANUAL", csAlliance == 0 ? "RED" : "BLUE", csTarget()));
-        note = "recorded " + (fired - csMissed) + " of " + fired
+        if (csLive || csPendingFired <= 0) { note = "finish a new feed before recording"; return; }
+        if (csMissed < 0 || csMissed > csPendingFired) { note = "check missed balls"; return; }
+        csRows.add(String.format(Locale.US, "%s,%+.1f,%d,%d,%s,%s", csCommands,
+                csMeasured, csPendingFired, csMissed,
+                !csSampled ? "" : Long.toString(Math.round(csTpsMin)),
+                csContext));
+        note = "recorded " + (csPendingFired - csMissed) + " of " + csPendingFired
                 + " -- row " + csRows.size();
+        csPendingFired = 0;
+        try {
+            csSaveRows();
+        } catch (IOException | SecurityException e) {
+            note = "CSV save failed. Rows retained in DUMP: " + e.getMessage();
+        }
+    }
+
+    // One file per Robot Setup run. A failed save leaves older rows intact.
+    private void csSaveRows() throws IOException {
+        if (csFile == null) {
+            File dir = new File(AppUtil.FIRST_FOLDER, "CellShot");
+            if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("Cannot create " + dir);
+            csFile = new File(dir, "CellShot-" + System.currentTimeMillis() + ".csv");
+        }
+        AtomicFile file = new AtomicFile(csFile);
+        FileOutputStream stream = file.startWrite();
+        try {
+            stream.write((CS_HEADER + "\n").getBytes(StandardCharsets.UTF_8));
+            for (String row : csRows) stream.write((row + "\n").getBytes(StandardCharsets.UTF_8));
+            file.finishWrite(stream);
+        } catch (IOException | SecurityException e) {
+            file.failWrite(stream);
+            throw e;
+        }
     }
 
     private DcMotorEx csMotor() {
@@ -515,11 +544,12 @@ public class RobotSetup extends LinearOpMode {
         int selected = csBall == 0 ? csMech().countPollen : csMech().countNectar;
         int other = csBall == 0 ? csMech().countNectar : csMech().countPollen;
         csSingleTrial = csMode == 0 || selected <= 0 || other > 0;
+        csBeginRow(s);
         csFeedCompleted = false;
         csDeadlineMs = System.nanoTime() / 1000000L + (csSingleTrial ? 12000 : 20000);
         stopShooters();
         csShooter().setupTrial(csTarget(), csBall == 0 ? ShooterAdapter.Ball.POLLEN : ShooterAdapter.Ball.NECTAR,
-                csUsePollenClose() ? s : csManual[csBall]);
+                csManual[csBall]);
         csTpsMin = 0;
         csLive = true;
         csBallsAtStart = csMech().countPollen + csMech().countNectar;
@@ -532,6 +562,7 @@ public class RobotSetup extends LinearOpMode {
     // B also clears the tunnel count, so a volley that jammed does not
     // carry a phantom ball into the next row.
     private void csStop() {
+        csPendingFired = 0;
         csLive = false;
         csFeedCompleted = false;
         csMech().setState(MechState.IDLE);
@@ -585,6 +616,7 @@ public class RobotSetup extends LinearOpMode {
     private void csMechExit() {
         if (!csMechOn) return;
         csMechOn = false;
+        csPendingFired = 0;
         MechController.HIVE_CONTINUOUS = csSavedContinuous;
         MechController.FIRE_DURING_FIELD_INTAKE = csSavedFireDuringIntake;
         MechController.PRE_SPIN_ENABLED = csSavedPreSpin;
@@ -624,6 +656,7 @@ public class RobotSetup extends LinearOpMode {
         if (csLive) {
             csMech().setState(MechState.SHOOTING_HIVE);
         } else if (intake) {
+            csPendingFired = 0;
             csBallsAtStart = 0;
             csFeedCompleted = false;
             csMech().setState(MechState.INTAKE_FIELD);
@@ -635,17 +668,23 @@ public class RobotSetup extends LinearOpMode {
         else mech.update();
 
         if (csLive) {
-            double tps = csMotor().getVelocity();
-            if (csTpsMin == 0 || tps < csTpsMin) csTpsMin = tps;
+            if (robot.conveyorMot.getPower() > 0) {
+                double tps = csMotor().getVelocity();
+                if (!csSampled || tps < csTpsMin) csTpsMin = tps;
+                csMeasured = turret.getMeasuredDeg();
+                csSampled = true;
+            }
             MechController.OperationStatus status = mech.getOperationStatus();
             if (csSingleTrial && status == MechController.OperationStatus.COMPLETED) {
                 csFeedCompleted = true;
+                csPendingFired = 1;
                 note = "feed complete | verify shot, START to record";
             } else if (status == MechController.OperationStatus.TIMED_OUT
                     || status == MechController.OperationStatus.FAILED
                     || System.nanoTime() / 1000000L >= csDeadlineMs) {
                 note = "stopped: " + status + " | check aim, RPM and feed";
             } else if (!csSingleTrial && mech.countPollen + mech.countNectar <= 0) {
+                csPendingFired = csBallsAtStart;
                 note = "tunnel empty -- START to record";
             } else return;
             csLive = false;
@@ -678,7 +717,7 @@ public class RobotSetup extends LinearOpMode {
                 csMode == 1 ? "MAGAZINE" : "SINGLE", csRows.size()));
         telemetry.addLine(String.format(Locale.US, "x %.2f   y %.2f   heading %.1f",
                 p.x(), p.y(), csYaw));
-        telemetry.addLine((csManual[csBall] != null ? "MANUAL" : csUsePollenClose() ? "POLLEN CLOSE" : "AUTO") + " | " + csTarget()
+        telemetry.addLine((csManual[csBall] != null ? "MANUAL" : "AUTO") + " | " + csTarget()
                 + " | measured " + Math.round(RobotHardware.ticksPerSecToRpm(csMotor().getVelocity())) + " RPM");
         if (!s.valid) {
             telemetry.addLine("");
@@ -723,7 +762,8 @@ public class RobotSetup extends LinearOpMode {
         telemetry.addLine("");
         drawKnobs();
         telemetry.addLine("");
-        telemetry.addLine("set 'missed balls' then START -- 3 rows per pose");
+        telemetry.addLine("Set missed balls, then START once per trial");
+        if (csFile != null) telemetry.addLine(csFile.getPath());
     }
 
     // One packet: graph channels plus the field overlay. Sent after
@@ -1166,11 +1206,6 @@ public class RobotSetup extends LinearOpMode {
     public void runOpMode() {
         telemetry = new MultipleTelemetry(telemetry,
                 FtcDashboard.getInstance().getTelemetry());
-        try {
-            csPollenClose = HiveVolley.readPollenClose(hardwareMap.appContext.getAssets().open(HiveVolley.CSV));
-        } catch (java.io.IOException e) {
-            telemetry.addLine("HiveShots.csv unavailable. Cell Shot will use the solver.");
-        }
         try {
             robot = new RobotHardware(hardwareMap, telemetry);
         } catch (Exception e) {
@@ -3315,8 +3350,7 @@ public class RobotSetup extends LinearOpMode {
         out.add(String.format(Locale.US, "HOOD_TRIM_POLLEN = %.1f;  HOOD_TRIM_NECTAR = %.1f;",
                 ShooterRed.HOOD_TRIM_POLLEN, ShooterRed.HOOD_TRIM_NECTAR));
         if (!csRows.isEmpty()) {
-            out.add("// ball,mode,x,y,heading,hood,rpm,turret,turret_meas,"
-                  + "fired,missed,ticks_s,control,alliance,side");
+            out.add("// " + CS_HEADER);
             out.addAll(csRows);
         }
         out.add(String.format(Locale.US, "SHOOTER_EFF_POLLEN = %.3f;",

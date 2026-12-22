@@ -149,12 +149,6 @@ public final class ShooterBlue {
             hood = HoodMap.clampHood(hood + (nectar ? ShooterRed.HOOD_TRIM_NECTAR : ShooterRed.HOOD_TRIM_POLLEN));
             return new Shot(false,wrap180(pivot + ShooterRed.AIM_TRIM_DEG),hood,0,range,bearingDeg,conf);
         }
-        CellShotFit fit = CellShotFit.apply(nectar,goalX(tgt)-x,goalY(tgt)-y,psi,hood,rpm,pivot);
-        if (fit != null) {
-            hood = fit.hood;
-            rpm = fit.rpm;
-            pivot = fit.pivot;
-        }
         hood = HoodMap.clampHood(hood + (nectar ? ShooterRed.HOOD_TRIM_NECTAR : ShooterRed.HOOD_TRIM_POLLEN));
         return new Shot(true,wrap180(pivot + ShooterRed.AIM_TRIM_DEG),hood,rpm,range,bearingDeg,conf);
     }

@@ -1,5 +1,0 @@
-preset,range_in,rpm,hood_deg,red_x_in,y_in,heading_deg,auto_pivot_deg
-POLLEN_CLOSE,22,2952,62.3,55.30,34.22,90,0
-POLLEN_FAR,26.5,2962,58.1,55.30,29.72,90,0
-NECTAR_CLOSE,22,3083,70,55.30,34.22,90,-21.8
-NECTAR_FAR,26.5,3383,77,55.30,29.72,90,0
