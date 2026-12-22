@@ -556,8 +556,7 @@ public class RobotSetup extends LinearOpMode {
         csSavedGateForce = MechController.GATE_FORCE;
         // Volleys here are commanded, never started by driving past a cell.
         MechController.FIRE_DURING_FIELD_INTAKE = false;
-        // Y intakes only: A is what spins the wheel, so a spin-up timed here
-        // is the spin-up a match sees from a standing start.
+        // Y uses reverse assist only. A starts forward spin-up.
         MechController.PRE_SPIN_ENABLED = false;
         if (step == Step.INDEX) {
             mech.initIntakePositions(true);
@@ -599,7 +598,7 @@ public class RobotSetup extends LinearOpMode {
             csMechEnter();
             MechController.GATE_FORCE = 0;
             mech.setState(MechState.INTAKE_FIELD);
-            mech.update();
+            mech.updateIndexIntake();
             return;
         }
         if (step != Step.CELLSHOT) { csMechExit(); return; }
@@ -608,8 +607,8 @@ public class RobotSetup extends LinearOpMode {
         // MAGAZINE empties the tunnel in one continuous burst; SINGLE runs
         // the one-ball AIM/SPIN_UP/FEED/RECOVER sequence.
         MechController.HIVE_CONTINUOUS = csLive && !csSingleTrial;
-        // Keep automatic nectar routing enabled on the bench.
-        MechController.GATE_FORCE = 0;
+        // Lock the selected route through idle, intake and shooting.
+        MechController.GATE_FORCE = csBall == 1 ? 2 : 1;
 
         if (!csLive) csShooter().setupTrial(null, null, null);
         Pose p = csPose();
@@ -625,7 +624,8 @@ public class RobotSetup extends LinearOpMode {
             csMech().setState(MechState.IDLE);
         }
 
-        csMech().update();
+        if (intake && !csLive) mech.updateCellShotIntake(csBall == 1);
+        else mech.update();
 
         if (csLive) {
             double tps = csMotor().getVelocity();
@@ -692,7 +692,8 @@ public class RobotSetup extends LinearOpMode {
                     "tps %.0f   ticks_s(min) %.0f   want %.0f   %s",
                     csMotor().getVelocity(), csTpsMin,
                     RobotHardware.rpmToTicksPerSec(csRpm(s)),
-                    !csLive ? "stopped" : csAtSpeed(s) ? "AT SPEED" : "spinning up"));
+                    !csLive ? (csMotor().getPower() < 0 ? "reverse assist" : "idle")
+                            : csAtSpeed(s) ? "AT SPEED" : "spinning up"));
         }
         telemetry.addLine("");
         telemetry.addLine("load P" + csMech().countPollen + " N" + csMech().countNectar
@@ -2046,7 +2047,7 @@ public class RobotSetup extends LinearOpMode {
             case DEPLOY:         return "A = run the deploy sequence  (MOVES INTAKE)";
             case SCOOP:          return "A = REST   B = SCOOP + shake   Y = mark/measure";
             case BEDS:           return "A = command   B = next pattern";
-            case INDEX:          return "Hold Y=intake after deploy  A=tick rows  B=stop/reset";
+            case INDEX:          return "Hold Y=intake + Pollen bed engaged after deploy  A=tick rows  B=stop/reset";
             case FEED:           return "A = run selected row   B = stop  (MOVES BELT)";
             case SHOOTER:        return "A=pollen  B=nectar  Y=FULL POWER  X=stop";
             case DIP:            return "A=spin  B=STOP ALL  X=reset  Y=run chain + measure";
@@ -2056,7 +2057,7 @@ public class RobotSetup extends LinearOpMode {
             case BALLS:          return "Y=capture  B=clear  X=BGR/RGB  A=size chk";
             case FLOWERSHOT:     return "A=spin up  X=ball  Y HOLD=belt  B=stop"
                                       + "   (SHOOTS A BALL)";
-            case CELLSHOT:       return "Hold Y=intake after deploy | A=shoot"
+            case CELLSHOT:       return "Hold Y=intake + belt + reverse assist | A=shoot"
                                       + "  B=stop+clear  X=ball  START=record";
             case DUMP:           return "paste into source -- NOTHING IS SAVED";
             default:             return "bumpers coarse   triggers fine";

@@ -275,6 +275,28 @@ public class MechController {
     public double getSpeedInPerSec() { return speedInPerSec; }
 
     public void update() {
+        update(ConveyorType.NONE);
+    }
+
+    private boolean holdIndexPollenBed;
+
+    void updateIndexIntake() {
+        // INDEX holds the bed through color waits, settle pulses and belt advances.
+        holdIndexPollenBed = true;
+        try {
+            conveyorPollen(1);
+            update();
+        } finally {
+            holdIndexPollenBed = false;
+        }
+    }
+
+    // Only the current CellShot intake loop overrides inventory-based wheel selection.
+    void updateCellShotIntake(boolean nectar) {
+        update(nectar ? ConveyorType.NECTAR : ConveyorType.POLLEN);
+    }
+
+    private void update(ConveyorType benchLane) {
         long nowMs = System.currentTimeMillis();
         if (lastLoopMs != 0) {
             double dt = nowMs - lastLoopMs;
@@ -314,7 +336,7 @@ public class MechController {
         serviceBedDrop(nowMs);
         serviceSettlePulse(nowMs);
         serviceScoop();
-        serviceIntakeProfile(System.currentTimeMillis());
+        serviceIntakeProfile(System.currentTimeMillis(), benchLane);
         if (!receiving) nectarGate.rearm();
         servicePollenGate();
         stopEmptyShooters();
@@ -376,6 +398,8 @@ public class MechController {
     }
 
     void initIntakePositions(boolean armAlreadyDeployed) {
+        // Other setup pages can move the beds without updating these caches.
+        lastConveyorPollen = lastConveyorNectar = -1;
         setBedsUp();
         nectarGate.reset();
         robot.gatePollen.setPosition(pollenGatePosition);
@@ -1906,7 +1930,7 @@ public class MechController {
         lastConveyorNectar = p;
     }
     public void conveyorPollen(int up1Down0) {
-        int p = up1Down0 == 1 ? 1 : 0;
+        int p = holdIndexPollenBed || up1Down0 == 1 ? 1 : 0;
         if (p == lastConveyorPollen) return;
         robot.conveyorPollen.setPosition(bedPollenPos(p == 1));
         lastConveyorPollen = p;
@@ -2300,7 +2324,7 @@ public class MechController {
         reversingWheels = false;
     }
 
-    private void serviceIntakeProfile(long now) {
+    private void serviceIntakeProfile(long now, ConveyorType benchLane) {
         if (!deployDone) return;
         boolean full = totalBalls() >= 4 && !fourthClearing;
         boolean feeding = flowing || shotOwnsBelt();
@@ -2347,14 +2371,18 @@ public class MechController {
         }
         if (!stagingBelt) robot.conveyorMot.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         stagingBelt = true;
-        robot.conveyorMot.setPower(collectingNectar ? NECTAR_CONVEYOR_POWER : CONVEYOR_POWER);
+        boolean autoLane = benchLane == ConveyorType.NONE;
+        boolean nectarBelt = autoLane ? collectingNectar : benchLane == ConveyorType.NECTAR;
+        robot.conveyorMot.setPower(nectarBelt ? NECTAR_CONVEYOR_POWER : CONVEYOR_POWER);
         if (!collecting && !reverseHold.active(System.nanoTime() / 1000000L)) {
             stopReverse();
             return;
         }
         reversingWheels = true;
-        robot.pollenShootingMot.setPower(countPollen > 0 ? -SHOOTER_REVERSE_POWER : 0);
-        robot.nectarShootingMot.setPower(countNectar > 0 ? -NECTAR_REVERSE_POWER : 0);
+        boolean pollen = autoLane ? countPollen > 0 : benchLane == ConveyorType.POLLEN;
+        boolean nectar = autoLane ? countNectar > 0 : benchLane == ConveyorType.NECTAR;
+        robot.pollenShootingMot.setPower(pollen ? -SHOOTER_REVERSE_POWER : 0);
+        robot.nectarShootingMot.setPower(nectar ? -NECTAR_REVERSE_POWER : 0);
     }
     private void scoopTo(double pos) {
         if (!deployDone) return;
