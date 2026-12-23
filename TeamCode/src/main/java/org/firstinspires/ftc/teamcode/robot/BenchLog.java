@@ -8,12 +8,20 @@ import org.firstinspires.ftc.robotcore.internal.system.AppUtil;
 /** Log transitions immediately and sample steady state at 4 Hz. No extra sensor reads. */
 final class BenchLog {
     private RunLog run;
+    private String failure;
+    String status() {
+        return run != null ? run.status() : failure == null ? "Off" : "Stopped: " + failure;
+    }
     private int buttons1, buttons2;
 
     void start(String name) {
+        start(new File(AppUtil.FIRST_FOLDER, "RoboRoarLogs"), name);
+    }
+
+    void start(File folder, String name) {
         if (run != null) return;
         try {
-            run = new RunLog(new File(AppUtil.FIRST_FOLDER, "RoboRoarLogs"), name);
+            run = new RunLog(folder, name);
         } catch (RuntimeException e) { Log.w("RoboRoar", "Run log unavailable", e); }
     }
 
@@ -22,10 +30,16 @@ final class BenchLog {
         run = null;
     }
 
+    // High-rate samples go directly to the bounded writer, without flooding logcat.
+    void trace(String line) {
+        if (run != null && run.error == null) run.record(line);
+    }
+
     void event(String line) {
         Log.i("RoboRoar", line);
         if (run == null) return;
         if (run.error != null) {
+            failure = run.error;
             Log.w("RoboRoar", "Run log stopped: " + run.error);
             run = null;
         } else run.record(line);
@@ -54,11 +68,13 @@ final class BenchLog {
     private boolean lastGate, lastNear;
     private int lastP, lastN, lastL, lastR;
 
-    boolean due(String mode, boolean gate, boolean near, int p, int n, int l, int r) {
+    private boolean lastQuiet;
+    boolean due(String mode, boolean gate, boolean near, int p, int n, int l, int r, boolean quiet) {
         long now = System.nanoTime() / 1000000L;
-        if (now < nextMs && mode.equals(lastMode) && gate == lastGate && near == lastNear
+        if (quiet == lastQuiet && now < nextMs && mode.equals(lastMode) && gate == lastGate && near == lastNear
                 && p == lastP && n == lastN && l == lastL && r == lastR) return false;
-        nextMs = now + (near || gate || mode.startsWith("SHOOTING") ? 75 : 250);
+        lastQuiet = quiet;
+        nextMs = now + (quiet ? 2000 : near || gate || mode.startsWith("SHOOTING") ? 75 : 250);
         lastMode = mode;
         lastGate = gate;
         lastNear = near;

@@ -258,6 +258,7 @@ public abstract class Auto_Base extends OpMode {
         telemetry.addLine("Start with arm deployed. Check preload inventory.");
         telemetry.addData("Pinpoint", robot.pinpoint.getDeviceStatus());
         vision.serviceDashboardStream();
+        telemetry.addData("Dashboard camera", vision.dashboardStatus());
         if (follower != null) mech.updatePose(follower.pose().x(), follower.pose().y(),
                 Math.toDegrees(follower.pose().heading()));
         mech.dashboardField();

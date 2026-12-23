@@ -5,6 +5,9 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
 import java.util.List;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -14,7 +17,8 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 @Config
 public class VisionController {
 
-    private final RobotHardware robot;
+    private final WebcamName camera;
+    private final Limelight3A limeLight;
     private ShotPlanner shooter;
 
     public void setSetupShooter(ShotPlanner shooter) {
@@ -43,28 +47,48 @@ public class VisionController {
     private int lastTagCount = 0;
 
     public VisionController(RobotHardware robot, ShotPlanner shooter) {
-        this.robot = robot;
+        this(robot.camera, robot.limeLight, shooter);
+    }
+
+    private VisionController(WebcamName camera, Limelight3A limeLight, ShotPlanner shooter) {
+        this.camera = camera;
+        this.limeLight = limeLight;
         this.shooter = shooter;
+    }
+
+    // Position tests must not construct RobotHardware, reset encoders or command mechanisms.
+    public static VisionController dashboardOnly(HardwareMap map) {
+        VisionController vision = new VisionController(map.tryGet(WebcamName.class, "Webcam 1"),
+                map.tryGet(Limelight3A.class, "limeLight"), null);
+        vision.initPreviewCamera();
+        return vision;
+    }
+
+    public void initPreviewCamera() {
+        if (camera == null) return;
+        try {
+            initAprilTag();
+            setBallDetectionEnabled(false);
+        } catch (RuntimeException e) {
+            android.util.Log.w("VisionController", "C270 preview unavailable", e);
+        }
     }
 
     // ---- C270 / VisionPortal ---------------------------------------------
 
     public static boolean ENABLE_C270_APRILTAG = false;
 
-    // Toggle from the dashboard. Streaming costs bandwidth and frame time,
-    // so it starts off and runs only while this is true.
-    public static boolean DASHBOARD_STREAM = false;
+    public static volatile boolean DASHBOARD_STREAM = true;
     // 0 = C270 through the VisionPortal, 1 = Limelight. The dashboard holds
     // one stream at a time, so this selects rather than adds.
-    public static int DASHBOARD_CAM = 0;
+    public static volatile int DASHBOARD_CAM = 1;
 
     private boolean streamOn = false;
-    private boolean matchMode;
+    private DashboardLimelight dashboardLimelight;
     private HiveSnapshot preview;
 
     // The Driver Station requests individual frames only during INIT.
-    public void beginHivePreview(boolean match) {
-        matchMode = match;
+    public void beginHivePreview() {
         startHiveAprilTagPipeline();
         preview = new HiveSnapshot();
         org.firstinspires.ftc.robotcore.external.stream.CameraStreamServer
@@ -80,8 +104,8 @@ public class VisionController {
     }
 
     public String hiveCameraStatus() {
-        if (!robot.limeLight.isConnected()) return "Offline";
-        LLResult r = robot.limeLight.getLatestResult();
+        if (!isLimelightConnected()) return "Offline";
+        LLResult r = limeLight.getLatestResult();
         if (r == null) return "Waiting for camera";
         if (r.getPipelineIndex() != HIVE_PIPELINE) return "Wrong pipeline " + r.getPipelineIndex();
         long age = r.getStaleness();
@@ -95,38 +119,55 @@ public class VisionController {
     private int streamCam = -1;
 
     public void serviceDashboardStream() {
+        FtcDashboard dash = FtcDashboard.getInstance();
         int cam = DASHBOARD_CAM == 1 ? 1 : 0;
-        boolean have = cam == 1 ? robot.limeLight != null : visionPortal != null;
-        boolean want = !matchMode && DASHBOARD_STREAM && have;
-
-        if (want == streamOn && (!want || cam == streamCam)) return;
-
-        FtcDashboard.getInstance().stopCameraStream();
-        streamOn = want;
-        streamCam = want ? cam : -1;
+        boolean have = cam == 1 ? limeLight != null : visionPortal != null
+                && visionPortal.getCameraState() == VisionPortal.CameraState.STREAMING;
+        boolean want = DASHBOARD_STREAM && have && dash != null && dash.isEnabled();
+        if (streamOn && (!want || streamCam != cam)) stopDashboardStream();
+        if (streamOn) return;
         if (!want) return;
 
         if (cam == 1) {
-            FtcDashboard.getInstance().startCameraStream(robot.limeLight, 0);
+            dashboardLimelight = new DashboardLimelight();
+            dash.startCameraStream(dashboardLimelight, 0);
         } else {
-            FtcDashboard.getInstance().startCameraStream(visionPortal, 0);
+            dash.startCameraStream(visionPortal, 10);
         }
+        streamCam = cam;
+        streamOn = true;
     }
 
     public void stopDashboardStream() {
         if (!streamOn) return;
         streamOn = false;
         streamCam = -1;
-        FtcDashboard.getInstance().stopCameraStream();
+        FtcDashboard dash = FtcDashboard.getInstance();
+        if (dash != null) dash.stopCameraStream();
+        if (dashboardLimelight != null) dashboardLimelight.close();
+        dashboardLimelight = null;
     }
 
     public boolean isDashboardStreaming() { return streamOn; }
     public int dashboardCam() { return streamCam; }
 
+    public String dashboardStatus() {
+        if (!DASHBOARD_STREAM) return "Off";
+        if (streamOn) return streamCam == 1 ? dashboardLimelight.status() : "C270";
+        if (DASHBOARD_CAM == 1 && limeLight == null) return "Limelight unavailable";
+        if (DASHBOARD_CAM != 1) {
+            if (visionPortal == null) return "C270 unavailable";
+            if (visionPortal.getCameraState() != VisionPortal.CameraState.STREAMING)
+                return "C270 " + visionPortal.getCameraState();
+        }
+        return "Enable FTC Dashboard";
+    }
+
     public void initAprilTag() {
+        if (visionPortal != null) return;
         ballDetector = new BallDetector();
         VisionPortal.Builder b = new VisionPortal.Builder()
-                .setCamera(robot.camera)
+                .setCamera(camera)
                 .setCameraResolution(new android.util.Size(640, 480));
 
         if (ENABLE_C270_APRILTAG) {
@@ -134,7 +175,7 @@ public class VisionController {
                     .setDrawAxes(false)
                     .setDrawCubeProjection(false)
                     .setDrawTagOutline(false)
-                    .setCameraPose(robot.cameraPosition, robot.cameraOrientation)
+                    .setCameraPose(RobotHardware.cameraPosition, RobotHardware.cameraOrientation)
                     .build();
             b.addProcessor(aprilTag);
         }
@@ -174,16 +215,16 @@ public class VisionController {
     public int getCurrentPipeline() { return currentPipeline; }
 
     public void forcePipeline(int index) {
-        robot.limeLight.setPollRateHz(POLL_RATE_HZ);
-        robot.limeLight.pipelineSwitch(index);
-        robot.limeLight.start();
+        limeLight.setPollRateHz(POLL_RATE_HZ);
+        limeLight.pipelineSwitch(index);
+        limeLight.start();
         currentPipeline = index;
         resetRaisedCellFilter();
     }
 
-    public boolean isLimelightConnected() { return robot.limeLight.isConnected(); }
+    public boolean isLimelightConnected() { return limeLight != null && limeLight.isConnected(); }
 
-    public double limelightAgeSec() { return robot.limeLight.getTimeSinceLastUpdate(); }
+    public double limelightAgeSec() { return limeLight.getTimeSinceLastUpdate(); }
 
     public static int POLL_RATE_HZ = 100;
 
@@ -191,9 +232,9 @@ public class VisionController {
 
     public void startHiveAprilTagPipeline() {
         if (currentPipeline == HIVE_PIPELINE) return;
-        robot.limeLight.setPollRateHz(POLL_RATE_HZ);
-        robot.limeLight.pipelineSwitch(HIVE_PIPELINE);
-        robot.limeLight.start();
+        limeLight.setPollRateHz(POLL_RATE_HZ);
+        limeLight.pipelineSwitch(HIVE_PIPELINE);
+        limeLight.start();
         currentPipeline = HIVE_PIPELINE;
         resetRaisedCellFilter();
     }
@@ -204,7 +245,7 @@ public class VisionController {
     // ---- raised-cell detection -------------------------------------------
 
     public ShotPlanner.Target updateRaisedTarget() {
-        LLResult result = robot.limeLight.getLatestResult();
+        LLResult result = limeLight.getLatestResult();
         if (result == null) {
             noteLost();
             return raisedTarget;
@@ -297,11 +338,12 @@ public class VisionController {
     // ---- lifecycle --------------------------------------------------------
 
     public void stopLimelight() {
-        robot.limeLight.stop();
+        if (limeLight != null && currentPipeline != -1) limeLight.stop();
         currentPipeline = -1;
     }
 
     public void stop() {
+        stopDashboardStream();
         endHivePreview();
         if (visionPortal != null) {
             visionPortal.close();
@@ -349,6 +391,7 @@ public class VisionController {
 
     private double distL = 999, distR = 999;
     private double rawL, rawR;
+    private double rightColorMm = IntakeController.RIGHT_TRIGGER_MM;
 
     public String entranceSummary(boolean leftArmed, boolean rightArmed) {
         return String.format(java.util.Locale.US, "L %.0f %s | R %.0f %s mm",
@@ -368,8 +411,9 @@ public class VisionController {
         // Ignore stale startup readings for routing and inventory as well.
         if (!intake.leftArmed() || !IntakeController.valid(distL)) distL = Double.POSITIVE_INFINITY;
         if (!intake.rightArmed() || !IntakeController.valid(distR)) distR = Double.POSITIVE_INFINITY;
-        colL = readColorAt(sensorL, distL, hsvL, true);
-        colR = readColorAt(sensorR, distR, hsvR, false);
+        rightColorMm = intake.rightTrigger(DISTANCE_INTAKE_MM);
+        colL = readColorAt(sensorL, distL, hsvL, true, DISTANCE_INTAKE_MM);
+        colR = readColorAt(sensorR, distR, hsvR, false, rightColorMm);
         if (distL < minSeenL) minSeenL = distL;
         if (distR < minSeenR) minSeenR = distR;
         int color = combineColors(colL, colR, distL, distR);
@@ -380,8 +424,8 @@ public class VisionController {
 
     public String intakeRaw() {
         return String.format(java.util.Locale.US, "L %s | R %s  near %.0f/%.0f  gates %.0f/%.0fmm lvl %.0f",
-                one(rawL, hsvL, colL, lvlL, DISTANCE_INTAKE_MM), one(rawR, hsvR, colR, lvlR, IntakeController.RIGHT_TRIGGER_MM),
-                minSeenL, minSeenR, DISTANCE_INTAKE_MM, IntakeController.RIGHT_TRIGGER_MM, (double) MIN_LEVEL);
+                one(rawL, hsvL, colL, lvlL, DISTANCE_INTAKE_MM), one(rawR, hsvR, colR, lvlR, rightColorMm),
+                minSeenL, minSeenR, DISTANCE_INTAKE_MM, rightColorMm, (double) MIN_LEVEL);
     }
 
     private String one(double d, float[] hsv, int c, int lvl, double threshold) {
@@ -399,10 +443,10 @@ public class VisionController {
         return distL <= distR ? left : right;
     }
 
-    private int readColorAt(RevColorSensorV3 sensor, double distMm, float[] hsv, boolean isLeft) {
+    private int readColorAt(RevColorSensorV3 sensor, double distMm, float[] hsv, boolean isLeft, double threshold) {
         hsv[0] = -1; hsv[1] = 0; hsv[2] = 0;
         if (isLeft) lvlL = 0; else lvlR = 0;
-        if (distMm >= (isLeft ? DISTANCE_INTAKE_MM : IntakeController.RIGHT_TRIGGER_MM)) return 0;
+        if (distMm >= threshold) return 0;
         int r = sensor.red(), g = sensor.green(), b = sensor.blue();
         int level = r + g + b;
         if (isLeft) lvlL = level; else lvlR = level;

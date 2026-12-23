@@ -106,10 +106,10 @@ public class RobotHardware {
 
     public static final double BUMPER_FWD_IN = 8.786;       // 223.175 mm
 
-    public final Position cameraPosition =
+    public static final Position cameraPosition =
             new Position(DistanceUnit.INCH, -C270_RIGHT_IN, -C270_BEHIND_IN, C270_HEIGHT_IN, 0);
 
-    public final YawPitchRollAngles cameraOrientation =
+    public static final YawPitchRollAngles cameraOrientation =
             new YawPitchRollAngles(AngleUnit.DEGREES, 180, C270_PITCH_DEG, 0, 0);
 
     public RobotHardware(HardwareMap hwMap, Telemetry telemetry) {

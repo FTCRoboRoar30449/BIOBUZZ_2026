@@ -49,11 +49,38 @@ public final class ShotPlanner {
     }
 
     private final Alliance alliance;
+    private final boolean calibrated;
+    private boolean practice;
+    private boolean sharedAllowed;
+
+    public static ShotPlanner forPractice() {
+        ShotPlanner planner = forTeleop(Alliance.RED);
+        planner.practice = true;
+        planner.sharedAllowed = true;
+        return planner;
+    }
+
+    boolean practice() { return practice; }
+    void resetPracticePair() { sharedAllowed = true; }
+    void sequentialOnly() { sharedAllowed = false; }
+
+    public static ShotPlanner forTeleop(Alliance alliance) {
+        return new ShotPlanner(alliance, alliance == Alliance.RED);
+    }
+
+    boolean calibratedRed() { return calibrated; }
+
+    public boolean usesShotMap(Target t, double x, double y, double yaw) {
+        return calibrated && t == Target.AUDIENCE_SIDE && RedShotMap.weight(x,y,yaw)>0;
+    }
 
     private final Zone[] flowerZones;
     private final Zone[] hiveZones;
 
-    public ShotPlanner(Alliance alliance) {
+    public ShotPlanner(Alliance alliance) { this(alliance, false); }
+
+    private ShotPlanner(Alliance alliance, boolean calibrated) {
+        this.calibrated = calibrated;
         this.alliance = alliance;
 
         flowerZones = new Zone[] {
@@ -163,7 +190,8 @@ public final class ShotPlanner {
 
     public FirePlan plan(Target t, double x, double y, double yawDeg) {
         if (alliance == Alliance.RED) {
-            return convert(ShooterRed.plan(red(t), x, y, yawDeg));
+            FirePlan plan = convert(ShooterRed.plan(red(t), x, y, yawDeg));
+            return plan.valid && usesShotMap(t,x,y,plan.yawDeg) ? planHere(t,x,y,plan.yawDeg) : plan;
         }
         return convert(ShooterBlue.plan(blue(t), x, y, yawDeg));
     }
@@ -200,6 +228,19 @@ public final class ShotPlanner {
         Shot n = solve(Ball.NECTAR, t, x, y, yawDeg);
         if (!p.valid || !n.valid) return FirePlan.invalid();
 
+        // Only the data collection mode permits a trial of a shared fitted aim.
+        if (practice) {
+            double gap = wrap180(n.turretDeg - p.turretDeg);
+            double center = p.turretDeg + .5 * gap;
+            if (sharedAllowed && t == Target.AUDIENCE_SIDE && RedShotMap.weight(x,y,yawDeg)==1
+                    && Math.abs(gap)<=3 && Math.abs(center)<=105
+                    && Math.abs(p.turretDeg)<=105 && Math.abs(n.turretDeg)<=105)
+                return new FirePlan(true, FireMode.SIMULTANEOUS, yawDeg, center, p, n);
+            return new FirePlan(true, FireMode.SEQUENTIAL, yawDeg, Double.NaN, p, n);
+        }
+        // Independent lane fits cannot certify a shared turret angle.
+        if (usesShotMap(t,x,y,yawDeg))
+            return new FirePlan(true, FireMode.SEQUENTIAL, yawDeg, Double.NaN, p, n);
         boolean dual = alliance == Alliance.RED
                 ? ShooterRed.inDualZone(red(t), x, y, yawDeg)
                 : ShooterBlue.inDualZone(blue(t), x, y, yawDeg);
@@ -223,14 +264,23 @@ public final class ShotPlanner {
 
     public FirePlan planFor(Target t, FireMode m, double x, double y, double yawDeg) {
         if (alliance == Alliance.RED) {
-            return convert(ShooterRed.planFor(red(t), redMode(m), x, y, yawDeg));
+            FirePlan plan = convert(ShooterRed.planFor(red(t), redMode(m), x, y, yawDeg));
+            if (!plan.valid || !usesShotMap(t,x,y,plan.yawDeg)) return plan;
+            return m == FireMode.SEQUENTIAL ? planHere(t,x,y,plan.yawDeg) : FirePlan.invalid();
         }
         return convert(ShooterBlue.planFor(blue(t), blueMode(m), x, y, yawDeg));
     }
 
     public Shot solve(Ball b, Target t, double x, double y, double yawDeg) {
         if (alliance == Alliance.RED) {
-            return convert(ShooterRed.solve(redBall(b), red(t), x, y, yawDeg));
+            if (!Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(yawDeg)) return Shot.invalid();
+            Shot raw = convert(ShooterRed.solve(redBall(b), red(t), x, y, yawDeg));
+            if (usesShotMap(t,x,y,yawDeg)) return RedShotMap.interpolate(raw,b,x,y,yawDeg,-1);
+            if (calibrated && t == Target.AUDIENCE_SIDE && b == Ball.NECTAR)
+                return RedShotMap.nectarBounceTrial(raw,x,y,yawDeg);
+            if (calibrated && t == Target.AUDIENCE_SIDE && b == Ball.POLLEN)
+                return RedShotMap.lowRimTrial(raw,x,y,yawDeg);
+            return raw;
         }
         return convert(ShooterBlue.solve(blueBall(b), blue(t), x, y, yawDeg));
     }

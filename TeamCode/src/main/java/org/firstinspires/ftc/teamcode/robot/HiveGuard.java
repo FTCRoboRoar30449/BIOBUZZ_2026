@@ -2,6 +2,25 @@ package org.firstinspires.ftc.teamcode.robot;
 
 /** Hardware-independent checks. Keep geometric solutions intact for diagnostics. */
 final class HiveGuard {
+    // First feed requires full speed after the near-target dwell.
+    static boolean nearTrialSpeed(double actual, double target) {
+        return atSpeed(actual, target, .985);
+    }
+
+    static boolean reachedTrialSpeed(double actual, double target) {
+        return atSpeed(actual, target, 1.0);
+    }
+
+    static long setupReadyMs(boolean fixedStation, boolean feedStarted) {
+        if (!fixedStation) return 120L;
+        return feedStarted ? 80L : 370L;
+    }
+
+    // Subsequent pitches may restart at running speed. The first still needs full RPM.
+    static boolean indexReady(double actual, double target, boolean repeat) {
+        return repeat ? atSpeed(actual, target, .95) : reachedTrialSpeed(actual, target);
+    }
+
     static boolean reachable(ShotPlanner.FirePlan p, double limit) {
         if (p == null || !p.valid || !(limit > 0) || !Double.isFinite(limit)) return false;
         if (p.mode == ShotPlanner.FireMode.SIMULTANEOUS)
@@ -17,6 +36,13 @@ final class HiveGuard {
                 && fraction > 0 && actual >= target * fraction;
     }
 
+    static boolean bothAligned(ShotPlanner.FirePlan plan, double encoder) {
+        return plan != null && plan.valid && plan.mode == ShotPlanner.FireMode.SIMULTANEOUS
+                && plan.pollen.valid && plan.nectar.valid
+                && Math.abs(encoder - plan.pollen.turretDeg) <= 2
+                && Math.abs(encoder - plan.nectar.turretDeg) <= 2.10;
+    }
+
     private long steadySince = -1, readySince = -1;
     private int lanes;
 
@@ -27,6 +53,12 @@ final class HiveGuard {
 
     String hold(long now, int selected, boolean moving, boolean settled,
                 boolean pollenReady, boolean nectarReady, long steadyMs, long readyMs) {
+        return hold(now, selected, moving, settled, pollenReady, nectarReady, steadyMs, readyMs, false);
+    }
+
+    String hold(long now, int selected, boolean moving, boolean settled,
+                boolean pollenReady, boolean nectarReady, long steadyMs, long readyMs,
+                boolean repeatPollen) {
         if (selected < 1 || selected > 3) { reset(); return "No active lane"; }
         if (moving || now < steadySince) reset();
         if (moving) return "Stop drive";
@@ -36,10 +68,14 @@ final class HiveGuard {
         String why = !settled ? "Waiting for turret"
                 : (selected & 1) != 0 && !pollenReady ? "Waiting for pollen RPM"
                 : (selected & 2) != 0 && !nectarReady ? "Waiting for nectar RPM" : null;
-        if (why != null) { readySince = -1; return why; }
+        // During a fixed Pollen burst, keep checking aim through an RPM dip.
+        // Block the belt while slow, but don't restart the aim timer on recovery.
+        boolean trackAim = repeatPollen && selected == 1 && settled;
+        if (why != null && !trackAim) { readySince = -1; return why; }
         if (readySince < 0) readySince = now;
+        if (why != null) return why;
         if (now - steadySince < steadyMs) return "Waiting for chassis";
-        if (now - readySince < readyMs) return "Confirming RPM";
+        if (now - readySince < readyMs) return trackAim ? "Confirming aim" : "Confirming RPM";
         return null;
     }
 }

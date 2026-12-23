@@ -171,7 +171,7 @@ public class BallDetector implements VisionProcessor {
             }
         });
         synchronized (lock) {
-            if (accepting) { latest = found; pollenMaskPx = pollenPx; }
+            if (accepting) { latest = found; pollenMaskPx = pollenPx; lastProcessedMs = frameMs; }
         }
         return null;
     }
@@ -311,11 +311,16 @@ public class BallDetector implements VisionProcessor {
     // ---- what the FSM asks for -------------------------------------------
 
     private volatile boolean accepting = true;
+    private volatile long lastProcessedMs;
+    public long frameAgeMs(long now) {
+        long stamp = lastProcessedMs;
+        return stamp == 0 ? -1 : now - stamp;
+    }
 
     public void setAccepting(boolean on) {
         synchronized (lock) {
             accepting = on;
-            if (!on) { latest = null; pollenMaskPx = 0; }
+            if (!on) { latest = null; pollenMaskPx = 0; lastProcessedMs = 0; }
         }
     }
 

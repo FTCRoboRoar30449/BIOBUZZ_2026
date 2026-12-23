@@ -27,12 +27,29 @@ public final class IntakeController {
 
     // Each side must see clear space before its first crossing.
     private boolean leftArmed, rightArmed, active, pending;
+    private long clearSince = -1;
+    private boolean entranceClear;
+    private long unreadSince = -1;
+    private boolean retryUsed, seekReject, entranceBlocked;
     // Empty right ramp reads about 28 mm. Its trigger and release must both fit below that.
     public static double RIGHT_TRIGGER_MM = 20, RIGHT_CLEAR_MM = 25;
     private double clear, rightClear;
+    private boolean sharedEntrance;
+
+    // The 21 Dec 21:32 build armed each entrance at the trigger distance,
+    // then used the larger clear distance only to release a crossing.
+    void useSharedEntrance() { sharedEntrance = true; }
+    double rightTrigger(double triggerMm) { return sharedEntrance ? triggerMm : RIGHT_TRIGGER_MM; }
+    double rightRelease(double clearMm) {
+        return sharedEntrance ? clearMm : Math.max(RIGHT_TRIGGER_MM + 1, RIGHT_CLEAR_MM);
+    }
 
     private void resetEntrance() {
         leftArmed = rightArmed = active = pending = false;
+        entranceClear = false;
+        entranceBlocked = retryUsed = seekReject = false;
+        unreadSince = -1;
+        clearSince = -1;
     }
 
     static boolean valid(double mm) {
@@ -45,17 +62,23 @@ public final class IntakeController {
     boolean active() { return active; }
 
     void distances(double l, double r, double triggerMm, double clearMm) {
+        boolean validEntrance = valid(l) && valid(r);
+        entranceBlocked = validEntrance && (l < triggerMm || r < rightTrigger(triggerMm));
+        entranceClear = validEntrance && l >= clearMm && r >= rightRelease(clearMm);
+        if (!entranceClear) clearSince = -1;
         // A side already blocked at button-down cannot trigger or release a stop.
         if (valid(l) && l >= triggerMm) leftArmed = true;
-        if (valid(r) && r >= Math.max(RIGHT_TRIGGER_MM + 1, RIGHT_CLEAR_MM)) rightArmed = true;
+        if (valid(r) && r >= (sharedEntrance ? triggerMm : rightRelease(clearMm))) rightArmed = true;
         if (active && (!leftArmed || (valid(l) && l >= clear))
                 && (!rightArmed || (valid(r) && r >= rightClear))) {
             active = false;
-            // A departing ball cannot donate votes to another crossing.
-            resetVote();
+            // In Shot Route the ball can clear between the last color sample
+            // and the deadline poll. Finish its vote without sampling empty
+            // space. A new crossing below always starts a fresh vote.
+            if (!sharedEntrance || !pending || samples < 2) resetVote();
         }
         if (!active && ((leftArmed && valid(l) && l < triggerMm)
-                || (rightArmed && valid(r) && r < RIGHT_TRIGGER_MM))) {
+                || (rightArmed && valid(r) && r < rightTrigger(triggerMm)))) {
             active = true;
             // Until bed confirmation any bounce is still the ball in transit.
             if (phase != Phase.TRANSPORT && phase != Phase.REJECT) {
@@ -64,7 +87,7 @@ public final class IntakeController {
                 resetVote();
             }
             clear = clearMm;
-            rightClear = Math.max(RIGHT_TRIGGER_MM + 1, RIGHT_CLEAR_MM);
+            rightClear = rightRelease(clearMm);
         }
     }
 
@@ -82,6 +105,37 @@ public final class IntakeController {
 
     boolean busy() { return phase != Phase.READY && phase != Phase.COLOR; }
     boolean waiting() { return pending && winner == 0; }
+
+    // An unread crossing used to keep COLOR pending forever after the ball left.
+    // Never infer a color or a stored ball. Both raw sensors must show clear.
+    boolean recoverSeek(long now, boolean requested, int color) {
+        // One existing reject cycle per held request, only on sustained unread contact.
+        if (!requested) retryUsed = false;
+        if (requested && !retryUsed && phase == Phase.COLOR && waiting()
+                && entranceBlocked && color == 0 && samples == 0) {
+            if (unreadSince < 0) unreadSince = now;
+            if (now - unreadSince >= 900) {
+                unreadSince = -1;
+                retryUsed = seekReject = true;
+                pending = false;
+                resetVote();
+                unread++;
+                reject(now);
+            }
+        } else unreadSince = -1;
+        if (!requested || phase != Phase.COLOR || !waiting() || active || !entranceClear) {
+            clearSince = -1;
+            return false;
+        }
+        if (clearSince < 0) clearSince = now;
+        if (now - clearSince < 200) return false;
+        clearSince = -1;
+        pending = false;
+        resetVote();
+        unread++;
+        phase = Phase.READY;
+        return true;
+    }
     boolean needsBed() { return phase == Phase.COLOR || phase == Phase.TRANSPORT; }
     boolean gateOpen(long now) { return now < gateUntil; }
     String status() {
@@ -98,9 +152,9 @@ public final class IntakeController {
     // One combined observation per loop. Unknowns abstain. Never decide from a
     // single reading, even if the next poll arrives after the window closes.
     private void vote(long now, int color) {
-        if (winner != 0 || !active) return;
+        if (winner != 0 || (!active && voteUntil == 0)) return;
         if (voteUntil == 0) voteUntil = now + VOTE_MS;
-        if (color >= 1 && color <= 3) {
+        if (active && color >= 1 && color <= 3) {
             votes[color]++;
             samples++;
         }
@@ -185,7 +239,13 @@ public final class IntakeController {
                 }
                 break;
             case REJECT:
-                if (now >= deadline) phase = Phase.READY;
+                if (now >= deadline) {
+                    // Require a fresh clear interval even when the obstruction
+                    // disappeared during reverse. No blind return to driving.
+                    if (seekReject && requested && !full) pending = true;
+                    phase = Phase.READY;
+                    seekReject = false;
+                }
                 break;
             case TRANSPORT:
                 if (edges == 0) break;

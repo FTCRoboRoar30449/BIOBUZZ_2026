@@ -334,6 +334,7 @@ public class RobotSetup extends LinearOpMode {
     public static int csBall = 0;
     public static double csYaw = 90.0;
     private boolean csLive = false;
+    private int csPreviewLane = -1;
     private boolean csQueued;
     private boolean csSingleTrial, csFeedCompleted;
     private long csDeadlineMs;
@@ -460,7 +461,12 @@ public class RobotSetup extends LinearOpMode {
     }
 
     private void csTune(int field, double value) {
-        if (field == 0 && value == 0) { csManual[csBall] = null; note = "automatic solution"; return; }
+        if (field == 0 && value == 0) {
+            csManual[csBall] = null;
+            csPreviewLane = csBall;
+            note = "automatic solution";
+            return;
+        }
         ShotPlanner.Shot base = csShot();
         if (!base.valid) { note = "choose a valid pose first"; return; }
         double rpm = field == 1 ? value : base.rpm;
@@ -470,6 +476,7 @@ public class RobotSetup extends LinearOpMode {
         csManual[csBall] = new ShotPlanner.Shot(true, TurretController.clampTurret(angle),
                 Math.max(HoodMap.HOOD_MIN_DEG, Math.min(maxHood, hood)),
                 Math.max(100, Math.min(6500, rpm)), base.rangeIn, base.bearingDeg, base.confidencePct);
+        if (field == 2 || field == 3) csPreviewLane = csBall;
         note = "manual for this ball | AUTO/MANUAL LB resets";
     }
 
@@ -537,6 +544,7 @@ public class RobotSetup extends LinearOpMode {
     // A hands the volley to SHOOTING_HIVE: the match code aims, waits for
     // the wheel, feeds and recovers. Nothing is commanded here.
     private void csStart() {
+        csPreviewLane = -1;
         ShotPlanner.Shot s = csShot();
         if (!s.valid) {
             note = "no solution: range outside 15-46 in, or under 89%";
@@ -569,6 +577,7 @@ public class RobotSetup extends LinearOpMode {
     // B also clears the tunnel count, so a volley that jammed does not
     // carry a phantom ball into the next row.
     private void csStop() {
+        csPreviewLane = -1;
         csPendingFired = 0;
         csLive = false;
         csFeedCompleted = false;
@@ -617,6 +626,7 @@ public class RobotSetup extends LinearOpMode {
     }
 
     private void csMechExit() {
+        csPreviewLane = -1;
         if (!csMechOn) return;
         csMechOn = false;
         csPendingFired = 0;
@@ -642,8 +652,7 @@ public class RobotSetup extends LinearOpMode {
                 return;
             }
             csMechEnter();
-            MechController.GATE_FORCE = 0;
-            mech.setState(intake ? MechState.INTAKE_FIELD : MechState.IDLE);
+            mech.setIndexIntake(intake);
             mech.update();
             return;
         }
@@ -672,6 +681,11 @@ public class RobotSetup extends LinearOpMode {
             csMech().setState(MechState.INTAKE_FIELD);
         } else {
             csMech().setState(MechState.IDLE);
+            if (csPreviewLane == csBall && !csQueued && !gamepad1.b && !mech.storageBusy()) {
+                ShotPlanner.Shot preview = csShot();
+                if (preview.valid)
+                    mech.previewCalibrationAim(csBall == 1, preview.turretDeg, preview.hoodDeg);
+            }
         }
 
         mech.update();
@@ -728,6 +742,7 @@ public class RobotSetup extends LinearOpMode {
                 p.x(), p.y(), csYaw));
         telemetry.addLine((csManual[csBall] != null ? "MANUAL" : "AUTO") + " | " + csTarget()
                 + " | measured " + Math.round(RobotHardware.ticksPerSecToRpm(csMotor().getVelocity())) + " RPM");
+        if (csPreviewLane == csBall) telemetry.addLine("Angle edits move servos live | B cancels");
         if (!s.valid) {
             telemetry.addLine("");
             telemetry.addLine("NO SOLUTION from here -- move the stand");
@@ -1174,7 +1189,7 @@ public class RobotSetup extends LinearOpMode {
                 new Knob("ShooterRed", "AIM_TRIM_DEG", "%+.1f deg", 1.0, 0.2, -30, 30,
                         () -> ShooterRed.AIM_TRIM_DEG,
                         v -> ShooterRed.AIM_TRIM_DEG = v),
-                new Knob("ShooterRed", "AIM_SIGN", "%+.0f  (turret L/R)", 2, 2, -1, 1,
+                new Knob("ShooterRed", "AIM_SIGN", "%+.0f  (+1 = clockwise positive)", 2, 2, -1, 1,
                         () -> ShooterRed.AIM_SIGN,
                         v -> ShooterRed.AIM_SIGN = v >= 0 ? 1 : -1),
             };
@@ -1241,8 +1256,14 @@ public class RobotSetup extends LinearOpMode {
         telemetry.addLine("Nothing is saved: read DUMP (step 30) before you stop.");
         telemetry.addLine("");
         telemetry.addLine("Press START.");
-        telemetry.update();
-        waitForStart();
+        telemetry.setAutoClear(false);
+        while (opModeInInit()) {
+            vision.serviceDashboardStream();
+            telemetry.update();
+            sleep(50);
+        }
+        telemetry.setAutoClear(true);
+        telemetry.clearAll();
 
         boolean pL=false,pR=false,pU=false,pD=false;
         boolean pA=false,pB=false,pX=false,pY=false,pLB=false,pRB=false,pBk=false,pSt=false;
@@ -1492,6 +1513,7 @@ public class RobotSetup extends LinearOpMode {
             case TURRET_SIGN:
                 turretSign = (turretSign != null && turretSign > 0) ? -1 : +1;
                 TurretController.SERVO_SIGN = turretSign;
+                if (encoderSign != null && encoderToServoSign != null) applyEncoderSign();
                 note = "SERVO_SIGN = " + String.format(Locale.US, "%+d", turretSign)
                      + "   (A toggles, Y re-runs the move)";
                 break;
@@ -1823,6 +1845,13 @@ public class RobotSetup extends LinearOpMode {
     }
 
     // ---- the sign test -----------------------------------------------------
+    private Integer encoderToServoSign;
+
+    private void applyEncoderSign() {
+        encoderSign = encoderToServoSign * TurretController.SERVO_SIGN;
+        TurretController.ENCODER_SIGN = encoderSign;
+    }
+
     private void runSignTest() {
         final double mag = SIGN_TEST_DEG / TurretController.TURRET_TRAVEL_DEG;
         int sdir = (turretPosMax() - turretPos) >= (turretPos - turretPosMin()) ? +1 : -1;
@@ -1840,7 +1869,7 @@ public class RobotSetup extends LinearOpMode {
         for (int i = 3; i > 0 && opModeIsActive(); i--) {
             telemetry.addLine("WATCH THE TURRET FROM ABOVE");
             telemetry.addLine("");
-            telemetry.addData("moving " + (sdir > 0 ? "+" : "-")
+            telemetry.addData("raw servo step " + (sdir > 0 ? "+" : "-")
                     + (int) SIGN_TEST_DEG + " deg in", i);
             telemetry.update();
             sleep(600);
@@ -1874,10 +1903,10 @@ public class RobotSetup extends LinearOpMode {
             return;
         }
 
-        encoderSign = (dTicks * sdir) > 0 ? +1 : -1;
+        // sdir is the raw servo step. Convert it into clockwise-positive turret degrees.
+        encoderToServoSign = (dTicks * sdir) > 0 ? +1 : -1;
         encoderTicksPerRev = Math.abs(dTicks) * 360.0 / SIGN_TEST_DEG;
-        // APPLY it, do not just record it.
-        TurretController.ENCODER_SIGN = encoderSign;
+        applyEncoderSign();
 
         // Same ticks read the other way: trust ENCODER_TICKS_PER_REV and the
         // servo units moved, and TURRET_TRAVEL_DEG falls out.
@@ -1887,7 +1916,7 @@ public class RobotSetup extends LinearOpMode {
                 "%d ticks (%.1f deg). ENCODER_SIGN=%+d, implied ticks/rev=%.0f, "
                 + "implied TRAVEL=%.0f (in code %.0f). "
                 + "Now press A to record SERVO_SIGN: that was a %s step, so CW = %s.",
-                dTicks, dDeg, encoderSign, encoderTicksPerRev,
+                dTicks, encoderSign * dDeg, encoderSign, encoderTicksPerRev,
                 impliedTravelDeg, TurretController.TURRET_TRAVEL_DEG,
                 sdir > 0 ? "PLUS" : "MINUS",
                 sdir > 0 ? "+1" : "-1");
@@ -2561,8 +2590,8 @@ public class RobotSetup extends LinearOpMode {
 
     private void drawTurretStep() {
         telemetry.addData("turret servo pos", "%.4f", turretPos);
-        telemetry.addData("turret deg (if zero set)", "%.1f",
-                (turretPos - (turretZero == null ? TurretController.SERVO_AT_ZERO : turretZero))
+        telemetry.addData("turret deg (+CW)", "%.1f",
+                TurretController.SERVO_SIGN * (turretPos - (turretZero == null ? TurretController.SERVO_AT_ZERO : turretZero))
                         * TurretController.TURRET_TRAVEL_DEG);
         telemetry.addData("limit switch raw", robot.magneticLimitSwitch.getState()
                 + (robot.magneticLimitSwitch.getState() == TurretController.LIMIT_TRIGGERED_STATE

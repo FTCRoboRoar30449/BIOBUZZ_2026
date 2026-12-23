@@ -7,7 +7,19 @@ import java.util.concurrent.TimeUnit;
 
 /** One writer per OpMode. Only the writer thread touches storage. */
 final class RunLog {
-    private static final int KEEP = 24, MAX_BYTES = 4 * 1024 * 1024;
+    private static final int KEEP = 24, MIB = 1024 * 1024;
+    private volatile int maxBytes = 4 * MIB, written;
+
+    static int capacity(String mode, long freeBytes) {
+        return "TeleopTuned_RED".equals(mode) && freeBytes >= 48L * MIB ? 16 * MIB : 4 * MIB;
+    }
+
+    String status() {
+        if (error != null) return "Stopped: " + error;
+        int pct = 100 * written / maxBytes;
+        return pct + "% of " + maxBytes / MIB + " MiB" + (pct >= 90 ? " | restart after volley" : "")
+                + (dropped > 0 ? " | dropped " + dropped : "");
+    }
     private final ArrayBlockingQueue<String> queue = new ArrayBlockingQueue<>(512);
     private final long start = System.nanoTime();
     private final Thread worker;
@@ -42,7 +54,9 @@ final class RunLog {
 
     private void writeRun(File dir, String mode) throws Exception {
         if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("Cannot create run folder");
-        if (dir.getUsableSpace() < 32L * 1024 * 1024) throw new IOException("Low Hub storage");
+        long free = dir.getUsableSpace();
+        if (free < 32L * MIB) throw new IOException("Low Hub storage");
+        maxBytes = capacity(mode, free);
         File[] old = dir.listFiles((d, n) -> n.matches("RR-[0-9]+-[A-Za-z0-9_]+-[0-9]+[.]log"));
         if (old != null && old.length >= KEEP) {
             Arrays.sort(old, (a,b) -> Long.compare(a.lastModified(), b.lastModified()));
@@ -60,13 +74,14 @@ final class RunLog {
                 if (line != null) {
                     byte[] data = line.getBytes("UTF-8");
                     bytes += data.length;
-                    if (bytes > MAX_BYTES) {
+                    if (bytes > maxBytes) {
                         closing = true;
-                        error = "Run reached 4 MiB";
+                        error = "Run reached " + maxBytes / MIB + " MiB";
                         out.write((elapsed() + " LIMIT dropped=" + dropped + "\n").getBytes("UTF-8"));
                         return;
                     }
                     out.write(data);
+                    written = bytes;
                 }
                 if (elapsed() >= flushAt) {
                     out.flush();

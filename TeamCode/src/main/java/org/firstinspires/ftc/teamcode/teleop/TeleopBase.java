@@ -6,6 +6,7 @@ import com.pedropathing.math.Pose;
 import org.firstinspires.ftc.teamcode.field.Blue;
 import org.firstinspires.ftc.teamcode.field.MatchState;
 import org.firstinspires.ftc.teamcode.field.Red;
+import org.firstinspires.ftc.teamcode.field.RedStations;
 import org.firstinspires.ftc.teamcode.robot.BallSeek;
 import org.firstinspires.ftc.teamcode.robot.BallDetector;
 import org.firstinspires.ftc.teamcode.robot.DriveController;
@@ -27,7 +28,8 @@ public abstract class TeleopBase extends DriveOpMode {
     private VisionController vision;
     private ShotPlanner shooter;
     private TurretController turret;
-    private Pose startPose;
+    private Pose startPose, matchStart;
+    private RedStations.Selector redStart;
     private boolean p1rb, seeking, driving;
     private String autoTarget;
     private long autoTargetMs, macroStartMs, lastSeekMs;
@@ -46,15 +48,22 @@ public abstract class TeleopBase extends DriveOpMode {
         controller = new DriveController(blue ? Math.PI : 0);
         startPose = blue ? Blue.START : Red.START;
         RobotHardware robot = new RobotHardware(hardwareMap, telemetry);
-        shooter = new ShotPlanner(blue
+        shooter = ShotPlanner.forTeleop(blue
                 ? ShotPlanner.Alliance.BLUE : ShotPlanner.Alliance.RED);
         vision = new VisionController(robot, shooter);
         turret = new TurretController(robot);
         mech = new MechController(robot, vision, shooter, turret);
+        if (!blue) {
+            mech.startRunLog("TeleopTuned");
+            java.util.Iterator<com.qualcomm.robotcore.hardware.VoltageSensor> sensors =
+                    hardwareMap.voltageSensor.iterator();
+            mech.logHiveTests(sensors.hasNext() ? sensors.next() : null);
+        }
         vision.initAprilTag();
         vision.startHiveAprilTagPipeline();
         mech.initPositions(true);
-        turret.zeroAtServoZero();
+        if (blue) turret.zeroAtServoZero();
+        else turret.zeroForRedMap();
         if (MatchState.isFresh(blue ? Blue.ALLIANCE : Red.ALLIANCE)) {
             startPose = new Pose(MatchState.poseX, MatchState.poseY, Math.toRadians(MatchState.headingDeg));
             mech.countPollen = MatchState.countPollen;
@@ -67,7 +76,22 @@ public abstract class TeleopBase extends DriveOpMode {
     }
 
     @Override public void init_loop() {
+        if (!blueAlliance()) {
+            if (redStart == null) {
+                matchStart = startPose;
+                redStart = new RedStations.Selector(0);
+            }
+            if (redStart.update(gamepad1.dpad_left,gamepad1.dpad_right)) {
+                startPose = redStart.number()==0 ? matchStart : RedStations.pose(redStart.number());
+                resetInitialPose();
+            }
+            telemetry.addData("Red INIT", "G1 D-pad left/right | %s (%.1f,%.1f) %.1f deg",
+                    redStart.number()==0 ? "Match" : "Station " + redStart.number(),
+                    startPose.x(), startPose.y(), Math.toDegrees(startPose.heading()));
+        }
         super.init_loop();
+        vision.serviceDashboardStream();
+        telemetry.addData("Dashboard camera", vision.dashboardStatus());
         turret.update();
         telemetry.addData("Alliance", blueAlliance() ? "Blue" : "Red");
         telemetry.addData("Turret", turret.getHomeMessage());
@@ -96,6 +120,7 @@ public abstract class TeleopBase extends DriveOpMode {
     @Override protected boolean brakeHeld() { return gamepad2.b; }
 
     @Override protected DrivePowers request(Pose pose) {
+        if (!blueAlliance()) mech.logControls(gamepad1, gamepad2);
         mech.updatePose(pose.x(), pose.y(), Math.toDegrees(pose.heading()));
         vision.setPose(pose.x(), pose.y(), Math.toDegrees(pose.heading()));
         telemetry.addData("Alliance", blueAlliance() ? "Blue" : "Red");
@@ -193,25 +218,45 @@ public abstract class TeleopBase extends DriveOpMode {
         if (autoTarget != null && macroFinal == null && !follower.following()
                 && now - autoTargetMs > MACRO_SETTLE_MS) autoTarget = null;
 
-        if (rb && !p1rb && autoTarget == null) mech.setState(MechState.INTAKE_FIELD);
+        if (rb && !p1rb && autoTarget == null) {
+            mech.setState(MechState.INTAKE_FIELD);
+            lastSeekMs = 0;
+        }
+        if (!rb && p1rb) mech.logSeek("released");
         p1rb = rb;
+        mech.setSeekHeld(rb);
         seeking = false;
-        if (rb && !driving && autoTarget == null && mech.canSeek() && !follower.following()) {
-            long ms = System.nanoTime() / 1000000L;
-            java.util.List<BallDetector.Detection> seen =
-                    vision.getBallDetector().getDetections();
+        long ms = System.nanoTime() / 1000000L;
+        String blocked = !rb ? "released" : driving ? "center sticks"
+                : autoTarget != null || follower.following() ? "path active"
+                : !mech.canSeek() ? mech.getState() + " " + mech.intakeStatus()
+                : !mech.seekEntranceReady() ? "check entrance sensors" : null;
+        if (blocked == null) {
+            BallDetector detector = vision.getBallDetector();
+            java.util.List<BallDetector.Detection> seen = detector.getDetections();
             Pose to = seeker.target(pose, seen, mech.allianceTeamNectar(), mech.countNectar < 3, ms);
             seeking = to != null;
-            String status = seeker.status(ms);
+            DrivePowers command = seeking ? BallSeek.command(pose, to, powerLimit()) : DrivePowers.zero();
+            long age = detector.frameAgeMs(ms);
+            String status = seeking ? seeker.status(ms) : age < 0 ? "waiting for camera"
+                    : age > 250 ? "stale frame" : seen.isEmpty() ? "no balls visible" : seeker.status(ms);
             telemetry.addData("Seek", status);
             if (ms - lastSeekMs >= 200) {
                 lastSeekMs = ms;
-                android.util.Log.i("RoboRoar", "SEEK detections=" + seen.size() + " " + status
+                mech.logSeek("detections=" + seen.size() + " " + status + " frameAgeMs=" + age
+                        + " maskPx=" + detector.pollenMaskPixels() + " camera=" + vision.getVisionPortal().getCameraState()
+                        + " drive=" + command.forward() + "/" + command.strafe()
                         + (to == null ? "" : " endpoint=" + to.x() + "/" + to.y()
                         + " gap=" + Math.hypot(to.x() - pose.x(), to.y() - pose.y())));
             }
-            if (seeking) return BallSeek.command(pose, to, powerLimit());
-            return DrivePowers.zero();
+            return command;
+        }
+        if (rb) {
+            telemetry.addData("Seek", blocked);
+            if (ms - lastSeekMs >= 200) {
+                lastSeekMs = ms;
+                mech.logSeek("blocked=" + blocked + " " + mech.intakeSensors());
+            }
         }
         seeker.reset("searching");
         if (autoTarget != null) return DrivePowers.zero();
@@ -222,6 +267,7 @@ public abstract class TeleopBase extends DriveOpMode {
     @Override protected void updateMechanisms(boolean enabled) {
         if (mech == null) return;
         if (!enabled) {
+            mech.setSeekHeld(false);
             telemetry.addData("Inventory", "Pollen %d | Nectar %d", mech.countPollen, mech.countNectar);
             telemetry.addData("Last intake", mech.lastIntakeEvent());
             autoTarget = null;
@@ -235,11 +281,11 @@ public abstract class TeleopBase extends DriveOpMode {
         }
         mech.setHiveDriveState(true, driving || follower.following() || autoTarget != null || seeking);
         mech.update();
-        if (seeking && !mech.canSeek()) {
+        if (seeking && (!mech.canSeek() || !mech.seekEntranceReady())) {
             stopSeekMotion();
             seeking = false;
             seeker.reset("intake");
-            android.util.Log.i("RoboRoar", "SEEK stop " + mech.intakeStatus());
+            mech.logSeek("stop " + mech.intakeStatus() + " " + mech.intakeSensors());
         }
         telemetry.addData("Inventory", "Pollen %d | Nectar %d", mech.countPollen, mech.countNectar);
         telemetry.addData("Last intake", mech.lastIntakeEvent());
@@ -249,10 +295,14 @@ public abstract class TeleopBase extends DriveOpMode {
                 ? (seeking ? "Seeking" : "Manual") : autoTarget);
         telemetry.addData("Intake", "%s | gate %s", mech.intakeStatus(), mech.isPollenGateOpen() ? "open" : "closed");
         telemetry.addData("Shot", mech.hiveShotStatus());
+        if (!blueAlliance()) telemetry.addData("Shot log", mech.runLogStatus());
+        if (!blueAlliance() && mech.getState() == MechState.SHOOTING_HIVE)
+            telemetry.addData("Hive aim", mech.hiveAimStatus());
     }
 
     @Override public void stop() {
         super.stop();
+        if (mech != null) mech.closeRunLog();
         if (vision != null) {
             vision.stopDashboardStream();
             vision.stop();

@@ -93,7 +93,8 @@ public final class ShooterRed {
 
     public static double MIN_CONFIDENCE_PCT = 89.0;
 
-    public static int AIM_SIGN = -1;
+    // Pedro heading increases CCW. A positive turret command turns clockwise (right).
+    public static int AIM_SIGN = +1;
 
     public static double AIM_TRIM_DEG = 0.0;
 

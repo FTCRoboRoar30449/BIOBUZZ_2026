@@ -31,9 +31,14 @@ public abstract class DriveOpMode extends OpMode {
         return false;
     }
 
+    // Stationary calibration still needs Pinpoint, but must never start Pedro hold.
+    protected boolean useDrive() { return true; }
+
+    protected Follower createFollower() { return Constants.create(hardwareMap); }
+
     @Override
     public void init() {
-        follower = Constants.create(hardwareMap);
+        follower = createFollower();
         follower.holdEnd.set(true);
         drive = (Mecanum) follower.drivetrain;
         drive.stop();
@@ -47,8 +52,15 @@ public abstract class DriveOpMode extends OpMode {
     @Override
     public void init_loop() {
         updatePose();
-        telemetry.addLine("Face the shooter end toward field +Y. Keep still during calibration.");
+        telemetry.addLine(startInstructions());
     }
+
+    protected String startInstructions() {
+        return "Face the shooter end toward field +Y. Keep still during calibration.";
+    }
+
+    // INIT only. Wait for READY and a fresh sample when a stationary start changes.
+    protected final void resetInitialPose() { poseInitialized = false; }
 
     private MotionState updatePose() {
         if (follower.holding() || follower.following()) follower.update();
@@ -90,6 +102,11 @@ public abstract class DriveOpMode extends OpMode {
         }
 
         DrivePowers input = request(state.pose());
+        if (!useDrive()) {
+            drive.stop();
+            updateMechanisms(true);
+            return;
+        }
         double limit = powerLimit();
         if (follower.following()) {
             updateMechanisms(true);
