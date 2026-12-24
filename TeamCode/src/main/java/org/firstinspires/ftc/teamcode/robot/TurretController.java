@@ -55,6 +55,12 @@ public class TurretController {
         if (fixedStation) return;
         if (enabled != tunedHive) {
             tunedHive = enabled;
+            // Never carry a practice pulse correction into another attempt,
+            // even when the next requested angle is identical.
+            practiceOffsetDeg = Double.NaN;
+            stationTrimDeg = 0;
+            stationTrimCount = 0;
+            driftSince = -1;
             clearVolleyAim();
             moveStartMs = System.currentTimeMillis();
             servoTrim = 0;
@@ -65,6 +71,7 @@ public class TurretController {
     // 16.79 degrees at E3. The old direction offsets split zero by 4.61 deg.
     private static final double STATION_DEG_PER_SERVO_UNIT = 840.0;
     private double stationTrimDeg;
+    private double practiceOffsetDeg = Double.NaN;
     // Retain an already acquired fixed-volley aim over a few encoder ticks.
     // The reference never follows the shaft and is not a new encoder zero.
     // Five E3 ticks settle at 0.21973 deg. A sixth tick can pause the belt
@@ -162,14 +169,40 @@ public class TurretController {
     private double lastMoveDeg = 0;
 
     public void setTurretDeg(double turretDeg) {
+        setTurretDeg(turretDeg, false);
+    }
+
+    // Latch the approach once. Recomputing direction on every sample would
+    // reverse the correction whenever the shaft crosses the target.
+    void setPracticePollenDeg(double turretDeg) {
+        setTurretDeg(turretDeg, tunedHive && !fixedStation && !nectarTrial && isHomed()
+                && encoderZeroed && !zeroSettling);
+    }
+
+    double getPracticeOffsetDeg() { return practiceOffsetDeg; }
+
+    private double pulseOffset() {
+        return Double.isFinite(practiceOffsetDeg) ? practiceOffsetDeg : 0;
+    }
+
+    private void setTurretDeg(double turretDeg, boolean practice) {
         double next = clampTurret(turretDeg);
         double delta = Math.abs(next - commandedDeg);
-        if (next != commandedDeg) clearVolleyAim();
-        if (delta > 0.25) {
+        boolean change = practice != Double.isFinite(practiceOffsetDeg);
+        if (next != commandedDeg || change) clearVolleyAim();
+        if (delta > 0.25 || change) {
+            practiceOffsetDeg = Double.NaN;
+            if (practice) {
+                double from = getMeasuredDeg();
+                // An already aligned repeat is not a direction reversal.
+                if (Math.abs(next-from) > DEFAULT_ARRIVAL_DEG) lashDir = next > from ? 1 : -1;
+                practiceOffsetDeg = AdaptiveTurretAim.offset(next, lashDir > 0);
+            } else {
+                lashDir = next > commandedDeg ? +1 : -1;
+            }
             stationTrimDeg = 0;
             stationTrimCount = 0;
             driftSince = -1;
-            lashDir = next > commandedDeg ? +1 : -1;
             lastMoveDeg = delta;
             moveStartMs = System.currentTimeMillis();
             servoTrim = 0.0;
@@ -190,14 +223,39 @@ public class TurretController {
     // on 1797979529389. Use a smaller step, then allow one backoff only
     // after a measured crossing. Never change the aim or encoder zero.
     public boolean correctStationDrift(long now, boolean eligible) {
-        if (!eligible || !fixedStation || !isHomed() || !encoderZeroed || zeroSettling
+        return correctDrift(now, eligible && fixedStation, false);
+    }
+
+    // Session 1798069988371: E3 moved one tick after the first correction.
+    // Reuse the fixed-station follow-up and overshoot backoff before feed.
+    boolean correctAdaptivePollenDrift(long now, boolean eligible) {
+        return correctDrift(now, eligible && tunedHive && !fixedStation && !nectarTrial, true);
+    }
+
+    // One E3 tick moved the error between 1.998 and 2.043 degrees.
+    // Leave headroom while a pre-feed correction is available. Keep
+    // the normal arrival gate after the follow-up or a change of sign.
+    private double practiceAimLimit(double error) {
+        boolean canTrim=Math.abs(commandedDeg)>=2 && (stationTrimCount==0
+                || (stationTrimCount==1 && error*firstTrimError>0));
+        return canTrim ? Math.min(1.8,arrivalToleranceDeg()) : arrivalToleranceDeg();
+    }
+
+    boolean practiceAimReady() {
+        double error=getSlipDeg();
+        return Math.abs(error)<=practiceAimLimit(error);
+    }
+
+    private boolean correctDrift(long now, boolean eligible, boolean adaptive) {
+        if (!eligible || !isHomed() || !encoderZeroed || zeroSettling
                 || Math.abs(commandedDeg) < 2 || stationTrimCount >= 3 || now - moveStartMs < settleTimeMs()) {
             driftSince = -1;
             return false;
         }
         double measured = getMeasuredDeg(), error = measured - commandedDeg;
         if (!Double.isFinite(error) || Math.abs(measured) > 105
-                || Math.abs(error) <= arrivalToleranceDeg() || Math.abs(error) > 3.5) {
+                || Math.abs(error) <= (adaptive?practiceAimLimit(error):arrivalToleranceDeg())
+                || Math.abs(error) > 3.5) {
             driftSince = -1;
             return false;
         }
@@ -221,7 +279,7 @@ public class TurretController {
             double unwind = Math.min(Math.abs(stationTrimDeg), Math.min(2.5, Math.abs(error)));
             trim = stationTrimDeg - Math.copySign(unwind, stationTrimDeg);
         }
-        if (Math.abs(commandedDeg + trim) > Math.min(105, TURRET_LIMIT_DEG)) return false;
+        if (Math.abs(commandedDeg + pulseOffset() + trim) > Math.min(105, TURRET_LIMIT_DEG)) return false;
         if (stationTrimCount == 0) firstTrimError = error;
         stationTrimCount++;
         stationTrimDeg = trim;
@@ -235,7 +293,8 @@ public class TurretController {
         if (fixedStation || tunedHive) {
             // INIT and both approaches to zero must use exactly the same pulse.
             // Keep this local fit independent of match lash and closed-loop trims.
-            double angle = Math.max(-105, Math.min(105, commandedDeg + stationTrimDeg));
+            double limit = Double.isFinite(practiceOffsetDeg) ? Math.min(105, TURRET_LIMIT_DEG) : 105;
+            double angle = Math.max(-limit, Math.min(limit, commandedDeg + pulseOffset() + stationTrimDeg));
             double pos = SERVO_AT_ZERO + SERVO_SIGN * angle / STATION_DEG_PER_SERVO_UNIT;
             servo.setPosition(Math.max(0, Math.min(1, pos)));
             return;
@@ -304,15 +363,38 @@ public class TurretController {
         if (fixedStation && isHomed() && isSettled(now)) volleyReferenceDeg = getMeasuredDeg();
     }
 
+    // Adaptive RED Pollen only. Freeze the encoder sample that admitted this
+    // belt start. Never chase drift or reuse it after a pause.
+    private boolean practiceFeedSample(long now, double measured) {
+        return tunedHive && !fixedStation && !nectarTrial && isHomed() && encoderZeroed
+                && !zeroSettling && now - moveStartMs >= settleTimeMs()
+                && Math.abs(measured) <= Math.min(105, TURRET_LIMIT_DEG)
+                && arrivalToleranceDeg() == DEFAULT_ARRIVAL_DEG;
+    }
+
+    void capturePracticeFeedAim(long now, double measured) {
+        clearVolleyAim();
+        if (practiceFeedSample(now, measured) && Math.abs(measured - commandedDeg) <= DEFAULT_ARRIVAL_DEG)
+            volleyReferenceDeg = measured;
+    }
+
+    boolean holdsPracticeFeedAim(long now, double measured) {
+        // Session 1798072411596 toggled between 1.974 and 2.018 deg.
+        double tick = Math.min(360.0 / 8192, 360.0 / ENCODER_TICKS_PER_REV);
+        return ENCODER_TICKS_PER_REV > 0 && tick > 0 && practiceFeedSample(now, measured)
+                && Math.abs(measured - volleyReferenceDeg) <= tick + 1e-9
+                && Math.abs(measured - commandedDeg) <= DEFAULT_ARRIVAL_DEG + tick;
+    }
+
+    boolean encoderSettled(long now, double measured) {
+        return now - moveStartMs >= settleTimeMs() && !zeroSettling && Math.abs(measured) <= 105
+                && (Math.abs(measured - commandedDeg) <= arrivalToleranceDeg()
+                    || withinVolleyAim(measured, VOLLEY_DRIFT_DEG));
+    }
+
     boolean isSettled(long now) {
         if (now - moveStartMs < settleTimeMs()) return false;
-        if (verifyForCalibration || tunedHive) {
-            double measured = getMeasuredDeg();
-            if (zeroSettling || !Double.isFinite(measured) || Math.abs(measured) > 105) return false;
-            double error = Math.abs(measured - commandedDeg);
-            if (error <= arrivalToleranceDeg()) return true;
-            return withinVolleyAim(measured, VOLLEY_DRIFT_DEG);
-        }
+        if (verifyForCalibration || tunedHive) return encoderSettled(now, getMeasuredDeg());
         if (CLOSED_LOOP && ENCODER_COUPLED && encoderZeroed) {
             double s = getSlipDeg();
             return Double.isNaN(s) || Math.abs(s) <= ARRIVED_TOLERANCE_DEG;
@@ -329,6 +411,7 @@ public class TurretController {
                 + " settled=" + isSettled(now) + " home=" + homeState + " zeroing=" + zeroSettling
                 + " zeroTicks=" + encoderZeroTicks + " zeroDeg=" + encoderZeroDeg + " tuned=" + tunedHive
                 + " servo=" + servo.getPosition() + " lash=" + lashDir + " trimDeg=" + stationTrimDeg
+                + " approachOffsetDeg=" + practiceOffsetDeg
                 + " servoTrim=" + servoTrim + " saturated=" + clSaturated + " ref=" + volleyReferenceDeg;
     }
 

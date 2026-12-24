@@ -52,6 +52,22 @@ public final class ShotPlanner {
     private final boolean calibrated;
     private boolean practice;
     private boolean sharedAllowed;
+    // Only the adaptive OpMode installs these. Hold the settings through a
+    // volley, including lane switches, without changing the shared solver.
+    private Shot[] adaptiveShots;
+    private int[] recoveryMs;
+
+    void freezePractice(Shot[] shots, int[] recovery) {
+        if (!practice) throw new IllegalStateException("Practice only");
+        adaptiveShots = shots.clone();
+        recoveryMs = recovery.clone();
+    }
+
+    void releasePractice() { adaptiveShots = null; recoveryMs = null; }
+    boolean adaptiveVolley() { return adaptiveShots != null; }
+    int recoveryWait(boolean pollen, boolean nectar) {
+        return recoveryMs == null ? 0 : Math.max(pollen ? recoveryMs[0] : 0, nectar ? recoveryMs[1] : 0);
+    }
 
     public static ShotPlanner forPractice() {
         ShotPlanner planner = forTeleop(Alliance.RED);
@@ -274,6 +290,7 @@ public final class ShotPlanner {
     public Shot solve(Ball b, Target t, double x, double y, double yawDeg) {
         if (alliance == Alliance.RED) {
             if (!Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(yawDeg)) return Shot.invalid();
+            if (adaptiveShots != null && t == Target.AUDIENCE_SIDE) return adaptiveShots[b.ordinal()];
             Shot raw = convert(ShooterRed.solve(redBall(b), red(t), x, y, yawDeg));
             if (usesShotMap(t,x,y,yawDeg)) return RedShotMap.interpolate(raw,b,x,y,yawDeg,-1);
             if (calibrated && t == Target.AUDIENCE_SIDE && b == Ball.NECTAR)

@@ -407,12 +407,12 @@ public class VisionController {
         rawL = distL = sensorL.getDistance(DistanceUnit.MM);
         rawR = distR = sensorR.getDistance(DistanceUnit.MM);
         intake.distances(distL, distR, DISTANCE_INTAKE_MM, Math.max(DISTANCE_INTAKE_MM + 1, IntakeController.CLEAR_MM));
-        if (intake.crossingPending()) stopRoller.run();
+        if (intake.stopForVote()) stopRoller.run();
         // Ignore stale startup readings for routing and inventory as well.
         if (!intake.leftArmed() || !IntakeController.valid(distL)) distL = Double.POSITIVE_INFINITY;
         if (!intake.rightArmed() || !IntakeController.valid(distR)) distR = Double.POSITIVE_INFINITY;
         rightColorMm = intake.rightTrigger(DISTANCE_INTAKE_MM);
-        colL = readColorAt(sensorL, distL, hsvL, true, DISTANCE_INTAKE_MM);
+        colL = readColorAt(sensorL, distL, hsvL, true, intake.leftColorLimit(DISTANCE_INTAKE_MM));
         colR = readColorAt(sensorR, distR, hsvR, false, rightColorMm);
         if (distL < minSeenL) minSeenL = distL;
         if (distR < minSeenR) minSeenR = distR;
