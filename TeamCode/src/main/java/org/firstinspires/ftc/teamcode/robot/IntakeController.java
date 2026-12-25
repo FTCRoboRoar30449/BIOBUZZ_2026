@@ -69,6 +69,10 @@ public final class IntakeController {
     boolean checkPlacement() { return phase==Phase.SETTLE; }
     private long colorSince=-1,transportSince=-1,indexSince=-1;
     private int practiceBedMask;
+    // Fresh entrance color plus fresh transitions on each bed sensor.
+    private int entranceColors, bedCrossings, blockedPairs;
+    private long pairStableSince=-1, bedSampleGeneration, sampledGeneration;
+    private boolean recoveryConflict;
     private long firstEdgeMs=-1;
     private boolean conflictingLane;
     private boolean pollenAtEntrance, bothBlockedAtEntry, bothBlockedNow;
@@ -145,6 +149,7 @@ public final class IntakeController {
                         && l>=40 && l<triggerMm && r>PAIR_RIGHT_MM;
                 indexPulseMs=indexClearMs=-1;
                 if (practice && (phase==Phase.READY || phase==Phase.COLOR)) {
+                    clearPairRecovery();
                     resetHeldEvidence();
                     practiceBedMask=0;
                     firstEdgeMs=-1;
@@ -260,7 +265,17 @@ public final class IntakeController {
                 && pl>Math.max(BED_CLEAR_MM,threshold) && pr>Math.max(BED_CLEAR_MM,threshold)))
             indexPulse=false;
         boolean left = crossed(1, pl, threshold), right = crossed(2, pr, threshold);
-        boolean nectar = crossed(4, nl, threshold) | crossed(8, nr, threshold);
+        boolean nlEdge=crossed(4,nl,threshold), nrEdge=crossed(8,nr,threshold);
+        boolean nectar=nlEdge | nrEdge;
+        if (practice && unclassified()) {
+            bedSampleGeneration++;
+            if(left) bedCrossings|=1;
+            if(right) bedCrossings|=2;
+            if(nlEdge) bedCrossings|=4;
+            if(nrEdge) bedCrossings|=8;
+            blockedPairs=(valid(pl) && valid(pr) && pl<threshold && pr<threshold?1:0)
+                    | (valid(nl) && valid(nr) && nl<threshold && nr<threshold?2:0);
+        }
         if (practice && pending) {
             bothBlockedNow=valid(pl) && valid(pr) && pl<threshold && pr<threshold;
             if (phase==Phase.READY) {
@@ -298,7 +313,15 @@ public final class IntakeController {
         partnerApproached=false;
     }
 
+    private void clearPairRecovery() {
+        entranceColors=bedCrossings=blockedPairs=0;
+        pairStableSince=-1;
+        sampledGeneration=bedSampleGeneration;
+        recoveryConflict=false;
+    }
+
     private void clearPracticeEvidence() {
+        clearPairRecovery();
         resetHeldEvidence();
         practiceBedMask=0;
         firstEdgeMs=-1;
@@ -366,6 +389,30 @@ public final class IntakeController {
                 indexPulse=pending=false;
                 resetVote();
                 practiceEvent="INDEX_ENTRANCE_CLEARED";
+            }
+        }
+        if (practice && (unclassified() || pending)) {
+            if(active && color>=1 && color<=3) entranceColors|=1<<color;
+            int expected=entranceColors==(1<<1)?1:entranceColors==(1<<alliance)?alliance:0;
+            int mask=expected==1?3:12;
+            int pair=expected==1?1:2;
+            recoveryConflict|=expected!=0 && (bedCrossings & (mask^15))!=0;
+            boolean fresh=sampledGeneration!=bedSampleGeneration;
+            sampledGeneration=bedSampleGeneration;
+            boolean eligible=expected!=0 && !recoveryConflict && fresh && entranceClear && !active
+                    && (bedCrossings&mask)==mask && (blockedPairs&pair)!=0;
+            if(!eligible) pairStableSince=-1;
+            else if(pairStableSince<0) pairStableSince=now;
+            if(verifying && eligible && now-pairStableSince>=150
+                    && (route==0 || (route==1 && expected==1) || (route==2 && expected==alliance))
+                    && (expected==1 || nectar<3)) {
+                pending=false;
+                resetVote();
+                routedColor=expected;
+                edges=expected==1?1:2;
+                phase=Phase.TRANSPORT;
+                transportSince=now;
+                practiceEvent=expected==1?"LATE_POLLEN_STABLE_PAIR":"LATE_NECTAR_STABLE_PAIR";
             }
         }
         if (practice && pending) {

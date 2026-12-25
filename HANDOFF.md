@@ -56,3 +56,4 @@ The previous installation passed the Android debug build and targeted replay che
 
 Verification on 25 December completed successfully with :TeamCode:assembleDebug --offline and git diff --check. Existing Java/Gradle deprecation warnings remain. No new physical retest was run for this push.
 
+`nAdaptive RED paired-bed recovery was added for Pollen and Nectar after this handoff. Each requires entrance color, both intake distances clear, fresh transitions on both matching bed sensors and 150 ms of stable paired blockage. See parent AdaptivePractice.md for evidence and limitations. Android debug build and intake regressions passed. Nectar tests use a synthetic lane mapping of the recorded Pollen failure. Physical retesting and robot installation of this change remain pending.

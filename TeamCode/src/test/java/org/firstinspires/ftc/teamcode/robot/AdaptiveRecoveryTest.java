@@ -61,6 +61,29 @@ public final class AdaptiveRecoveryTest {
             }
         }
     }
+    private static void pairedLaneRecovery() {
+        for(int lane=1;lane<=2;lane++) for(int variant=0;variant<7;variant++) {
+            IntakeController c=new IntakeController(); c.enablePractice();
+            c.distances(80,35,50,55); c.bedEdges(70,85,50,65,40);
+            int[] times={16426,16491,16654,16736,16793,16872,16938,16991,17059,17112};
+            double[][] bed={{67,6},{6,6},{54,21},{54,73},{48,20},{8,20},{8,6},{12,6},{13,6},{13,6}};
+            int confirmed=0;
+            for(int i=0;i<times.length;i++) {
+                c.distances(i==0?32:79,i==0?30:35,50,55);
+                double l=bed[i][0], r=bed[i][1];
+                if(variant==2) {l=70;r=85;}
+                if(variant==3 && i>=6) l=Double.NaN;
+                if(variant==4 && i==8) l=70;
+                int e=c.bedEdges(lane==1?l:70,lane==1?r:85,lane==2?l:49,lane==2?r:67,40);
+                int color=i==0?(variant==1?0:lane):0;
+                int n=c.update(times[i],true,color,2,variant==5?(lane==1?2:1):0,
+                        lane==1?2:0,lane==2?(variant==6?3:1):0,e,1241,500);
+                confirmed+=n;
+            }
+            assert confirmed==(variant==0 || (variant==6 && lane==1)?lane:0):"pair lane/variant "+lane+"/"+variant;
+            if(variant==0) assert c.status().equals("RELEASE") && c.belt==0 && !c.bedsUp;
+        }
+    }
     private static void secondBall() {
         // Session 1798062331867. The entrance was blocked for just one poll.
         IntakeController c=start(true);
@@ -485,7 +508,7 @@ public final class AdaptiveRecoveryTest {
         assert !PracticePose.inField(145,22,80);
     }
     public static void main(String[] args) throws Exception {
-        intake(); indexPulse(); secondBall(); occupiedBed(); pairedEntrance(); lateBed(); shortIndex(); splitVote(); offCenterPollen(); fourthBall(); grades(); pose();
+        intake(); indexPulse(); pairedLaneRecovery(); secondBall(); occupiedBed(); pairedEntrance(); lateBed(); shortIndex(); splitVote(); offCenterPollen(); fourthBall(); grades(); pose();
         System.out.println("Adaptive intake recovery, timeouts, four-hit override and pose round trip passed");
     }
 }
