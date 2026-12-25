@@ -54,6 +54,10 @@ public final class IntakeController {
     static final int INDEX_TOLERANCE=2;
     private static final int LOADED_TOLERANCE=10;
     private boolean practicePollen;
+    // Session 1798075295235: one shallow left reading while indexing
+    // queued a second transport even though the entrance stayed clear.
+    private boolean indexPulse;
+    private long indexPulseMs=-1, indexClearMs=-1;
     // Per practice session. Never change Robot Setup's shared INDEX_TICKS.
     private int practicePollenTicks=200;
     int practicePollenTicks() { return practicePollenTicks; }
@@ -89,6 +93,7 @@ public final class IntakeController {
     }
 
     private void resetEntrance() {
+        indexPulse=false;
         pairArmed=pairActive=false;
         leftArmed = rightArmed = active = pending = false;
         entranceClear = false;
@@ -136,6 +141,9 @@ public final class IntakeController {
             pairArmed=false;
             // Until bed confirmation any bounce is still the ball in transit.
             if (phase != Phase.TRANSPORT && phase != Phase.REJECT && phase != Phase.VERIFY_BED) {
+                indexPulse=practicePollen && phase==Phase.INDEX && !pending && validEntrance
+                        && l>=40 && l<triggerMm && r>PAIR_RIGHT_MM;
+                indexPulseMs=indexClearMs=-1;
                 if (practice && (phase==Phase.READY || phase==Phase.COLOR)) {
                     resetHeldEvidence();
                     practiceBedMask=0;
@@ -248,6 +256,9 @@ public final class IntakeController {
 
     // Sample both pairs before routing to establish a baseline.
     int bedEdges(double pl, double pr, double nl, double nr, double threshold) {
+        if (indexPulse && !(valid(pl) && valid(pr) && valid(nl) && valid(nr)
+                && pl>Math.max(BED_CLEAR_MM,threshold) && pr>Math.max(BED_CLEAR_MM,threshold)))
+            indexPulse=false;
         boolean left = crossed(1, pl, threshold), right = crossed(2, pr, threshold);
         boolean nectar = crossed(4, nl, threshold) | crossed(8, nr, threshold);
         if (practice && pending) {
@@ -338,6 +349,24 @@ public final class IntakeController {
         if (!requested || full) {
             pending = false;
             resetVote();
+        }
+        if (indexPulse) {
+            // Preserve the queued vote on any evidence of a second ball.
+            // Only one blocked poll followed by sustained clear space can
+            // be dismissed, and only before the original index ends.
+            if (!pending || color!=0 || edges!=0 || (phase!=Phase.INDEX && phase!=Phase.SETTLE)) {
+                indexPulse=false;
+            } else if (indexPulseMs<0) {
+                indexPulseMs=now;
+            } else if (active || !entranceClear || (indexClearMs<0 && now-indexPulseMs>150)) {
+                indexPulse=false;
+            } else if (indexClearMs<0) {
+                indexClearMs=now;
+            } else if (now-indexClearMs>=150) {
+                indexPulse=pending=false;
+                resetVote();
+                practiceEvent="INDEX_ENTRANCE_CLEARED";
+            }
         }
         if (practice && pending) {
             if (color>1) conflictingLane=true;

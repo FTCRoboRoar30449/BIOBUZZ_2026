@@ -22,6 +22,45 @@ public final class AdaptiveRecoveryTest {
         c.recoverSeek(ms,false,color);
         return c.update(ms,true,color,2,0,1,0,edges,0,500);
     }
+    private static void indexPulse() {
+        // 1798075295235. Recorded decision times and encoder positions.
+        // Other cases keep an actual or ambiguous next crossing pending.
+        for (int variant=0;variant<8;variant++) {
+            IntakeController c=new IntakeController();
+            c.enablePractice();
+            sample(c,7546,68,34,68,87,0);
+            sample(c,7644,68,16,70,89,0);
+            sample(c,7746,22,16,70,93,1);
+            assert sample(c,7815,82,34,9.7,6.4,0)==1;
+            for(int ms:new int[]{7881,8049,8508,8690,8978}) {
+                c.distances(72,34,50,55);
+                assert c.update(ms,true,0,2,0,1,0,0,-418,500)==0;
+            }
+            assert c.positionIndex() && c.indexTarget()==-218;
+            boolean ignored=false;
+            int[] times={9089,9163,9212,9268,9324,9393,9465};
+            int[] ticks={-244,-225,-223,-219,-218,-221,-224};
+            for (int j=0;j<times.length;j++) {
+                double left=j==0 ? (variant==1 ? 21 : 42.79) : (variant==2 && j==1 ? 44 : 71);
+                c.distances(left,variant==3 && j==0?17:33.65,50,55);
+                int edges=c.bedEdges(variant==4 && j==1?10:54,
+                        variant==5 && j==0?Double.NaN:59,33,65,40);
+                int color=j==0 && variant>=6 ? variant-5 : 0;
+                assert c.update(times[j],true,color,2,0,1,0,edges,ticks[j],500)==0;
+                ignored|=c.practiceEvent.equals("INDEX_ENTRANCE_CLEARED");
+                assert !c.practiceFault;
+            }
+            assert ignored==(variant==0) : variant;
+            assert c.crossingPending()==(variant!=0) : variant;
+            if (variant==0) {
+                assert c.status().equals("READY") && c.belt==0 && c.wheels==0 && c.roller==1;
+                assert c.practiceEvent.equals("POLLEN_INDEX_TICKS_194");
+                // A real subsequent Pollen still has to enter and reach the bed.
+                assert sample(c,9600,22,34,70,86,1)==0;
+                assert sample(c,9750,78,34,9,8,0)==1;
+            }
+        }
+    }
     private static void secondBall() {
         // Session 1798062331867. The entrance was blocked for just one poll.
         IntakeController c=start(true);
@@ -446,7 +485,7 @@ public final class AdaptiveRecoveryTest {
         assert !PracticePose.inField(145,22,80);
     }
     public static void main(String[] args) throws Exception {
-        intake(); secondBall(); occupiedBed(); pairedEntrance(); lateBed(); shortIndex(); splitVote(); offCenterPollen(); fourthBall(); grades(); pose();
+        intake(); indexPulse(); secondBall(); occupiedBed(); pairedEntrance(); lateBed(); shortIndex(); splitVote(); offCenterPollen(); fourthBall(); grades(); pose();
         System.out.println("Adaptive intake recovery, timeouts, four-hit override and pose round trip passed");
     }
 }

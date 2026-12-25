@@ -329,7 +329,7 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
     }
 
     private void shoot(Pose p) {
-        if (checkCounts) { note="Verify inventory first"; return; }
+        if (checkCounts) { note="Verify beds and counts, then tap G1 A before G2 A"; return; }
         if (files.error!=null || !files.ready) { note="Check CSV storage"; return; }
         if (files.savedAttempt<sequence) { note="Waiting for save. Tap A again."; return; }
         if (moving || !mech.isSteadyEnoughToFire() || collecting || mech.practiceIndexBusy()
@@ -521,7 +521,7 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
         telemetry.addData("Hit/launch miss ?","P %d/%d %d ?%d | N %d/%d %d ?%d",
                 made[0],launched[0],missed[0],unknown[0],made[1],launched[1],missed[1],unknown[1]);
         if (checkCounts) telemetry.addLine(grading()?"RB locked. Finish review then verify beds":
-                "RB locked. Release RB, verify counts, tap G1 A at rest.");
+                "RB + shot locked. Release RB. Verify beds/counts. Tap G1 A, then G2 A to shoot.");
         else telemetry.addLine(note);
         telemetry.addData("Resume",files.poseSaved?"Pose saved":"Wait still in field");
         telemetry.addData(MODES[mode]+" r"+model.revision,files.status());
