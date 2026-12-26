@@ -28,6 +28,7 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
     private com.qualcomm.robotcore.hardware.DcMotorEx pollenWheel,nectarWheel;
     private boolean nectarPidfSelected,nectarBenchGains;
     private boolean pollenPidfSelected,benchGains;
+    private long practiceDeadline;
     private static final int FAILED=512,UNKNOWN=1024,UNDO=2048,SAVE=4096;
     private static final String[] MODES={"ADAPTIVE","BASELINE","PREVIOUS"};
     private final File root=new File(AppUtil.FIRST_FOLDER,"AdaptivePractice");
@@ -366,7 +367,8 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
             turret.setTunedHive(true,false);
             turret.setPracticePollenDeg(plan.pollen.turretDeg);
         }
-        note="Firing | Y end | B brake";
+        practiceDeadline=volley.start+12000;
+        note="Firing | right stick click confirms feeding lane empty | Y end | B brake";
     }
 
     @Override protected DrivePowers request(Pose p) {
@@ -390,7 +392,12 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
         if (active()) {
             boolean drift=Math.hypot(p.x()-volley.x,p.y()-volley.y)>1
                     || Math.abs(Math.IEEEremainder(yaw-volley.yaw,360))>2;
-            if (drift || moving || two==Y || now()-volley.start>=12000 || files.error!=null)
+            if(!drift && !moving && two==UNKNOWN) {
+                int lane=mech.confirmPracticeLaneEmpty();
+                event("MANUAL_LANE_EMPTY",lane==0?"Rejected: no single active feeding lane":lane==1?"POLLEN operator confirmed empty":"NECTAR operator confirmed empty");
+                if(lane!=0) practiceDeadline=Math.min(volley.start+24000,now()+12000);
+            }
+            if (drift || moving || two==Y || now()>=practiceDeadline || files.error!=null)
                 end(drift?"DRIFT":moving?"MOVE":two==Y?"MANUAL":files.error!=null?"LOG_ERROR":"TIMEOUT");
             return DrivePowers.zero();
         }
@@ -473,6 +480,10 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
         inventory(active()?"VOLLEY":"LIVE");
         if (active() && !mech.practiceDipEvent().isEmpty())
             event("POLLEN_DIP","count="+mech.getPollenExits()+" "+mech.practiceDipEvent());
+        if(active() && !mech.practiceDipDiagnostic().isEmpty())
+            event("POLLEN_DIP_CHECK",mech.practiceDipDiagnostic());
+        if(active() && !mech.practiceNectarDipDiagnostic.isEmpty())
+            event("NECTAR_DIP_CHECK",mech.practiceNectarDipDiagnostic);
         if (active() || ms-lastRow>=((moving || collecting || mech.practiceIndexBusy())?200:2000)) {
             boolean amps=ms-lastAmps>=250;
             files.row("telemetry",mech.practiceRow(active()?volley:null,active()?feedback:null,ms,volts())

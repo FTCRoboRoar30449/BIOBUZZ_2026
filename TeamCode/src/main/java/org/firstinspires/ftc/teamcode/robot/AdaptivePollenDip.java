@@ -11,13 +11,15 @@ final class AdaptivePollenDip {
     private double reference, firstDrop, firstRpm;
     private long candidateMs;
     private boolean pending, feeding, standardCandidate;
-    String event="";
+    String event="", diagnostic="";
+    private long lastFeedMs=-1;
 
     void reset() {
         pending=feeding=standardCandidate=false;
         reference=0;
         java.util.Arrays.fill(readyRpm,0);
         event="";
+        lastFeedMs=-1;
     }
 
     private boolean low(double rpm,double target) {
@@ -31,6 +33,7 @@ final class AdaptivePollenDip {
                    double threshold, double confirmFraction, boolean eligible,
                    int forwardTicks, double minimumTicks, boolean previousExit) {
         event="";
+        diagnostic="";
         if (!(target>0 && Double.isFinite(target) && Double.isFinite(rpm)
                 && Double.isFinite(dropTps) && rpm>=target*.6)) {
             reset();
@@ -39,7 +42,10 @@ final class AdaptivePollenDip {
 
         // A feed pause on the first low sample is normal. Preserve the
         // reference through recovery, but never carry it into a new feed.
-        if (feed && !feeding) reset();
+        // Preserve measured reference and a pending dip across a short speed
+        // recovery pause. A new volley or a stale pause still resets it.
+        if (feed && !feeding && (lastFeedMs<0 || ms-lastFeedMs>REFERENCE_MS)) reset();
+        if(feed) lastFeedMs=ms;
         feeding=feed;
         if (pending) {
             pending=false;
@@ -63,6 +69,13 @@ final class AdaptivePollenDip {
                 return true;
             }
         }
+        if (candidateMs>0 && ms>candidateMs && ms-candidateMs<=CONFIRM_MS && event.isEmpty()) {
+            diagnostic="check ref="+Math.round(reference)+" rpm="+Math.round(rpm)
+                    +" drop="+Math.round(dropTps)+" belt="+forwardTicks
+                    +" eligible="+eligible+" low="+low(rpm,target)
+                    +" refLoss="+Math.round(reference-rpm)+" ageMs="+(ms-candidateMs)
+                    +" meanDrop="+Math.round((firstDrop+dropTps)*.5)+" minBelt="+minimumTicks;
+        }
         if (feed && rpm>=.95*target) {
             readyRpm[next]=Math.min(rpm,target*1.08);
             readyMs[next]=ms;
@@ -82,6 +95,8 @@ final class AdaptivePollenDip {
             firstRpm=rpm;
             candidateMs=ms;
             pending=true;
+            diagnostic="candidate ref="+Math.round(reference)+" rpm="+Math.round(rpm)
+                    +" drop="+Math.round(dropTps)+" belt="+forwardTicks;
         }
         return false;
     }

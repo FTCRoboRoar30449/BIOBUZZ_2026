@@ -99,6 +99,15 @@ public class MechController {
     double practicePollenCommand() { return adaptivePollenSpeed.commandRpm(); }
     double practiceNectarCommand() { return adaptiveNectarSpeed.commandRpm(); }
     String practiceDipEvent() { return adaptivePollenDip.event; }
+    String practiceDipDiagnostic() { return adaptivePollenDip.diagnostic; }
+    String practiceNectarDipDiagnostic="";
+    int confirmPracticeLaneEmpty() {
+        if(adaptivePollenDip==null || currentState!=MechState.SHOOTING_HIVE
+                || !flowAnchorValid || isShotLoading() || hiveMoving() || dipArmP==dipArmN) return 0;
+        if(dipArmP && countPollen>0) { countPollen=0; return 1; }
+        if(dipArmN && countNectar>0) { countNectar=0; return 2; }
+        return 0;
+    }
     private String intakeSample;
     private long intakeDecisionMs;
     long intakeDecisionMs() { return intakeDecisionMs; }
@@ -355,7 +364,8 @@ public class MechController {
         lastPlan = null;
         hiveTarget = null;
         intakeSample=null;
-        if (adaptivePollenDip!=null) adaptivePollenDip.event="";
+        if (adaptivePollenDip!=null) {adaptivePollenDip.event="";adaptivePollenDip.diagnostic="";}
+        practiceNectarDipDiagnostic="";
         if (isIntakeState(currentState)) serviceIntake();
         else {
             if (!serviceShotLoad()) handleMechState(currentState);
@@ -1022,6 +1032,10 @@ public class MechController {
             boolean amps = !pollen || ampsBackThisDip(now);
             boolean speedEvidence = pollen || adaptivePollenDip==null
                     || AdaptivePollenSpeed.nectarDipSpeed(pendNectarSpeed,vNectarTps,target);
+            if(!pollen && adaptivePollenDip!=null)
+                practiceNectarDipDiagnostic="confirm depth="+Math.round(ref-.5*(low+actual))
+                        +" rpm="+Math.round(RobotHardware.ticksPerSecToRpm(vNectarTps))
+                        +" speedEvidence="+speedEvidence+" beltDelta="+(robot.conveyorMot.getCurrentPosition()-beltAtCountN);
             if (ref - 0.5 * (low + actual) > DIP_CONFIRM_FRAC * thr
                     && speedEvidence && amps && beltMovedEnough(pollen)) {
                 fired = true;
@@ -1030,6 +1044,9 @@ public class MechController {
                 else        { nectarExits++; nectarExitsTotal++; lastCountN = now; }
             }
         } else if (drop > thr && eligible) {
+            if(!pollen && adaptivePollenDip!=null)
+                practiceNectarDipDiagnostic="candidate drop="+Math.round(drop)
+                        +" rpm="+Math.round(RobotHardware.ticksPerSecToRpm(vNectarTps));
             if (pollen) { pendP = true; pendRefP = prev; pendLowP = actual; }
             else        { pendN = true; pendRefN = prev; pendLowN = actual; pendNectarSpeed=vNectarTps; }
         }
@@ -1042,6 +1059,9 @@ public class MechController {
             if (fired) { if (drop > nectarFireMax) nectarFireMax = drop; }
             else       { if (drop > nectarDepthMax) nectarDepthMax = drop; }
         }
+        if(!pollen && !practiceNectarDipDiagnostic.isEmpty())
+            practiceNectarDipDiagnostic+=" accepted="+fired+" threshold="+thr
+                    +" minBelt="+(DIP_MIN_BELT_FRAC*ticksPerBall(false));
         return fired;
     }
 

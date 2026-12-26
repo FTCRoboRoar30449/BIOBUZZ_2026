@@ -56,6 +56,13 @@ public final class AdaptivePollenDipTest {
                     i==8?40:61,true,travel) : "false exit case "+i;
             assert d.event.isEmpty();
         }
+        // A brief speed-gate pause and resume must not erase a pending exit.
+        d.reset();
+        assert !poll(d,2000,true,3043,0,false,0);
+        assert !poll(d,2100,false,2700,98,true,170);
+        assert d.diagnostic.contains("candidate");
+        assert poll(d,2145,true,2700,61,true,180);
+        assert !d.event.isEmpty();
         System.out.println("Practice Pollen dip replay, rearm and false-exit checks passed");
     }
 }
