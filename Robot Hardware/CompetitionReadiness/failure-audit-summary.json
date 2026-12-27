@@ -1,0 +1,27 @@
+{
+  "POLLEN": {
+    "confirmed_reviews": 12,
+    "observed_launches": 30,
+    "estimated_launches": 18,
+    "exact_reviews": 2,
+    "undercount_reviews": 10,
+    "overcount_reviews": 0,
+    "missed_count_total": 12,
+    "excess_count_total": 0
+  },
+  "NECTAR": {
+    "confirmed_reviews": 10,
+    "observed_launches": 13,
+    "estimated_launches": 12,
+    "exact_reviews": 9,
+    "undercount_reviews": 1,
+    "overcount_reviews": 0,
+    "missed_count_total": 1,
+    "excess_count_total": 0
+  },
+  "intake_faults": {
+    "COLOR_TIMEOUT": 4,
+    "BED_UNCONFIRMED": 11,
+    "BED_TIMEOUT": 2
+  }
+}

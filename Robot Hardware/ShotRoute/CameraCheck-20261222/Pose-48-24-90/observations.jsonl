@@ -1,0 +1,4 @@
+{"label":"reference","samples":100,"hive":100,"allFour":100,"noise":0,"avg":"4.07","fps":"25.8","ms":"68.8","ids":{"34":100,"35":100,"36":100,"37":100,"38":7}}
+{"label":"return_zero1","samples":15,"hive":15,"allFour":15,"noise":0,"avg":"4.13","fps":"25.0","ms":"69.6","ids":{"34":15,"35":15,"36":15,"37":15,"38":2}}
+{"label":"realigned1","samples":20,"hive":20,"allFour":20,"noise":0,"avg":"5.00","fps":"25.2","ms":"71.1","ids":{"34":20,"35":20,"36":20,"37":20,"38":20}}
+{"label":"after_single_zero_1866","samples":12,"hive":12,"allFour":12,"noise":0,"avg":"4.00","fps":"26.4","ms":"66.9","ids":{"34":12,"35":12,"36":12,"37":12}}

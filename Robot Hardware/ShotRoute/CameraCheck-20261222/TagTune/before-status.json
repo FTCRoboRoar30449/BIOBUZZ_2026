@@ -1,0 +1,23 @@
+{
+  "cameraQuat": {
+    "w": 0,
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "cid": 5647,
+  "cpu": 56.5,
+  "finalYaw": 0,
+  "finalimu": [],
+  "fps": 62.63585662841797,
+  "hwType": 7,
+  "ignoreNT": 1,
+  "interfaceNeedsRefresh": 0,
+  "name": "limelight",
+  "pipeImgCount": 2,
+  "pipelineIndex": 1,
+  "pipelineType": "pipe_fiducial",
+  "ram": 30.75045394897461,
+  "snapshotMode": 0,
+  "temp": 56.96500015258789
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "phase": 1,
+    "state": "PAIR",
+    "repeat": 1,
+    "pulse_deg": 0.0,
+    "ticks_delta": 539,
+    "rpm_max": 514.29,
+    "amps_max": 1.454,
+    "v0_min": 12.493,
+    "v1_min": 12.437
+  },
+  {
+    "phase": 2,
+    "state": "PAIR",
+    "repeat": 1,
+    "pulse_deg": -90.0,
+    "ticks_delta": 517,
+    "rpm_max": 471.43,
+    "amps_max": 1.406,
+    "v0_min": 12.485,
+    "v1_min": 12.415
+  }
+]

@@ -1,0 +1,3272 @@
+[
+  {
+    "path": ".codex/competition-readiness.md",
+    "bytes": 30706,
+    "sha256": "53c996a47e7b5b699af0c3ad1a580410a214537ac8ba870733ebd2d31616bafd"
+  },
+  {
+    "path": ".codex/field-and-vision.md",
+    "bytes": 12860,
+    "sha256": "5ac1b120f1d1cac38837b27c79b1d87c93f9faa9cd48a023c26fa736234b98ad"
+  },
+  {
+    "path": ".codex/graphify.ps1",
+    "bytes": 621,
+    "sha256": "3b52edc9ed07b78747ab5396c5b0ce166e85f93f299b23a86aad70cbbf38bdc2"
+  },
+  {
+    "path": ".codex/hardware-map.md",
+    "bytes": 115569,
+    "sha256": "faa7251e2b90e158e2a26ca5ade41c1863cf8198df67e74ccb32c8eadcc8c646"
+  },
+  {
+    "path": ".codex/project-vision.md",
+    "bytes": 157274,
+    "sha256": "7d6f91ea1f86dfa10fb3435881b575a417431ed0c528a5e5f639f41bceba0e23"
+  },
+  {
+    "path": ".codex/robot.md",
+    "bytes": 8727,
+    "sha256": "bd6fa7f83537da7ce04b872cb76ace9716f2d8a411336c27bcec12921cf5352e"
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 105,
+    "sha256": "4f1b70b82fe3f8c45c9ad95ab4837df707bdd0ec89d37eea32356ff3d30309d8"
+  },
+  {
+    "path": "AGENTS.md",
+    "bytes": 2101,
+    "sha256": "39c42105a2cf352232075aea6dda0e83f7f929e8ebc0de50cc62668235b5638c"
+  },
+  {
+    "path": "doc/controls/CheckAdaptiveApproach.java",
+    "bytes": 3121,
+    "sha256": "ece616aee57e19cdf5688d89fad39b0646bac0ccc9efab3aa3029ddc4dec1738"
+  },
+  {
+    "path": "doc/controls/CheckAdaptiveNectar.java",
+    "bytes": 3238,
+    "sha256": "5f7437b0b13cca93798f3a2e1f60286664825307749d6a90c24c64a7a5361564"
+  },
+  {
+    "path": "doc/controls/CheckAdaptivePollenReplay.java",
+    "bytes": 2467,
+    "sha256": "7a792b149b80e57967441f0f78e3105a1d1fe6a6f8238e04b0f2a1615eebd600"
+  },
+  {
+    "path": "doc/controls/CheckAdaptiveTurret.java",
+    "bytes": 5862,
+    "sha256": "2e6744624223eb96814343178c9bc305dcce49960bdc3876d95eca2e39d16591"
+  },
+  {
+    "path": "doc/controls/CheckDrive.java",
+    "bytes": 4683,
+    "sha256": "d0edb8c8161984b8c5bf25c611e6964ee2a1ba90a47a41ce09a9061ce5af3c75"
+  },
+  {
+    "path": "doc/controls/CheckEmptyCombo.java",
+    "bytes": 2160,
+    "sha256": "1ae7729fe394c35c5be92b81a2a84cd5f383b50182b41bf9ba7e34a49893bcc0"
+  },
+  {
+    "path": "doc/controls/CheckIndexPulse.java",
+    "bytes": 1467,
+    "sha256": "2669327e7dd18da563d0330e05d2a802c7067cc4909ae73f777e0e212c7e1aab"
+  },
+  {
+    "path": "doc/controls/CheckIntake.java",
+    "bytes": 9749,
+    "sha256": "bcf2b3ea56f70cca3340d5b7ffe122d72b598a8ab3f0757565eb72b3d59c8f91"
+  },
+  {
+    "path": "doc/controls/CheckMixedAimReplay.java",
+    "bytes": 2085,
+    "sha256": "54da5022b1edc26190e4b976b037ead9153fb291515719456591f02f91100aa6"
+  },
+  {
+    "path": "doc/controls/CheckNectarGateReplay.java",
+    "bytes": 1756,
+    "sha256": "abc59939884408ab31a734411b77089c8636e5dda9653d9272bb24e76e7ba8d7"
+  },
+  {
+    "path": "doc/controls/CheckPollenFeedHold.java",
+    "bytes": 2742,
+    "sha256": "8524eaa3001d3b6053209dc00514de6fd7da38d8824bc248718759b79f36c32e"
+  },
+  {
+    "path": "doc/controls/CheckPollenNoFeed.java",
+    "bytes": 1985,
+    "sha256": "580abda92387e29a38a1cb20fb69bfb4e6603658815d192a06af4eadb8749b8c"
+  },
+  {
+    "path": "doc/controls/CheckPractice.java",
+    "bytes": 3547,
+    "sha256": "754b8e283d511450d10ce88eefa199134f34eef15dbed9997dc0c94b3faed4d0"
+  },
+  {
+    "path": "doc/controls/CheckPreparedTurret.java",
+    "bytes": 5519,
+    "sha256": "a66fc28bf67992d3b9c7fcd8ea13079add38f8f10c20020e32a3eaed38bc6c4a"
+  },
+  {
+    "path": "doc/controls/CheckRedMap.java",
+    "bytes": 6039,
+    "sha256": "fdb8374017a6a6e43d2cef6b218909ab77ea496fd901a17b68e9679aefff5ea8"
+  },
+  {
+    "path": "doc/controls/CheckRunCapacity.java",
+    "bytes": 1359,
+    "sha256": "7f9aba82be3f2461b9529341b0c85e8196b7e86be33efe3bb9072a6dba01ea65"
+  },
+  {
+    "path": "doc/controls/CheckSeek.java",
+    "bytes": 3032,
+    "sha256": "9b2bb9dfce5c0e39e03a011e34e3dc5eebfae033a28d16aa78c03ff0d5bfe663"
+  },
+  {
+    "path": "doc/controls/CheckShotCapture.java",
+    "bytes": 4125,
+    "sha256": "443ac382f5317e02765403fc8248570c46ff250bddd51e9b7b966967eaa12f4f"
+  },
+  {
+    "path": "doc/controls/CheckShotRoute.java",
+    "bytes": 47239,
+    "sha256": "6526315dd93b54489293d229d13ecd9b3589aa0655bdb9b55f502be3c0f182a5"
+  },
+  {
+    "path": "doc/controls/CheckShotRoute.ps1",
+    "bytes": 4678,
+    "sha256": "61416a21a13d7ca4ee622c6dfefc2bc7594218ceac13078e59d411192514cae8"
+  },
+  {
+    "path": "doc/controls/CheckSpinUp.java",
+    "bytes": 15202,
+    "sha256": "80df2ab14fd48d1ec09e3da4b7f8790ccd05b12a1e22beb3cf0f58a68702eabc"
+  },
+  {
+    "path": "doc/controls/CheckVolleyIndex.java",
+    "bytes": 2131,
+    "sha256": "0680c3877d0f0a1489aefa28d368e3e035a1df5e9c2987b1045dda609e62049e"
+  },
+  {
+    "path": "doc/controls/Controller-1-AdaptiveShotPractice.png",
+    "bytes": 159590,
+    "sha256": "4f2314a98620d571a609b996308b05b413940cf6fa1e7ce9bc5fbebc9a81107b"
+  },
+  {
+    "path": "doc/controls/Controller-1-AdaptiveShotPractice.svg",
+    "bytes": 8778,
+    "sha256": "02b77f601f78139806bcdbfab2f8c5ce8504d2981b93f2859ff73258d2f6f22e"
+  },
+  {
+    "path": "doc/controls/Controller-1-Driver.png",
+    "bytes": 238038,
+    "sha256": "c5f5f6f8dad1e6320341308eb6f5ffa8be58f46c308b894ab6448e865298b801"
+  },
+  {
+    "path": "doc/controls/Controller-1-Driver.svg",
+    "bytes": 7603,
+    "sha256": "1872f5b5fc97ea9e11fea71f8f2fee8301edf5692af37e3d901247af2586b740"
+  },
+  {
+    "path": "doc/controls/Controller-1-EncoderlessCandidate.png",
+    "bytes": 160025,
+    "sha256": "f1ffe5f36856f159a12909470ad55667e99553f74497a3491780e2fd74931e57"
+  },
+  {
+    "path": "doc/controls/Controller-1-EncoderlessCandidate.svg",
+    "bytes": 7714,
+    "sha256": "170fbf4cd1b72985b97a40d85dbdc6bc44a9c03371795f4d8f64c57d01817cc9"
+  },
+  {
+    "path": "doc/controls/Controller-1-OdometryPush.png",
+    "bytes": 242006,
+    "sha256": "5a0efcbf2c7c63f3fd352ef9d223fbba17afc2992d8cb40a7042eddcb28b5438"
+  },
+  {
+    "path": "doc/controls/Controller-1-OdometryPush.svg",
+    "bytes": 6987,
+    "sha256": "a7a61c4f931b321df32f48efc6e14366630c888c5af1b5f979842ad3655a27a8"
+  },
+  {
+    "path": "doc/controls/Controller-1-Setup.png",
+    "bytes": 271341,
+    "sha256": "b1c322bd43ade75b71c5f6678bdde38c03adb324e29f898771586468c553cc89"
+  },
+  {
+    "path": "doc/controls/Controller-1-Setup.svg",
+    "bytes": 8085,
+    "sha256": "ac701931c862f4d8f15f630c1a34e727962f5da6f6a4441d9c26868650abd178"
+  },
+  {
+    "path": "doc/controls/Controller-1-ShotPractice.png",
+    "bytes": 228737,
+    "sha256": "ffd84b81e78caeadddf814df39ee96c9cf39b07d44c5c870d142c9bd6d673c88"
+  },
+  {
+    "path": "doc/controls/Controller-1-ShotPractice.svg",
+    "bytes": 7443,
+    "sha256": "847d655324ed0dc3af0b92c1bea0ba20287e8f9c21b1808120d61011448030d8"
+  },
+  {
+    "path": "doc/controls/Controller-1-ShotRoute.png",
+    "bytes": 336911,
+    "sha256": "23ec339e33d8b01054ebd41072c3bc1fd58c62374f86d914daa96bc5d31bc45d"
+  },
+  {
+    "path": "doc/controls/Controller-1-ShotRoute.svg",
+    "bytes": 9326,
+    "sha256": "f9a3696c8bbac54f87beee840ddf8d61170afeeeda5112dbe171db299d0ef137"
+  },
+  {
+    "path": "doc/controls/Controller-1-ShotRouteDrive.png",
+    "bytes": 342403,
+    "sha256": "8ca96bb323f2b548110bdeb4f1b3a9903ea703f70c8e644fe9a0be24f837cb2d"
+  },
+  {
+    "path": "doc/controls/Controller-1-ShotRouteDrive.svg",
+    "bytes": 9371,
+    "sha256": "f7882605763ece9973493689ac4d0925a217df5a34148d5e6e953b4355d8663f"
+  },
+  {
+    "path": "doc/controls/Controller-1-ShotRouteMain.png",
+    "bytes": 334854,
+    "sha256": "0ddac6afacd866cccf8673ca2f7f22d10687ddb75f7d7c7c32851fc7b8abd876"
+  },
+  {
+    "path": "doc/controls/Controller-1-ShotRouteMain.svg",
+    "bytes": 9272,
+    "sha256": "53f6ccb38cacf3aadf86292774a1736582fa7cb869d1448d2e6a3a93a2283e58"
+  },
+  {
+    "path": "doc/controls/Controller-2-AdaptiveShotPractice.png",
+    "bytes": 164216,
+    "sha256": "1e2259d0acd7d74a5f203831362cff9819d569bf33b289e7239a05ba3f25bd49"
+  },
+  {
+    "path": "doc/controls/Controller-2-AdaptiveShotPractice.svg",
+    "bytes": 8518,
+    "sha256": "81dca85bcdf511dc7581f83a5c39118f57ed00abe2f973d85eec18dc489de5f6"
+  },
+  {
+    "path": "doc/controls/Controller-2-EncoderlessCandidate.png",
+    "bytes": 160486,
+    "sha256": "a77cba4f1cd3cc3f77bb156a988edb2aac04efd26078932547606db0fa64e9c1"
+  },
+  {
+    "path": "doc/controls/Controller-2-EncoderlessCandidate.svg",
+    "bytes": 7590,
+    "sha256": "7695c639befba0a12a5ad25bec084d6eda1ebc62309ffbe63d177dc3a39f7def"
+  },
+  {
+    "path": "doc/controls/Controller-2-Operator.png",
+    "bytes": 232187,
+    "sha256": "f18dc896b3793ff670510e7a5c8926bbd3bc496a19af26b304290557e9df75a9"
+  },
+  {
+    "path": "doc/controls/Controller-2-Operator.svg",
+    "bytes": 7470,
+    "sha256": "c4afe040c0d8561b18434b07e012b90743c862a688cf7a1612f11e3801976c98"
+  },
+  {
+    "path": "doc/controls/Controller-2-ShotPractice.png",
+    "bytes": 226997,
+    "sha256": "bc074cc8b8c31d75acaa0aa475c0c95d1d4fca7b19b1aebf5440a39da788bba0"
+  },
+  {
+    "path": "doc/controls/Controller-2-ShotPractice.svg",
+    "bytes": 7382,
+    "sha256": "e9aa0c916f1c7fd82f112a8b98f19034071c0924f06d9ae2ba68f2d7e667d694"
+  },
+  {
+    "path": "doc/controls/Controller-TurretCableCheck.png",
+    "bytes": 74876,
+    "sha256": "e45f0aca64dd2ca1a683c85bffd1d9228d6c4b8e9094aeb757e2026d64d8f1c2"
+  },
+  {
+    "path": "doc/controls/Controller-TurretCableCheck.svg",
+    "bytes": 1689,
+    "sha256": "54a147ba7ed29bc19df780eb78f369633271d2628350724ff9a19dc299cf3fe3"
+  },
+  {
+    "path": "doc/controls/Controllers-AdaptiveShotPractice.png",
+    "bytes": 392252,
+    "sha256": "9e62e8e81028155a29243b43364f39fe341b4f2621cc31e38497df4fbec42fec"
+  },
+  {
+    "path": "doc/controls/controls.md",
+    "bytes": 85818,
+    "sha256": "3fe511d144e70f3572576442d3fffa6983a984418da044fa217b3e12a9e66f46"
+  },
+  {
+    "path": "doc/controls/Get-AdaptivePractice.ps1",
+    "bytes": 1133,
+    "sha256": "c9ddd2ce716134c172d0ea83134c708ce0b67eeb06cbfd0863ffd188ba5b03b8"
+  },
+  {
+    "path": "doc/controls/Get-ShotPractice.ps1",
+    "bytes": 2141,
+    "sha256": "bd08cf85e747d2e4e1fcda339d5a0d7ed446f6f6a85ead72785b5f4d2da1cc44"
+  },
+  {
+    "path": "doc/controls/Get-ShotRoute.ps1",
+    "bytes": 8243,
+    "sha256": "2eaea28ab0aba2da4535dcf8ea0af2a59fbdae4908db609d7ee533af5aa0bc86"
+  },
+  {
+    "path": "doc/controls/Original-1-Driver.png",
+    "bytes": 188476,
+    "sha256": "b08896385455036473a28de1e3a89a1f382fb6b45d26e25b32786bd1e7a6dba2"
+  },
+  {
+    "path": "doc/controls/Original-1-Driver.svg",
+    "bytes": 7311,
+    "sha256": "5251c815c1061582c37b60464f960927d304ed805ce51fa984ef4c49fb95f1eb"
+  },
+  {
+    "path": "doc/controls/Original-2-Operator.png",
+    "bytes": 182992,
+    "sha256": "ca2fca5363795b7ff006e48a5167472678fff241bf368e4ab4027f4982b6db9f"
+  },
+  {
+    "path": "doc/controls/Original-2-Operator.svg",
+    "bytes": 7255,
+    "sha256": "c7b979853a17607f1ed66251ecb44d9f9ac04cdd715e8def6561cc15dae0ce20"
+  },
+  {
+    "path": "doc/controls/ScanPracticeDual.java",
+    "bytes": 1439,
+    "sha256": "7aeaa43d10f5a341f7a0a20dba9e0453e717d15d366cfe4f8fcc2b2e3e52fa97"
+  },
+  {
+    "path": "doc/controls/ShotRoute.html",
+    "bytes": 316654,
+    "sha256": "bc2b887d2240fe7eafc4789c5e6cb4b6c18b4145db690a033503b0f9950f9b40"
+  },
+  {
+    "path": "doc/controls/TeleopMech-RED-Controllers.png",
+    "bytes": 471446,
+    "sha256": "8169eb5ead52d55da7863995b8a4b88fb4d4720ed79d604d9d180312c64c5f22"
+  },
+  {
+    "path": "evidence/archive-manifest.json",
+    "bytes": 374829,
+    "sha256": "502542a8d9a346772ee13a9dd808814b074606c5ac0465897e2a093620126435"
+  },
+  {
+    "path": "evidence/code-source-manifest.json",
+    "bytes": 46347,
+    "sha256": "b0a517ae8a360dc831e2782b96ea1bd5f079c824cfa0d17d1ad865789e8048ea"
+  },
+  {
+    "path": "evidence/omitted-binary-sources.json",
+    "bytes": 1546210,
+    "sha256": "41e59b1024f498476be0bd8ac3902a19aa29f8adec3025183d4d0c60b3e15676"
+  },
+  {
+    "path": "evidence/robot-hardware-text-logs.zip",
+    "bytes": 24711885,
+    "sha256": "6e799db150b6413c47c26f5ded94daa05d0d26dca95d7c9ffbb17b9901b7b033"
+  },
+  {
+    "path": "evidence/snapshot.json",
+    "bytes": 1323,
+    "sha256": "7b994458af3b1317627666758137335be51c3c4f37764e26464c4f20ee785e59"
+  },
+  {
+    "path": "graphify-out/EXPORT-NOTES.md",
+    "bytes": 1131,
+    "sha256": "cb7c5a9a331c1600fc5a17d6c0880c20866eaf895ec442a8bb8e68ef4f22b33b"
+  },
+  {
+    "path": "graphify-out/graph.html",
+    "bytes": 4334276,
+    "sha256": "7a60ec5c53939734024c5a5582355b809477adad274e13214289ef28e45097d8"
+  },
+  {
+    "path": "graphify-out/graph.json",
+    "bytes": 5469413,
+    "sha256": "654a1ec3a75667bd00cc2ab6f1b02f37faa774df3f8c288d72eef41304e83120"
+  },
+  {
+    "path": "graphify-out/GRAPH_REPORT.md",
+    "bytes": 16473,
+    "sha256": "1db1e9246ac21ed3595de98bb396d0a87a0f083ed41bf7907f4b0b52d143b023"
+  },
+  {
+    "path": "graphify-out/manifest.json",
+    "bytes": 53399,
+    "sha256": "5eb0e24d5d28c630282b680b314d85433be1658ec54adf1b1b115be623f7d28b"
+  },
+  {
+    "path": "handoff/CURRENT-STATUS.md",
+    "bytes": 4245,
+    "sha256": "8ee766df56656fb05ed65d172a7021b90618c580a7213fcff7b462420f2a4d22"
+  },
+  {
+    "path": "handoff/EVIDENCE.csv",
+    "bytes": 2979,
+    "sha256": "9e992c83691374ab7116c2df8bfffd5c079ed62e765807b5f1dc191ef8125737"
+  },
+  {
+    "path": "handoff/NEXT-AGENT.md",
+    "bytes": 2828,
+    "sha256": "92d5fe202a84c4a632a8876d02031ba14cbb23d96a7e227711ece3655d1788c4"
+  },
+  {
+    "path": "handoff/PLAN.md",
+    "bytes": 5158,
+    "sha256": "3e1a14fa41ac97111926292def0d119b377a72878c666a47d9c5f12d119ecaf7"
+  },
+  {
+    "path": "handoff/START-HERE.md",
+    "bytes": 2111,
+    "sha256": "b0e960388b2204c84e80ecd97fbaa6e2fd1e02966326fbf42998098cba735edb"
+  },
+  {
+    "path": "handoff/SYSTEM-MAP.md",
+    "bytes": 4890,
+    "sha256": "007308d61571a761f7acd637186aefbdb4ecf09849229a9aff3c8d7c05bb2cbe"
+  },
+  {
+    "path": "handoff-graphify-update.log",
+    "bytes": 1062,
+    "sha256": "c8adff50d79e4da0398c915796d30128b223e4f4464cd953e8c782cb735e52bf"
+  },
+  {
+    "path": "knowledge/CONCEPT-INDEX.md",
+    "bytes": 52971,
+    "sha256": "500837c8348c6d368018495aa38a10442d51f38baaf97e481f601d6db172cc3f"
+  },
+  {
+    "path": "knowledge/deep-graph.graphml",
+    "bytes": 7008966,
+    "sha256": "7a030395de2ef2e422b37abe1ff547d288f79cf350c94d41f20826ef6e22ce88"
+  },
+  {
+    "path": "knowledge/deep-graph.json",
+    "bytes": 11820931,
+    "sha256": "c2159eb3f2f68483f6caed456936dd4fe3eb4b160f1ed3cdd76e64391ed62e78"
+  },
+  {
+    "path": "knowledge/fragments/hardware.json",
+    "bytes": 94708,
+    "sha256": "bb2bc9d86a7a740594d0553285fe9493d8c5bb76a90c23557c7a14c56eedc0b0"
+  },
+  {
+    "path": "knowledge/fragments/history.json",
+    "bytes": 167677,
+    "sha256": "c7943524b3fcedfdc5110331d0927e93f5c06169d6975888be48a1b383526006"
+  },
+  {
+    "path": "knowledge/fragments/plan.json",
+    "bytes": 215387,
+    "sha256": "b00cff9d20ad84fe4f930237fad77e16018bee7bec2352b59e62c2475d2780b5"
+  },
+  {
+    "path": "knowledge/index.html",
+    "bytes": 10214205,
+    "sha256": "b573f64e1781908055b73730cb47d28b4a80ed2a00e363c00d3fd28f916caaf2"
+  },
+  {
+    "path": "knowledge/README.md",
+    "bytes": 2013,
+    "sha256": "1351a646328854de336c0c3a73bb3745843a22e3624fdd9643a5f478b4893c3b"
+  },
+  {
+    "path": "knowledge/semantic-graph.json",
+    "bytes": 477375,
+    "sha256": "c5b90dbaf624404a19a370e295bdd92d4245393ce3e494e9b281f2cfdc1337fa"
+  },
+  {
+    "path": "knowledge/VALIDATION.json",
+    "bytes": 19814,
+    "sha256": "25770dc187bf5351f08f123510950e050a5fcae1e0f4208e66e30b46e254bb71"
+  },
+  {
+    "path": "README.md",
+    "bytes": 4509,
+    "sha256": "80cfbd75157d0ea5543ede223a2eab5d93198597e5326a4edf80014eacdf4b28"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/excluded-trials.csv",
+    "bytes": 214,
+    "sha256": "278afb375a992e7c0520e192ef161dda58d768b47c2014f785f53a0fa0a3dae3"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/failure-audit-summary.json",
+    "bytes": 618,
+    "sha256": "3ca60a330f28b9f2afc008c8746e59854996cb5c0e1b5caeeb0bae067658400a"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/full-code-audit-tests.json",
+    "bytes": 1939,
+    "sha256": "33be592e7b48fab45070330a108ca1fca71544b6922aec286f3f45a8c5aefdbc"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/HANDOFF-2026-12-26.md",
+    "bytes": 2167,
+    "sha256": "080abc4f5451ebf9b2782edd40048734db404323036f764abf4747511dc3e694"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/intake-failure-audit.csv",
+    "bytes": 780,
+    "sha256": "70f03eae494e331f89639e276df158298efd196cf7352fb3363b84986baf0204"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/INTEGRATED-TESTS.md",
+    "bytes": 9169,
+    "sha256": "a389c4a0fa7e7dd1c7e8183d0450fd819d2e2855478a92d66d14d84acb9d0688"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/load-and-feed-modes.csv",
+    "bytes": 7858,
+    "sha256": "0692594220d77a8f82940423dfe90c7714215df7c8b6ad496847e0344698550c"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/LOAD-COUNT-MATRIX.md",
+    "bytes": 7355,
+    "sha256": "83cac71956c29a1a6259b201191346dc11d8deb82648b283ce51927604402831"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/load-permutations.csv",
+    "bytes": 2476,
+    "sha256": "3a37af4d4711bf70d96a08d2e850d50e04e9d261ac8d5333eec119e8c03b9b9a"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/README.md",
+    "bytes": 25177,
+    "sha256": "d0f9d00617709883426dd3e870e61dbe6fa4cbdecebb4ff608d312fc1dda5f28"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/RELEASE-CHECKPOINT-2026-12-26.json",
+    "bytes": 647,
+    "sha256": "cd0d1d55d056a904baab55c974d1572de7005230e4b4739c230ac8fc52d6f75f"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/shared-aim-candidates.csv",
+    "bytes": 10398,
+    "sha256": "71076d13d1048117e5305b0317a95403b9e4d2075f3f5477ef480cbb82ceb167"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/shot-count-audit.csv",
+    "bytes": 1635,
+    "sha256": "ae02c800e721b6bc335d58b24bebac6546c9f2ab80e795fb513be88797feda54"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/shot-count-travel-audit.json",
+    "bytes": 9532,
+    "sha256": "cf38645d9679c645f4a7675f8efaef030ca954b148a1f0612c56680d06932386"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/shot-valley-comparison.json",
+    "bytes": 2101,
+    "sha256": "b093f2876a69ee3fc81821c4f7e64f0aefe314fd95ae01cfad28aba97efe1fac"
+  },
+  {
+    "path": "Robot Hardware/CompetitionReadiness/SYSTEM-AUDIT-2026-12-26.md",
+    "bytes": 5817,
+    "sha256": "57b75eb06f986d24fc516f70ae7660042f2e702e6c08a1fb00ff9cf2b89fb0e7"
+  },
+  {
+    "path": "Robot Hardware/Field parts.csv",
+    "bytes": 234644,
+    "sha256": "16abf813c4ae619cd3b765fc860df862d54832407e684ea158b0c29fbf6d6e9f"
+  },
+  {
+    "path": "Robot Hardware/HARDWARE_HANDOVER.md",
+    "bytes": 46313,
+    "sha256": "912279fbee2fe963425df566ce176318093bbcdb58e8fc513ed0ecdad519e098"
+  },
+  {
+    "path": "Robot Hardware/Robot parts.csv",
+    "bytes": 127269,
+    "sha256": "e4b6457cc29145b149f95e144d694d62c86467857d62133c9b34f01e6c1a83a7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Adaptive-confirmed.csv",
+    "bytes": 23977,
+    "sha256": "a267fc68d46574f0f567eda0bc15cf2b8f00a1e463490bfd987dedaddb33c1a9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/AdaptivePractice.md",
+    "bytes": 32106,
+    "sha256": "c4cfeb490be799fbe91ad243fe28ad993b8c8d16da80c905c235fb50427594e6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/BuildAdaptivePractice.py",
+    "bytes": 8510,
+    "sha256": "830f6168093c4e7065ba4f099f769d94d3f3eb141edc477c22bf813fcea2ef65"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/BuildShotSurfaces.py",
+    "bytes": 4355,
+    "sha256": "55d13bd13c1e8db2272ffa7452b0ca70ab8f9f7e3780360d0874e174a8f7ea16"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/BuildVoltageView.py",
+    "bytes": 1912,
+    "sha256": "f1162bfaf0e17fac915fa551283293cce6054513081b38d3a2c23b18337b5cd5"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Dpad-BeforeSignCorrection.json",
+    "bytes": 1209,
+    "sha256": "deb7b005a7e8efadc08f02fe0b6e8b757c0b6e2b04a13bf874430f1064e51007"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Dpad-CommandsBeforeCorrection.csv",
+    "bytes": 237,
+    "sha256": "da3862893d5db188add45c50654fe56c943d7db13329245516c4fca25a1fb33c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/finish.json",
+    "bytes": 6003,
+    "sha256": "e4586cab49dda70925689eebcec4d971a58d175611f9014238c4a67d45db5619"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Intake-1797965882872/IntakeReplay.java",
+    "bytes": 1222,
+    "sha256": "62163ce9d5324b76089f737a81a3ed94bc3e60bb6d753db09074832df123bf69"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Intake-1797965882872/Match-0-Shot_Route.txt",
+    "bytes": 126390,
+    "sha256": "2d7e1db22cd6300f6e6917dc3a13743512e344fc221bda6ffb8927c2a0bb2192"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Intake-1797965882872/README.md",
+    "bytes": 2361,
+    "sha256": "ed47b649f2ba0318663677d7d7ec8b16186577f03a592b4329c48df8663d7046"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Intake-1797965882872/Replay-New.csv",
+    "bytes": 67190,
+    "sha256": "f3165a211794b066fc03af20fdf022f37b58376aa8ead9cdfb445fda3039a51b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Intake-1797965882872/Replay-Old.csv",
+    "bytes": 67190,
+    "sha256": "f3165a211794b066fc03af20fdf022f37b58376aa8ead9cdfb445fda3039a51b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Pose-48-24-90/after_single_zero_1866.json",
+    "bytes": 51941,
+    "sha256": "fb6818a4b6f0f29bee53f10ca4512d5a01e97aacda9851de8f4a13cc55e44b72"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Pose-48-24-90/direction-1797965019281.jsonl",
+    "bytes": 1052157,
+    "sha256": "e83dc5babc841cdfe425bca2869004bf381e4c291414ee82108164a462a1cd31"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Pose-48-24-90/DirectionCheck.md",
+    "bytes": 1785,
+    "sha256": "b19f28052a37a66e9a43008d59768e3d21bfd8906eafa73d0d34dc09d18ce03e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Pose-48-24-90/observations.jsonl",
+    "bytes": 630,
+    "sha256": "41675cba952cd72c74de1488b2c7fce2b14a8d520626c6158fee581fae48d47e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Pose-48-24-90/realigned1.json",
+    "bytes": 101760,
+    "sha256": "4aeb443c92e47621ecaad73a56d239c7534d754c0814eb51abe3abfa4a301759"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Pose-48-24-90/realigned1.jsonl",
+    "bytes": 1061555,
+    "sha256": "8ed77d0b2676300e37b4ce59443cec20506bd749b6fa68d581af47bb465fc831"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Pose-48-24-90/reference.json",
+    "bytes": 437933,
+    "sha256": "eca75dba3feda5971af23ed2358eb3a93696a3946873da1c1da942cb7c83f1e5"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Pose-48-24-90/return_zero1.json",
+    "bytes": 66439,
+    "sha256": "2d9c81439355fbe497e2ae07b5640d813b8d54a9617ba281ea3a82e105d25979"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Pose-48-24-90/SingleZero-1797965651866.json",
+    "bytes": 1194,
+    "sha256": "4fd0ecd0339050dd58b90d74c940b6448fdb5d77e91b334db8516270dcefbf64"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/Pose-48-24-90/SingleZero-1797965882872.json",
+    "bytes": 1200,
+    "sha256": "c9fc6b378412fe4a0d3b70f90c9974f25e2af3f90172d20c1c23fbdf43195d2e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/results.json",
+    "bytes": 3656,
+    "sha256": "e7f48d1a3c7bff2e0c865487f01ddfdcf631da35a9f73673b0d1107c0cea656b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t0.json",
+    "bytes": 5982,
+    "sha256": "749abff3fc68611f4be50cc16084f25d68413b192fb7ccdb1063e63dde28d72b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t1.json",
+    "bytes": 5215,
+    "sha256": "8b7f84faf16682dcc9bf3952f6c851e75c3ff9c2298f48942305cfc09501be8e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t10.json",
+    "bytes": 5200,
+    "sha256": "46ff81b2a77dd1c72440c035466451555070b4114bcf1c50c5ab44a14dc60306"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t11.json",
+    "bytes": 5221,
+    "sha256": "4b5befedac1fee8388384aace9dfd53330413f9da959fa7b92e986e4e606e36b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t12.json",
+    "bytes": 6758,
+    "sha256": "ac0a081bb68e6a01f2cc1aa923f7dbf658ae97960e305fe957ac24525eae470f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t13.json",
+    "bytes": 5211,
+    "sha256": "d1b92052bfe6a9a1e33c7c8127105c3f15415f20bfe47c7fdb485adac78999f2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t14.json",
+    "bytes": 4426,
+    "sha256": "e219a31acf47bd7d09efdbf31bb0d1668cae319c5fc32d3ed5e9adcb814cf758"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t15.json",
+    "bytes": 5210,
+    "sha256": "8b33a41d30c7d6a42396a163b9079c4838742ddd43a45025df19594dba5207e8"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t16.json",
+    "bytes": 5206,
+    "sha256": "26dbb37ce7fa13ae8e6287eac71846e0e93a41889f9127bedcb7ab4812f2c995"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t17.json",
+    "bytes": 5989,
+    "sha256": "e711357a53f071f22559033931754c37c4587650ebb22216279b9e1a3ba1ccb2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t18.json",
+    "bytes": 5976,
+    "sha256": "e03e4f9463afbe20cf78f0cca2f6d931a40760eabeb1070d292aac9f8e657140"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t19.json",
+    "bytes": 5216,
+    "sha256": "5da300c39715a1a6e9cfbf92e8ec894d9312714dac2288b23869e03b15b9d2e2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t2.json",
+    "bytes": 5214,
+    "sha256": "7b8308609b393e0d509b91e7f6e6020fe29f4aa735e080f1725fad1204535469"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t20.json",
+    "bytes": 3639,
+    "sha256": "f4ba8cd7ffeea7a5f7c1c62c58d59d1d8308940fad29e5d6cc2f4d28a33f3b58"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t21.json",
+    "bytes": 3644,
+    "sha256": "28e268198dab06cef498f837f11dd49f73e5ca7c842bb81b9c4ac6be2e8ae844"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t22.json",
+    "bytes": 5988,
+    "sha256": "b9e3799d2d53309a935d23baef310183dd8c5678fd33c6e9f72f0095afb53c34"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t23.json",
+    "bytes": 5981,
+    "sha256": "24ff3cc24a3780903c1d0acbafdd8c314f4c433b8d6979d9163d335d7528431f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t24.json",
+    "bytes": 5990,
+    "sha256": "6e85640b4ea538d14d56b32a6355de8e9a718cebb8095be05cda077caafe2982"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t25.json",
+    "bytes": 5995,
+    "sha256": "9fd94e37ce9ce187847a31fb1d0f4017047a7c86e06584bbd28ab46a2f32305e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t26.json",
+    "bytes": 5981,
+    "sha256": "297d18b7847ef044ec1c857a9e358066368273e92c43d8150ca50b4a080aa3ad"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t27.json",
+    "bytes": 6001,
+    "sha256": "49d52f8679a7e4967e5f0f5a954a78e924ea93a7ac075cfc757855d966bc6584"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t28.json",
+    "bytes": 5994,
+    "sha256": "0b20044107810d52923d09fe8e300ea19f1f0bbb9dfba84da96523df15dad09d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t29.json",
+    "bytes": 4437,
+    "sha256": "cd4a07b91241070fdf5488c595d221ec928dc73c48f1b690e35d2dc741755d12"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t3.json",
+    "bytes": 5212,
+    "sha256": "956037936f291520960feec3cf64ed95ed75460f54d0b1427afafd84bf5071fc"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t30.json",
+    "bytes": 5210,
+    "sha256": "c5a52aacea8df9b868c7c5b345c96ed321ef2966d30b2e824be8061ebcd8eeed"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t31.json",
+    "bytes": 5226,
+    "sha256": "76c3874c92313cfc6ff571afd14f11335bd5806b9e0fd25891bd85b72bd2cca0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t32.json",
+    "bytes": 5210,
+    "sha256": "ba1d0e62cd7c33f6b686bcca7bb145cada0fa6f5ab9dbacb51e3a2731755749e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t33.json",
+    "bytes": 6001,
+    "sha256": "5db645d494ef07d15ac76b1dadeabf05b7a3002d7acefef7cda07457f8f68116"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t34.json",
+    "bytes": 5983,
+    "sha256": "49bfba6b0ca62020d69af6325344dd68503eab34828a9a016ade5d5f5009cbe5"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t35.json",
+    "bytes": 5205,
+    "sha256": "7e0fe23203e66f5fafaf19adf117497d60243f3038fc52c43681d789b403d6c6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t36.json",
+    "bytes": 6007,
+    "sha256": "2d0de2d930ca4328a089aff255cff5ac1e5e63bd0d0300b6a0b87f5b7b27c2f3"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t37.json",
+    "bytes": 5203,
+    "sha256": "b81ba4086ea7298861def6aa238259f829f227b380e36d5d36198cab71e5d7c7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t38.json",
+    "bytes": 4417,
+    "sha256": "71cd2575070c9f405a7bb2e020a1647ae17b3bc6dd549f0f08ef693df4164949"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t39.json",
+    "bytes": 5209,
+    "sha256": "d605390c8dc835abb4c202fefffe8726e8793892e947f2915a90e83c43b79b58"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t4.json",
+    "bytes": 5992,
+    "sha256": "5bf034168671674f456dc1178a154359ed1afd5efa47fafabef12962c8b639e2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t40.json",
+    "bytes": 4440,
+    "sha256": "dd56f59811b8c117c9a5f097783ab5f3dfc7a5fa70e8de17f659f3755b7a359c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t41.json",
+    "bytes": 5965,
+    "sha256": "2f1714b131485fc12498a173226b621e2423866a91fbe47df08eb234802459b1"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t42.json",
+    "bytes": 5986,
+    "sha256": "c6ae5f8d1e1a2c287886c97446c62db63b469dee05f7d1960544a35be3c5100b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t43.json",
+    "bytes": 4421,
+    "sha256": "a3a2162e515af347fb526b392ffe014ea525d03ed5c3abcabcf426eb0a52a4b6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t44.json",
+    "bytes": 5221,
+    "sha256": "35e93ba6480de252dd0968b72532eac710aaf11dd4351b0c2b2a4cdd7c6d1bab"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t45.json",
+    "bytes": 5984,
+    "sha256": "01a3ca06366acc88073d2ac0b5e6df6d23d201d4808657b552b28a6604cc9f42"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t46.json",
+    "bytes": 4425,
+    "sha256": "9abdd19459da4e62c231f7f938ca398f8a9a49c43524c04655b3509aa17683a8"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t47.json",
+    "bytes": 5214,
+    "sha256": "d217bf376c128c34bd54bb0a263411ed6d8a2d59ad0f85fcfb2479bb7bc86777"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t48.json",
+    "bytes": 5204,
+    "sha256": "d8f5e09878e88d85619bff881b58c4262fa233e7a5d7851357765a1cdad84807"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t49.json",
+    "bytes": 4434,
+    "sha256": "fd8468b529cb476d55fb602a177e5c657ff62ec8c50f44eb505dda5e1f3532b7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t5.json",
+    "bytes": 5986,
+    "sha256": "ea79a64b1d3b6d2f565efc4b75beb83259ccc71da0de9af4d8bcc81427a6fcc2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t50.json",
+    "bytes": 5211,
+    "sha256": "cb5af270cd0f028c5cab434f0df4ad559947564748352c11bfc79fef7f7a4578"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t51.json",
+    "bytes": 5996,
+    "sha256": "4ae51e17217d0bd04f405f2424a47f149492ba5cd533bd6063cefe2d01a900f7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t52.json",
+    "bytes": 5994,
+    "sha256": "e81e9bd4980ca3b6ec7777d8feb391b0b0341cd9461f984cc4a4b62ddcc87ca6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t53.json",
+    "bytes": 6781,
+    "sha256": "fdcfec989be34f807565e860bbbf85336da55e5d62913a5a59223611672755e3"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t54.json",
+    "bytes": 6767,
+    "sha256": "cf6fbe6bb2dcf37215523b5a642d13d2b360b049096403d9351da05aab9371e6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t55.json",
+    "bytes": 5209,
+    "sha256": "c2dd6a01d2eb2e5763c450808be4d70f555f8542f9405adb90a4c99387fd52d8"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t56.json",
+    "bytes": 5220,
+    "sha256": "3c5cecf2406435932aa1ac8b55c68a1833e7b2d37302cbaf56010e3419d2c8a4"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t57.json",
+    "bytes": 4432,
+    "sha256": "b3b8b86f2cc07ac04ff0b30899520a4b67254e90b7e8eeb9ef7509ffa0d3ff4e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t58.json",
+    "bytes": 6764,
+    "sha256": "c2274e596bcd7ae31377c3e704a69b7e41f2d1f39b2fb6f25ba35fec7c54597e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t59.json",
+    "bytes": 5218,
+    "sha256": "fed899f98b0c4d91cd853a14c0280a822fbba4e67f58a52cc6ce0089ff7ebe2e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t6.json",
+    "bytes": 4421,
+    "sha256": "6b99d12964b61718c15cc6d9112d3c918b255d527fc6813717fc5a7312d35899"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t60.json",
+    "bytes": 5990,
+    "sha256": "66adc8c725c7f014aaec62294d9832ac0711205d2e1a8dbf91f44d7b32703f4f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t61.json",
+    "bytes": 4431,
+    "sha256": "f952b3aff676b734181af049fd2b2a99b2443f70918e3c93b262ed7ed5ece61e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t62.json",
+    "bytes": 5990,
+    "sha256": "869de79f9ab23e2a0a64d8c47e27cf4901f248e4fc22c81a1dce5889c4a4f3d9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t63.json",
+    "bytes": 5986,
+    "sha256": "ad5bdc714833ded2ea5022c27a07ae453ae7ee80bb4dbed48af0dd797d27e273"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t64.json",
+    "bytes": 4434,
+    "sha256": "e04551bc6b1554df3f98eb616dc329d86b189282e37566bae66e15e5a388f234"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t65.json",
+    "bytes": 6777,
+    "sha256": "1591bc7e0f7c524edb912dbd29809250aa6f17750cabe67e8ec42a07deee258f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t66.json",
+    "bytes": 4427,
+    "sha256": "e544e0b1ae93fcde4713af2963ca52d074aa499e484f5480c1eaba0af6ab35bb"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t67.json",
+    "bytes": 6001,
+    "sha256": "3f2cbaf58d58f50736ec683aa32f849a0c799ef576fa30432c2a688853458c71"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t68.json",
+    "bytes": 6009,
+    "sha256": "f55ff2ba167f92e79286e0ac6f5fe56e546d12fd46a0452b111a671d250f2d20"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t69.json",
+    "bytes": 4441,
+    "sha256": "ae24f3ba858a994b37fe3bb7ff2eb7d9714e7793911b366a456c9f5062f9051e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t7.json",
+    "bytes": 6771,
+    "sha256": "c938ab75ee37ec8b133461778359ce3cbba29b3c19d03c20e7a9da427041a489"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t8.json",
+    "bytes": 5993,
+    "sha256": "5ddeabe0d4a3d2b94ad69861fd6894df36b2c7459c1436f024419293b9bc5660"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/stats/t9.json",
+    "bytes": 6002,
+    "sha256": "ac45d8db0691bbbabe2da1cc637630a71ef8463ed4cf1d20f1f17d9248519c0e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/status.json",
+    "bytes": 338,
+    "sha256": "fb08363f0ed240cae4661cd71009d05d843f931f13135eac146425d9ad7f6e7f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/after-settings.json",
+    "bytes": 1992,
+    "sha256": "a9495f92100a5167fb627f973060d5f7cdf9b120eec38d1d017b765d9095ac25"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/baseline.json",
+    "bytes": 35627,
+    "sha256": "8f04796a22fe78ee3c36fc89b6160f855506d6c14d0dbc757f9682d5b94ff910"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/before-defaults.json",
+    "bytes": 2320,
+    "sha256": "5a522ddf4098f063e2f5970b37be809aefee8ef4c9cd49af246e1f652f3178c0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/before-hw.json",
+    "bytes": 3795,
+    "sha256": "3470d009fa3aa8c9c9f24067eb313ed1ef809ff4448135446c83af4d67a512c1"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/before-results.json",
+    "bytes": 1774,
+    "sha256": "2978856e231e58e28c1713b5d95b24f603ab409f8a3154c63997c8c130410e84"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/before-settings.json",
+    "bytes": 1993,
+    "sha256": "019ff31ec96bbbc70fa48940cf31d15605af6466122be930b6879fb2ee5054c6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/before-status.json",
+    "bytes": 406,
+    "sha256": "a352067fd81527b3f5df06c1a03d019830987dcc4dfd5ddd39442d87b89d3cd6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/e1200g20d2.json",
+    "bytes": 149997,
+    "sha256": "41fee3fa8c3a10dddd5e48f3cad3200abb0a49b9fe2c685845bd6c44c964d997"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/e2200g20d2.json",
+    "bytes": 150005,
+    "sha256": "0071c3a24010d21d82322b2da7ec143a7b4865710df32052a69923103cd20675"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/e2200g25d1.json",
+    "bytes": 128682,
+    "sha256": "8726b0c52fc864a825ddfbd8a6977e4932197d604e900f4b8de0d6a0fe380824"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/e2200g45.json",
+    "bytes": 96104,
+    "sha256": "200812250ed9aeff8b8a23e74b7d9fda6b513bdeb7c0e9bbeb0fa54b86ab401a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/e3000g10d2.json",
+    "bytes": 150005,
+    "sha256": "d535389730ba0aa9eddcd59fba2834afbeff5a57483eb16d1e31953cd3b71531"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/e3000g25d1.json",
+    "bytes": 128622,
+    "sha256": "4282838eb45c6c89a2071f09594f4cfc3e8dc7daaf6e7be9ceb271136c58fde7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/e3000g25d2.json",
+    "bytes": 128637,
+    "sha256": "4664cb86ba1d7141e1ffedb5f7df88698c62edbfc97b29a35fa2a3b72ca3c261"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/e4500g25.json",
+    "bytes": 102914,
+    "sha256": "fd3d3fea47d87cddece964414a34bddf30a0fc0c94d3dc4b56f27d853b8443f1"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/e4500g25d2.json",
+    "bytes": 128595,
+    "sha256": "a889a953a5aa0eb85b2d52e27aeab79223dcf1c094d98ceebc4c81bc7ee18da7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/e4500g45.json",
+    "bytes": 86752,
+    "sha256": "0763a3f9999f458d83b1f3cf7f4f93af92575f3c939c8a87b53e9c06a3b9987c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/e800g20d2.json",
+    "bytes": 150070,
+    "sha256": "96549862fc59ee7fd3fb26248904974104d79a213e7effbc34d7821a8af9992e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/final.json",
+    "bytes": 513434,
+    "sha256": "50145e042ec17fecb3db14510220d6dfc677c0dcb6179f23e76cc25f47d43be3"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/measurements.json",
+    "bytes": 2140,
+    "sha256": "f8b4e0291e50e5c919a205f56ad258d6b458cef87e03d291c86cfc4062de6cb0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/observations.jsonl",
+    "bytes": 2042,
+    "sha256": "c9004d14fa49ab6562a724a6b270022da7d9794159674910a7271979be4639d3"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/saved-settings.json",
+    "bytes": 1992,
+    "sha256": "c2c1c5123d1b4e32e86dd19051e8a8aad7468e16ed65d47581e34190a31ad8f0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/TagTune/verified.json",
+    "bytes": 515277,
+    "sha256": "59db936f3617ccc2ffdff565f0dbabbfaf15641adf6b253ff3bac4b9cc0a7296"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/CameraCheck-20261222/times.txt",
+    "bytes": 528,
+    "sha256": "417f42a212e3b383846a2e994f712390612ddc6b86164f227240306a345c9400"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Check-1797965019281.csv",
+    "bytes": 1960,
+    "sha256": "c8145a6eed68078e742bc49737d9ee487ed9599e7230dfa9b5a98ef7b6f122a8"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Check-1797965651866.csv",
+    "bytes": 4732,
+    "sha256": "4f4d7d0704966c3b7e784511feae43c18c4847d9c47f369bd86937868b8dd665"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Check-1797965882872.csv",
+    "bytes": 2404,
+    "sha256": "a1d01c32dcc387af28c95cfd9023023180bdd7639004f6153a2d1e7aedc145f5"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Drive-review-1797994422500.md",
+    "bytes": 2211,
+    "sha256": "f83433a185a777412e8ffa9a3759afd99545b034c195501023c87bd2aa1c2e92"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Drive-stall-1797985549932.md",
+    "bytes": 1256,
+    "sha256": "0d75400fad1fe6dbd5497038835d46fa3562bbddbcf4e40f83094dc76db780bb"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Drive-stall-1797993518560.md",
+    "bytes": 1100,
+    "sha256": "6ba91b1324e1062f934381ea1055d032f8525f03d1505b70a9f5e6b6f4db6faa"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Drive-stall-1797994094804.md",
+    "bytes": 915,
+    "sha256": "f6b5dab505c3734519bf90881fd9620b9f0d63575b46eb07435296e76330af43"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Elevated-22.md",
+    "bytes": 3337,
+    "sha256": "efb42da302f61e17d607f4c250d13712efe235f22512a97bd94a0e4addbbb229"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/FitSurface.py",
+    "bytes": 2140,
+    "sha256": "58c1eef7094e415894cf121761b8fe8debec94a25b58ed42f3e41a4a863191c1"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Match-0-Shot_Route_Drive-4422500.txt",
+    "bytes": 84923,
+    "sha256": "15318f85bfe28115f1e6882635503015a4008c1e585a7220f083b4d3cb985055"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1797987184620-reviewed-1-6.csv",
+    "bytes": 2517,
+    "sha256": "d9bcb956b1c84b60dc86bcb16e09cb46c147f5ae17a48a19b87f463d6eeda9d9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1797987184620.csv",
+    "bytes": 2869,
+    "sha256": "ba7ce4320cc2d3dddc71aeb0004e80de2033a112a9089c2571fc853b230193f7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1797988558549.csv",
+    "bytes": 1162,
+    "sha256": "e5a62108bc88e723384ba41f426017349f1e533e58089832bf94ec5a9438fda6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1797988666584-driver.csv",
+    "bytes": 1148,
+    "sha256": "c4dba414b2cfe89cd482f91612d5a63bae19066c0b0cba79ee304fa1465205c8"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1797988666584.csv",
+    "bytes": 818,
+    "sha256": "cae6a55a4b9ffcb5b74ab6474aff88ae47ac80d4abfbcc4e09afccf6fb83702c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1797988766362.csv",
+    "bytes": 818,
+    "sha256": "2a8c9c7df76e0d20343914b3b8efe5d0e0510f5b35af4cd7253dcc67f31c5d87"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1797988853393.csv",
+    "bytes": 817,
+    "sha256": "8d76848e641890a11c7dd0c6c21b3bd3212a324e47fb306d1f04d98888ca78ee"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1797989492186.csv",
+    "bytes": 1160,
+    "sha256": "c7057383d3f8ec8c4350d72855cc2fa05f79f606420028d9f156145b7e759904"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1797989697526.csv",
+    "bytes": 815,
+    "sha256": "b7a45470b0a41a83621b89b66bd5441510ed7600c7102c9d71e8fc5114d7d6e2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1797990467281.csv",
+    "bytes": 2217,
+    "sha256": "8253636aa3bee213cc7330be9c51be47de67d0414770ca6809b2e688c47fb37c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1797992275966.csv",
+    "bytes": 2567,
+    "sha256": "5b9f0796a492d126d344b60bd5d39570399fe73ba61332de27b9a7fd669c5a70"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1797993105884.csv",
+    "bytes": 1522,
+    "sha256": "907d59aa908bc4f79000b02d318e12086b933baaca46e626c72d2242e843a074"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1797998736948.csv",
+    "bytes": 2595,
+    "sha256": "2ddf706cd11ff52b9e802fa491dc059cb7036329c58d4d1a9a8ef01a01473a63"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1798000074624.csv",
+    "bytes": 1893,
+    "sha256": "36c51612b1bf354aa1770f9410dc10edb71d9aac82f649da871b8a468f7e771d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1798000909148.csv",
+    "bytes": 3632,
+    "sha256": "1fb6be5f8f2e1bce147bbd2597a21741670a9324b61f16e25c4ef7313bb96d17"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1798001573553.csv",
+    "bytes": 1852,
+    "sha256": "2545c886387c61662920495b2fe7161fcd965f43fa8b78427f9a9f75a68c8aa2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1798002997328.csv",
+    "bytes": 825,
+    "sha256": "d3597d0cc65519c1a7484baac4c97cda6c4578dcdbc77d540c4cfe175985fde6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1798003456871.csv",
+    "bytes": 1504,
+    "sha256": "80c22ec1bff7712338118e033b2e37486aaf793db676431141bd6e645bd4c6c0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-1798004526829.csv",
+    "bytes": 6353,
+    "sha256": "72a0a239b832d0bdb23849be154fb3f0e18dc0c4439a94601a1b5dbedf3725bf"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-Red-42-19-Saved-1798004526829-17.csv",
+    "bytes": 1059,
+    "sha256": "b1aff35ec0607d5e825b3edcdfa32e9b0edea952f7c626d93dd55d605c981665"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-Red-48-24-Approved-1797993105884-3.csv",
+    "bytes": 1064,
+    "sha256": "470addbe54e7bb5112c3517d9397b558281b5d3b670654f557e4f3023af18f93"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-Red-48-24-Trial-1797992275966-6.csv",
+    "bytes": 1030,
+    "sha256": "da1ea00add22e4176ab705f1471a48f695184f9db2ab7057af2b0c403795345c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-Red-60-19-Saved-1798003456871-14.csv",
+    "bytes": 1058,
+    "sha256": "09e8a52e3ea36c6b3692dd733ba26a761f8a8151b71b57effa2b0702e88db899"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-Red-60-24-Approved-1797998736948-10.csv",
+    "bytes": 1082,
+    "sha256": "f45293d1b62223bdaa95b92af1c63fbbfb86d22660bbb01d318e730909a4790d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-Red-72-24-Saved-1798000909148-9.csv",
+    "bytes": 1064,
+    "sha256": "170d84739e57be4d472132e60dabd7108219bc5b3db5eab81397d69f61144c54"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-Red-84-19-Saved-1798002997328-1.csv",
+    "bytes": 1069,
+    "sha256": "898f77a67f948673b397e82de669deee6ea220e0d64e4a51b793fa83773ae8c1"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NECTAR-Red-84-24-Approved-1798001573553-5.csv",
+    "bytes": 1062,
+    "sha256": "54d5c17e95eaa6b8ca04c19ec4354d461aceb6f03c4226be1c24218c4025856d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NectarBench/README.md",
+    "bytes": 1458,
+    "sha256": "42c2ba1b2e96e5c510db87f9ff89f835b77033fc9f4d5e17bce1d8e4bf09843a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NectarBench/rpm-1798074034319.csv",
+    "bytes": 83810,
+    "sha256": "97732ce44a789a518d7c5ab1a23f3697904de2ea2c8420859bdb607401e0f9b2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NectarBench/rpm-1798074034319.tsv",
+    "bytes": 505,
+    "sha256": "ea406a97254cff04430f19e975d4842a51336d1be4c74baade72e47802306277"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NectarBench/rpm-1798074188255.csv",
+    "bytes": 69298,
+    "sha256": "d7ca3911fc1a17e557c2a2e437018c40cef42284ac866604574a0bdc64d9f933"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/NectarBench/rpm-1798074188255.tsv",
+    "bytes": 456,
+    "sha256": "a657b4b0e6c48a4d9f3d268736009d30c57ba1de9c56b814c502a70813f3efdc"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Nine-position-calibration.md",
+    "bytes": 1835,
+    "sha256": "7b0358253961d69a747b210dbdcd1ca0db4ca9b2bff93cf53471e32438584cd9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/POLLEN-1797998736948.csv",
+    "bytes": 1525,
+    "sha256": "22fdfcc73e30498ccb4aabafc92956f32319c24d01c16c52d9509f3ce01ea9b8"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/POLLEN-1798000074624.csv",
+    "bytes": 2972,
+    "sha256": "4bd0576310bcb6aa6bff447c1f72674cb45b6b6c826998248bc3f1829c0e915a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/POLLEN-1798001573553.csv",
+    "bytes": 818,
+    "sha256": "42720845f7296920a75ddff5a869edfd276d7abb2f57f08d1e11f5d9a89fa403"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/POLLEN-1798002440674.csv",
+    "bytes": 3133,
+    "sha256": "d7103840274348b07ed73e39570091d8fc41a5fd792e05e75bf4610df5c05303"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/POLLEN-1798003456871.csv",
+    "bytes": 4280,
+    "sha256": "4a3c87d74aae29391486c4b02c843fe78e7b9cfaaf81c6a8c01b577a71c0de8e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/POLLEN-1798004267337.csv",
+    "bytes": 1847,
+    "sha256": "3d7239a5f34d356dd1cc4a13d8431c007992cf110e5d9e6426f4984221a27fc9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/POLLEN-Red-42-19-Saved-1798004267337-4.csv",
+    "bytes": 1058,
+    "sha256": "2f18e467d7b048b507f0e54195107451b0ef1ea5526b6af5f38bdd91e6b9a8b1"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/POLLEN-Red-60-19-Saved-1798003456871-11.csv",
+    "bytes": 1062,
+    "sha256": "00987b73e2dcb62c00ebbf17d58c11cee3966a079ce053f224308d2adcb1f7ce"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/POLLEN-Red-60-24-Approved-1797998736948-3.csv",
+    "bytes": 1068,
+    "sha256": "e185c4813946edc7f27129be197323634f2402c1a1672fd9d550579fbaf0f950"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/POLLEN-Red-72-24-Saved-1798000074624-7.csv",
+    "bytes": 1068,
+    "sha256": "c41e573c75377132cd13638a16e288afb617dc877d08568324311c511fa5055a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/POLLEN-Red-84-19-Saved-1798002440674-8.csv",
+    "bytes": 1063,
+    "sha256": "dea3f5a9b457eef6cf5b06a1eab8c093d1d75db2c38d59f6b1f1de9b463ba75c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/POLLEN-Red-84-24-Approved-1798001573553-1.csv",
+    "bytes": 1065,
+    "sha256": "4a33f097b7579e4425b81b6423d0217a8013f96734514b3c1544db3ab15400c1"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/PollenBench/README.md",
+    "bytes": 3079,
+    "sha256": "9cc5c45ca1d0c04fbd75eab96d5c6e44ca3efbae2a42725f9a0a299cf75378ec"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/PollenBench/rpm-1798071483640.csv",
+    "bytes": 37518,
+    "sha256": "8d2cf7242a1e3362477cff3356817d15ca3146189d5b3659882bf30079e9407f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/PollenBench/rpm-1798071625633.csv",
+    "bytes": 37278,
+    "sha256": "420467566a9d4ea597b033ad0fe629a4cdd1705dda67f5ac6dce5c6321ddbf36"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/PollenBench/rpm-1798074375351.csv",
+    "bytes": 50931,
+    "sha256": "5e8c89064c0aebde03e4edf9f777152a5a7a39f27cf9647eb95712f4eabcbb1a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/PollenBench/rpm-1798074375351.tsv",
+    "bytes": 379,
+    "sha256": "9cf8e29e07ebb3dce9e391ed4f2740f988efa80d055f6b17770e56bd240df4c6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Red-Drive-Stations.csv",
+    "bytes": 588,
+    "sha256": "626b1bfbb1cbfb4ac10aa0756c1a08d3d3ade0e47f3cadf206341678f6019a3b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Red-gradient.csv",
+    "bytes": 381643,
+    "sha256": "cbcaf5a403416ee2f83dc3285b6cb789195152753df05568138a8b1c687f81e9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Red-holdout.csv",
+    "bytes": 928,
+    "sha256": "60cfbe2e6dfe5f68c8ae452578f88a7126a369446f6efddaf3bbaddd73861aa6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Red-map.md",
+    "bytes": 2033,
+    "sha256": "1c5ee757ad7ec4f1ba5ea26769d201353f3329f2ad9effed04c2300f5cda1190"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Red-tested.csv",
+    "bytes": 2300,
+    "sha256": "c2469c5516cca47024de39bb7e971ce3faf6deca3f0ce343ba42e79ef249d400"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-174948/A-after-shot-5.csv",
+    "bytes": 2682,
+    "sha256": "f776dc0be71e6502dd8f073d451b962450cd4563711bd50a71a4b28c58d9fa46"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-174948/NECTAR-1797989492186.csv",
+    "bytes": 1160,
+    "sha256": "c7057383d3f8ec8c4350d72855cc2fa05f79f606420028d9f156145b7e759904"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-174948/NECTAR-1797989697526.csv",
+    "bytes": 815,
+    "sha256": "b7a45470b0a41a83621b89b66bd5441510ed7600c7102c9d71e8fc5114d7d6e2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-174948/NECTAR-1797990467281.csv",
+    "bytes": 2217,
+    "sha256": "8253636aa3bee213cc7330be9c51be47de67d0414770ca6809b2e688c47fb37c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-174948/Route-1797989492186.csv",
+    "bytes": 1160,
+    "sha256": "c7057383d3f8ec8c4350d72855cc2fa05f79f606420028d9f156145b7e759904"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-174948/Route-1797989697526.csv",
+    "bytes": 815,
+    "sha256": "b7a45470b0a41a83621b89b66bd5441510ed7600c7102c9d71e8fc5114d7d6e2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-174948/Route-1797990467281.csv",
+    "bytes": 2217,
+    "sha256": "8253636aa3bee213cc7330be9c51be47de67d0414770ca6809b2e688c47fb37c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-180411/NECTAR-1797989697526.csv",
+    "bytes": 815,
+    "sha256": "b7a45470b0a41a83621b89b66bd5441510ed7600c7102c9d71e8fc5114d7d6e2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-180411/NECTAR-1797990467281.csv",
+    "bytes": 2217,
+    "sha256": "8253636aa3bee213cc7330be9c51be47de67d0414770ca6809b2e688c47fb37c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-180411/NECTAR-1797992275966.csv",
+    "bytes": 2567,
+    "sha256": "5b9f0796a492d126d344b60bd5d39570399fe73ba61332de27b9a7fd669c5a70"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-180411/Route-1797989697526.csv",
+    "bytes": 815,
+    "sha256": "b7a45470b0a41a83621b89b66bd5441510ed7600c7102c9d71e8fc5114d7d6e2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-180411/Route-1797990467281.csv",
+    "bytes": 2217,
+    "sha256": "8253636aa3bee213cc7330be9c51be47de67d0414770ca6809b2e688c47fb37c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-180411/Route-1797992275966.csv",
+    "bytes": 2567,
+    "sha256": "5b9f0796a492d126d344b60bd5d39570399fe73ba61332de27b9a7fd669c5a70"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-181441/NECTAR-1797990467281.csv",
+    "bytes": 2217,
+    "sha256": "8253636aa3bee213cc7330be9c51be47de67d0414770ca6809b2e688c47fb37c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-181441/NECTAR-1797992275966.csv",
+    "bytes": 2567,
+    "sha256": "5b9f0796a492d126d344b60bd5d39570399fe73ba61332de27b9a7fd669c5a70"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-181441/NECTAR-1797993105884.csv",
+    "bytes": 1522,
+    "sha256": "907d59aa908bc4f79000b02d318e12086b933baaca46e626c72d2242e843a074"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-181441/Route-1797990467281.csv",
+    "bytes": 2217,
+    "sha256": "8253636aa3bee213cc7330be9c51be47de67d0414770ca6809b2e688c47fb37c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-181441/Route-1797992275966.csv",
+    "bytes": 2567,
+    "sha256": "5b9f0796a492d126d344b60bd5d39570399fe73ba61332de27b9a7fd669c5a70"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Review-20261222-181441/Route-1797993105884.csv",
+    "bytes": 1522,
+    "sha256": "907d59aa908bc4f79000b02d318e12086b933baaca46e626c72d2242e843a074"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/RightProbe-442.java.txt",
+    "bytes": 5437,
+    "sha256": "281334cf44738282ffd42f2fffd7628c78ec45de683751018919522c3bd4f8d0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797967293623-notes.csv",
+    "bytes": 480,
+    "sha256": "d4289b68b9c3fca0065fc3b82646661442c2059815cbf9b143a7a144cf1bb44d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797967293623.csv",
+    "bytes": 1348,
+    "sha256": "3d67ee404920595804ec07b4f8c7b82d51e21faab5316b901df8a15c897c4b26"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797970444286-notes.csv",
+    "bytes": 416,
+    "sha256": "36c42836f5b39b6bc11d84055884212a413258041e8065bb55d7dd0af1622108"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797970444286.csv",
+    "bytes": 895,
+    "sha256": "49d7b09af454f487b051a3be140fd422ca0d5fab35f295285f9e77c2dc9ec768"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797970953728.csv",
+    "bytes": 3242,
+    "sha256": "e345a9e6f84a48f5cb687741aff0ed53a758914812921105ead235452d361aee"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797972339926.csv",
+    "bytes": 1854,
+    "sha256": "c329b5274af9d587e79c7936f018fef2d0358b2fd544a9aff9c4e88fe174bee2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797972980957.csv",
+    "bytes": 928,
+    "sha256": "4134baa10a57ab36027af7fc8b048d64ce5a140e83746eb39a7eb7caace2c92b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797973593351.csv",
+    "bytes": 2289,
+    "sha256": "a701cb113e132f5aad9eeed2888c5cde98a476de5960d75b3d3c6f8469b44678"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797974434435.csv",
+    "bytes": 762,
+    "sha256": "b8efb6e9814489e17260b09a14bca6980730c1d89571d926030101427956f915"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797975155293.csv",
+    "bytes": 762,
+    "sha256": "9827102f7117198e8ac565b8af04e0851783d89fc5f8cdcd444e9b4454907129"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797975526740-notes.csv",
+    "bytes": 357,
+    "sha256": "b244fc746b28df7fa7220db57bb44702cc5a54eef5ae7ae8b392ef946f2654bc"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797975526740.csv",
+    "bytes": 929,
+    "sha256": "c71ba921f1c5d9cc3c3d5ec902843729569646299dd5edfd74537c75074ba604"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797976633711-notes.csv",
+    "bytes": 352,
+    "sha256": "7fe95f00f9880462fa8f11b58d01eaf26013d12138ae242c5bba4d0e2c87f30f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797976633711.csv",
+    "bytes": 911,
+    "sha256": "2605ad6be66df8d32d954a9b0702c09efaf6d37e66e2b6d64b524da61a0166e2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797977091729-notes.csv",
+    "bytes": 1002,
+    "sha256": "2efe39aeb00c37c75a82ccce2244136260a6bc2bf70ba44e0a1037c8da8b365c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797977091729.csv",
+    "bytes": 1388,
+    "sha256": "1696b1165ac361cba946760cd20bf75f9c48317aecf850fe0ad7c1c7cb228a90"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797977921918.csv",
+    "bytes": 911,
+    "sha256": "148c2fac65c7b31a3938becc24eb83262e8deff81119fb07681b967de6eb3f98"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797978505265-notes.csv",
+    "bytes": 954,
+    "sha256": "ecd6b348e20a84a4a8b63332fdce024dd7b856f8c0f2f431e730f11a30a35b6a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797978505265.csv",
+    "bytes": 1385,
+    "sha256": "05e088c39808716690e147679082950342e4775421b5bab0128ee0b0e1a9a3cb"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797978916026.csv",
+    "bytes": 928,
+    "sha256": "4c8094309db37cbfc267aeef8d54428efbfe76d26474a9a83c65b2e383673677"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797979529389-notes.csv",
+    "bytes": 346,
+    "sha256": "b501fe3edb323ecf2a85923ea675586bad98331cbbe332beb966ae4c01622743"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797979529389.csv",
+    "bytes": 761,
+    "sha256": "5bd02637cf05960f17aec578fb23fa73533c205ed4ee85a5c9787d3984b514cd"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797979945311.csv",
+    "bytes": 928,
+    "sha256": "3dc3d38a76f5dd20a3a0bac1c2721eea3637a9e2ef5ad08d9a79de441d2e4011"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797980277120.csv",
+    "bytes": 1863,
+    "sha256": "fd1cc70d83e8b00cf7adb023ef226a2b884f8ae5cd61c6c5d8b8a914c30a9534"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797980982698-notes.csv",
+    "bytes": 426,
+    "sha256": "427930e5f9f75a8a734b60aea9664269320208f063ab939c9464b2bc7e8b4577"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797980982698.csv",
+    "bytes": 926,
+    "sha256": "8aaf10f875a0100142c8ae13ae5e42d3f9156f262a7a077a4f2a7dc8b104a148"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797981336399.csv",
+    "bytes": 761,
+    "sha256": "0ac70018bfe6d5d21405fba43a24c2523094aaff8d475be52a93e2aed0581466"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797981527595.csv",
+    "bytes": 1390,
+    "sha256": "9718827d981438d69a9217c490fd9ee6a45dc31fa83c68ee4c22fc8f2f0dfc8a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797981850161-notes.csv",
+    "bytes": 601,
+    "sha256": "cd5e32618d0fbfd7a7ce7b93e8b14bdcc9fb2b186540d19a4d4f4f60bda1e79f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797981850161.csv",
+    "bytes": 912,
+    "sha256": "ebfa327359918f7de95fb7fe14e77a396cecd575f2435c5fd4c86e7ab6c52e10"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797982071474-notes.csv",
+    "bytes": 817,
+    "sha256": "e9468585757cb90df87949dd788682824617b19631b187b5b6198da21efefa05"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797982071474.csv",
+    "bytes": 929,
+    "sha256": "b7887230b7794a23b038b34e5bcc1d3f81f6e5324ef5c58021d0536df0589ce3"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797982293261.csv",
+    "bytes": 928,
+    "sha256": "0b0a71cd3d6cf806b6947da8798cf87bee5830c38c790ae6c5d0b12b5cf1f843"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797982814412-notes.csv",
+    "bytes": 704,
+    "sha256": "4d5067b15f80ed02ae9953010fcef3539da135b80d8173b1329c188c12ce7cf6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797982814412.csv",
+    "bytes": 910,
+    "sha256": "d781051516d0cda7d730dce7b1027370a65d68524103c17f543cb10253006ee8"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797982850989.csv",
+    "bytes": 1390,
+    "sha256": "4478a7c625b36c4c0621c1352ab837eaa48975a904ebe18cd36b0142ead5caca"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797983026343.csv",
+    "bytes": 929,
+    "sha256": "d760eee22f870456293b1d32d7c500bb8cc3dd42504600ec42ca272bdd52c360"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797987184620.csv",
+    "bytes": 2869,
+    "sha256": "ba7ce4320cc2d3dddc71aeb0004e80de2033a112a9089c2571fc853b230193f7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797988558549.csv",
+    "bytes": 1162,
+    "sha256": "e5a62108bc88e723384ba41f426017349f1e533e58089832bf94ec5a9438fda6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797988666584.csv",
+    "bytes": 818,
+    "sha256": "cae6a55a4b9ffcb5b74ab6474aff88ae47ac80d4abfbcc4e09afccf6fb83702c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797988766362.csv",
+    "bytes": 818,
+    "sha256": "2a8c9c7df76e0d20343914b3b8efe5d0e0510f5b35af4cd7253dcc67f31c5d87"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797988853393.csv",
+    "bytes": 817,
+    "sha256": "8d76848e641890a11c7dd0c6c21b3bd3212a324e47fb306d1f04d98888ca78ee"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797989492186.csv",
+    "bytes": 1160,
+    "sha256": "c7057383d3f8ec8c4350d72855cc2fa05f79f606420028d9f156145b7e759904"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797989697526.csv",
+    "bytes": 815,
+    "sha256": "b7a45470b0a41a83621b89b66bd5441510ed7600c7102c9d71e8fc5114d7d6e2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797990467281.csv",
+    "bytes": 2217,
+    "sha256": "8253636aa3bee213cc7330be9c51be47de67d0414770ca6809b2e688c47fb37c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797992275966.csv",
+    "bytes": 2567,
+    "sha256": "5b9f0796a492d126d344b60bd5d39570399fe73ba61332de27b9a7fd669c5a70"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797993105884.csv",
+    "bytes": 1522,
+    "sha256": "907d59aa908bc4f79000b02d318e12086b933baaca46e626c72d2242e843a074"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1797998736948.csv",
+    "bytes": 3952,
+    "sha256": "a17fecb5b90cd082e7891cd4ebde36432da0cf64b150c9068e17054a717780c0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1798000074624.csv",
+    "bytes": 4396,
+    "sha256": "83f643ace0d7a228b1bf00247234c857b1c46484e82c32a96cf142cfbee069b1"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1798000909148.csv",
+    "bytes": 3632,
+    "sha256": "1fb6be5f8f2e1bce147bbd2597a21741670a9324b61f16e25c4ef7313bb96d17"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1798001573553.csv",
+    "bytes": 2201,
+    "sha256": "6a11396ca8386c9ae878b3d8c31b322e7717c31b817e8403d6d3e0658bc75dcc"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1798002440674.csv",
+    "bytes": 3133,
+    "sha256": "d7103840274348b07ed73e39570091d8fc41a5fd792e05e75bf4610df5c05303"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1798002997328.csv",
+    "bytes": 825,
+    "sha256": "d3597d0cc65519c1a7484baac4c97cda6c4578dcdbc77d540c4cfe175985fde6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1798003456871.csv",
+    "bytes": 5315,
+    "sha256": "1bd076531f6ef9986b0703698436881644371d2f8b420031cfd07b41c58ef748"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1798004267337.csv",
+    "bytes": 1847,
+    "sha256": "3d7239a5f34d356dd1cc4a13d8431c007992cf110e5d9e6426f4984221a27fc9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Route-1798004526829.csv",
+    "bytes": 6353,
+    "sha256": "72a0a239b832d0bdb23849be154fb3f0e18dc0c4439a94601a1b5dbedf3725bf"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/ShotPractice.md",
+    "bytes": 7755,
+    "sha256": "e8ec7db1b66e649b4fc0fdcb9af3fdd1eaca876376bd134ad7bd94381c939b8b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/ShotSurface-errors.csv",
+    "bytes": 3253,
+    "sha256": "d974b35ef863e2509390cdeb3e59aa17601d9aa37e2ea726d9f03c3908c4d454"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/ShotSurfaces.json",
+    "bytes": 11829,
+    "sha256": "5019262658761e2dc29d7bfa476b29e483c80230223de2ea90bbbc323127abc9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/ShotSurfaces.md",
+    "bytes": 1763,
+    "sha256": "1ff0f3519c6c9a088a4e0bce9b097feffc5a28df8893f0e8d2bd7b4ed0c20dc1"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Station-5-7-9-saved-minus-estimated.csv",
+    "bytes": 255,
+    "sha256": "6c4afe52a2c615f6b6df2b14a2d2e8e426ee8b632e99acdd13f6f934e4f4fea4"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Station2-trials.md",
+    "bytes": 1704,
+    "sha256": "667ba1a8141d72eff6def8f63f29856b710a040768d557d50aeb25b85b8d0893"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Station3-trials.md",
+    "bytes": 2432,
+    "sha256": "a44b416c0a49d12ec503af63212153f0b413dcc26b9141d56acc7f895b6e42a9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Station4-trials.md",
+    "bytes": 668,
+    "sha256": "844d6cf2f0e615a6352ff3cb36008ed3835fdc8b04f2e64b612c8218641ec11c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Station5-trials.md",
+    "bytes": 817,
+    "sha256": "1cdd9380952f91ad042c3ac59cbf64a8162a2fbe05d5c6ea35a84c8f0ddb41ae"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Station7-trials.md",
+    "bytes": 817,
+    "sha256": "78d169e377b60f5d10691745a5c62288f9eb57d634115824161963d2c7a31fc0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Station9-trials.md",
+    "bytes": 813,
+    "sha256": "9d098e6a2958911c97a6dded3e5b599218e10bb4dc136847bd09b2aacd2711b9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/StationTwoOnce-1222.java.txt",
+    "bytes": 5953,
+    "sha256": "60a6d08c6e9890078b004757683f06eed808f735c3a3537e88b9b05914b68f3e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/StationTwoOnce-1222.md",
+    "bytes": 1220,
+    "sha256": "faf6dd228ab0fd3837859f462e06b7daf103ff156c0695f59c47790d8e10e794"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Surface-fit.json",
+    "bytes": 15854,
+    "sha256": "799165906e614b557fb149680143ca47181fb1af934f67ae38aaeab37f70f950"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Surface-outcomes.csv",
+    "bytes": 809,
+    "sha256": "d068e0b165d8d095a3caecc56ed1b093611ebf9f140afbd36f402a81f75b865c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Surface-pending.csv",
+    "bytes": 58,
+    "sha256": "2669e6283240d0f282df51da44759d25d93319d35657faed87086665308da3e9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Surface-validation.csv",
+    "bytes": 3838,
+    "sha256": "bd0213f40ecf602831a87f9f51b8041a01af1bf6e7225c503a921b655e950014"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798052016185/Match-0-TeleopMech_RED.txt",
+    "bytes": 134057,
+    "sha256": "893f746369a1e08d090fce40e85d04a8cd055a04aa71942a19cedeed11778fe4"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798052016185/summary.md",
+    "bytes": 2240,
+    "sha256": "65c486905d53d2403aeede6600e4205ef6008f7ea59108b2729c2438785408db"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798052016185/trace.csv",
+    "bytes": 67670,
+    "sha256": "06ef85809826529c0a204f16e40612cf14474600e1a44dd99c4a3fa961e7782f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798052594817/attempts.csv",
+    "bytes": 2454,
+    "sha256": "881f72d612c59e239c87a0834510c71715e9054184c22cd448859b8030fa0f55"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798052594817/summary.md",
+    "bytes": 676,
+    "sha256": "9b74cc35595d6bc3c185d18fec88770dc629dfe3df0f79176dba15b437070c1c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798052594817/trace.csv",
+    "bytes": 1495803,
+    "sha256": "05694787bc47d4ae12ffdd8cb7f903b3bc6177896eb05189b61cfd4c5e35e38f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798053441805/attempts.csv",
+    "bytes": 939,
+    "sha256": "fec1a62edab1104b176f500465612ff69e0c6a04734944f6f9bbba4101953445"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798053441805/Match-0-TeleopMech_RED.txt",
+    "bytes": 150884,
+    "sha256": "ff7a0c07e58b097453a41a690698d951f45933f47cc8a70a89a1ad44d28b8398"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798053441805/summary.md",
+    "bytes": 1166,
+    "sha256": "a358061c79771f6c856f6df0e75559455e83ef1f8eed1e729fa628cfbc2c7024"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798053441805/trace.csv",
+    "bytes": 229340,
+    "sha256": "3dd56c8ba7e114ced65752d03d141d94f03243ce29d163b28a97f4ab7865db86"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798054453295/attempts.csv",
+    "bytes": 1382,
+    "sha256": "d560c3d7da795d8bdaca2447623017fa9e550bb65cd0f11a7dfce2ac66d11a4a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798054453295/summary.md",
+    "bytes": 604,
+    "sha256": "5a08dadf2633f12e8309707221518e3cb6a87e9c8924fdeb1b95da897f651021"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798054453295/trace.csv",
+    "bytes": 1518710,
+    "sha256": "53cba90653961f7d744f362c0b49e332a8ac058d76191ac423ba9000673f676d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798055088531/attempts.csv",
+    "bytes": 2272,
+    "sha256": "6698b60b4806f59d62608423066cc2fbe00ede3d21e39fd2a2c8fce75d7f61a7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798055088531/feed-transitions.csv",
+    "bytes": 4520,
+    "sha256": "fb0b1f3d17c0a70695746d98835bcc92341e64344c2bb50698a14d00ad5ae44b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798055088531/summary.md",
+    "bytes": 1427,
+    "sha256": "ed4b93e37c10bc0341482a5f73495b05ab17f85ff2ba82a7d281fea0f6ef59d2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798055088531/trace.csv",
+    "bytes": 1503354,
+    "sha256": "da992c4b98bad4f9e3daae6faaa9d3563fd30163cefe2bdd8afe54af6c3dc08a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798055517379/Match-0-TeleopMech_RED.txt",
+    "bytes": 126923,
+    "sha256": "82ecf3594e1b1038d2abdc168a21d79f0181bab68d3abbf7d8d493398b1a5c71"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Teleop-1798055517379/summary.md",
+    "bytes": 1273,
+    "sha256": "e9af0b18a4c8995519a118029063114aefd1ab46d91f1c3ecbee3f61690e6fa9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/belt-1798073857689.csv",
+    "bytes": 32653,
+    "sha256": "9c6f600f0a1b9104b1780c28ebd2199c300613c5e892b30b29281f1ba23b1476"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/belt-1798073857689.tsv",
+    "bytes": 601,
+    "sha256": "957da5e31b827d485d76f8931d27a2950f1d6501a8c000bd91d75bd9555a3171"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/belt-comparison.csv",
+    "bytes": 1794,
+    "sha256": "31ef845147984bf49966b3b87d5cb3302cc51f3be8087bf5d3b18aa606e7f6e9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/combo-1798074341439.csv",
+    "bytes": 23625,
+    "sha256": "f9f8ec39ab900ec41f5f4aa165567add5a86bb68c1df80427af8c08dc7cdeb20"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/combo-1798074341439.tsv",
+    "bytes": 480,
+    "sha256": "081227c01e21153bbe5747b8c25c5e023367dec36472a76330d006bf1cdc02e7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/combo-1798074684976.csv",
+    "bytes": 46225,
+    "sha256": "74728547a2c26010abd3eeb28ec3dd0b072d66cadf9762318efb93cf29aaf9de"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/combo-1798074684976.tsv",
+    "bytes": 959,
+    "sha256": "5c8ba2d59a9684753549e18ae6df15f38cac262077b278ba0f9ac0263cc2f03f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/combo-1798074861336.csv",
+    "bytes": 36083,
+    "sha256": "f35a790d7564ea0188463bc676d8518b3585215ce1707ebfff7143c291c67343"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/combo-1798074861336.tsv",
+    "bytes": 692,
+    "sha256": "a27adc26a686dfb165bebd75b87f54ecceebb9ebf4df30a9fb267fc60d495cbf"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/e3-1798072896079-steps.tsv",
+    "bytes": 603,
+    "sha256": "c0747f42c699ffa6c104474b2ec536451863b12780630c5aacef92bcc900dfea"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/e3-1798072896079.csv",
+    "bytes": 59895,
+    "sha256": "7d3c1a38c734ddb04f3d9e4a55b9c21e6597cd98f90c018170093a4cf5dae4f9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/e3-1798073017731-steps.tsv",
+    "bytes": 1607,
+    "sha256": "7375145a5a54e1c77125e52e5e7cec78ab28d16dc8d7f8b24c3caa876875731e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/e3-1798073017731.csv",
+    "bytes": 171102,
+    "sha256": "edc0dc6dfaf2df1f003621f8cb79ffd218e4073ef3c65e5bea99524743713b65"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/e3-1798073162076-steps.tsv",
+    "bytes": 1910,
+    "sha256": "2e51fad4b37984f7eafbcdd4ebfefcdfeb8c0dadabeb4bf7985d98b9705cb548"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/e3-1798073162076.csv",
+    "bytes": 190937,
+    "sha256": "ab0dbc181e0636ae6dfc3ede4754fc9c341c92e049759cd8ca7fb04275526964"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/e3-1798073292792-steps.tsv",
+    "bytes": 2883,
+    "sha256": "e4c6e0ef144755435f4c6e84f25f5ae211648daf6f1d27e803418a2045bcd961"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/e3-1798073292792.csv",
+    "bytes": 259756,
+    "sha256": "c37ae7b2a19bc9b171f3843b9c2fa690c689d92250760a0b7ed62e149cf271e2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/gain-1798074445297.csv",
+    "bytes": 25607,
+    "sha256": "efecd58e5bc3c102a442354b47a3715ed9e6deae8483f49be3c6b51c66af9f92"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/gain-1798074445297.tsv",
+    "bytes": 415,
+    "sha256": "c1a24538a55ff1ba4aee347a881f620a01d717504b977363e51a5f6166d29859"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/prior-storage.csv",
+    "bytes": 831,
+    "sha256": "8f46535ce19603749c3ba5c6b752917854a043f146668e86d0e983d3e116a3ab"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/README.md",
+    "bytes": 2999,
+    "sha256": "c18c9a7c2400ef64b2a5b4a48e391a291de8f8a6c2e6bbb9967d4e52a35eb325"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/aim-first-nectar-plan.csv",
+    "bytes": 211,
+    "sha256": "2331e67a81d21ed6eac7b36045856d0aaa761b3e05ef4d19dac227a7d9d96d21"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/aim-first-pollen-plan.csv",
+    "bytes": 211,
+    "sha256": "fc918f7b29f51c16d1685bad182129e8095a451936ec4b465144b7f481644e6c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/analyze_finals.py",
+    "bytes": 458,
+    "sha256": "c3aec24a2f973e7fc1a0d50844822c16eb0c56a1814d11e2acfe7a479726c851"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/baseline-debug-run-1798252485021.csv",
+    "bytes": 12378,
+    "sha256": "63b74433fa3a0ded8c277771bab5f0279fe61c9a30304e6dc358121c8d4fceba"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/baseline-full-run-1798253269368.csv",
+    "bytes": 223936,
+    "sha256": "441f6eb6c6983754abf8106e3bcb3b6fbb7ac79dcf54f5995b93837984f30cae"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/baseline-full-run-1798253269368.summary.csv",
+    "bytes": 1869,
+    "sha256": "b5edd2c1911497b0dc0a6cc6ce3accfc1e0e347ecbec28451165f5e5248e24e8"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/baseline-original-plan.csv",
+    "bytes": 342,
+    "sha256": "6633f860eae08ead13e40efbdfbaf4df9b4fbc92f15c3d415d1898eb61307109"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/baseline-plan.csv",
+    "bytes": 64,
+    "sha256": "062c43f2dc4d098527b316722071d3ef29b6ecec07879c53b0366384fc45884b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/baseline-run-1798252153739.csv",
+    "bytes": 12567,
+    "sha256": "cd94a1f35242510cd568a7a63859e80daed4b86766130bf5b046520cd2b47ae0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/before-AdaptiveTurretAim.java",
+    "bytes": 991,
+    "sha256": "2dbd23586bca6d1cbc8d76fcfa47f3d9ba7f74e9f58478c1ddeaa3a9f3582e76"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/before-TurretController.java",
+    "bytes": 26048,
+    "sha256": "ceb38584d5da64ccef4efecc872fc4c91be522c86dd8ab11b43a0102566c64d5"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/closed-nectar-plan.csv",
+    "bytes": 190,
+    "sha256": "fd0a6fd22cbed86b72fb1bb3e150ab47abc4a616a32cba6c2a42c9c26877f42a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/closed-pollen-plan.csv",
+    "bytes": 190,
+    "sha256": "9c756c4523e6e69899640c6f4d2292e7ce6155c11136bdbfc9b8ea7699a2c7ba"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/controlled-map-plan.csv",
+    "bytes": 244,
+    "sha256": "5c41b4a200fe74f17c2369526ce9f9380fa42312a3459762f6a0abefbd51bf81"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/CONTROLLED-PULSE-FINDINGS.md",
+    "bytes": 1527,
+    "sha256": "f756e37c362a7216adab558370634b0c0dc534fd3374f55e762d8723de1c3251"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/controller-holdout-run-1798255167670.csv",
+    "bytes": 217222,
+    "sha256": "11285a9b63e1cbcb1bdcde3b385d657b1124ba00137d4216a5d51e94cddfb361"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/controller-holdout-run-1798255167670.summary.csv",
+    "bytes": 1739,
+    "sha256": "13dd42f7b70077f6cb5fd8dc6f2003da8f15dfaa9f31b4eb539004661bd56238"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/controller-nectar-plan.csv",
+    "bytes": 333,
+    "sha256": "9f5cc22fa204aa814454960d8638d12a9309542b4d58b6da1e14da8013e861ec"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/controller-pollen-plan.csv",
+    "bytes": 357,
+    "sha256": "965f5a4a427d198757978f33f3d3210e3394f94222610a6142ced9497b491ef7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/controller-pollen-run-1798255002942.csv",
+    "bytes": 214921,
+    "sha256": "c598a8d70b8e6fa13f4649d77db551adf6e85650f73446d2a24c4e66a516196b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/controller-pollen-run-1798255002942.summary.csv",
+    "bytes": 1992,
+    "sha256": "4aeb663b1698449175ba6741d301eee1ec5d2b34a7918d9238525b5fbe0cfa6c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/corrected-initial-run-1798253895642.csv",
+    "bytes": 262411,
+    "sha256": "2cc98b0ff0ef969214fd261484eeb81f08d973831e1b24a1863d348d00ab23cd"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/corrected-initial-run-1798253895642.summary.csv",
+    "bytes": 4139,
+    "sha256": "ad1763bce813947ccb302d7f23f6593ccbb1ad5db1fced50a42bf9abc04dd975"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/corrected-plan.csv",
+    "bytes": 999,
+    "sha256": "5f1a577a07049f290d32233fec841e16bbe7282056dfcfcdb38a0ebde486d659"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/cw-approach-plan.csv",
+    "bytes": 434,
+    "sha256": "75cf37192ac008886054c792a4c0e8ab65aa336b4dbec4f151347c117b7762e2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/cw-approach-run-1798253525322.csv",
+    "bytes": 182196,
+    "sha256": "149c7d76257522576edef3a87e677ae3606f4c3f39652063f600310f9f3858d5"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/cw-approach-run-1798253525322.summary.csv",
+    "bytes": 2481,
+    "sha256": "d07c3161ed8c5b507b111857b23326648230ad121c29e3d2fffcc0f476bd66b0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/cw-inverse-initial.json",
+    "bytes": 388,
+    "sha256": "8081a933751a584f6e51acadfc7f38ace9d91c5f909537c1a4f264c30306e206"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/cw-inverse-refined.json",
+    "bytes": 729,
+    "sha256": "b9c018d475f3aae080b097292d5f1fdac06df9da641250509bda0dff4c4352da"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798262422495.csv",
+    "bytes": 572,
+    "sha256": "24390416bd81e2b4aad977b63a2b9ac8cecc73e4547f9408cc679561e0c5f4dc"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798262422495.meta.txt",
+    "bytes": 1211,
+    "sha256": "ca488df7c901289dd6718aafa88dacb492325a47803dbcce216e543b2845e53a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798262948544.csv",
+    "bytes": 27477,
+    "sha256": "f244765f05e8abbc2c89036f0eb2f7d1cbd3931742cf39ce34492d62547d56c5"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798262948544.meta.txt",
+    "bytes": 1211,
+    "sha256": "ca488df7c901289dd6718aafa88dacb492325a47803dbcce216e543b2845e53a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798262948544.summary.json",
+    "bytes": 341,
+    "sha256": "445afc60edb05b3c113830f9a812a9d493893815e0638080365c07e5b3e43eac"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798263571046.csv",
+    "bytes": 33907,
+    "sha256": "f17bf5749bcfde3297d9341d14a322fa7a9662325f69a67a0bb4dd79982df081"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798263571046.meta.txt",
+    "bytes": 1227,
+    "sha256": "ae7ceeced5bc322b3d8d8dfbf31764d1c029f72dd3b64f0930b0281c499f465e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798263571046.summary.json",
+    "bytes": 339,
+    "sha256": "0fbb85ce5ebb3247ffb3056ae9a4e72fb52d108e5531d16d25fbce312c58888f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798264501325.csv",
+    "bytes": 102684,
+    "sha256": "87fb5675b1bc26ada2c9363ee6854ec06f0d850b94bc6d72c76bad2f886720bb"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798264501325.meta.txt",
+    "bytes": 3260,
+    "sha256": "0d397d7461dab942d7f2e3286198bef2df3f84cc4d936e31243dbe2bca07ac8d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798264501325.summary.json",
+    "bytes": 1733,
+    "sha256": "805b86a8ff20c9537da9479491568026f65697bc42afde671aca63def921dd5b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341288339.csv",
+    "bytes": 29266,
+    "sha256": "2349005ecef718cabedd7d3142fd34dd584a24c6a3d25007ce1fbcbb814b4f2a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341288339.meta.txt",
+    "bytes": 1221,
+    "sha256": "842241282675cd6e300acdf3e796472929aa417600ca83a7905e2c489915152e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341288339.summary.json",
+    "bytes": 419,
+    "sha256": "e449f2e2ad9625b7e8ca9059fed0bd7ce05bd4e71300fd7bd2fc306c231c788d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341363269.csv",
+    "bytes": 37476,
+    "sha256": "f76883e2dcff2d65ed4ab816ed05a8b65b19d61d8e5c72b400c4aed2f6f3d7a2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341363269.meta.txt",
+    "bytes": 1268,
+    "sha256": "d7dd7922a87f81b92b53b2c67833cf4ec08afbd27272834f565ed88e57187a88"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341363269.summary.json",
+    "bytes": 420,
+    "sha256": "ca3e39130b290fd152fee31c5f9134df1d61e0a28bf33cde3d773fdd153b092a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341503437.csv",
+    "bytes": 38089,
+    "sha256": "087d2c0ba600899561e9dcf5472bd0f3756ea8487054eb05e2d01244227d42f4"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341503437.meta.txt",
+    "bytes": 1268,
+    "sha256": "d7dd7922a87f81b92b53b2c67833cf4ec08afbd27272834f565ed88e57187a88"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341503437.summary.json",
+    "bytes": 419,
+    "sha256": "ce0eafa408a061aa49609657f53620c6f321fd2534fcf14269d7716d2fceebf6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341837607.csv",
+    "bytes": 38361,
+    "sha256": "a5d4ed4b5376c06b9ebb0981b461d06befe0638ca9044550a4cd9b1cccd1bf5c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341837607.meta.txt",
+    "bytes": 1268,
+    "sha256": "d7dd7922a87f81b92b53b2c67833cf4ec08afbd27272834f565ed88e57187a88"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341837607.summary.json",
+    "bytes": 423,
+    "sha256": "ca546a0731882066b0d141a5fa454d2ccf53860aac7010ab4f9f6b2d43dd983f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341971044.csv",
+    "bytes": 38419,
+    "sha256": "7b8153fd64d0abd34a0c10aae7d0978d04353b763e1ccd6976b8328066d59699"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341971044.meta.txt",
+    "bytes": 1268,
+    "sha256": "d7dd7922a87f81b92b53b2c67833cf4ec08afbd27272834f565ed88e57187a88"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798341971044.summary.json",
+    "bytes": 423,
+    "sha256": "8bf7aa35d7cbb351d88d4ae8a9d4038ec2cad1c6ca217705a4abe9e436bb10d5"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798342354111.csv",
+    "bytes": 38248,
+    "sha256": "eb45dc6de4413b6030977e3fd1e21306e3555ee70b71f0f5ad7237b80df35c8d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798342354111.meta.txt",
+    "bytes": 1268,
+    "sha256": "d7dd7922a87f81b92b53b2c67833cf4ec08afbd27272834f565ed88e57187a88"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798342354111.summary.json",
+    "bytes": 422,
+    "sha256": "cdec381c2c031418ba260c18888a66266ee4c368f3858a3252f60436b584bba1"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798342783214.csv",
+    "bytes": 162992,
+    "sha256": "fb49eb9f7c522bd6e6d82844dde8d841eddf5a81e24ee87a44ad202cce3ca76f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798342783214.meta.txt",
+    "bytes": 1257,
+    "sha256": "86bf82e5a751e66649a8e00583d6c37f09bea0d74db25b837ce2e1dd91ff5ed0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/feedback-run-1798342783214.summary.json",
+    "bytes": 1968,
+    "sha256": "bbd2d32943b38aceda889ac3d112e5c596358d408483b6aaca0a8a1d42ca5929"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/final-nectar-plan.csv",
+    "bytes": 239,
+    "sha256": "e7de35c7ef1a420f83d1996c25e3d3d5bd3e7916774bd908a5625796c8dd952c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/final-nectar-run-1798255696928.csv",
+    "bytes": 154444,
+    "sha256": "2347a5645a22521893d4795a29a6b2979cb3c1528c406b4869d13ba431524140"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/final-nectar-run-1798255696928.summary.csv",
+    "bytes": 1262,
+    "sha256": "b7f49963e3e72c92f7bfc251f1bfe10adee1e5a872a4d941a138ccab6702a109"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/final-pollen-plan.csv",
+    "bytes": 435,
+    "sha256": "29d5f101eacb9ddc4f0f9dbc99bc48485a468c6a0353a46d11e714f7d7263aa4"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/final-pollen-run-1798255522346.csv",
+    "bytes": 268179,
+    "sha256": "d6db2b43e572660e71ca86b35a5241022aca54f94480ad5df2ee545a42b9cd38"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/final-pollen-run-1798255522346.summary.csv",
+    "bytes": 2297,
+    "sha256": "c4e741b04dd1e04b0a0370459d897d3e5bcd8cb7c627c4e0c779dcd743fb7eb2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/final-pollen-run-1798255522346.validation.json",
+    "bytes": 9136,
+    "sha256": "44b9a972c9337143c23c6c103abfb05f30370a8d8267529bce2062176acdfb00"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/fit_loaded_map.py",
+    "bytes": 18189,
+    "sha256": "a7303577575e4f16747fe66463c8156eb2c427aa297ab12756b3363542e8c519"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/holdout-load-nectar-plan.csv",
+    "bytes": 133,
+    "sha256": "f5106b35a4cd396fe986cf0eedbcc7bdeefbe018e1d8125d7c0de05da70248fc"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/install_apk.py",
+    "bytes": 1105,
+    "sha256": "ebce5c5acdadb75140e4ce082c28ab52477f3c875d3b781a5966da425a3c34d6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/load-check-plan.csv",
+    "bytes": 89,
+    "sha256": "50ce444f1c4ba52f6cdc5fbbfcc2dabe580275c7cfbd6521054b709a6a923578"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/load-check-run-1798256712964.csv",
+    "bytes": 56197,
+    "sha256": "161bf84aa4288c9d416f7a6f02fed5a5513d6780346d112c439f446a6fdb2ffe"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/load-check-run-1798256712964.summary.csv",
+    "bytes": 275,
+    "sha256": "836b7079200a25c7a7a5be0a6cbc1280c1b178ab5750ebcb3ced5563d0a1aa99"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/load-nectar-plan.csv",
+    "bytes": 201,
+    "sha256": "d5aa740044289635cbcfa29674d559dd608340a811f5197c875dfe9281a12ddd"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/load-nectar-run-1798256177127.csv",
+    "bytes": 128934,
+    "sha256": "fbe28f70a6bdbc54b8040c59bdb4a0b742e92293ff2b887c192a9a7eaec0d1e6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/load-pidf-comparison.pdf",
+    "bytes": 27274,
+    "sha256": "c088cd911301a1aa245c43f71b00cd8afe4916312b3851748087b2711f60607b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/load-pollen-plan.csv",
+    "bytes": 201,
+    "sha256": "232216994121315df935f0949e6c8103d955f5d457091b379c70854217dc084b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/loaded-map-plan.csv",
+    "bytes": 294,
+    "sha256": "778d8afe6a75844d355e3a629d4261cee7610ac4b1c869c8e1b42131c6448d8a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/loaded-map-run-1798261025459-fit.json",
+    "bytes": 4084,
+    "sha256": "fd3d7a746b78f4ebbd2ca0a411ad1ef18d438860bda88e308c3727ad866183d1"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/loaded-map-run-1798261025459-fit.md",
+    "bytes": 2890,
+    "sha256": "e3f7510d84920caa10db1689323ba62940a6143e4e2882ebdcb43144d5457820"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/loaded-map-run-1798261025459-fit.pdf",
+    "bytes": 21245,
+    "sha256": "741aac574a46dae475fb9f6155e8091fbb06ad8de84773de1703f1df798b4f9c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/loaded-map-run-1798261025459.csv",
+    "bytes": 36822,
+    "sha256": "de8943fba192dd9aaf77f597db756d5c4e212f2ea5eaef53539497255900c1e9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/loaded-map-run-1798261025459.meta.txt",
+    "bytes": 533,
+    "sha256": "f97f0b518f80363193dcb36e1581c4b711042be8304ea55fab51c01a4a360ad4"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/motor-stop-logcat.txt",
+    "bytes": 122,
+    "sha256": "c15ce4c8c49bcc2fcac64efe5a5aa41d88444f82f8ba7f9bb9a2e5ef55f63816"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/negative-endpoint-fault-logcat.txt",
+    "bytes": 4982,
+    "sha256": "9b340ae131b996746c23a07aea0406069aef022494b5d8512f58eb09fbf976e6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/plot_load_compare.py",
+    "bytes": 1590,
+    "sha256": "b98ed1ce1d248dddc523600ec9c0a3ee043228a1b83493d8d170a95374b0acae"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/post-cable-candidate-run-1798343175421.csv",
+    "bytes": 78461,
+    "sha256": "f6817657a4b412682266827dcf0ff4300657e6360efaaf117a0492a465387f8a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/post-cable-candidate-run-1798343175421.meta.txt",
+    "bytes": 1512,
+    "sha256": "14223f07f7e21b0486002a45efaac71cf311de9c7f970d3c88739aa7355a1714"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/post-cable-candidate-run-1798343175421.parallel-summary.json",
+    "bytes": 878,
+    "sha256": "e3e9b758b6f1027d6a48a9914cf6a390af218b86d6d65878aedd6f24aab37266"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/post-cable-candidate-run-1798343175421.summary.csv",
+    "bytes": 282,
+    "sha256": "34a83fbf63d9c40065e8f8b8fb92cc0cf8ce49c77b1f9e734e20e57f434eda5d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/post-cable-parallel-run-1798342970310.csv",
+    "bytes": 81514,
+    "sha256": "8556b9cc4ebc5e7a2d62799926d624888ae25cc89ce399f65f87643a59784591"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/post-cable-parallel-run-1798342970310.meta.txt",
+    "bytes": 1546,
+    "sha256": "dc243ed849167d32969578478c6fbd8c9b86ffad1db67a9b84b7e939e69f1bc3"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/post-cable-parallel-run-1798342970310.parallel-summary.json",
+    "bytes": 790,
+    "sha256": "665bd8eddc2f8b8bb307c0ee1231f47114e032c9d36c587912216c1f1cec2a15"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/post-cable-parallel-run-1798342970310.summary.csv",
+    "bytes": 280,
+    "sha256": "00039029d1888a1d62fda1210da209dff54ea03b09c2334850890eab1d58b964"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/post-cable-wide-run-1798343292231.csv",
+    "bytes": 105309,
+    "sha256": "157861f0694510ca5b975772e3ba5ec678b08fd450e7e6c8d3a4d06a9a2c56ca"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/post-cable-wide-run-1798343292231.meta.txt",
+    "bytes": 1557,
+    "sha256": "82e5c91d451802e37bdf72b2e93bdd48177f9dc171dcc1ef266c50868791092d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/post-cable-wide-run-1798343292231.summary.csv",
+    "bytes": 456,
+    "sha256": "74d36fd807f47bda0efa8ae85de8f4076db3c4f9175bfd70d195e9676c246113"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/PROGRESS.md",
+    "bytes": 10458,
+    "sha256": "5d9fd2a8e8e88a3890ffba7be2e1c2645714e3c1eae17448c0e6ce9c3e12ac7c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/pulse-duration.txt",
+    "bytes": 4,
+    "sha256": "81a83544cf93c245178cbc1620030f1123f435af867c79d87135983c52ab39d9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/pulse-kind.txt",
+    "bytes": 5,
+    "sha256": "dfd33796972c3baa5e1c065390e7e75cf9ac8fb637dd031aa86490f063e79784"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/README.md",
+    "bytes": 5311,
+    "sha256": "7f45054e73a152db49fa753e89033749b125dccdc3ce4146c773c55f199ecc82"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/recovery-load-nectar-plan.csv",
+    "bytes": 213,
+    "sha256": "179977820e5d3faf2ca963013141db8a15d6a123fbd62d6e8723af68575aed8f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/recovery-load-nectar-run-1798256967472.csv",
+    "bytes": 188223,
+    "sha256": "0df7f77caf8db4ebc2a30a146b9984cac3223586f41c153e3859c425d92af2bf"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/recovery-load-pollen-plan.csv",
+    "bytes": 213,
+    "sha256": "bf200e972a3b73c14f2c1cf32507973f8457a7d19323bb3a2ddb49932b4c49e0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/refined-fast-plan.csv",
+    "bytes": 1213,
+    "sha256": "3f90d52e2c5d088e816918aeee7fe765e2480d10f1e20a628bbffff197eb8728"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/refined-fast-run-1798254359930.csv",
+    "bytes": 190794,
+    "sha256": "79c275358ca0441ff7554b60e70cc62075d62b668096aca2f11a914e6c86d847"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/refined-fast-run-1798254359930.summary.csv",
+    "bytes": 4653,
+    "sha256": "f2b39e174f56b1b427379a7001a8b5a5abd65bd3c200ea2f140f99d11d779a72"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/run_bench.py",
+    "bytes": 4158,
+    "sha256": "0ba5e138fae09dbac538f94db54eecc36f2083d732fdfa1378c695f9537d8e00"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/run_feedback.py",
+    "bytes": 4332,
+    "sha256": "7c601959cfbed209d1d429b9077ad926e5742aca639680d7ec5528059880339a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/selected-load-nectar-plan.csv",
+    "bytes": 144,
+    "sha256": "16c4c9e40ca2f4ecffafbc605022869df54bcce17ec6d737a9c1821513b5651a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/selected-load-nectar-run-1798257728037.csv",
+    "bytes": 217298,
+    "sha256": "d310e78b55408225658a6b4c8881dadca76e031d5b010ff632f2ca98e15971c3"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/selected-load-nectar-run-1798257728037.summary.csv",
+    "bytes": 608,
+    "sha256": "7604c6fffae9dd32311054b54e99544a0797988141c9c8a26b05438529efbde2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/selected-load-nectar-run-1798257728037.validation.json",
+    "bytes": 2894,
+    "sha256": "6ea923346f64f01179310317fd59fd13321d924c962351cca202edeb30fd3d60"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/selected-load-pollen-plan.csv",
+    "bytes": 144,
+    "sha256": "3574d7e32f18bc125562f98188ca2dddd98df15c57c3cc4fc39b5880a11276e7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/selected-load-pollen-run-1798258168173.csv",
+    "bytes": 77951,
+    "sha256": "8a1be438a0d60063e7c86689afd9a5f98c596f37f88953b466fcd83dae1678f6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/static-both-pi25-plan.csv",
+    "bytes": 128,
+    "sha256": "db1faadee8a8a33d6d2fd0f298fa6bb6cb63f9aa1086f6f11027ebccbe355d07"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/static-npi25-plan.csv",
+    "bytes": 128,
+    "sha256": "e0853ffa24d27ea9302543bd05903e74f31788025ba47c9af7113c5445fb967c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/static-npi25-run-1798259738231.csv",
+    "bytes": 30065,
+    "sha256": "8b66922aebae8f7e10c74c5e0102bf538de14cfcb056b4a80aa8aa3b3ea63ca7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/static-pf1450-plan.csv",
+    "bytes": 104,
+    "sha256": "902c34ac6f1aed5391ce515d264207f89eb3efa647e715af83113114c06f6680"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/static-pf1450-run-1798259242609.csv",
+    "bytes": 61308,
+    "sha256": "c9df2e917aa36d895ad7d3785086c6a747e68df74754ae5a0c86513b811f1c63"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/static-pi25-plan.csv",
+    "bytes": 103,
+    "sha256": "7aef92d062accc3ba03e4f5ee5f91394285d4709f926432ccf48187aa8bff820"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/static-pi25-run-1798259587291.csv",
+    "bytes": 99419,
+    "sha256": "5772415d257262198d6f55c11ccfc037fe7c056c978972e9428da77be41c1ca4"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/static-pi25-run-1798259587291.summary.csv",
+    "bytes": 213,
+    "sha256": "14ab3e1279df299a140d9b122de9d24555fe53a29a5d2b10bde93a0d0d27e510"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/static-stagger300-plan.csv",
+    "bytes": 139,
+    "sha256": "c0801bc9f5c255989aaf73c75a30f024470b20e0581de1a15df6ca5ce9724bb9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/static-stagger300-run-1798260065614.csv",
+    "bytes": 98658,
+    "sha256": "d355e345c8d79b6fdcd58a72409d4d7ed3db6939c3eb2b22545f94bdcd71cd77"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/static-stagger300-run-1798260065614.summary.csv",
+    "bytes": 224,
+    "sha256": "f39fe532df33002219d94d5ac89f4fc78ade36b773e76803bf772331eeb79542"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/stationary-negative-gains-plan.csv",
+    "bytes": 88,
+    "sha256": "e325009b2bc713805b15622e6d1a964871f53a4639dcfb8027165c90239f3e8e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/stationary-negative-gains-run-1798258879476.csv",
+    "bytes": 48206,
+    "sha256": "a15b4ac6ff74cabd9c62cd9d32928caf2890743e9fcf7168a8f91cdee1cf3a22"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/stationary-negative-gains-run-1798258879476.summary.csv",
+    "bytes": 120,
+    "sha256": "3f027f100e2cf5464bc3b464625a4f4cb320ae3f5bcc0fb9356ff09b7024820d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/stationary-negative-plan.csv",
+    "bytes": 65,
+    "sha256": "7cc8cb508b55e3d12041885899173241be99efc9d1a9a22ebad4d83df6c64af5"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/stationary-negative-run-1798258593604.csv",
+    "bytes": 48787,
+    "sha256": "ac73adfc5d45c3a22b6d9fb5cbdcf67cc07c0332ef31b2a4173eefd42fa165b4"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/stationary-negative-run-1798258593604.summary.csv",
+    "bytes": 133,
+    "sha256": "b63b0301ae2715b735107b210abf0dfe38b3d1af1009e7111de31ecd1f74b057"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/TurretRetuneBench-controller.java",
+    "bytes": 5797,
+    "sha256": "aea1daacf6aa1e486524027809c16a98ecd5d3e2b256503b982d3ad86c34afb4"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/TurretRetuneBench.java",
+    "bytes": 4866,
+    "sha256": "f3eb2f0e723b0bc5997b5cb820140cbd743e62bf2ff9969ed60aff2b79eacd52"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/validate_controller.py",
+    "bytes": 2831,
+    "sha256": "174139f5a7d3770a62f32eeb7bf66f2370189e41484cd0aa84bb1ada12e1b217"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/validate_loaded.py",
+    "bytes": 2195,
+    "sha256": "1c7f689d5e2050692ec207d0ba62b37a8b06c171771e62df0e89777ef3d408e7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/verified-load-nectar-plan.csv",
+    "bytes": 144,
+    "sha256": "16c4c9e40ca2f4ecffafbc605022869df54bcce17ec6d737a9c1821513b5651a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/verified-load-nectar-run-1798257354632.csv",
+    "bytes": 217660,
+    "sha256": "70e950322932ae1ad99b67c2af947b98fa052a14155b0501b8a7b1d6b45fe723"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/verified-load-nectar-run-1798257354632.summary.csv",
+    "bytes": 609,
+    "sha256": "01e544b69a504a001d49f70329a61e73c2a7edf5d6ab8e5212512f6aca40bc3d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/verified-load-pollen-plan.csv",
+    "bytes": 144,
+    "sha256": "3574d7e32f18bc125562f98188ca2dddd98df15c57c3cc4fc39b5880a11276e7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/watch-plan.csv",
+    "bytes": 64,
+    "sha256": "062c43f2dc4d098527b316722071d3ef29b6ecec07879c53b0366384fc45884b"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/watch-run-1798253189720.csv",
+    "bytes": 61831,
+    "sha256": "59268e1b2c1fea78ea9d6272cd902aba66ce0d75cb3be83bc65264f9d6a3ff23"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-25/watch-run-1798253189720.summary.csv",
+    "bytes": 318,
+    "sha256": "ce5bf6ff20c5b52e17149a6aa3202b807eaa530d15a685ff5690b374166acd9a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/AdaptiveShotPracticeRed.java",
+    "bytes": 29704,
+    "sha256": "fc9ed8e516edfd1bd99361d98220c497fbb7b5d341b5648334cf8a0e5a96b5bc"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/analyze_voltage.py",
+    "bytes": 7850,
+    "sha256": "429d1c75023b83da1c7097b503f426c7b4762b5bebeb78761d0762f64667837e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/candidate-parallel-plan.csv",
+    "bytes": 151,
+    "sha256": "009f5766490b362cdd816a3cc2401e036725f863a95441a1b24a43966a803ef8"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/CheckEncoderlessIntegration.java",
+    "bytes": 1325,
+    "sha256": "2f0911067b647ff69b8faf9592387f20f0571e3dbcf3bf8e7050ee52ac73bea4"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/CheckGlancingNectarReplay.java",
+    "bytes": 47789,
+    "sha256": "1d683d920dc06caeefcc0872e57d9ab652b6f1c89e3327f27f6d2a02873dd961"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/CheckNectarBandReplay.java",
+    "bytes": 5456,
+    "sha256": "8d081f036232866182e91bb4931c1b0c852daee815441727534837a3f97d9a83"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/CheckNectarStoragePhantom.java",
+    "bytes": 27341,
+    "sha256": "4b6e69f7a077fde5cafa1a188ac2d06d6122235d343b4febd14a41407b49b878"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/CheckPostFeedAim.java",
+    "bytes": 3146,
+    "sha256": "2b203c83d78cb2fccdf3fa406f5c76cf3ac052df7db1acc88d2341d5b28a296e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/CheckSecondNectarGate.java",
+    "bytes": 31832,
+    "sha256": "f6e7cf125f1b083e83cdaa4f2da1fb1b94468947e31e3a198a02095adf30ee58"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/CheckThirdPollenOccupied.java",
+    "bytes": 4908,
+    "sha256": "57a21de4fcdc8a056adffd83d5feea1e0f2e85ccc5707edefa2b4d5fd27beb22"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341288339.csv",
+    "bytes": 29266,
+    "sha256": "2349005ecef718cabedd7d3142fd34dd584a24c6a3d25007ce1fbcbb814b4f2a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341288339.meta.txt",
+    "bytes": 1221,
+    "sha256": "842241282675cd6e300acdf3e796472929aa417600ca83a7905e2c489915152e"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341288339.summary.json",
+    "bytes": 419,
+    "sha256": "e449f2e2ad9625b7e8ca9059fed0bd7ce05bd4e71300fd7bd2fc306c231c788d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341363269.csv",
+    "bytes": 37476,
+    "sha256": "f76883e2dcff2d65ed4ab816ed05a8b65b19d61d8e5c72b400c4aed2f6f3d7a2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341363269.meta.txt",
+    "bytes": 1268,
+    "sha256": "d7dd7922a87f81b92b53b2c67833cf4ec08afbd27272834f565ed88e57187a88"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341363269.summary.json",
+    "bytes": 420,
+    "sha256": "ca3e39130b290fd152fee31c5f9134df1d61e0a28bf33cde3d773fdd153b092a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341503437.csv",
+    "bytes": 38089,
+    "sha256": "087d2c0ba600899561e9dcf5472bd0f3756ea8487054eb05e2d01244227d42f4"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341503437.meta.txt",
+    "bytes": 1268,
+    "sha256": "d7dd7922a87f81b92b53b2c67833cf4ec08afbd27272834f565ed88e57187a88"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341503437.summary.json",
+    "bytes": 419,
+    "sha256": "ce0eafa408a061aa49609657f53620c6f321fd2534fcf14269d7716d2fceebf6"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341837607.csv",
+    "bytes": 38361,
+    "sha256": "a5d4ed4b5376c06b9ebb0981b461d06befe0638ca9044550a4cd9b1cccd1bf5c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341837607.meta.txt",
+    "bytes": 1268,
+    "sha256": "d7dd7922a87f81b92b53b2c67833cf4ec08afbd27272834f565ed88e57187a88"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341837607.summary.json",
+    "bytes": 423,
+    "sha256": "ca546a0731882066b0d141a5fa454d2ccf53860aac7010ab4f9f6b2d43dd983f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341971044.csv",
+    "bytes": 38419,
+    "sha256": "7b8153fd64d0abd34a0c10aae7d0978d04353b763e1ccd6976b8328066d59699"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341971044.meta.txt",
+    "bytes": 1268,
+    "sha256": "d7dd7922a87f81b92b53b2c67833cf4ec08afbd27272834f565ed88e57187a88"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798341971044.summary.json",
+    "bytes": 423,
+    "sha256": "8bf7aa35d7cbb351d88d4ae8a9d4038ec2cad1c6ca217705a4abe9e436bb10d5"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798342354111.csv",
+    "bytes": 38248,
+    "sha256": "eb45dc6de4413b6030977e3fd1e21306e3555ee70b71f0f5ad7237b80df35c8d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798342354111.meta.txt",
+    "bytes": 1268,
+    "sha256": "d7dd7922a87f81b92b53b2c67833cf4ec08afbd27272834f565ed88e57187a88"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798342354111.summary.json",
+    "bytes": 422,
+    "sha256": "cdec381c2c031418ba260c18888a66266ee4c368f3858a3252f60436b584bba1"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798342783214.csv",
+    "bytes": 162992,
+    "sha256": "fb49eb9f7c522bd6e6d82844dde8d841eddf5a81e24ee87a44ad202cce3ca76f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798342783214.meta.txt",
+    "bytes": 1257,
+    "sha256": "86bf82e5a751e66649a8e00583d6c37f09bea0d74db25b837ce2e1dd91ff5ed0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/feedback-run-1798342783214.summary.json",
+    "bytes": 1968,
+    "sha256": "bbd2d32943b38aceda889ac3d112e5c596358d408483b6aaca0a8a1d42ca5929"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/first-pair-observation.md",
+    "bytes": 797,
+    "sha256": "1cea6bb9253569bd55b040ab6e66c7f1f1215ba90fcac3df87bae6b187bfacaa"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/first-pulse-loaded-candidate.json",
+    "bytes": 1504,
+    "sha256": "cbb2b1a5fd55ff4ad52cc26a7804d20b9cec1ac54242bd5192518d689c8c0dfa"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/loaded-first-aim-observations.json",
+    "bytes": 731,
+    "sha256": "cb10a4b7dfa92493e42d6e372e12fbc87a6c0ee2469b2954e4c1eed3697b3d08"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/MechController.java",
+    "bytes": 141946,
+    "sha256": "4d1cc6471f7f238cac7f5905b9a6aeb211f789d7f84a3b7d4e6b0d6cc4eb0fbc"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/nectar-gate-before-after.txt",
+    "bytes": 504,
+    "sha256": "194cd005da3c651b936f0c85888dc052af6af3ca60310c54a2103af2cb6f374c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/parallel-preparation-plan.csv",
+    "bytes": 154,
+    "sha256": "bad2ea7dbb2ed40d05afc4601e0c1969497e9f76091209052d23afcc8bbdfc35"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/PollenFeedbackPulse.java",
+    "bytes": 10023,
+    "sha256": "7eecb809707f6d3275246998e613e5f459ea8fcae9f98210ab0d84387a2d8942"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/post-cable-candidate-run-1798343175421.csv",
+    "bytes": 78461,
+    "sha256": "f6817657a4b412682266827dcf0ff4300657e6360efaaf117a0492a465387f8a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/post-cable-candidate-run-1798343175421.meta.txt",
+    "bytes": 1512,
+    "sha256": "14223f07f7e21b0486002a45efaac71cf311de9c7f970d3c88739aa7355a1714"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/post-cable-candidate-run-1798343175421.parallel-summary.json",
+    "bytes": 878,
+    "sha256": "e3e9b758b6f1027d6a48a9914cf6a390af218b86d6d65878aedd6f24aab37266"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/post-cable-candidate-run-1798343175421.summary.csv",
+    "bytes": 282,
+    "sha256": "34a83fbf63d9c40065e8f8b8fb92cc0cf8ce49c77b1f9e734e20e57f434eda5d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/post-cable-parallel-run-1798342970310.csv",
+    "bytes": 81514,
+    "sha256": "8556b9cc4ebc5e7a2d62799926d624888ae25cc89ce399f65f87643a59784591"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/post-cable-parallel-run-1798342970310.meta.txt",
+    "bytes": 1546,
+    "sha256": "dc243ed849167d32969578478c6fbd8c9b86ffad1db67a9b84b7e939e69f1bc3"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/post-cable-parallel-run-1798342970310.parallel-summary.json",
+    "bytes": 790,
+    "sha256": "665bd8eddc2f8b8bb307c0ee1231f47114e032c9d36c587912216c1f1cec2a15"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/post-cable-parallel-run-1798342970310.summary.csv",
+    "bytes": 280,
+    "sha256": "00039029d1888a1d62fda1210da209dff54ea03b09c2334850890eab1d58b964"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/post-cable-wide-run-1798343292231.csv",
+    "bytes": 105309,
+    "sha256": "157861f0694510ca5b975772e3ba5ec678b08fd450e7e6c8d3a4d06a9a2c56ca"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/post-cable-wide-run-1798343292231.meta.txt",
+    "bytes": 1557,
+    "sha256": "82e5c91d451802e37bdf72b2e93bdd48177f9dc171dcc1ef266c50868791092d"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/post-cable-wide-run-1798343292231.summary.csv",
+    "bytes": 456,
+    "sha256": "74d36fd807f47bda0efa8ae85de8f4076db3c4f9175bfd70d195e9676c246113"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/PROGRESS.md",
+    "bytes": 27867,
+    "sha256": "635f1904be063f86b875430477aa7a30e5fa10b1c4dff03a04ed8718ef267727"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/retired-source/PollenFeedbackPulse.java",
+    "bytes": 10023,
+    "sha256": "7eecb809707f6d3275246998e613e5f459ea8fcae9f98210ab0d84387a2d8942"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/retired-source/ShootingBenchState.java",
+    "bytes": 2382,
+    "sha256": "f186db0f30c18c0cf4cecd6f339e0f39b294ee3c6654b439aa1cbb167c67e538"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/retired-source/TurretRetuneBench.java",
+    "bytes": 15372,
+    "sha256": "b91634b2b4be333212bea6e711ab25ea4b76e3423c27b7109a3dbe5bfa715ee7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/session-start.json",
+    "bytes": 228,
+    "sha256": "360d55f65e65c4043c74400f3df65cc2176c72c80519836725c2d58474530548"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/ShootingBenchState.java",
+    "bytes": 2382,
+    "sha256": "f186db0f30c18c0cf4cecd6f339e0f39b294ee3c6654b439aa1cbb167c67e538"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/TurretRetuneBench.java",
+    "bytes": 15372,
+    "sha256": "b91634b2b4be333212bea6e711ab25ea4b76e3423c27b7109a3dbe5bfa715ee7"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/verified-aim-recovery-encoderless-candidate.json",
+    "bytes": 502,
+    "sha256": "52db0664e0c0bda6926a1e172f4c7e0bbadc1e980398334750fc0bacbf2b9c90"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/verified-color-occlusion-capture.json",
+    "bytes": 266,
+    "sha256": "f5272d7215916390471d8178b9341eb09547c214d5fc3db5c454f03a01f44717"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/verified-continuous-reverse30.json",
+    "bytes": 324,
+    "sha256": "1deb4f4bbd7f4b32cd322c0dd40eb7bb5b46292d6c9983c563728eabc0291da0"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/verified-entrance-capture.json",
+    "bytes": 295,
+    "sha256": "120ff7f0c7cc3e7e9c197390eb9e99738b9e8d95deee2d804248e470756d59e9"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/verified-final-wrapup.json",
+    "bytes": 505,
+    "sha256": "ed074b32417fe47ca846b66dc5bd6ecfdff4e2d8c557275f2e815dc7f7b2e1a8"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/verified-integrated-audit.json",
+    "bytes": 596,
+    "sha256": "addcbfda327310e9b7f8845e76920796a104eae5acd96cb13b709f2cf7b90a08"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/verified-occupied-bed-arrival.json",
+    "bytes": 296,
+    "sha256": "8764437c648ca7dc4d988113c44d07a51ccb1b66efe1da5610060795fffefc99"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/verified-reverse40.json",
+    "bytes": 271,
+    "sha256": "a076895effea5bf73defc3bc63a31b678b39632f8c783d99db2422798389418a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/verified-storage-probe-reverse20.json",
+    "bytes": 296,
+    "sha256": "0525eaaf426e6fc47d50100bf535e33d4cf19f54d7697044be3c900cda2e0d43"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/VOLTAGE-REPORT.md",
+    "bytes": 3300,
+    "sha256": "7b892da6101df13d821404351957bbe35891165ee473ea77580e88a5071f650a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/voltage-rpm-comparison.pdf",
+    "bytes": 47373,
+    "sha256": "8d5d78c1aa8e5bdf9d5decf40f5c4690e48be1d165731d95b176fac862232f54"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/voltage-test-summary.csv",
+    "bytes": 2441,
+    "sha256": "861da8bc3c524e052f82689ee3ff5b76a14104b3c8d8771727f8a7afad2bc7d4"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/voltage-test-summary.json",
+    "bytes": 8148,
+    "sha256": "d9786bd9437ddecfa072596733b576d23864bc68b13c877670e86eb8f880871f"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/wide-parallel-plan.csv",
+    "bytes": 165,
+    "sha256": "0ccc9bd4ab7e07ad8b11766da8375dbd5f48d018ff14dfc893006e2f55b1c52c"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/Retune-2026-12-26/wrapup-commit-message.txt",
+    "bytes": 947,
+    "sha256": "adbf0aa595d2848e49393db78e6fa6959b63c77a6ef52aa28a63061ff244b493"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/trim-1798073892217.csv",
+    "bytes": 206336,
+    "sha256": "fcfe7b3b2d05336a398a5c1e362be2fc32282f4262f1270d9975ff36795ff61a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/trim-1798073892217.tsv",
+    "bytes": 1739,
+    "sha256": "947df51885aca7a39c47b008897b773f9c9858f1e426a6fe06881958cc1a7c38"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/TurretBench/V5.md",
+    "bytes": 3282,
+    "sha256": "41c0b4f207cd2c1ca97e0e71c612017ec54dfe7630f24adbc0a8db54d93323d2"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/Voltage-feeds.csv",
+    "bytes": 3506,
+    "sha256": "9c1ddd8f7550c370985b172c03d8eb3c255fcebfbae2480d47a345a300d7319a"
+  },
+  {
+    "path": "Robot Hardware/ShotRoute/WheelCheck22.java.txt",
+    "bytes": 4703,
+    "sha256": "cd091960a9d9fdf2abbf44af2c3fd6e27bae0b8f31bae5cd30ebe0eebcf7751c"
+  }
+]

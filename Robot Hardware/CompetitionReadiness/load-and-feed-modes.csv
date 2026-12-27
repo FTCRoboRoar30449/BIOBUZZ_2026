@@ -1,0 +1,52 @@
+test_id,tier,load_order,pollen,nectar,start_x,start_y,heading_deg,expected_intermediate,storage_observed,p_observed_launched,n_observed_launched,p_estimated,n_estimated,p_hits,n_hits,first_p_release_belt_ticks,first_n_release_belt_ticks,start_v,minimum_v,session,attempt,fault,notes,requested_mode,predicted_station
+S01,CORE,P,1,0,48,24,90,P1/N0,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S02,CORE,N,0,1,48,24,90,P0/N1,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S03,CORE,PPPP,4,0,48,24,90,P1/N0 -> P2/N0 -> P3/N0 -> P4/N0,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S04,CORE,NNN,0,3,48,24,90,P0/N1 -> P0/N2 -> P0/N3,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S05,CORE,PPPN,3,1,48,24,90,P1/N0 -> P2/N0 -> P3/N0 -> P3/N1,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S06,CORE,PNPN,2,2,48,24,90,P1/N0 -> P1/N1 -> P2/N1 -> P2/N2,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S07,CORE,NNNP,1,3,48,24,90,P0/N1 -> P0/N2 -> P0/N3 -> P1/N3,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S08,OTHER_COUNTS,PP,2,0,48,24,90,P1/N0 -> P2/N0,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S09,OTHER_COUNTS,NN,0,2,48,24,90,P0/N1 -> P0/N2,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S10,OTHER_COUNTS,PPP,3,0,48,24,90,P1/N0 -> P2/N0 -> P3/N0,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S11,OTHER_COUNTS,PPN,2,1,48,24,90,P1/N0 -> P2/N0 -> P2/N1,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S12,OTHER_COUNTS,PNN,1,2,48,24,90,P1/N0 -> P1/N1 -> P1/N2,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S13,OTHER_COUNTS,PN,1,1,48,24,90,P1/N0 -> P1/N1,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S14,ORDER_VARIANTS,NPNP,2,2,48,24,90,P0/N1 -> P1/N1 -> P1/N2 -> P2/N2,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S15,ORDER_VARIANTS,NPN,1,2,48,24,90,P0/N1 -> P1/N1 -> P1/N2,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S16,ORDER_VARIANTS,PNP,2,1,48,24,90,P1/N0 -> P1/N1 -> P2/N1,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S17,ORDER_VARIANTS,NNPN,1,3,48,24,90,P0/N1 -> P0/N2 -> P1/N2 -> P1/N3,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S18,ORDER_VARIANTS,NPNN,1,3,48,24,90,P0/N1 -> P1/N1 -> P1/N2 -> P1/N3,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S19,ORDER_VARIANTS,NPPN,2,2,48,24,90,P0/N1 -> P1/N1 -> P2/N1 -> P2/N2,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S20,ORDER_VARIANTS,PNNP,2,2,48,24,90,P1/N0 -> P1/N1 -> P1/N2 -> P2/N2,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S21,ORDER_VARIANTS,PNPP,3,1,48,24,90,P1/N0 -> P1/N1 -> P2/N1 -> P3/N1,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S22,ORDER_VARIANTS,PPNP,3,1,48,24,90,P1/N0 -> P2/N0 -> P2/N1 -> P3/N1,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S23,ORDER_VARIANTS,NP,1,1,48,24,90,P0/N1 -> P1/N1,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S24,ORDER_VARIANTS,NNP,1,2,48,24,90,P0/N1 -> P0/N2 -> P1/N2,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S25,ORDER_VARIANTS,NPP,2,1,48,24,90,P0/N1 -> P1/N1 -> P2/N1,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S26,ORDER_VARIANTS,NNPP,2,2,48,24,90,P0/N1 -> P0/N2 -> P1/N2 -> P2/N2,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S27,ORDER_VARIANTS,NPPP,3,1,48,24,90,P0/N1 -> P1/N1 -> P2/N1 -> P3/N1,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S28,ORDER_VARIANTS,PNNN,1,3,48,24,90,P1/N0 -> P1/N1 -> P1/N2 -> P1/N3,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+S29,ORDER_VARIANTS,PPNN,2,2,48,24,90,P1/N0 -> P2/N0 -> P2/N1 -> P2/N2,,,,,,,,,,,,,,,,SEQUENTIAL_REFERENCE,1
+D05,CORE,PPPN,3,1,42,19,90,P1/N0 -> P2/N0 -> P3/N0 -> P3/N1,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D06,CORE,PNPN,2,2,42,19,90,P1/N0 -> P1/N1 -> P2/N1 -> P2/N2,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D07,CORE,NNNP,1,3,42,19,90,P0/N1 -> P0/N2 -> P0/N3 -> P1/N3,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D11,OTHER_COUNTS,PPN,2,1,42,19,90,P1/N0 -> P2/N0 -> P2/N1,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D12,OTHER_COUNTS,PNN,1,2,42,19,90,P1/N0 -> P1/N1 -> P1/N2,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D13,OTHER_COUNTS,PN,1,1,42,19,90,P1/N0 -> P1/N1,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D14,ORDER_VARIANTS,NPNP,2,2,42,19,90,P0/N1 -> P1/N1 -> P1/N2 -> P2/N2,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D15,ORDER_VARIANTS,NPN,1,2,42,19,90,P0/N1 -> P1/N1 -> P1/N2,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D16,ORDER_VARIANTS,PNP,2,1,42,19,90,P1/N0 -> P1/N1 -> P2/N1,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D17,ORDER_VARIANTS,NNPN,1,3,42,19,90,P0/N1 -> P0/N2 -> P1/N2 -> P1/N3,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D18,ORDER_VARIANTS,NPNN,1,3,42,19,90,P0/N1 -> P1/N1 -> P1/N2 -> P1/N3,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D19,ORDER_VARIANTS,NPPN,2,2,42,19,90,P0/N1 -> P1/N1 -> P2/N1 -> P2/N2,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D20,ORDER_VARIANTS,PNNP,2,2,42,19,90,P1/N0 -> P1/N1 -> P1/N2 -> P2/N2,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D21,ORDER_VARIANTS,PNPP,3,1,42,19,90,P1/N0 -> P1/N1 -> P2/N1 -> P3/N1,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D22,ORDER_VARIANTS,PPNP,3,1,42,19,90,P1/N0 -> P2/N0 -> P2/N1 -> P3/N1,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D23,ORDER_VARIANTS,NP,1,1,42,19,90,P0/N1 -> P1/N1,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D24,ORDER_VARIANTS,NNP,1,2,42,19,90,P0/N1 -> P0/N2 -> P1/N2,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D25,ORDER_VARIANTS,NPP,2,1,42,19,90,P0/N1 -> P1/N1 -> P2/N1,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D26,ORDER_VARIANTS,NNPP,2,2,42,19,90,P0/N1 -> P0/N2 -> P1/N2 -> P2/N2,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D27,ORDER_VARIANTS,NPPP,3,1,42,19,90,P0/N1 -> P1/N1 -> P2/N1 -> P3/N1,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D28,ORDER_VARIANTS,PNNN,1,3,42,19,90,P1/N0 -> P1/N1 -> P1/N2 -> P1/N3,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9
+D29,ORDER_VARIANTS,PPNN,2,2,42,19,90,P1/N0 -> P2/N0 -> P2/N1 -> P2/N2,,,,,,,,,,,,,,,Model6 predicts shared23.165deg; verify runtime plan and actual feed_mask3; no physical dual acceptance yet.,SIMULTANEOUS_CANDIDATE,9

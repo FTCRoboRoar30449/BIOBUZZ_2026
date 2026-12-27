@@ -1,0 +1,2 @@
+"session","attempt","controller_grade","operator_grade","loaded","launched","scored","observation","next_trial","next_target_rpm"
+"1797975526740","1","PENDING","PARTIAL","4","2","0","Operator reported two launches and zero hits. 3223 ms powered, one detected dip. Last sample 1239 ticks forward.","Compare faster fixed index steps at the same aim.","3075"

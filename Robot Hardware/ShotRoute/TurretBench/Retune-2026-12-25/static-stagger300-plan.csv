@@ -1,0 +1,8 @@
+start,300
+gains,p,3.2,.25,0,14.50
+gains,n,3.2,.25,0,14.08
+load,stationary
+mode,nectar
+goal,pulse,hold_ms
+-50,-50,20000
+20,20,16000

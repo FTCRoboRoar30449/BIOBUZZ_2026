@@ -1,0 +1,740 @@
+{
+  "nodes": 3309,
+  "edges": 11070,
+  "semantic_nodes": 228,
+  "semantic_edges": 326,
+  "original_nodes": 2868,
+  "original_edges": 8057,
+  "semantic_source_files": 11,
+  "semantic_source_lines": 3486,
+  "coverage": {
+    ".codex/competition-readiness.md": 219,
+    "Robot Hardware/CompetitionReadiness/SYSTEM-AUDIT-2026-12-26.md": 31,
+    "Robot Hardware/CompetitionReadiness/INTEGRATED-TESTS.md": 63,
+    "Robot Hardware/CompetitionReadiness/LOAD-COUNT-MATRIX.md": 74,
+    "Robot Hardware/CompetitionReadiness/HANDOFF-2026-12-26.md": 13,
+    ".codex/robot.md": 60,
+    ".codex/field-and-vision.md": 81,
+    "Robot Hardware/HARDWARE_HANDOVER.md": 1083,
+    "doc/controls/controls.md": 478,
+    ".codex/project-vision.md": 796,
+    ".codex/hardware-map.md": 588
+  },
+  "normalized_relations": [
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "enables",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "historical_snapshot_of",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "supersedes_configuration",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "supports",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "records",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "implements_partial_requirement_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "implements_partial_requirement_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "implements_partial_requirement_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "implements_partial_requirement_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "implements_partial_requirement_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "implements_partial_requirement_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "implements_partial_requirement_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "implements_partial_requirement_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "implements_partial_requirement_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "motivates",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "supports",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "implements_partial_requirement_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "provides_future_validation_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "implements_partial_requirement_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "software_validation_only",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "software_validation_only",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "software_validation_only",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "software_validation_only",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "software_validation_only",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "software_validation_only",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "does_not_establish_physical_acceptance",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "does_not_establish_physical_acceptance",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "implements_partial_requirement_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "holds_fixed",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "physically_validates",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "physically_validates",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "physically_validates",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "physically_validates",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "physically_validates",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "physically_validates",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "gathers_independent_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on_relevant_checks",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "depends_on",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires_implemented_scheduling",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires_implemented_compensation",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires_before_intake_overlap",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "complements",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "maps_availability_of",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires_timing_measurement_of",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "supplies_manual_truth_to",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "enforces",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "excluded_from_acceptance_evidence",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "historical_next_action_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "supersedes_next_action",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "contains",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "contains",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "contains",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "follows_priority_of",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "follows_priority_of",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "protects_validation_of",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "distinguishes_phase_specific_button_meaning",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "provides_recovery_while_unvalidated",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "acceptance_requirements_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "benefits_from_independent_measurements",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "extends",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "does_not_establish",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires_lane_specific_controls",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "acceptance_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "reaffirms",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "defines_next_setup",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "preserves",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "prepares",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "records",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "records",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "records",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "partial_physical_evidence_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "supports",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "constrains_power_escalation_in",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "unresolved_constraint_for",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "records",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "records",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "later_recorded_publication_than",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "partial_deployment_evidence_only",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "deployed_with",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "limits_interpretation_of",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "shares_arrival_ownership_assumptions_with",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "shares_transaction_integrity_requirement_with",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "shares_paired_lane_evidence_with",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires_for_flower_combinations",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires_for_flower_combinations",
+      "normalized_to": "conceptually_related_to"
+    },
+    {
+      "relation": "requires_for_intake_overlap",
+      "normalized_to": "conceptually_related_to"
+    }
+  ],
+  "edge_endpoints_validated": true,
+  "graphml_parsed": true,
+  "source_commit": "6baeeea2bb89e68e82df6fcf38a2f6dfa05cd4ca"
+}

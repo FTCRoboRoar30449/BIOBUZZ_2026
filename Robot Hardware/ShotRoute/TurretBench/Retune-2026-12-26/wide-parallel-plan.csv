@@ -1,0 +1,11 @@
+mode,pollen
+load,both
+start,300
+gains,p,3.2,.25,0,14.5
+gains,n,3.2,.25,0,14.08
+trim,on
+goal,pulse,hold_ms
+-92,-92,8000
+92,92,8000
+-50,-50,8000
+20,20,8000

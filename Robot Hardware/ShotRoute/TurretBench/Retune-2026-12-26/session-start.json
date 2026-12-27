@@ -1,0 +1,7 @@
+{
+  "installed_sha256": "f044fc07a5208490e431b9c64a27c84580e6c687307a40c376474e1da86ad5f9",
+  "ready_confirmation": "User: empty cleared and powered up",
+  "drive_allowed": false,
+  "pulse_power": 0.2,
+  "pulse_ms": 1000
+}

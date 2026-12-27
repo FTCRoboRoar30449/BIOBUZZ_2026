@@ -1,0 +1,12 @@
+{
+  "sha256": "35a480e68483f2e2e344a93729627974331c9bc80e69268a1fcc95218dbc5ca9",
+  "verified": true,
+  "physical_validation": "pending",
+  "storage_ticks_p": 175,
+  "storage_ticks_n": 175,
+  "shot_counter_changed": false,
+  "occupied_arrival_lanes": [
+    "POLLEN",
+    "NECTAR"
+  ]
+}

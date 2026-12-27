@@ -1,0 +1,95 @@
+package org.firstinspires.ftc.teamcode.calibration;
+
+import android.util.Log;
+import com.pedropathing.revhub.drivetrains.Mecanum;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.firstinspires.ftc.robotcore.internal.system.AppUtil;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+import java.io.File;
+import java.util.Locale;
+
+// Test-only source added by the external Gradle init script. No gamepad starts motion.
+@Autonomous(name="Elevated Wheel Check 22",group="calibration")
+public final class WheelCheck22 extends LinearOpMode {
+    private static final String TAG="RRWheel22";
+    private static final double POWER=.22;
+    private static final long PULSE_MS=420;
+    private final DcMotorEx[] w=new DcMotorEx[4];
+    private final String[] names={"LFMot","RFMot","LBMot","RBMot"};
+    private final String[] caption={"LEFT FRONT","RIGHT FRONT","LEFT REAR","RIGHT REAR"};
+    private VoltageSensor voltage;
+
+    private long time(){return System.nanoTime()/1000000L;}
+    private boolean cancel(){return isStopRequested() || gamepad1.b || gamepad2.b || Thread.currentThread().isInterrupted();}
+    private void off(){for(DcMotorEx m:w)if(m!=null)m.setPower(0);}
+    private boolean pauseMs(long duration){
+        long end=time()+duration;
+        while(time()<end && opModeIsActive() && !cancel())sleep(10);
+        return opModeIsActive() && !cancel();
+    }
+    private String counts(){
+        return w[0].getCurrentPosition()+"/"+w[1].getCurrentPosition()+"/"
+                +w[2].getCurrentPosition()+"/"+w[3].getCurrentPosition();
+    }
+    @Override public void runOpMode(){
+        File token=new File(AppUtil.FIRST_FOLDER,"ShotRoute/one-elevated-check-W22");
+        try{
+            new Mecanum(hardwareMap,Constants.DRIVE).stop(true);
+            voltage=hardwareMap.voltageSensor.iterator().next();
+            for(int i=0;i<4;i++){
+                w[i]=hardwareMap.get(DcMotorEx.class,names[i]);
+                w[i].setPower(0);
+                w[i].setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+                w[i].setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+                if(!w[i].isMotorEnabled())return;
+                Log.i(TAG,names[i]+" "+w[i].getDirection()+" "+w[i].getConnectionInfo());
+            }
+            off();
+            long init=time();
+            Log.i(TAG,"READY all off "+counts());
+            while(opModeInInit() && !cancel() && time()-init<90000){
+                telemetry.addLine("ELEVATED ONLY. LF RF LB RB. B or STOP cancels.");
+                telemetry.update();sleep(40);
+            }
+            if(cancel() || !opModeIsActive() || time()-init>=90000 || !token.delete()){
+                Log.i(TAG,"DISARMED");return;
+            }
+            Log.i(TAG,"BEGIN 22% single wheels");
+            for(int i=0;i<4;i++){
+                telemetry.addLine("Next "+(i+1)+"/4 "+caption[i]+" | keep clear | B cancels");
+                telemetry.update();
+                if(!pauseMs(i==0?1700:2200))return;
+                off();
+                double rest=voltage.getVoltage();
+                Log.i(TAG,"Before "+names[i]+" volts="+rest+" ticks="+counts());
+                if(!(rest>=11.5) || cancel() || !opModeIsActive())return;
+                long start=time(),last=-60;
+                try{
+                    w[i].setPower(POWER);
+                    while(!cancel() && opModeIsActive() && time()-start<PULSE_MS){
+                        long dt=time()-start;
+                        if(dt-last<55 || dt>390){sleep(2);continue;}
+                        last=dt;
+                        double a=w[i].getCurrent(CurrentUnit.AMPS);
+                        double v=voltage.getVoltage();
+                        if(!(v>=10.8 && a<3.0)){
+                            w[i].setPower(0);Log.i(TAG,"CUT voltage="+v+" A="+a);return;
+                        }
+                        Log.i(TAG,String.format(Locale.US,"%s ms=%d cmd=%.2f current=%.3f voltage=%.3f ticks=%s",
+                            names[i],dt,w[i].getPower(),a,v,counts()));
+                    }
+                } finally {
+                    w[i].setPower(0);
+                    Log.i(TAG,"OFF "+names[i]+" ms="+(time()-start)+" ticks="+counts());
+                }
+                if(cancel())return;
+            }
+            if(pauseMs(300))Log.i(TAG,"COMPLETE "+counts());
+        }finally {off();Log.i(TAG,"STOP all wheels zero");}
+    }
+}

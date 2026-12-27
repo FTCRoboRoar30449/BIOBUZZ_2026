@@ -1,0 +1,2 @@
+﻿"session","attempt","controller_grade","operator_grade","loaded","launched","scored","observation","next_trial","next_target_rpm"
+"1797970444286","1","ABORTED","PARTIAL","4","3","3","Operator saw 3 launched and all 3 scored. Fourth did not exit. Interrupted at 1470 ms. One dip detected. Exact abort cause unavailable.","Fixed Red Pollen 73.5 degrees, same RPM. Allow transient resettling, longer feed.","3075"

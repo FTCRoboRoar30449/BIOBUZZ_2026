@@ -1,0 +1,15 @@
+{
+  "apk_sha256": "2bf74160593a78b88837fe1eba87ef4c972acb8bc1433905773b7e40b7e77ab7",
+  "installed_sha256": "2bf74160593a78b88837fe1eba87ef4c972acb8bc1433905773b7e40b7e77ab7",
+  "verified": true,
+  "robot_serial": "7c39aa9f19f0a212",
+  "opmode": "stopped",
+  "pollen_index": 200,
+  "nectar_index": 175,
+  "reverse_power": -0.2,
+  "model_revision": 9,
+  "tests": "11 desktop suites pass",
+  "physical_validation": "next session",
+  "main_teleop_promotion": "deferred",
+  "auto_count_status": "existing estimates plus new independent evidence logging; fused count not yet validated"
+}

@@ -1,0 +1,7 @@
+load,both
+trim,on
+mode,nectar
+goal,pulse,hold_ms
+20,20,6000
+20,20,6000
+20,20,6000

@@ -1,0 +1,89 @@
+[
+  {
+    "session": "Session-1798346269138",
+    "attempt": "1",
+    "lane": "NECTAR",
+    "actual": 2,
+    "estimated": 1,
+    "storage_profile": "earlier",
+    "valleys": [
+      {
+        "start_ms": 3998,
+        "min_rpm": 2528.5714285714284,
+        "target_rpm": 3195.3036716419424,
+        "rpm_deficit_area": 255.43246264617432,
+        "belt_start": 166,
+        "end_ms": 4742,
+        "belt_end": 366,
+        "belt_delta": 200
+      }
+    ]
+  },
+  {
+    "session": "Session-1798346269138",
+    "attempt": "2",
+    "lane": "NECTAR",
+    "actual": 1,
+    "estimated": 1,
+    "storage_profile": "earlier",
+    "valleys": [
+      {
+        "start_ms": 4283,
+        "min_rpm": 2785.714285714286,
+        "target_rpm": 3195.1980673998005,
+        "rpm_deficit_area": 28.827189764152674,
+        "belt_start": 17698
+      }
+    ]
+  },
+  {
+    "session": "Session-1798347942734",
+    "attempt": "1",
+    "lane": "POLLEN",
+    "actual": 4,
+    "estimated": 1,
+    "storage_profile": "175",
+    "valleys": [
+      {
+        "start_ms": 7561,
+        "min_rpm": 2528.5714285714284,
+        "target_rpm": 3028.892056057547,
+        "rpm_deficit_area": 364.38168961779473,
+        "belt_start": 155,
+        "end_ms": 9518,
+        "belt_end": 972,
+        "belt_delta": 817
+      }
+    ]
+  },
+  {
+    "session": "Session-1798352739678",
+    "attempt": "1",
+    "lane": "NECTAR",
+    "actual": 3,
+    "estimated": 2,
+    "storage_profile": "175",
+    "valleys": [
+      {
+        "start_ms": 5252,
+        "min_rpm": 2700.0,
+        "target_rpm": 3190.5045214956285,
+        "rpm_deficit_area": 159.72805114948812,
+        "belt_start": 438,
+        "end_ms": 5926,
+        "belt_end": 771,
+        "belt_delta": 333
+      },
+      {
+        "start_ms": 6034,
+        "min_rpm": 2442.8571428571427,
+        "target_rpm": 3190.5045214956285,
+        "rpm_deficit_area": 264.55999511612083,
+        "belt_start": 928,
+        "end_ms": 6751,
+        "belt_end": 1117,
+        "belt_delta": 189
+      }
+    ]
+  }
+]

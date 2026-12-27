@@ -1,0 +1,8 @@
+Same recorded loaded Nectar trace.
+BEFORE: old1.5deg gate never reaches readiness.
+Exception in thread "main" java.lang.AssertionError: recorded loaded Nectar trace never reaches feed gate
+	at org.firstinspires.ftc.teamcode.robot.CheckNectarGateReplay.main(CheckNectarGateReplay.java:25)
+
+AFTER: current gate ready5205ms, one correction, actualerror-1.85879deg.
+Replay is not physical scoring validation.
+Installed/readback SHA256 35d66aa0595ea39440e86ab467f87dd72e4e7a050655eb5e65a0833930f820dd

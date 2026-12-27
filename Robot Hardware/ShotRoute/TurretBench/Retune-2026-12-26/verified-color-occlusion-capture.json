@@ -1,0 +1,8 @@
+{
+  "sha256": "95c7271f1bf56b375d41e6213a135a3eb512a9fa1e4814a6ef04bfb8657e0d63",
+  "verified": true,
+  "physical_validation": "operator testing3N",
+  "roller_capture_both_lanes_ms": 120,
+  "fallback_evidence_window_ms": 400,
+  "shooter_reverse_power": -0.2
+}

@@ -1,0 +1,19 @@
+BEFORE
+hoodPollen requested=0.3772222222222223 direction=FORWARD pwm=false range=600.0..2400.0 controller=DISABLED
+hoodNectar requested=0.6805555555555556 direction=FORWARD pwm=false range=600.0..2400.0 controller=DISABLED
+gatePollen requested=0.2888888888888889 direction=FORWARD pwm=false range=600.0..2400.0 controller=DISABLED
+conveyorPollen requested=0.78 direction=FORWARD pwm=false range=600.0..2400.0 controller=DISABLED
+conveyorNectar requested=0.29 direction=FORWARD pwm=false range=600.0..2400.0 controller=DISABLED
+
+mode=RUN_WITHOUT_ENCODER powerLimit=.20 duration=3000ms pulses=2
+kind=pair
+motorType=GoBILDA 5202/3/4 series ticksPerRev=2786.0 maxRPM=60.0
+voltage0=[Expansion Hub 2] USB (embedded); module 2
+voltage1=[Control Hub] USB (embedded); module 173
+CONTROLLED
+hoodPollen requested=0.3898722222222222 direction=FORWARD pwm=true range=500.0..2500.0 controller=MIXED
+hoodNectar requested=0.6628584795321637 direction=FORWARD pwm=true range=500.0..2500.0 controller=MIXED
+gatePollen requested=0.31 direction=FORWARD pwm=true range=500.0..2500.0 controller=MIXED
+conveyorPollen requested=0.78 direction=FORWARD pwm=true range=600.0..2400.0 controller=MIXED
+conveyorNectar requested=0.29 direction=FORWARD pwm=true range=600.0..2400.0 controller=MIXED
+

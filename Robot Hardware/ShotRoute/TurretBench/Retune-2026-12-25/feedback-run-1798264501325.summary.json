@@ -1,0 +1,90 @@
+[
+  {
+    "phase": 1,
+    "state": "BOTH_SPINUP",
+    "repeat": 1,
+    "pulse_deg": -90.0,
+    "ticks_delta": 2,
+    "rpm_max": 42.86,
+    "amps_max": 1.683,
+    "v0_min": 13.079,
+    "v1_min": 13.013
+  },
+  {
+    "phase": 1,
+    "state": "BOTH_SPINUP",
+    "repeat": 2,
+    "pulse_deg": -90.0,
+    "ticks_delta": 4,
+    "rpm_max": 42.86,
+    "amps_max": 1.775,
+    "v0_min": 13.07,
+    "v1_min": 12.996
+  },
+  {
+    "phase": 2,
+    "state": "P_ONLY_SPINUP",
+    "repeat": 1,
+    "pulse_deg": -90.0,
+    "ticks_delta": 21,
+    "rpm_max": 128.57,
+    "amps_max": 1.789,
+    "v0_min": 13.057,
+    "v1_min": 12.992
+  },
+  {
+    "phase": 2,
+    "state": "P_ONLY_SPINUP",
+    "repeat": 2,
+    "pulse_deg": -90.0,
+    "ticks_delta": 5,
+    "rpm_max": 42.86,
+    "amps_max": 1.833,
+    "v0_min": 13.044,
+    "v1_min": 12.987
+  },
+  {
+    "phase": 3,
+    "state": "P_ONLY_FEED",
+    "repeat": 1,
+    "pulse_deg": -90.0,
+    "ticks_delta": 37,
+    "rpm_max": 171.43,
+    "amps_max": 1.804,
+    "v0_min": 13.044,
+    "v1_min": 12.983
+  },
+  {
+    "phase": 3,
+    "state": "P_ONLY_FEED",
+    "repeat": 2,
+    "pulse_deg": -90.0,
+    "ticks_delta": 10,
+    "rpm_max": 42.86,
+    "amps_max": 1.767,
+    "v0_min": 13.044,
+    "v1_min": 12.978
+  },
+  {
+    "phase": 4,
+    "state": "BOTH_RETURN",
+    "repeat": 1,
+    "pulse_deg": -90.0,
+    "ticks_delta": 28,
+    "rpm_max": 171.43,
+    "amps_max": 1.84,
+    "v0_min": 13.035,
+    "v1_min": 12.97
+  },
+  {
+    "phase": 4,
+    "state": "BOTH_RETURN",
+    "repeat": 2,
+    "pulse_deg": -90.0,
+    "ticks_delta": 34,
+    "rpm_max": 171.43,
+    "amps_max": 1.804,
+    "v0_min": 13.026,
+    "v1_min": 12.961
+  }
+]

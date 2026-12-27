@@ -1,0 +1,9 @@
+{
+  "apk_sha256": "83968df51d96c136a4e002b85b626776c1fedc7644a462a9f97e04795864ec2e",
+  "installed_sha256": "83968df51d96c136a4e002b85b626776c1fedc7644a462a9f97e04795864ec2e",
+  "verified": true,
+  "shooter_reverse_power": -0.3,
+  "arrival_cases": 116,
+  "physical_validation": "pending",
+  "stopped_volts": 12.773
+}

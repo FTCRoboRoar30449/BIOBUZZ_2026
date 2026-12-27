@@ -1,0 +1,1087 @@
+[
+  {
+    "path": ".github/CONTRIBUTING.md",
+    "sha256": "a713a373f9a7263addfcb20c1655eae1db787cac979f78820a5d27174a5fd885",
+    "bytes": 5743
+  },
+  {
+    "path": ".github/PULL_REQUEST_TEMPLATE.md",
+    "sha256": "c8ae46a6bd63d4aa6a5150fb2117fb6eb8799215cf8856d850d729c80af13429",
+    "bytes": 66
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "57cc89db96ee22e9145ac89894b07aebf43643a3ebf8938e3451fffabd93ac9c",
+    "bytes": 1350
+  },
+  {
+    "path": "FtcRobotController/build.gradle",
+    "sha256": "3e5d766a810b3920ad2f996505eb7ce38f0f3ff939ed569bc5bcbcad957153e2",
+    "bytes": 741
+  },
+  {
+    "path": "FtcRobotController/src/main/AndroidManifest.xml",
+    "sha256": "dd9ba6483250ef5b4bbf448bd3037bbea2869d64a41d6ad0e85f1fa0baa30eeb",
+    "bytes": 3032
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/BasicOmniOpMode_Linear.java",
+    "sha256": "f7308579a8946733b2be4bd8e7e0065f06437d3e5a1ed511e352dde1e938d1a1",
+    "bytes": 9293
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/BasicOpMode_Iterative.java",
+    "sha256": "07d2dee4171cd8b6c94e6e5d355cf03bdd8303aff5453f19416945e51ea16f54",
+    "bytes": 6209
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/BasicOpMode_Linear.java",
+    "sha256": "d5aaa477b78bab52b2055ba71203db86614c51029bb2137443f15900ade3fc02",
+    "bytes": 5821
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTag.java",
+    "sha256": "298bbe57a7684cc6d5b18c5285160cff216bc4341df0a1004cb2f7d1d7513e81",
+    "bytes": 12745
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagEasy.java",
+    "sha256": "8b5b985ff1da23a6d15d1c08b1cddfd9e87f33fe7d865a707fa4873cd6c136f5",
+    "bytes": 8796
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagLocalization.java",
+    "sha256": "1bb1a4ed5bb085f0ff25533bbace717fd53d1ffed3514c0a9a449dd253941258",
+    "bytes": 13635
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagMultiPortal.java",
+    "sha256": "5bc43ee65b4ed879f55f9ee4423ba42ea8254659bb4ab93679f61f329f4f4e30",
+    "bytes": 5307
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagOptimizeExposure.java",
+    "sha256": "a1bd6906367fcc56ea7da528d49628a7b41618628644462cd11b4f424ac34226",
+    "bytes": 11003
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagSwitchableCameras.java",
+    "sha256": "1b6927facbc6f7e96c5ffefc230cf97c78f01e34c78153fc576416b12c62db77",
+    "bytes": 9310
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptBlackboard.java",
+    "sha256": "d63b785981c9d60add49b75c3ebf1a9fdc6d80904c9fa86bc79696096f6e1285",
+    "bytes": 4204
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptExploringIMUOrientation.java",
+    "sha256": "6394c65871d7af798a799e52361cfdc01a5f6ac48fa91f44e724365818ced74e",
+    "bytes": 9315
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptGamepadEdgeDetection.java",
+    "sha256": "b7dc4d97cc61bc49794a132541ba908902f8839f1611a3bb11ad68d3e6586dc8",
+    "bytes": 5015
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptGamepadRumble.java",
+    "sha256": "562c78beb683efd54bc0fdc5a34fe5fe2092aeae9dc1bf9a743266172f118db1",
+    "bytes": 11455
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptGamepadTouchpad.java",
+    "sha256": "2ea170398059057369ad12483879fa5596f2102a5228a31328dc5c5d63ed905b",
+    "bytes": 3044
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptLEDStick.java",
+    "sha256": "53e34106e47f5d256765a25fff00e354597886359424af39ddc51250c80157c7",
+    "bytes": 5248
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptMotorBulkRead.java",
+    "sha256": "56931a80fce5c03ad5506df46c357b5a05bd36ee4da4e1bc4a19add57a781702",
+    "bytes": 11582
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptNullOp.java",
+    "sha256": "ad86a7f845d5bf23fa7b93b05e8061ebbc74fff4daa4cd2a00ec558253f766fc",
+    "bytes": 3264
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptRampMotorSpeed.java",
+    "sha256": "d587ec685f06d70a3f43b18a55e92e4110d846adbb8239c03320f966fc751d4f",
+    "bytes": 4832
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptRevLED.java",
+    "sha256": "252a89314ee0843fbf03f09c18626d1a23caa8ede87473ab698986a8af4d94e9",
+    "bytes": 3746
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptRevSPARKMini.java",
+    "sha256": "e5ddfde01eaa01988344da22d3d89173af1421801ed9836e83993e69b8756406",
+    "bytes": 5429
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptScanServo.java",
+    "sha256": "3204fa7cc4ddc777fe0c93813462722ccd07b9926252e91860372e9049590568",
+    "bytes": 5004
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsASJava.java",
+    "sha256": "6a46b2686384ddad43096a92d45817bbc7bd358a0b982cfced3d71504a21633f",
+    "bytes": 6548
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsOnBotJava.java",
+    "sha256": "e4d041e336f43bda8575399896f297fcd609e2996a163995a9d5d2c0812d7648",
+    "bytes": 5937
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsSKYSTONE.java",
+    "sha256": "2a1e9d1761ec6e7ed1cbbb7cc3dc85d6b7fe4628148971aed95421bc85678ad0",
+    "bytes": 6057
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptTelemetry.java",
+    "sha256": "22b3b4eafb6878982dc0f628f6ad492e6457b70d550a6d6a2ae13fa3d11d024a",
+    "bytes": 7565
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorLocator_Circle.java",
+    "sha256": "3f4524619b7169d68a99342113e25a30f9ca5062c5dbc446f43f525836b0c6f5",
+    "bytes": 14924
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorLocator_Rectangle.java",
+    "sha256": "534459061a9fec764f5d113616e1dd59d9edf724cbd2629cd768355b9a299aaf",
+    "bytes": 12710
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorSensor.java",
+    "sha256": "2f73bbad376da082cd11a0e88e60b2d2b055c7c8b82e091136f759a92567cc63",
+    "bytes": 8790
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveByEncoder_Linear.java",
+    "sha256": "fe389c0bbb285c5c702e57e26e1581b75270b6dcc7928d10c3f0e4d4e1443b13",
+    "bytes": 9623
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveByGyro_Linear.java",
+    "sha256": "c8b7085c6c8b4ade7f7510768a489e430e10e37c0dda02c7e4d4e6bf6b9967e0",
+    "bytes": 22245
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveByTime_Linear.java",
+    "sha256": "25987276e44eba5b296b5dc198502d6a144de7281a722b1d1e4ab07be01796d8",
+    "bytes": 5657
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveToAprilTagOmni.java",
+    "sha256": "c06905cc8cb9c28beb6d0f95abbddb906be79f08ccf4c3fc21ef3764b1fe5387",
+    "bytes": 19571
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveToAprilTagTank.java",
+    "sha256": "a269770bb21e5b4ac1015d6c919c2d48586fa4f3692a7d22eafa1f496e1a56dc",
+    "bytes": 17744
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveToLine_Linear.java",
+    "sha256": "d5fd8b4cbd0de92613bb50c44bd8db5f2ff8c74e4558b943dd333bde87282f88",
+    "bytes": 7333
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotTeleopMecanumFieldRelativeDrive.java",
+    "sha256": "912b8e38d23fe8c85a5e035cb650d8b2afdfc8b1b797761f71e425da79c692b6",
+    "bytes": 8213
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotTeleopPOV_Linear.java",
+    "sha256": "5ec561e9cec9f37a45cfc3d11b77de1f8f3a36bf06cccf8283f1604a4f4e5b72",
+    "bytes": 7265
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotTeleopTank_Iterative.java",
+    "sha256": "4d1604e756875927708fc252fea3821f96d21473dce923220d9c19720cb4a417",
+    "bytes": 6871
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SampleRevBlinkinLedDriver.java",
+    "sha256": "35e419c21dce333ca7feb2a9c4ccbea2d40fa56ab0c97c02b04069818ac9b316",
+    "bytes": 6000
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorAndyMarkIMUNonOrthogonal.java",
+    "sha256": "bfc7d111d7f03035d06566ca545a169bba43989422d75487a800f7a5d9c5815c",
+    "bytes": 11035
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorAndyMarkIMUOrthogonal.java",
+    "sha256": "b017484838245641a0ca29207e4a04c8574628940775e30411bb651057ca8299",
+    "bytes": 7765
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorAndyMarkTOF.java",
+    "sha256": "90fc5482d6dec64729cdf26cf91ccbe4fcfc42653be84c0be964ee706a122e38",
+    "bytes": 4043
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorBNO055IMU.java",
+    "sha256": "695529bf66ddbfd4c965c930dfd0a0f563f932cadf901a64fa922c4b8577f6c7",
+    "bytes": 8841
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorBNO055IMUCalibration.java",
+    "sha256": "6c0befa9967223cd6f1ea012d33759427bd62ee86f3ed641e6871807c9b92c09",
+    "bytes": 11575
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorColor.java",
+    "sha256": "f754fc2b49ac66eebc274ee513749a85f0f7d94e8a836c1cbd63b70fcc4b17f3",
+    "bytes": 12089
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorDigitalTouch.java",
+    "sha256": "80c27b84720358fdc50efc5eab2033da05fadc2f1bc1b492808caa4e745948d4",
+    "bytes": 3632
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorGoBildaPinpoint.java",
+    "sha256": "a44dd0698e1f72005091ca03dc6723c47f000336c5dc8b094447f45f04a8b5aa",
+    "bytes": 5862
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorHuskyLens.java",
+    "sha256": "aca8d4641d0747c91c0454668dce719f775fb4aa2d123521d9188e0b74a1b7a7",
+    "bytes": 7415
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorIMUNonOrthogonal.java",
+    "sha256": "3d637ae65f2c33b9c3f48d81e76796292ea672bc4ec3178671a1776e0008e060",
+    "bytes": 10948
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorIMUOrthogonal.java",
+    "sha256": "295a390a8aef61aad64e8da2206fe8f1fc4f6a426b135c9263f93b829238ff3d",
+    "bytes": 8024
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorKLNavxMicro.java",
+    "sha256": "6d4035fb94824b497bb7de1c097c8e340d3b12890d343721e256dc758e02d96f",
+    "bytes": 6590
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorLimelight3A.java",
+    "sha256": "68679ee1a234a387850727cdfcc7c42acdf41da56f081c5cae9a1f6d9685ab52",
+    "bytes": 7661
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRColor.java",
+    "sha256": "22fd049763396f835cc9107d94e07e98bdbaeaffa583a45808633220c05a0248",
+    "bytes": 5710
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRGyro.java",
+    "sha256": "8ff916ea1961ff46ba5c89bedf5eb5e0896db3c2e7b271e8e6a62228a1d2cf52",
+    "bytes": 7589
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorMROpticalDistance.java",
+    "sha256": "9e9404c80d35b5a81a02f22e47680d03abfcacca97c8569a49f55bf05724946e",
+    "bytes": 3267
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRRangeSensor.java",
+    "sha256": "37fae860199e77a509bcdd411454536b1dc875bc797b8dcb984108da7f0f1eb0",
+    "bytes": 3475
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorOctoQuad.java",
+    "sha256": "12c216459c118f2f3d009b116bfa1408905ca141054380da072a058d750732d4",
+    "bytes": 7719
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorOctoQuadAdv.java",
+    "sha256": "a8e5135a551722136c3deb024302c795019323e41ee6021d5797fed6df74ea5e",
+    "bytes": 13860
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorOctoQuadLocalization.java",
+    "sha256": "ba375793ee7ad941a82fe70eb64ebff376da507f7d2539c6d671c2d033f0b566",
+    "bytes": 11857
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorREV2mDistance.java",
+    "sha256": "e3bb20e0a5b2c0bba46e52ee767a126995c04366009263e04fbdd5b15eb7d286",
+    "bytes": 4173
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorSparkFunOTOS.java",
+    "sha256": "6113fa50c9ea75c5141e2540c674f6ad4e2d331246897e5d70db84b9bd3e1fc0",
+    "bytes": 7982
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorTouch.java",
+    "sha256": "20a5fd5d5aab70d1ebf8d06ec51ea1fc7b5f230d3546c29e88f048168341ff38",
+    "bytes": 3837
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/UtilityCameraFrameCapture.java",
+    "sha256": "d5fd1f344c91c73c7ef7f93d9c6f5f14165098cd4c20e67c49acd34651fb05b0",
+    "bytes": 5057
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/UtilityOctoQuadConfigMenu.java",
+    "sha256": "dd061c5108a8bd270d5a0b26a6a59171962d2b6aa712a63c90f131212d42b42b",
+    "bytes": 29610
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/externalhardware/ConceptExternalHardwareClass.java",
+    "sha256": "ab5595268c5f66815159221bbca66bd4d34226868ffd6b17efff8343e1a5b480",
+    "bytes": 7486
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/externalhardware/RobotHardware.java",
+    "sha256": "be3b494d7edcdf757b84d83a1717427afea0df65719189329b8ab6aecf188ea0",
+    "bytes": 7836
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/readme.md",
+    "sha256": "e3d1542f31bf3062ccc719ff1a716fa8e125bda5e43a4318f5323a7b195219ce",
+    "bytes": 2538
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/sample_conventions.md",
+    "sha256": "375a0b0bac29916a14502b66339fe1c781ddc48a4c3b0053f967b2545609ed01",
+    "bytes": 4752
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/utilities/UtilityTestGamepad.java",
+    "sha256": "72445d576f40fd153c8a087e495e2ed1b8cb3d5660a52c14a8a0230f4a70cf63",
+    "bytes": 6431
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/utilities/UtilityTestHardware.java",
+    "sha256": "14e5e52776669104c9a5b60fcec84cc9ca2c457fe4a39b1b475d9f626b8cb164",
+    "bytes": 9268
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/internal/FtcOpModeRegister.java",
+    "sha256": "e69bd20603957d0639a17ba133b7d0dd8c0c5f66107187b446a458f5be6d077e",
+    "bytes": 3253
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/internal/FtcRobotControllerActivity.java",
+    "sha256": "79d2040c48af46f49c7ddf2804cf8d3da5da776407241d4f57294cb3828436de",
+    "bytes": 35354
+  },
+  {
+    "path": "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/internal/PermissionValidatorWrapper.java",
+    "sha256": "686e47c6859ad75680226a34c286169cb159aa75e4a86276b9c8ff3664612b4a",
+    "bytes": 4261
+  },
+  {
+    "path": "FtcRobotController/src/main/res/drawable-xhdpi/icon_menu.png",
+    "sha256": "31ae069627a28b72f30d042b47cd26df40675dd8e6b1b498ad44080819557a1a",
+    "bytes": 975
+  },
+  {
+    "path": "FtcRobotController/src/main/res/drawable-xhdpi/icon_robotcontroller.png",
+    "sha256": "c80fedbaed6d542f555d548cf3f05935cedf32c9a910d05840b444074940f106",
+    "bytes": 4777
+  },
+  {
+    "path": "FtcRobotController/src/main/res/layout/activity_ftc_controller.xml",
+    "sha256": "10173266ccaa087f16f51362acb030256d123644810555e0f71e1ec96bd6a0e4",
+    "bytes": 7003
+  },
+  {
+    "path": "FtcRobotController/src/main/res/menu/ftc_robot_controller.xml",
+    "sha256": "69bee070257916f0997f9f549ea1d52ce036c5c60651798ce54b68ed651c85ed",
+    "bytes": 3077
+  },
+  {
+    "path": "FtcRobotController/src/main/res/raw/gold.wav",
+    "sha256": "3bfc476a2cdb7cf3a439435a653c37315383b8866d19bd5f75dfb89c99a519ac",
+    "bytes": 104016
+  },
+  {
+    "path": "FtcRobotController/src/main/res/raw/silver.wav",
+    "sha256": "e303c37d570c93a42e220665ab453d465b655e71c2cb41d2512262eb25312320",
+    "bytes": 99068
+  },
+  {
+    "path": "FtcRobotController/src/main/res/values/dimens.xml",
+    "sha256": "afe3e8c3741441a1b9b8de9d6f4edd59abf2d1367bf2465a0aa3b660cc4e62dd",
+    "bytes": 1893
+  },
+  {
+    "path": "FtcRobotController/src/main/res/values/strings.xml",
+    "sha256": "b67ec3ae41bce2f5619b21aeebd0f194beb943522dde3a48cfd98d0eff6e443f",
+    "bytes": 3283
+  },
+  {
+    "path": "FtcRobotController/src/main/res/values/styles.xml",
+    "sha256": "373cc48ff6a4788a74426118285ee7ab719766b177bd4c07474ea090b215120b",
+    "bytes": 621
+  },
+  {
+    "path": "FtcRobotController/src/main/res/xml/app_settings.xml",
+    "sha256": "2fed95fc32ce6f7cbd5533a7182277e3545860ae085548835ab50e47036116b4",
+    "bytes": 3902
+  },
+  {
+    "path": "FtcRobotController/src/main/res/xml/device_filter.xml",
+    "sha256": "281ce37b417edaa68c5bd8c8ff875d19cfb59fe4f4fb7771bd2f9ca617eb0285",
+    "bytes": 2317
+  },
+  {
+    "path": "HANDOFF.md",
+    "sha256": "48938812cccd9e0f624aad9af8e86fb85486654a21068c7946365f72cafd89f0",
+    "bytes": 10485
+  },
+  {
+    "path": "LICENSE",
+    "sha256": "a3c1c4557b4ca2f0fcad51340e189e754ada2a0223267bb6a356e6683dba4d27",
+    "bytes": 1629
+  },
+  {
+    "path": "README.md",
+    "sha256": "68590723b5d4bdff22a940d9c855b45af719237db7dd18891a14fea115a32a90",
+    "bytes": 140101
+  },
+  {
+    "path": "TeamCode/build.gradle",
+    "sha256": "5be8f5c8e2c63fb19650ed8ca2dfe634d61b8378425e7576aafd4a878c759d52",
+    "bytes": 1136
+  },
+  {
+    "path": "TeamCode/lib/OpModeAnnotationProcessor.jar",
+    "sha256": "0b03017a17a9406aa13af6950ce29084284c90143f4eaa126d77db984e158ebb",
+    "bytes": 6032
+  },
+  {
+    "path": "TeamCode/src/main/AndroidManifest.xml",
+    "sha256": "913d548c36035de26e0629b679f2dfe3f20535c410b3a582bc39b5ca69378fde",
+    "bytes": 505
+  },
+  {
+    "path": "TeamCode/src/main/assets/images/biobuzz.png",
+    "sha256": "7de7e095ef75b67a9b2ed26722014eeeccc40618d4d2aa89f97e24e5442b6846",
+    "bytes": 229965
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_B1_S_G_P.java",
+    "sha256": "0e466790f5da7639cfe75238809efac191548b7762d36ae9b7f34828bb7a1f37",
+    "bytes": 1033
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_B2_S_F_S_P.java",
+    "sha256": "2318ef925b4d0feab3278f383b5cfe7b1ed7bbd3a8565077406efe3b05da3688",
+    "bytes": 1066
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_Base.java",
+    "sha256": "c3e3b35066a91108549729435247cccb02d6378e3ea875c5c8b55f45bba5e4a1",
+    "bytes": 17175
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_Blue.java",
+    "sha256": "30616c882a9a9ccf1fbfe3b2e6db17294906fe40c5e71297b111fe1ba0cd5461",
+    "bytes": 1035
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_BlueS1.java",
+    "sha256": "d11bd1a98c2e9b9720abace33efb729cd977a10f02a94da2f5a044ccf8d89da1",
+    "bytes": 1489
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_BlueS2.java",
+    "sha256": "60d547cd05bc79a16496f94a01adfc831d7f4275a4f85dee249b1a60e11a5d47",
+    "bytes": 1464
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_BlueS3.java",
+    "sha256": "5f1cef3318682913bab818f348d07a396e813c54ba52a23c24263834f89fb377",
+    "bytes": 1409
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_R1_S_G_P.java",
+    "sha256": "9388ee91c2ee19844b6bf35ac85007d8f718a17f21acc37ddde0ad92b4f1e66d",
+    "bytes": 960
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_R2_S_F_S_P.java",
+    "sha256": "cbfb4d6c1b660c4d311e25039a58660cf2f9bffaf3fbc8d6c7d0d8d2cb3c7d2f",
+    "bytes": 1013
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_Red.java",
+    "sha256": "1d96753d4a3df10800a9a01749a672fbb0183453562e7c99c406a7c279582af8",
+    "bytes": 962
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_RedS1.java",
+    "sha256": "fe72726b437747c7660f9235fbd627febb5a6fd55c5ea9d8cce0f1e02099d43b",
+    "bytes": 1327
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_RedS2.java",
+    "sha256": "a8bf5d5289dc47c3621bde53678e876f4fa6a94a5b78bdff0a1138a2e521ccf0",
+    "bytes": 1340
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_RedS3.java",
+    "sha256": "7a090a9a53f641abc62b4607198ba35b8edea6f2440a1a3254bf497134765527",
+    "bytes": 1385
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/BLUE_A_Shoot_PreL_Park_field.java",
+    "sha256": "b8614c542a248fb50552e6e169680c649d623c51308ff195595d0749f8269812",
+    "bytes": 885
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/BLUE_S_Shoot_PreL_Park_field.java",
+    "sha256": "974674112bc2f8d584dfaefff79400213187be34f0541f63b86d5261aa0abe9d",
+    "bytes": 856
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/RED_A_Shoot_PreL_Park_field.java",
+    "sha256": "97ab3d37796cb5fce60d31443942feb7306ec9756280943c60f7f3044b58889f",
+    "bytes": 839
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/RED_S_Shoot_PreL_Park_field.java",
+    "sha256": "7182c45fd92d2ddd2795d80322e8bf5458262fa7a08507d2837fc6275211c9a7",
+    "bytes": 846
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/OdometryPush.java",
+    "sha256": "ec6f45b4bd879629d0b0ad76c7ffef09109cddb5ee1f8b8e95123d6ed172228a",
+    "bytes": 7962
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/PreloadTrial.java",
+    "sha256": "a345e1d915e22bbc2e475bfd2da48f58b09961261ffbecb5fed91710212760f6",
+    "bytes": 7028
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/RobotSetup.java",
+    "sha256": "9d4f8d5687c51b48360cef223e9a0f21f7a0f7fe2ea12e262a9c3d5c0d9db231",
+    "bytes": 170499
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotAdjust.java",
+    "sha256": "2385cdb2fcf6e34114a051d9398fc5561e6fe22e9a6408b2b8871e28b0b5adeb",
+    "bytes": 6795
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotFrames.java",
+    "sha256": "21cb0c5e84f5def94e92ba1976c90be7df01b1c4888201f0eb776648219962ce",
+    "bytes": 6202
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotLog.java",
+    "sha256": "090dc01c55bf70c4453fe9585865dac944602acaba5e74b4cadf1bf077a0447e",
+    "bytes": 11266
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotRoute.java",
+    "sha256": "8e2b18f0153a5b1cfecd52023ca8eeed05686495bd50c3924823f2d2997fab30",
+    "bytes": 12031
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotRouteDrive.java",
+    "sha256": "152a7ef2126a4a84c9978a7de3ed549f8ad3694eded427802824e684e69bceb5",
+    "bytes": 4864
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotRouteMain.java",
+    "sha256": "574713024b6d8065da273179449fc45f2fbba69a302d4a32ea73dd4d10b6dee4",
+    "bytes": 1093
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotRouteOpMode.java",
+    "sha256": "46d517b6a59b0166795e591f154eca6426a2cd12b12426173970c6fc55ddb332",
+    "bytes": 49138
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotRouteStationTwo.java",
+    "sha256": "55e05232f4a5c11584eada19aa32f3bda2154c2602aed0d01471f1c8ebedb375",
+    "bytes": 493
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/VolleyIndexGain.java",
+    "sha256": "d1b165ff27f47df5adbc209c58ed573b73643ad6c1948884764f305723ef42df",
+    "bytes": 2271
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/field/Blue.java",
+    "sha256": "68f92e9f470f3dbc7ab10a50241067cdff14beae93774724795458f9eb9750cd",
+    "bytes": 4295
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/field/MatchState.java",
+    "sha256": "3d8ed0740d77e67996747b828d2cf8dca1325142410aff890c51acc53208ccbc",
+    "bytes": 1963
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/field/Red.java",
+    "sha256": "57cf6c2738d81685e69977f1377fa25f02855d26736edcc891d93518cebd2763",
+    "bytes": 3586
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/field/RedStations.java",
+    "sha256": "dc4e4dd69dc5cbab386612214b3b8f402124d2e19ad8725f8b09722f289fbad7",
+    "bytes": 1576
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/field/ShooterBlue.java",
+    "sha256": "13c293e6de775ccd33b79f8f16710f757dbf7c4c85d1166987a468ad1483e194",
+    "bytes": 15472
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/field/ShooterRed.java",
+    "sha256": "f10e1add2cabf215d747e498098b20a1c436bf1c313c7a1f065f298fa4364fa7",
+    "bytes": 15938
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/Constants.java",
+    "sha256": "5d48aed399104ff0af97092a99f087c058d46a10f43c777f33b3a987a7ac960f",
+    "bytes": 4035
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/HoldTuning.java",
+    "sha256": "03e3d5f73e4c7680a9bbd16b95eee54e9455b59b49f886af3c411097e36777f1",
+    "bytes": 2019
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/Tuning.java",
+    "sha256": "682774079bf56764e279b2df1bfb7a7bb3d8bf7d9decd7f9ce43eecb8a0c4d43",
+    "bytes": 1407
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/ForesightTuner.java",
+    "sha256": "1eec24bf8165cdd697e077b54608575972345cbe95b778d712e99f5b21319a45",
+    "bytes": 48283
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/MecanumTuner.java",
+    "sha256": "cfc17e6dffb21af606c2c58a3c6c867955cfcba8de75d12d8c8a6d0085c1be21",
+    "bytes": 5134
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/OTOSTuner.java",
+    "sha256": "3c8898501af8e1fbea6b9f6169a8f0e666dc8fe67a3ffc41fb9220fda1c80572",
+    "bytes": 7337
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/OctoQuadTuner.java",
+    "sha256": "605ea601f3857a1789929e78dbf1f1ba8289d660861fbc160d6a2f63c96ce5bb",
+    "bytes": 15600
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/PinpointTuner.java",
+    "sha256": "a8d583364c55d63e6363dba70a5c7e296ed400f7be2f2861ee4a004882bffcfd",
+    "bytes": 12551
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/Tests.java",
+    "sha256": "6e9e9551814381ecfb605e652352b0ae34b286d3a25c46ebe86c607abc6d9dbc",
+    "bytes": 18340
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/ThreeWheelIMUTuner.java",
+    "sha256": "b6f2018009cde378c071a72c76cb1cb399275de27c888a70d206eee6ba4ff185",
+    "bytes": 14979
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/ThreeWheelTuner.java",
+    "sha256": "e8a0f6151e817437e016355211e71b5f86c26e2db3a05eb1b10825169a218794",
+    "bytes": 12429
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/TwoWheelTuner.java",
+    "sha256": "67d107243b66bfdd5cf37ca80c8978fa67e9c4173f74ff9a5f458d9141de1383",
+    "bytes": 15188
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/readme.md",
+    "sha256": "d6f10aa43ae8e30901dde221db00c6082398cb592b3a03c988cc6418847f7662",
+    "bytes": 8134
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/ActiveHold.java",
+    "sha256": "2043735467ca5ebb19873080c635b484c0e6626a1ac2ee718b989ac57a660c54",
+    "bytes": 4374
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptiveIntakeColor.java",
+    "sha256": "8579513b358b785d57e37607f8846a27e8635a2bbe8339d18cfbe3d1b9b22971",
+    "bytes": 1145
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptiveModelStore.java",
+    "sha256": "4aae985dc23c778bf2cc63f63f0587e240a5e413d21c7360b765df52524a0b90",
+    "bytes": 2129
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptivePollenDip.java",
+    "sha256": "26394b67fd75861be351b55b8446991577255439b3690ce20ae91e2fa470e698",
+    "bytes": 5295
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptivePollenSpeed.java",
+    "sha256": "1b4bc6f1119317f7b188bb2d66a706418151b5cfd9687c44f8c1938b4c57fdcb",
+    "bytes": 4798
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptivePracticeLog.java",
+    "sha256": "5ea9d9fb6eb5f6a38ce147b3d08deb2c44765c9604304c51848ceed9c08acef5",
+    "bytes": 9917
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptiveShotModel.java",
+    "sha256": "f5eeaef0e2e0d411411063a0993c71168eb1cceb2ae09c38752f803956f0af41",
+    "bytes": 14792
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptiveShotPracticeRed.java",
+    "sha256": "5d5dba9b3c5e3d7ec9b84ca386a8dcd8eb0e089ea4f25804fb64cbde2d17a3f8",
+    "bytes": 31812
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptiveTurretAim.java",
+    "sha256": "2dbd23586bca6d1cbc8d76fcfa47f3d9ba7f74e9f58478c1ddeaa3a9f3582e76",
+    "bytes": 991
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/BallDetector.java",
+    "sha256": "ccfdcb87b881af4e68234a38bcbbde749f2d6d840d010797e1ffc40088fdc82e",
+    "bytes": 15561
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/BallSeek.java",
+    "sha256": "1332877d6ea822fc4b88379746b71eed1e6b778bac918b6570320740b9901694",
+    "bytes": 4613
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/BenchLog.java",
+    "sha256": "b9f0c4b36ae12c540f7b7042d8afc403e8b13f6c704e20bf671ff0b400bc49c8",
+    "bytes": 3611
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/DashboardLimelight.java",
+    "sha256": "741033928344614d5956f2a65d2598cbd539d09adfa26d79cc85eba19992b401",
+    "bytes": 2773
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/DriveController.java",
+    "sha256": "dfe40eb4647f426d92c09170823f21958b12fa6cd95389731543b6c5edfda9bc",
+    "bytes": 1228
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/DriveOpMode.java",
+    "sha256": "b8a98e95dc53d68a0df046759f2e32e953d7209a5ee0efcb4094cd4b5da81af8",
+    "bytes": 6433
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/DriveStandby.java",
+    "sha256": "8458b106e8b9bdad35c0cdada5d4e8d7d8ede72dd16feb6eaabb589bbd9a32c6",
+    "bytes": 890
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/EncoderlessTurretAim.java",
+    "sha256": "a92b7ae804919b1ddcd4c6f7bec1134f646414702aef6690d665e3cf592baacb",
+    "bytes": 2135
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/FeedProgressGuard.java",
+    "sha256": "828faec7afd377486fcedcd975bece1530735749bacda7ef64662160f63da7b6",
+    "bytes": 1110
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/HiveGuard.java",
+    "sha256": "3cc3871ca8441d4f1c8bc4f6393c36088d3b084557d50258b1b033c85da66569",
+    "bytes": 4843
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/HiveSnapshot.java",
+    "sha256": "07b57ee36e29f2d6bc695f2349639c5c6b05890c98d6ca17ea46d71509736275",
+    "bytes": 1878
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/HiveTestLog.java",
+    "sha256": "4f3b309ad65aedf51bb9607b38eb07553c14aa8113814eecfae243ff9553f8f5",
+    "bytes": 3578
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/HoodMap.java",
+    "sha256": "a444a506803d0f27851fa3fc9aa0780e1bce1d3a71898a39c2f420433d91ea0a",
+    "bytes": 3506
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/IntakeController.java",
+    "sha256": "74a3218b9d0c3b30069c79a99371d57f9c0eee7bfed3d6b036eef017c9dd2dd4",
+    "bytes": 40077
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/LimelightStream.java",
+    "sha256": "61706bed01d195081b795706ded80a7c6e7390cdb866ea2daf5b677fc7b2b379",
+    "bytes": 2022
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/MechController.java",
+    "sha256": "826ee638f375f85a86825cd82058c8cbe2fcbc9d0cce4c493c8d150245fd30fd",
+    "bytes": 146555
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/MechState.java",
+    "sha256": "898bb19a9126e22f3200530506a0766f0d0c3a52bb83aea0ed9ba07177c8629b",
+    "bytes": 267
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/NectarFeed.java",
+    "sha256": "1e588c1615933e3d8a341eff3dee1eeb71421e9e8a9824258324a8404ea499a1",
+    "bytes": 1657
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/OccupiedBedArrival.java",
+    "sha256": "8874ecfd0b0568f947da14a820b2a44ead6a03f6651367aadd24972e539c004f",
+    "bytes": 1631
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/PracticeCoverage.java",
+    "sha256": "cd423f3a85be82734d6475b9be09df9db04b1bae9142cd96db9d2cd0cc3e907c",
+    "bytes": 755
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/PracticeLog.java",
+    "sha256": "dcf62d26a1faea81699f0d6223f7b370d88ac3cd2a894a3cd5c8566071ddcdbc",
+    "bytes": 3306
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/PracticePose.java",
+    "sha256": "55ae8fc4aac7ca3b925ee5fd224c819f08d0cc4a414778bebe1721e186343588",
+    "bytes": 2751
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/PracticeVolley.java",
+    "sha256": "ff30c4d1b42cfd07695faa1ef49fffdb9e01a45ce2b298bf040486c5376112b4",
+    "bytes": 3405
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/PreparedTurretAim.java",
+    "sha256": "8d9c0c4bdeb671430a659d4a087b2173598bdba184b0eeda332d3548c8c3ac7e",
+    "bytes": 1372
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/RedShotMap.java",
+    "sha256": "f8be34c5ca620935274693db4524ff3c20d299a247d94036c12bdfe71b4254db",
+    "bytes": 6019
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/RobotHardware.java",
+    "sha256": "507ee207c7ee52eb7697b5c3cff7d80173b6e176501a728eebaba6d1ccc03725",
+    "bytes": 9758
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/RunLog.java",
+    "sha256": "a2754234eaa706e95488d24509e75d81f017edac7d09a274d12ac6f0fca96e17",
+    "bytes": 3863
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/ShotFeedback.java",
+    "sha256": "348c66c31fc9286f4a7db170ee4d91aff478426e3504ddddb925acdc0c629dd4",
+    "bytes": 8778
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/ShotPlanner.java",
+    "sha256": "a4b6c5cee0514ebb9a5c5fd5dd50de7cfdf8b9ff1f0dbdbc3821b98825e1941b",
+    "bytes": 16972
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/ShotPractice.java",
+    "sha256": "74a4769af5dfa95b5555b51e17303daf949ea2685354097431508c3eb4b836e9",
+    "bytes": 11208
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/ShotRecoveryModel.java",
+    "sha256": "197c218e2c25118afb361ff946bbabe41e2719f10d5a7d957efa60561277a461",
+    "bytes": 767
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/TurretController.java",
+    "sha256": "7b0037c6d64e7d747d5b6c3d112dd29fed3b98c01f74458540e4a01cda5edef0",
+    "bytes": 39185
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/VisionController.java",
+    "sha256": "ef205b7064cd32f738b435c40f3717035ab1d66c409af185a603f1a09e8ba88f",
+    "bytes": 21844
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/TeleopBase.java",
+    "sha256": "befe4164775b0d4d42ea4ef8347a3d38387b1cdcb17e127d450a8e9d0747a106",
+    "bytes": 20563
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/Teleop_MechBlue.java",
+    "sha256": "f34ff523f4ccfe9793eed804decef9a48bbaf80fb0ac9fd7d801b95b2ea10b5d",
+    "bytes": 295
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/Teleop_MechRed.java",
+    "sha256": "3804e04049951deff3d49d555184aee9fff17732dce0bfa35378d9feca06e162",
+    "bytes": 294
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/Teleop_MechRed_Encoderless.java",
+    "sha256": "30fc24ee0dea842e96fc1db51a02e58c77f782de8cabfc9ef22fabcff6df42d3",
+    "bytes": 379
+  },
+  {
+    "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/test/HoldPosition.java",
+    "sha256": "0696ebc135f04174c6000f059cfe5fc85d0c4861d69bc5eb622d19408e8db63d",
+    "bytes": 1308
+  },
+  {
+    "path": "TeamCode/src/main/res/xml/teamwebcamcalibrations.xml",
+    "sha256": "135b7a9a4ca25a186151b0b84ab21f807fac1ce1e3357e33df3c5874343a0ecd",
+    "bytes": 7688
+  },
+  {
+    "path": "TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/AdaptiveIntakeColorTest.java",
+    "sha256": "1b23f5c3b9f774731393daebd2a7737be6e3284b267347918e9791e203becfe9",
+    "bytes": 1753
+  },
+  {
+    "path": "TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/AdaptivePollenDipTest.java",
+    "sha256": "996cb3def63142162475aa84331876c5c1e6b4e792494eb6836deb49fe8acc68",
+    "bytes": 3518
+  },
+  {
+    "path": "TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/AdaptivePollenSpeedTest.java",
+    "sha256": "3d417dcc58f708dfdbec136938a7b789957465c649aaa0083a287866390dc036",
+    "bytes": 5923
+  },
+  {
+    "path": "TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/AdaptivePracticeLogTest.java",
+    "sha256": "91c913e9192d6b0ed3a3b982c5fd68713d983a06d1735dd97ec15e2065958a5e",
+    "bytes": 3806
+  },
+  {
+    "path": "TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/AdaptiveRecoveryTest.java",
+    "sha256": "3695fe15489a2e8adcb58132b9aeaf96d20b41500ae3d7dc9b2925c677a6ba8f",
+    "bytes": 48201
+  },
+  {
+    "path": "TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/AdaptiveShotModelTest.java",
+    "sha256": "9c12733dfe7e271b7ef56167819515b1f375def74c507bda9f9f088bda85801d",
+    "bytes": 4561
+  },
+  {
+    "path": "TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/CheckAdaptiveFeedback.java",
+    "sha256": "157232bd96d0758d06c13af7f0027c0cae689900f9cc1465ce2be6b872022c6f",
+    "bytes": 3402
+  },
+  {
+    "path": "TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/EncoderlessTurretAimTest.java",
+    "sha256": "6e3933edb966bfd2922e5bd92951b535dd856e8e54ac79cedd6993643d2c83f6",
+    "bytes": 1550
+  },
+  {
+    "path": "TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/FeedProgressGuardTest.java",
+    "sha256": "b9a12ec7812a61b10b3de2a846a88a0faa900a49dc68ab9b49e329f26b0fefe4",
+    "bytes": 1592
+  },
+  {
+    "path": "TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/OccupiedBedArrivalTest.java",
+    "sha256": "4a18c78e072d7e7d4d903083d88b2718c6f9dab0d7fa592062981547ce0fa37c",
+    "bytes": 1321
+  },
+  {
+    "path": "TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/SeekRecoveryTest.java",
+    "sha256": "aef72259f56f5992be5e49271e69dcaa557f606b4f0773556d6b282f2d13f1d2",
+    "bytes": 2975
+  },
+  {
+    "path": "build.common.gradle",
+    "sha256": "88126ad4bdd4cf8e9c136c1aee9718cafd1a4582b43741654117e848976680c6",
+    "bytes": 4078
+  },
+  {
+    "path": "build.dependencies.gradle",
+    "sha256": "f6d5ea17d39888794087533b7cf792596ffeb4cbc9c79a514c969a7a5ac4673f",
+    "bytes": 640
+  },
+  {
+    "path": "build.gradle",
+    "sha256": "927826bbadbb51e89448b902954c1a3d9aca3e632b2cb89ae5207896a4c8a458",
+    "bytes": 697
+  },
+  {
+    "path": "doc/legal/AudioBlocksSounds.txt",
+    "sha256": "1531fa6c4c7841ed3166b6bd702e88102d7ff1cc68eda174c2255b1287bcb2a9",
+    "bytes": 1025
+  },
+  {
+    "path": "doc/legal/Exhibit A - LEGO Open Source License Agreement.txt",
+    "sha256": "ad34c2518a3be4cceebecfbc9fbb5c8d1ed52beacb960b631760d9ba9807021d",
+    "bytes": 869
+  },
+  {
+    "path": "doc/legal/LEGO Open Source License.pdf",
+    "sha256": "984a2fe7793f662610c6335528b828752e67fd2245e1d063e3ff05bb90ef832e",
+    "bytes": 34100
+  },
+  {
+    "path": "doc/media/PullRequest.PNG",
+    "sha256": "c4cc93c9451426d265aeb61d5b5aa5b842ae7b46e0198a5c53fce3c5932cb3d5",
+    "bytes": 19655
+  },
+  {
+    "path": "gradle.properties",
+    "sha256": "b05b6e816699f02f54cf2630dd7fef2bacc17bc1e8564f688bb5c17e9780508e",
+    "bytes": 504
+  },
+  {
+    "path": "gradle/wrapper/gradle-wrapper.jar",
+    "sha256": "2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046",
+    "bytes": 43583
+  },
+  {
+    "path": "gradle/wrapper/gradle-wrapper.properties",
+    "sha256": "f726f87639e985586ed7d17e73afcf758f5b47cbd3c7a06d62caed76094aba04",
+    "bytes": 259
+  },
+  {
+    "path": "gradlew",
+    "sha256": "b1f7bbd6029d20bafae22755bf7c2ea3782bcf5251991694e1318a2d1943fd09",
+    "bytes": 5244
+  },
+  {
+    "path": "gradlew.bat",
+    "sha256": "c13c6e91b9a517783976de213d46398c661ea9e17651376d7301e839eaedcc62",
+    "bytes": 2404
+  },
+  {
+    "path": "libs/README.txt",
+    "sha256": "1590737110f6fb68370e4e357085149103beecdfc5b67054f1c7ead48e12794e",
+    "bytes": 27
+  },
+  {
+    "path": "libs/ftc.debug.keystore",
+    "sha256": "a0250b88796e15c18a0cc840e979c7ad9247e0014fe3ef3ca2e1834c7387cc5e",
+    "bytes": 2146
+  },
+  {
+    "path": "settings.gradle",
+    "sha256": "df5f0f1867d72a05d5c30ef0e122472bdb17c9d4540cced7eceef3e208687b6f",
+    "bytes": 176
+  }
+]

@@ -1,0 +1,2 @@
+step,goal,pulse,from,cw,median,error,spread,settle_ms,volts_min
+1,-50.0,-50.0,0,False,-47.768555,2.231445000000001,0.0,9140,10.702

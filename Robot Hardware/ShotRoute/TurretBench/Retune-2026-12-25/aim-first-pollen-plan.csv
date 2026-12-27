@@ -1,0 +1,14 @@
+start,auto
+gains,p,3.2,.25,0,14.50
+gains,n,3.2,.25,0,14.08
+load,aim-first
+trim,on
+mode,pollen
+goal,pulse,hold_ms
+20,20,20000
+45,45,20000
+-50,-50,20000
+45,45,20000
+85,85,20000
+45,45,20000
+0,0,20000

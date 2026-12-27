@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1500" height="1175" viewBox="0 0 1500 1175" role="img" aria-labelledby="title desc">
+  <title id="title">BIOBUZZ 2026 · Shot Route Main · Logitech F310 · Gamepad 1</title>
+  <desc id="desc">Shot Route Main. Select one Red station during INIT. Stationary shooting and scoring only.</desc>
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#455b92"/><stop offset=".46" stop-color="#233767"/><stop offset="1" stop-color="#111d3c"/>
+    </linearGradient>
+    <linearGradient id="rubber" x2=".4" y2="1">
+      <stop stop-color="#505969"/><stop offset=".55" stop-color="#272e3c"/><stop offset="1" stop-color="#121924"/>
+    </linearGradient>
+    <radialGradient id="cap" cx=".4" cy=".33" r=".67">
+      <stop stop-color="#353d4b"/><stop offset=".75" stop-color="#242a38"/><stop offset="1" stop-color="#495365"/>
+    </radialGradient>
+    <g id="stick">
+      <circle r="85" fill="#152038" stroke="#425783" stroke-width="3"/>
+      <circle r="73" fill="#0e1522" stroke="#101a2f" stroke-width="4"/>
+      <circle r="57" fill="url(#cap)" stroke="#586172" stroke-width="3"/>
+      <circle r="50" fill="none" stroke="#9aa6b4" stroke-width="2" stroke-dasharray="2 5"/>
+      <circle r="68" fill="none" stroke="#68768c" stroke-width="4"/>
+    </g>
+    <path id="handle" d="M467 309 Q400 340 384 458 L353 617 Q340 702 392 715 Q446 728 493 640 L556 532Z" fill="url(#rubber)" stroke="#151d2b" stroke-width="6"/>
+    <g id="shoulder">
+      <path d="M444 291 L456 239 Q460 223 487 223 H536 Q558 224 559 246 L565 290Z" fill="#293341" stroke="#111827" stroke-width="5"/>
+      <rect x="427" y="271" width="157" height="54" rx="22" fill="url(#rubber)" stroke="#171d2c" stroke-width="5"/>
+    </g>
+    <g id="face"><circle r="33" fill="#10192c"/><circle r="27" fill="url(#cap)" stroke="#667185" stroke-width="2"/></g>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#132239}
+      .tag {font-weight:bold;letter-spacing:2px;font-size:18px;fill:#087051}
+      .action {font-weight:bold;font-size:30px}
+      .detail {font-size:21px;fill:#414f63}
+      .leader {fill:none;stroke:#138365;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+      .key {font-size:15px;font-weight:bold;fill:#d2d8e2;text-anchor:middle}
+      .letter {font-weight:bold;font-size:28px;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1500" height="900" fill="#f6f8fb"/>
+  <path d="M60 58h12v78H60z" fill="#efb732"/>
+  <text x="96" y="79" class="tag" style="fill:#536279">BIOBUZZ 2026   /   SHOOTING     •     CALIBRATION</text>
+  <text x="94" y="135" font-size="50" font-weight="bold">Gamepad 1 · Shot Route Main</text>
+  <text x="1440" y="91" text-anchor="end" font-size="28" font-weight="bold">Logitech F310</text>
+  <text x="1440" y="128" text-anchor="end" class="detail">Red · face +Y · 90°</text>
+  <path d="M60 163H1440" stroke="#ccd5df" stroke-width="2"/>
+  <path d="M750 309V222Q750 194 786 194H822" fill="none" stroke="#253045" stroke-width="13" stroke-linecap="round"/>
+  <use xlink:href="#handle"/><use xlink:href="#handle" transform="translate(1500 0) scale(-1 1)"/>
+  <use xlink:href="#shoulder"/><use xlink:href="#shoulder" transform="translate(1500 0) scale(-1 1)"/>
+  <text x="507" y="255" class="key">LT</text>
+  <text x="993" y="255" class="key">RT</text>
+  <text x="503" y="295" class="key">LB</text><text x="997" y="295" class="key">RB</text>
+  <path d="M409 373Q423 301 506 301H994Q1077 301 1091 373L1116 500Q1119 553 1064 574L991 591Q950 668 887 659Q820 658 796 604H704Q680 658 613 659Q550 668 509 591L436 574Q381 553 384 500Z" fill="url(#shell)" stroke="#162238" stroke-width="6"/>
+  <circle cx="525" cy="431" r="108" fill="#1e2c50" stroke="#536590" stroke-width="3"/>
+  <circle cx="525" cy="431" r="88" fill="#151f33" stroke="#10172a" stroke-width="4"/>
+  <path d="M501 352H549V407H604V455H549V510H501V455H446V407H501Z" fill="url(#rubber)" stroke="#606b7a" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="525" cy="431" r="20" fill="#2c3544"/>
+  <g transform="translate(975 429)">
+    <use xlink:href="#face" y="-69"/><use xlink:href="#face" y="69"/>
+    <use xlink:href="#face" x="-69"/><use xlink:href="#face" x="69"/>
+    <text class="letter" y="-59" style="fill:#ffce4f">Y</text><text class="letter" y="79" style="fill:#7bd969">A</text>
+    <text class="letter" x="-69" y="10" style="fill:#6db8ff">X</text><text class="letter" x="69" y="10" style="fill:#ff7166">B</text>
+  </g>
+  <rect x="636" y="373" width="58" height="24" rx="12" fill="#151c2a"/><rect x="806" y="373" width="58" height="24" rx="12" fill="#151c2a"/>
+  <text x="665" y="363" class="key">BACK</text><text x="835" y="363" class="key">START</text>
+  <circle cx="750" cy="385" r="38" fill="url(#rubber)" stroke="#98a4b5" stroke-width="4"/>
+  <text x="750" y="392" class="key" style="font-size:18px">F310</text>
+  <rect x="710" y="446" width="80" height="26" rx="13" fill="#111a2b"/><text x="750" y="465" class="key">MODE</text>
+  <use xlink:href="#stick" x="619" y="569"/><use xlink:href="#stick" x="881" y="569"/>
+  <g class="leader">
+    <rect x="421" y="216" width="166" height="90" rx="24"/>
+    <rect x="913" y="216" width="166" height="90" rx="24"/>
+    <path d="M330 250H421M1079 250H1160M310 451H413M1080 428H1160"/>
+    <circle cx="525" cy="431" r="110"/>
+    <circle cx="975" cy="429" r="105"/>
+    <path d="M665 391V462L750 536V608"/>
+    <rect x="631" y="369" width="68" height="32" rx="16"/>
+  </g>
+  <g>
+    <text x="60" y="248" class="tag">RB · TAP</text>
+    <text x="60" y="288" class="action">Enable trials</text>
+    <text x="60" y="324" class="detail">Fixed · RB to READY</text>
+    <text x="60" y="352" class="detail">No powered travel</text>
+    <text x="1183" y="248" class="tag">LT / RT · PRESS</text>
+    <text x="1183" y="288" class="action">Pick a ball</text>
+    <text x="1183" y="324" class="detail">LT Pollen · RT Nectar</text>
+    <text x="1183" y="352" class="detail">Press past halfway.</text>
+    <text x="60" y="455" class="tag">D-PAD · READY</text>
+    <text x="60" y="498" class="action">Select a load</text>
+    <text x="60" y="534" class="detail">↑ four Pollen</text>
+    <text x="60" y="562" class="detail">↓ one feed</text>
+    <text x="60" y="603" class="detail">Check lane at LOAD.</text>
+    <text x="60" y="631" class="detail">← / → adjust RPM</text>
+    <text x="1183" y="434" class="tag">A / B / X / Y</text>
+    <text x="1183" y="477" class="action">At a stop</text>
+    <text x="1183" y="513" class="detail">X · intake</text>
+    <text x="1183" y="541" class="detail">Hold Y · fixed preload</text>
+    <text x="1183" y="582" class="detail">Hold A 1 s to repeat.</text>
+    <text x="1183" y="610" class="detail">B brakes / cancels.</text>
+    <text x="1183" y="638" class="detail">AFTER FEED · OPTIONAL</text>
+    <text x="1183" y="666" class="detail">Click left stick per hit.</text>
+    <text x="1183" y="694" class="detail">Pollen /4 · Nectar /3</text>
+    <text x="1183" y="722" class="detail">A repeats at READY.</text>
+    <text x="750" y="640" class="tag" text-anchor="middle">BACK · TAP</text>
+    <text x="750" y="683" class="action" text-anchor="middle">No feed</text>
+    <text x="750" y="718" class="detail" text-anchor="middle">Exclude an empty or jammed attempt.</text>
+  </g>
+  <path d="M60 762H1440" stroke="#ccd5df" stroke-width="2"/>
+  <text x="60" y="814" font-size="24" font-weight="bold">INIT · Tap D-pad ← / → for station 1–14. Default 5 (84, 19). Check center, face +Y. START locks the station.</text>
+  <text x="60" y="855" class="detail">READY · Right stick ←/→ turret, left stick ↑/↓ hood. Tap for 0.5°, hold to repeat. Click right stick to reset.</text>
+  <text x="60" y="884" class="detail">Saved 1–5, 7, 9 · At 9 use P 3085 / 68° / +21.90° and N 3270 / 71° / +24.43°. STOP before relocating.</text>
+  <rect x="0" y="900" width="1500" height="230" fill="#e4f3ef"/>
+  <text x="60" y="935" class="tag">RED · GUARDED CHUTE · DRIVE OFF · B CANCELS</text>
+  <text x="60" y="967" class="detail">Fixed · INIT, START, RB. Check load. LT Pollen or RT Nectar. Release. Chute off, Manual READY, hold A alone 1 s.</text>
+  <text x="60" y="999" class="detail">LT Pollen or RT Nectar · release, wait for aim. ↓ one or ↑ four Pollen. At LOAD use chute, remove it, clear area, hold A 1 s.</text>
+  <text x="60" y="1031" class="detail">At READY, A repeats the last load and aim. LS click saves hits (P /4, N /3, single P /1, wrap to 0). BACK if incomplete.</text>
+  <text x="60" y="1064" class="detail">Chute off, wheels stopped · Hold Y alone to release the selected bed. Its wheel + belt run at −25% until release.</text>
+  <text x="60" y="1096" class="detail">Release Y to stop. B locks A. In STOPPED release controls, tap RB once to restore aim, then wait for Manual READY.</text>
+  <rect x="0" y="1125" width="1500" height="50" fill="#fff0c7"/>
+  <text x="60" y="1157" font-size="21" font-weight="bold">Nectar ±2.10° · Pollen ±2.00° · Belt can restart after recovery. Keep clear until the run ends. B cancels.</text>
+</svg>

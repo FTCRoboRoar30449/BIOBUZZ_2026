@@ -1,0 +1,101 @@
+[
+  {
+    "phase": 1,
+    "state": "CABLE_SWEEP_1",
+    "repeat": 1,
+    "pulse_deg": 0.0,
+    "ticks_delta": 306,
+    "rpm_max": 471.43,
+    "amps_max": 1.53,
+    "v0_min": 12.445,
+    "v1_min": 12.384
+  },
+  {
+    "phase": 2,
+    "state": "CABLE_SWEEP_2",
+    "repeat": 1,
+    "pulse_deg": -45.0,
+    "ticks_delta": 309,
+    "rpm_max": 471.43,
+    "amps_max": 1.428,
+    "v0_min": 12.445,
+    "v1_min": 12.375
+  },
+  {
+    "phase": 3,
+    "state": "CABLE_SWEEP_3",
+    "repeat": 1,
+    "pulse_deg": 0.0,
+    "ticks_delta": 322,
+    "rpm_max": 471.43,
+    "amps_max": 1.428,
+    "v0_min": 12.45,
+    "v1_min": 12.384
+  },
+  {
+    "phase": 4,
+    "state": "CABLE_SWEEP_4",
+    "repeat": 1,
+    "pulse_deg": 45.0,
+    "ticks_delta": 322,
+    "rpm_max": 471.43,
+    "amps_max": 1.428,
+    "v0_min": 12.437,
+    "v1_min": 12.362
+  },
+  {
+    "phase": 5,
+    "state": "CABLE_SWEEP_5",
+    "repeat": 1,
+    "pulse_deg": 0.0,
+    "ticks_delta": 328,
+    "rpm_max": 514.29,
+    "amps_max": 1.494,
+    "v0_min": 12.437,
+    "v1_min": 12.371
+  },
+  {
+    "phase": 6,
+    "state": "CABLE_SWEEP_6",
+    "repeat": 1,
+    "pulse_deg": -90.0,
+    "ticks_delta": 328,
+    "rpm_max": 471.43,
+    "amps_max": 1.377,
+    "v0_min": 12.428,
+    "v1_min": 12.362
+  },
+  {
+    "phase": 7,
+    "state": "CABLE_SWEEP_7",
+    "repeat": 1,
+    "pulse_deg": 0.0,
+    "ticks_delta": 324,
+    "rpm_max": 471.43,
+    "amps_max": 1.436,
+    "v0_min": 12.437,
+    "v1_min": 12.371
+  },
+  {
+    "phase": 8,
+    "state": "CABLE_SWEEP_8",
+    "repeat": 1,
+    "pulse_deg": 90.0,
+    "ticks_delta": 328,
+    "rpm_max": 471.43,
+    "amps_max": 1.436,
+    "v0_min": 12.41,
+    "v1_min": 12.349
+  },
+  {
+    "phase": 9,
+    "state": "CABLE_SWEEP_9",
+    "repeat": 1,
+    "pulse_deg": 0.0,
+    "ticks_delta": 328,
+    "rpm_max": 471.43,
+    "amps_max": 1.447,
+    "v0_min": 12.428,
+    "v1_min": 12.367
+  }
+]

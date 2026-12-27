@@ -1,0 +1,20 @@
+plan=mode,pollen;load,both;start,300;gains,p,3.2,.075,0,13.45;gains,n,1.53,.15,0,14.08;trim,on;goal,pulse,hold_ms;20,20,8000;-45,-45,8000;45,45,8000;
+startStaggerMs=300
+P_PIDF=PIDFCoefficients(p=3.199997 i=0.074997 d=0.000000 f=13.449997 alg=PIDF)
+N_PIDF=PIDFCoefficients(p=1.529999 i=0.149994 d=0.000000 f=14.080002 alg=PIDF)
+BEFORE
+hoodPollen requested=0.3772222222222223 direction=FORWARD pwm=false range=600.0..2400.0 controller=DISABLED
+hoodNectar requested=0.6805555555555556 direction=FORWARD pwm=false range=600.0..2400.0 controller=DISABLED
+gatePollen requested=0.2888888888888889 direction=FORWARD pwm=false range=600.0..2400.0 controller=DISABLED
+conveyorPollen requested=0.78 direction=FORWARD pwm=false range=600.0..2400.0 controller=DISABLED
+conveyorNectar requested=0.29 direction=FORWARD pwm=false range=600.0..2400.0 controller=DISABLED
+CONTROLLED P70 N72 both beds engaged
+hoodPollen requested=0.3898722222222222 direction=FORWARD pwm=true range=500.0..2500.0 controller=MIXED
+hoodNectar requested=0.6628584795321637 direction=FORWARD pwm=true range=500.0..2500.0 controller=MIXED
+gatePollen requested=0.31 direction=FORWARD pwm=true range=500.0..2500.0 controller=MIXED
+conveyorPollen requested=0.78 direction=FORWARD pwm=true range=600.0..2400.0 controller=MIXED
+conveyorNectar requested=0.29 direction=FORWARD pwm=true range=600.0..2400.0 controller=MIXED
+
+voltage0=[Expansion Hub 2] USB (embedded); module 2
+voltage1=[Control Hub] USB (embedded); module 173
+scale=840 encoderSign=-1 ticksPerRev=8192 center=.39335

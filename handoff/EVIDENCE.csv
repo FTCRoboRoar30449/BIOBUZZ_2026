@@ -1,0 +1,21 @@
+session_id,composition,observations,evidence_status,limits
+1798343518661,P1N1 then P2,P2 stored but not counted; bed partner41.27mm below old clear arm,Recorded failure; historical fix,No final-build acceptance
+1798344183379,N entrance,Late valid Nectar color lost after blank vote window,Recorded failure; first-valid-color window fix,Do not infer storage from color
+1798344702614,P2N2,All stored/count correct; no feed due inventory guard,"Physical storage success, old build",Not current integrated validation
+1798345318579,P2,"Operator2 launches, auto1; Nectar blocked by phantom P inventory",Incomplete grades/no CONFIRM,Not eligible model truth
+1798345778595,N2,No feed; stable aim rejected by old1.5deg gate,"Readiness failure, historical",Lane tolerances now changed
+1798346269138,N2/N1,Confirmed N2actual2/hits2/auto1; laterN1actual1/auto1/LONG,"Confirmed quantities, revision7to8",Old storage profiles
+1798347061023,N3,User uncertain storage,EXCLUDED,No model/count/performance fitting
+1798347942734,P4at175,"Actual4,3hits1short,auto1; later empty false timeout","Confirmed volley, old build",Do not infer each weak dip is a ball
+1798348858941,N1 then N2,"10s empty pass; N1 stored, N2 gate jam/glancing color",Mixed physical evidence,Color gate failure
+1798349191774,Empty,Class0 left44mm caused false COLOR_TIMEOUT before ball,Negative control,No real ball arrived
+1798350332397,N2,Strong Ncolor ignored while READY because rawdistance never cleared,Recorded rearm failure,Fresh-color rearm fix needs current repeat
+1798350924648,N storage,Reverse814to264=-550ticks; phantom nextball then2688 unwanted forwardticks,Recorded sequencing failure,Index target is not whole reverse travel
+1798351342606,N3,"All stored; actual2/hits2/auto2,third retained; drift+2.193 blocked trims",No CONFIRM; aim recovery failure,"Replay requests trim, not physical proof"
+1798352322171,N2,"Qualified glancing hues56.59/55.68,286ms apart lost by old200ms window",Replay supports400ms retention,No fake bed count
+1798352739678,N3,"Actual3,2hits1bounce,auto2,0remaining",CONFIRMED; revision8 unchanged,timing_reliable=false; two valleys not per-ball truth
+1798353118815,P4at175,"Actual4,2hits2short,auto3,0remaining",CONFIRMED; revision8 unchanged,Start12.423V/feed12.166/min11.095
+1798353375978,N3 then P3collection,"N3actual3/hits3/auto2; later P3inside/count2,covered bed6to34to6",CONFIRMED N revision8to9; P failure,N start12.38V/feed12.161/min10.785; paired-return replay
+1798354288167,P4at200,"Actual3,auto3,2hits1short1FAILEDnearshooter",CONFIRMED retained-ball negative control,Belt>3000ticks did not launch fourth; no blind+1
+1798354502259,N3storage,Third reverse interrupted by drive safety pause; count3 retained,Recorded storage abort,Wheel reverse feedback stalled; no power escalation
+1798354722537,N2storage,"Physically2,count1,BED_TIMEOUT;44to6to38.7mm crossing",Recorded failure; replay counts8728ms,Strong known-lane band fix physical repeat pending

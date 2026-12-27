@@ -1,0 +1,2 @@
+session,attempt,reason,scope
+Session-1798347061023,1,Operator uncertain first Nectar was correctly stored; explicitly disregard this volley,exclude counting/scoring/model/performance acceptance; diagnostics only

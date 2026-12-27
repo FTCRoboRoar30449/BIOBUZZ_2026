@@ -1,0 +1,57 @@
+[
+  {
+    "test": "AdaptiveIntakeColorTest",
+    "exit_code": 0,
+    "output": "Recorded Nectar hue replay, repeated evidence, stale/dark/far/background/conflicting-class checks passed\n"
+  },
+  {
+    "test": "AdaptivePollenDipTest",
+    "exit_code": 0,
+    "output": "Practice Pollen dip replay, rearm and false-exit checks passed\n"
+  },
+  {
+    "test": "AdaptivePollenSpeedTest",
+    "exit_code": 0,
+    "output": "Pollen speed limits, dwell, quantization, feedback and reset passed\n"
+  },
+  {
+    "test": "AdaptivePracticeLogTest",
+    "exit_code": 0,
+    "output": "Adaptive journal rotation, flush, rollback, baseline isolation and failure passed\n"
+  },
+  {
+    "test": "AdaptiveRecoveryTest",
+    "exit_code": 0,
+    "output": "Adaptive intake recovery, timeouts, four-hit override and pose round trip passed\n"
+  },
+  {
+    "test": "AdaptiveShotModelTest",
+    "exit_code": 0,
+    "output": "Direction, rejection, recovery, hood trial, voltage holdout, 1000 updates and checkpoints passed\n"
+  },
+  {
+    "test": "CheckAdaptiveFeedback",
+    "exit_code": 0,
+    "output": "Adaptive feedback, mixed launches, CSV, frozen targets and isolation passed\n"
+  },
+  {
+    "test": "EncoderlessTurretAimTest",
+    "exit_code": 0,
+    "output": "Encoderless candidate timing, reversal, bounds and unsupported targets PASS\n"
+  },
+  {
+    "test": "FeedProgressGuardTest",
+    "exit_code": 0,
+    "output": "Feed recovery: forward/no-exit evidence, one retry per lane, progress reset, dual/empty/paused/unready/reverse/stall rejection PASS\n"
+  },
+  {
+    "test": "OccupiedBedArrivalTest",
+    "exit_code": 0,
+    "output": "Occupied bed: paired excursion/return, static/one-sided/far/invalid/stale/reset rejection PASS\n"
+  },
+  {
+    "test": "SeekRecoveryTest",
+    "exit_code": 0,
+    "output": "Seek recovery, invalid sensor, one retry, normal intake and color vote passed\n"
+  }
+]

@@ -1,0 +1,9 @@
+Stabilize adaptive storage and shot recovery; expand exit evidence
+
+Preserve storage transactions through brief drive-only safety pauses, require fresh lane-specific bed evidence, and support covered-bed arrivals. Retain Pollen200/Nectar175 storage settings and20percent reverse power.
+
+Allow bounded encoder-guided aim recovery between shots and one established reverse-load retry for feed nonprogress without inventing launches. Record actual bed distances with wheel/belt/voltage data for counter validation.
+
+Keep encoderless aiming as a separate test candidate. Normal match-mode promotion and automatic multi-impact counting remain pending physical validation.
+
+Validation:11 desktop suites and recorded failure replays passed; Android assembleDebug passed. Final APK installation succeeded and robot reported stopped/ready before disconnect. Earlier integrated build readback verified; final readback unavailable after disconnect.

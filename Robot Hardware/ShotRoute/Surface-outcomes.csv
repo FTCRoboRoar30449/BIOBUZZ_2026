@@ -1,0 +1,16 @@
+session,ball,attempts,result,rpm_trial_delta
+016185,POLLEN,1,One hit and one low rim,15
+594817,POLLEN,10,Driver reported all pollen scored,0
+594817,POLLEN,11,Driver reported all pollen scored,0
+594817,NECTAR,2 4 7 8 9,Bounce location uncertain,-15
+594817,NECTAR,12 13,Bounce location uncertain,-15
+441805,POLLEN,1 2,Driver reported good pollen,0
+441805,NECTAR,3,Bounce,-15
+453295,NECTAR,4 5 6,Too strong,-15
+453295,POLLEN,1 2 3,No outcome reported,
+088531,POLLEN,1 2,Possible short repeats - session report,5
+088531,POLLEN,5,Low voltage - outcome uncertain,
+088531,POLLEN,6,Low voltage - outcome uncertain,
+088531,POLLEN,8,Repeated feeds below target - recovery uncertain,5
+088531,NECTAR,3,Bounce report - exact attempt uncertain,-5
+088531,NECTAR,10,Bounce report - exact attempt uncertain,-5

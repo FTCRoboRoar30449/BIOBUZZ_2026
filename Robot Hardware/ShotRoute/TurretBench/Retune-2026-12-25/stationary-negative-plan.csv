@@ -1,0 +1,4 @@
+load,stationary
+mode,nectar
+goal,pulse,hold_ms
+-50,-50,12000

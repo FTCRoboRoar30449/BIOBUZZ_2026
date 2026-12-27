@@ -1,0 +1,3 @@
+﻿
+### RED nectar trial 1798054453295
+The driver reported excess nectar power. Attempts 4-6 first fed at 12.043, 12.437 and 12.629 V with 3000, 2957 and 2957 measured RPM against 3084 commanded. Counts unconfirmed. The previous local adjustments missed this pose. New local target 3069 RPM at (73.64, 13.26, 96.68 degrees), fading to zero correction at 0.74 inches or 6 degrees. Hood 69 degrees. No voltage scaling, controller changes or deployment. Log reached its size limit at 352.15 seconds. See Shooter-voltage.html and Voltage-feeds.csv in the ShotRoute folder. Rebuild with BuildVoltageView.py.

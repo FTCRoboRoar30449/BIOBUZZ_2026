@@ -1,0 +1,52 @@
+{
+  "status": "OFFLINE_CANDIDATE_ONLY_NOT_DEPLOYED",
+  "lane": "NECTAR",
+  "samples_independent_approaches": 3,
+  "angle_support_deg": [
+    20.13092120665717,
+    20.180655005690276
+  ],
+  "voltage_support_v": [
+    12.144,
+    12.288
+  ],
+  "median_loaded_error_deg": 1.4462272308428297,
+  "leave_one_approach_out_residual_rmse_deg": 0.22414779538903554,
+  "pollen_support": "no qualifying untrimmed post-cable approaches in this subset",
+  "limitation": "Narrow single-position data; voltage/load not independently identifiable; shot results do not validate a corrected physical angle. Need empty-robot loaded-angle validation before promoting a first-pulse map.",
+  "observations": [
+    {
+      "session": "Session-1798346269138",
+      "attempt": "1",
+      "lane": "N",
+      "goal": 20.139047965524952,
+      "err": 1.3502098469750479,
+      "spread": 0.0,
+      "samples": 13,
+      "volts": 12.205,
+      "first_ms": 3450
+    },
+    {
+      "session": "Session-1798346269138",
+      "attempt": "2",
+      "lane": "N",
+      "goal": 20.180655005690276,
+      "err": 1.7041106193097235,
+      "spread": 0.0439453125,
+      "samples": 15,
+      "volts": 12.144,
+      "first_ms": 3607
+    },
+    {
+      "session": "Session-1798351342606",
+      "attempt": "1",
+      "lane": "N",
+      "goal": 20.13092120665717,
+      "err": 1.4462272308428297,
+      "spread": 0.0,
+      "samples": 15,
+      "volts": 12.288,
+      "first_ms": 8172
+    }
+  ]
+}

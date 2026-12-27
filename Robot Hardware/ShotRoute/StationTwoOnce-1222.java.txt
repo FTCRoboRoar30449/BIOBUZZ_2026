@@ -1,0 +1,106 @@
+package org.firstinspires.ftc.teamcode.calibration;
+import android.util.Log;
+import java.io.File;
+import java.util.Locale;
+import com.pedropathing.drivetrain.DrivePowers;
+import com.pedropathing.math.Pose;
+import com.pedropathing.revhub.drivetrains.Mecanum;
+import com.pedropathing.revhub.localizers.PinpointLocalizer;
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.firstinspires.ftc.robotcore.internal.system.AppUtil;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+@Autonomous(name="Right to 60 once",group="calibration")
+public final class StationTwoOnce extends LinearOpMode {
+    private static final String TAG="RRMove6024";
+    private static long ms(){return System.nanoTime()/1000000L;}
+    private boolean abort(){return gamepad1.b || gamepad2.b || isStopRequested() || Thread.currentThread().isInterrupted();}
+    @Override public void runOpMode(){
+        File arm=new File(AppUtil.FIRST_FOLDER,"ShotRoute/right-6024-one");
+        Mecanum drive=new Mecanum(hardwareMap, Constants.DRIVE);
+        drive.stop();
+        String[] names={"LFMot","RFMot","LBMot","RBMot"};
+        DcMotorEx[] wheels=new DcMotorEx[4];
+        for(int i=0;i<4;i++){
+            wheels[i]=hardwareMap.get(DcMotorEx.class,names[i]);
+            wheels[i].setPower(0); if(!wheels[i].isMotorEnabled())return;
+            wheels[i].setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            wheels[i].setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        }
+        VoltageSensor battery=hardwareMap.voltageSensor.iterator().next();
+        GoBildaPinpointDriver pp=hardwareMap.get(GoBildaPinpointDriver.class,Constants.PINPOINT.name.get());
+        PinpointLocalizer loc=new PinpointLocalizer(hardwareMap,Constants.PINPOINT);
+        final Pose home=new Pose(48,24,Math.PI/2);
+        long initTime=ms(); long quiet=0; boolean zero=false, ready=false;
+        Log.i(TAG,"INIT check right 0.50");
+        try {
+            while(opModeInInit()&&!abort()&&ms()-initTime<90000){
+                loc.update();
+                if(pp.getDeviceStatus()==GoBildaPinpointDriver.DeviceStatus.READY){
+                    if(!zero){loc.setPose(home);zero=true;continue;}
+                    Pose p=loc.state().pose();
+                    if(Math.hypot(p.x()-48,p.y()-24)<.20&&Math.abs(p.heading()-home.heading())<.02){
+                        if(quiet==0)quiet=ms();
+                    }else quiet=0;
+                } else quiet=0;
+                boolean ok=quiet>0&&ms()-quiet>=700;
+                if(ready!=ok)Log.i(TAG,ok?"READY still":"WAIT");
+                ready=ok;
+                telemetry.addLine(ok?"READY right 50% once. B cancels":"WAIT still");telemetry.update();
+                sleep(10);
+            }
+            if(!opModeIsActive()||abort()||!ready||ms()-initTime>=90000||!arm.delete()){Log.i(TAG,"NO START");return;}
+            loc.update(); Pose start=loc.state().pose();
+            double v=battery.getVoltage();
+            if(pp.getDeviceStatus()!=GoBildaPinpointDriver.DeviceStatus.READY ||
+                 !(Math.hypot(start.x()-48,start.y()-24)<.2 && Math.abs(start.heading()-home.heading())<.02)
+                 || !(v>11.5) || abort()){Log.i(TAG,"PRECHECK STOP");return;}
+            Log.i(TAG,"START voltage="+v);
+            long t=ms(),sample=-80,lastProgress=t,prev=t;
+            double best=0,lastPower=0;
+            String cause="time";
+            while(opModeIsActive()&&!abort()&&ms()-t<2100){
+                loc.update(); Pose p=loc.state().pose();
+                if(pp.getDeviceStatus()!=GoBildaPinpointDriver.DeviceStatus.READY){cause="pinpoint";break;}
+                double dx=p.x()-start.x(),dy=p.y()-start.y(),dh=Math.toDegrees(p.heading()-start.heading());
+                long now=ms(),elapsed=now-t;
+                if(!(dx>-.30 && dx<12.6 && Math.abs(dy)<1.05 && Math.abs(dh)<5)){cause="off course";break;}
+                if(now-prev>145){cause="delay";break;}
+                prev=now;
+                if(dx>=11.68){cause="brake at target";break;}
+                if(dx>best+.15){best=dx; lastProgress=now;}
+                if(now-lastProgress>=300){cause="no progress";break;}
+                double power=dx<.25 && elapsed<250 ? .50 : dx<8 ? .37 : dx<10.5 ? .28 : .21;
+                if(abort()||!opModeIsActive()||elapsed>=2100)break;
+                if(power!=lastPower){
+                    drive.drive(new DrivePowers(0,-power,0),true);
+                    lastPower=power;
+                }
+                if(elapsed-sample>=65){
+                    sample=elapsed;
+                    double volts=battery.getVoltage();
+                    if(!(volts>=10.8)){cause="low voltage "+volts;break;}
+                    double peak=0;
+                    for(DcMotorEx m:wheels){
+                        if(abort())break;
+                        peak=Math.max(peak,m.getCurrent(CurrentUnit.AMPS));
+                        if(!(peak<5.0))break;
+                    }
+                    if(!(peak<5.0)){cause="overcurrent "+peak;break;}
+                    Log.i(TAG,String.format(Locale.US,"%d ms cmd=%.2f dx=%.3f dy=%.3f dh=%.2f V=%.3f maxA=%.2f",elapsed,power,dx,dy,dh,volts,peak));
+                }
+                sleep(3);
+            }
+            drive.stop(true);
+            Log.i(TAG,"OFF ms="+(ms()-t)+" reason="+(abort()?"cancel":cause));
+            if(!abort())sleep(450);
+            loc.update(); Pose p=loc.state().pose();
+            Log.i(TAG,"END x="+p.x()+" y="+p.y()+" heading="+Math.toDegrees(p.heading())+" status="+pp.getDeviceStatus());
+        } finally {drive.stop(true);Log.i(TAG,"STOP");}
+    }
+}

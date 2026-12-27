@@ -1,0 +1,8 @@
+BIOBUZZ_2026/
+**/__pycache__/
+*.pyc
+.env
+.env.*
+local.properties
+.graphify_python
+.graphify_root

@@ -1,0 +1,15 @@
+{
+  "apk_sha256": "b7ab2a67fa9ca76cf0d6e38b883387caa5a11d227cf7255f6711dab9a8b65822",
+  "installed_sha256": "b7ab2a67fa9ca76cf0d6e38b883387caa5a11d227cf7255f6711dab9a8b65822",
+  "verified": true,
+  "feedback_recovery_lanes": [
+    "POLLEN",
+    "NECTAR"
+  ],
+  "shooter_reverse_power": -0.2,
+  "arrival_cases": 232,
+  "postfeed_synthetic_cases": 24,
+  "encoderless_candidate": "TeleopMech RED Encoderless TEST",
+  "competition_default_changed": false,
+  "physical_validation": "pending"
+}

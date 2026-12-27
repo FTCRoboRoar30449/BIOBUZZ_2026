@@ -1,0 +1,640 @@
+--------- beginning of main
+12-22 18:48:13.318  3818  3946 V Robocol : received command: CMD_SET_MATCH_NUMBER(10625) 0
+12-22 18:48:13.319  3818  3946 V Robocol : received command: CMD_INIT_OP_MODE(10626) Shot Route Drive
+12-22 18:48:13.350  3818  4023 V RobotCore: thread: ...terminating 'OpModeThread'
+12-22 18:48:13.354  3818  3972 I RobotCore: Attempting to switch to OpMode Shot Route Drive
+12-22 18:48:13.373  3818  3972 I RobotCore: ******************** START - OPMODE Shot Route Drive ********************
+12-22 18:48:13.581  3818  3972 D HardwareMap: Clearing which device instances have been retrieved
+12-22 18:48:13.585  3818  4027 V RobotCore: thread: 'OpModeThread' starting...
+12-22 18:48:13.589  3818  4027 I I2C     : Automatically initializing I2C device GoBildaPinpointDriver (USB (embedded); module 173; bus 1; addr7=0x31)
+12-22 18:48:13.608  3818  3950 V Robocol : sending CMD_NOTIFY_INIT_OP_MODE(6862), attempt: 0
+12-22 18:48:13.833  3818  3946 V Robocol : received command: CMD_RUN_OP_MODE(10641) Shot Route Drive
+12-22 18:48:13.849  3818  3950 V Robocol : sending CMD_NOTIFY_RUN_OP_MODE(6915), attempt: 0
+12-22 18:48:14.201  3818  4027 I I2C     : Automatically initializing I2C device BHI260IMU (BHI260 IMU on USB (embedded); module 173; bus 0; addr7=0x28)
+12-22 18:48:14.204  3818  4027 V BHI260IMU: Suppressing I2C warnings while we check for a BHI260AP IMU
+12-22 18:48:14.208  3818  4027 V BHI260IMU: Found BHI260AP IMU
+12-22 18:48:14.229  3818  4027 D BHI260IMU: Firmware version: 20
+12-22 18:48:14.244  3818  4027 I I2C     : Automatically initializing I2C device RevColorSensorV3 (USB (embedded); module 2; bus 0; addr7=0x52)
+12-22 18:48:14.245  3818  4027 V BroadcomColorSensorImpl: internalInitialize()...
+12-22 18:48:14.257  3818  4027 V BroadcomColorSensorImpl: state: 07 37 20 1d 42 01 c2 
+12-22 18:48:14.258  3818  4027 V BroadcomColorSensorImpl: setGain(0x01)
+12-22 18:48:14.263  3818  4027 V BroadcomColorSensorImpl: setLEDParameters(0x37)
+12-22 18:48:14.269  3818  4027 V BroadcomColorSensorImpl: setProximityPulseCount(0x20)
+12-22 18:48:14.275  3818  4027 V BroadcomColorSensorImpl: setPSMeasRate(0x1d)
+12-22 18:48:14.281  3818  4027 V BroadcomColorSensorImpl: setLSMeasRate(0x42)
+12-22 18:48:14.293  3818  4027 V BroadcomColorSensorImpl: enable() enabled=0x07...
+12-22 18:48:14.305  3818  4027 V BroadcomColorSensorImpl: ...enable() enabled=0x07
+12-22 18:48:14.312  3818  4027 V BroadcomColorSensorImpl: state: 07 37 20 1d 42 01 c2 
+12-22 18:48:14.312  3818  4027 V BroadcomColorSensorImpl: ...internalInitialize()
+12-22 18:48:14.313  3818  4027 I I2C     : Automatically initializing I2C device RevColorSensorV3 (USB (embedded); module 2; bus 1; addr7=0x52)
+12-22 18:48:14.313  3818  4027 V BroadcomColorSensorImpl: internalInitialize()...
+12-22 18:48:14.326  3818  4027 V BroadcomColorSensorImpl: state: 07 37 20 1d 42 01 c2 
+12-22 18:48:14.327  3818  4027 V BroadcomColorSensorImpl: setGain(0x01)
+12-22 18:48:14.333  3818  4027 V BroadcomColorSensorImpl: setLEDParameters(0x37)
+12-22 18:48:14.339  3818  4027 V BroadcomColorSensorImpl: setProximityPulseCount(0x20)
+12-22 18:48:14.345  3818  4027 V BroadcomColorSensorImpl: setPSMeasRate(0x1d)
+12-22 18:48:14.355  3818  4027 V BroadcomColorSensorImpl: setLSMeasRate(0x42)
+12-22 18:48:14.370  3818  4027 V BroadcomColorSensorImpl: enable() enabled=0x07...
+12-22 18:48:14.381  3818  4027 V BroadcomColorSensorImpl: ...enable() enabled=0x07
+12-22 18:48:14.388  3818  4027 V BroadcomColorSensorImpl: state: 07 37 20 1d 42 01 c2 
+12-22 18:48:14.388  3818  4027 V BroadcomColorSensorImpl: ...internalInitialize()
+12-22 18:48:14.389  3818  4027 I I2C     : Automatically initializing I2C device RevColorSensorV3 (USB (embedded); module 2; bus 3; addr7=0x52)
+12-22 18:48:14.389  3818  4027 V BroadcomColorSensorImpl: internalInitialize()...
+12-22 18:48:14.400  3818  4027 V BroadcomColorSensorImpl: state: 07 37 20 1d 42 01 c2 
+12-22 18:48:14.400  3818  4027 V BroadcomColorSensorImpl: setGain(0x01)
+12-22 18:48:14.406  3818  4027 V BroadcomColorSensorImpl: setLEDParameters(0x37)
+12-22 18:48:14.412  3818  4027 V BroadcomColorSensorImpl: setProximityPulseCount(0x20)
+12-22 18:48:14.417  3818  4027 V BroadcomColorSensorImpl: setPSMeasRate(0x1d)
+12-22 18:48:14.423  3818  4027 V BroadcomColorSensorImpl: setLSMeasRate(0x42)
+12-22 18:48:14.433  3818  4027 V BroadcomColorSensorImpl: enable() enabled=0x07...
+12-22 18:48:14.443  3818  4027 V BroadcomColorSensorImpl: ...enable() enabled=0x07
+12-22 18:48:14.449  3818  4027 V BroadcomColorSensorImpl: state: 07 37 20 1d 42 01 c2 
+12-22 18:48:14.449  3818  4027 V BroadcomColorSensorImpl: ...internalInitialize()
+12-22 18:48:14.450  3818  4027 I I2C     : Automatically initializing I2C device RevColorSensorV3 (USB (embedded); module 2; bus 2; addr7=0x52)
+12-22 18:48:14.450  3818  4027 V BroadcomColorSensorImpl: internalInitialize()...
+12-22 18:48:14.462  3818  4027 V BroadcomColorSensorImpl: state: 07 37 20 1d 42 01 c2 
+12-22 18:48:14.462  3818  4027 V BroadcomColorSensorImpl: setGain(0x01)
+12-22 18:48:14.467  3818  4027 V BroadcomColorSensorImpl: setLEDParameters(0x37)
+12-22 18:48:14.473  3818  4027 V BroadcomColorSensorImpl: setProximityPulseCount(0x20)
+12-22 18:48:14.478  3818  4027 V BroadcomColorSensorImpl: setPSMeasRate(0x1d)
+12-22 18:48:14.484  3818  4027 V BroadcomColorSensorImpl: setLSMeasRate(0x42)
+12-22 18:48:14.494  3818  4027 V BroadcomColorSensorImpl: enable() enabled=0x07...
+12-22 18:48:14.505  3818  4027 V BroadcomColorSensorImpl: ...enable() enabled=0x07
+12-22 18:48:14.512  3818  4027 V BroadcomColorSensorImpl: state: 07 37 20 1d 42 01 c2 
+12-22 18:48:14.512  3818  4027 V BroadcomColorSensorImpl: ...internalInitialize()
+12-22 18:48:14.513  3818  4027 I I2C     : Automatically initializing I2C device RevColorSensorV3 (USB (embedded); module 173; bus 3; addr7=0x52)
+12-22 18:48:14.514  3818  4027 V BroadcomColorSensorImpl: internalInitialize()...
+12-22 18:48:14.523  3818  4027 V BroadcomColorSensorImpl: state: 07 37 20 1d 42 01 c2 
+12-22 18:48:14.523  3818  4027 V BroadcomColorSensorImpl: setGain(0x01)
+12-22 18:48:14.528  3818  4027 V BroadcomColorSensorImpl: setLEDParameters(0x37)
+12-22 18:48:14.532  3818  4027 V BroadcomColorSensorImpl: setProximityPulseCount(0x20)
+12-22 18:48:14.536  3818  4027 V BroadcomColorSensorImpl: setPSMeasRate(0x1d)
+12-22 18:48:14.540  3818  4027 V BroadcomColorSensorImpl: setLSMeasRate(0x42)
+12-22 18:48:14.548  3818  4027 V BroadcomColorSensorImpl: enable() enabled=0x07...
+12-22 18:48:14.555  3818  4027 V BroadcomColorSensorImpl: ...enable() enabled=0x07
+12-22 18:48:14.561  3818  4027 V BroadcomColorSensorImpl: state: 07 37 20 1d 42 01 c2 
+12-22 18:48:14.561  3818  4027 V BroadcomColorSensorImpl: ...internalInitialize()
+12-22 18:48:14.562  3818  4027 I I2C     : Automatically initializing I2C device RevColorSensorV3 (USB (embedded); module 173; bus 2; addr7=0x52)
+12-22 18:48:14.563  3818  4027 V BroadcomColorSensorImpl: internalInitialize()...
+12-22 18:48:14.572  3818  4027 V BroadcomColorSensorImpl: state: 07 37 20 1d 42 01 c2 
+12-22 18:48:14.572  3818  4027 V BroadcomColorSensorImpl: setGain(0x01)
+12-22 18:48:14.576  3818  4027 V BroadcomColorSensorImpl: setLEDParameters(0x37)
+12-22 18:48:14.580  3818  4027 V BroadcomColorSensorImpl: setProximityPulseCount(0x20)
+12-22 18:48:14.585  3818  4027 V BroadcomColorSensorImpl: setPSMeasRate(0x1d)
+12-22 18:48:14.589  3818  4027 V BroadcomColorSensorImpl: setLSMeasRate(0x42)
+12-22 18:48:14.599  3818  4027 V BroadcomColorSensorImpl: enable() enabled=0x07...
+12-22 18:48:14.608  3818  4027 V BroadcomColorSensorImpl: ...enable() enabled=0x07
+12-22 18:48:14.613  3818  4027 V BroadcomColorSensorImpl: state: 07 37 20 1d 42 01 c2 
+12-22 18:48:14.614  3818  4027 V BroadcomColorSensorImpl: ...internalInitialize()
+12-22 18:48:14.688  3818  4027 I System.out: OpenCvCameraBase ctor: EasyOpenCV version 1.7.3
+12-22 18:48:14.692  3818  4028 D CameraManager: doOpenCamera()...
+12-22 18:48:14.692  3818  4028 D CameraManager: requesting permission for camera: Webcam(6519A810)
+12-22 18:48:14.708  3818  4028 D WebcamNameImpl: requesting permission for /dev/bus/usb/001/002
+12-22 18:48:14.708  3818  4028 V WebcamNameImpl: asyncRequestUsbPermission()...
+12-22 18:48:14.712  3818  4028 D WebcamNameImpl: permission already available for /dev/bus/usb/001/002
+12-22 18:48:14.713  3818  4028 V WebcamNameImpl: ...asyncRequestUsbPermission()
+12-22 18:48:14.713  3818  3918 D WebcamNameImpl: permission for /dev/bus/usb/001/002=true
+12-22 18:48:14.713  3818  4028 D ContinuationSynchronizer: awaiting(camera open)...
+12-22 18:48:14.713  3818  3918 D CameraManager: permission granted for camera: Webcam(6519A810)
+12-22 18:48:14.714  3818  3918 D CameraManager: asyncOpenCamera(Webcam(6519A810))...
+12-22 18:48:14.715  3818  3918 D CameraManager: asyncOpenWebcam(Webcam(6519A810))...
+12-22 18:48:14.715  3818  3918 V UsbResiliantWebcam: construct(0x079547a7)
+12-22 18:48:14.716  3818  3918 D UsbResiliantWebcam: openAssumingPermission()...
+12-22 18:48:14.725  3818  3918 D UvcContext: usb device is *not* UVC compatible, /dev/bus/usb/003/005
+12-22 18:48:14.726  3818  3918 D UvcContext: usb device is *not* UVC compatible, /dev/bus/usb/003/003
+12-22 18:48:14.726  3818  3918 D UvcContext: found webcam: usbPath=/dev/bus/usb/001/002 vid=0x46D pid=0x825 serial=6519A810 product=C270 HD WEBCAM
+12-22 18:48:14.726  3818  3918 D Uvc     : [jni_context.cpp:120] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcContext_nativeCreateUvcDevice()...
+12-22 18:48:14.726  3818  3918 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcContext_nativeCreateUvcDevice: enter...
+12-22 18:48:14.727  3818  3918 D libusb  : [37.062737] [00000f4e] libusb: debug [op_create] op_create: szUsbPath=/dev/bus/usb/001/002 szSysfsDir=1-1
+12-22 18:48:14.727  3818  3918 D Uvc     : [device.cpp:613] uvc_create_uvc_device()...
+12-22 18:48:14.727  3818  3918 D Uvc     : [libuvc_internal.h:276] uvc_device::uvc_device()...
+12-22 18:48:14.727  3818  3918 D Uvc     : [libuvc_internal.h:305] acquired vid=1133 & pid=2085
+12-22 18:48:14.728  3818  3918 D Uvc     : [libuvc_internal.h:276] ...uvc_device::uvc_device()
+12-22 18:48:14.728  3818  3918 D Uvc     : [device.cpp:613] ...uvc_create_uvc_device() rc=0
+12-22 18:48:14.728  3818  3918 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcContext_nativeCreateUvcDevice: ...exit
+12-22 18:48:14.728  3818  3918 D Uvc     : [jni_context.cpp:120] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcContext_nativeCreateUvcDevice()
+12-22 18:48:14.728  3818  3950 V Robocol : sending CMD_STREAM_CHANGE(7075), attempt: 0
+12-22 18:48:14.728  3818  3918 V UvcDevice: construct(pointer=0x7d28b20880|null)
+12-22 18:48:14.728  3818  3918 D Uvc     : [jni_device.cpp:108] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeGetLibUsbDevice()...
+12-22 18:48:14.728  3818  3918 D Uvc     : [jni_device.cpp:108] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeGetLibUsbDevice()
+12-22 18:48:14.729  3818  3918 V LibUsbDevice: construct(pointer=0x7d43fec700)
+12-22 18:48:14.729  3818  3950 V Robocol : sending CMD_STREAM_CHANGE(7078), attempt: 0
+12-22 18:48:14.736  3818  3918 D UvcDevice: open()...
+12-22 18:48:14.747  3818  4027 I RoboRoar: SESSION Route-1797994094180.csv
+12-22 18:48:14.747  3818  4027 I RoboRoar: SETTINGS gateMs=1000 cruise=1.0 belt=1.0 reverseMs=400 scoopUp=0.455 scoopDown=0.355 shakeEnd=0.36 shakeMs=250
+12-22 18:48:14.747  3818  4027 I RoboRoar: INDEX autoGate=1 preSpin=0 reversePower=0.2 leftMM=50.0/55.0 rightMM=50.0/55.0 voteMs=100 bedMM=40.0/45.0 delayMs=50 indexTicks=250
+12-22 18:48:14.748  3818  4027 I RoboRoar: TRIAL First feed at-speed hold ms=370
+12-22 18:48:14.756  3818  4027 I RoboRoar: TRIAL Drive LFMot mode=RUN_WITHOUT_ENCODER -> RUN_WITHOUT_ENCODER enabled=true direction=REVERSE
+12-22 18:48:14.761  3818  4027 I RoboRoar: TRIAL Drive RFMot mode=RUN_WITHOUT_ENCODER -> RUN_WITHOUT_ENCODER enabled=true direction=FORWARD
+12-22 18:48:14.771  3818  4027 I RoboRoar: TRIAL Drive LBMot mode=RUN_WITHOUT_ENCODER -> RUN_WITHOUT_ENCODER enabled=true direction=REVERSE
+12-22 18:48:14.779  3818  4027 I RoboRoar: TRIAL Drive RBMot mode=RUN_WITHOUT_ENCODER -> RUN_WITHOUT_ENCODER enabled=true direction=FORWARD
+12-22 18:48:14.791  3818  4027 I RoboRoar: TRIAL PAUSED B=false
+12-22 18:48:14.808  3818  3950 V Robocol : sending CMD_STREAM_CHANGE(7096), attempt: 0
+12-22 18:48:14.815  3818  3918 D Uvc     : [jni_device.cpp:50] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeSetUsbDeviceInfo()...
+12-22 18:48:14.815  3818  3918 D Uvc     : [jni_device.cpp:50] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeSetUsbDeviceInfo()
+12-22 18:48:14.815  3818  3918 D Uvc     : [jni_device.cpp:233] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeOpenDeviceHandle()...
+12-22 18:48:14.816  3818  3918 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeOpenDeviceHandle: enter...
+12-22 18:48:14.816  3818  3918 D Uvc     : [device.cpp:279] uvc_open()...
+12-22 18:48:14.816  3818  3918 D Uvc     : [libuvc_internal.h:286] uvc_device::open()...
+12-22 18:48:14.816  3818  3918 D libusb  : [37.151442] [00000f4e] libusb: debug [op_open] op_open: szUsbPath=/dev/bus/usb/001/002
+12-22 18:48:14.816  3818  3918 D Uvc     : [libuvc_internal.h:286] ...uvc_device::open() rc=0
+12-22 18:48:14.816  3818  3918 D Uvc     : [device.cpp:295] calling libusb_reset_device()...
+12-22 18:48:14.822  3818  4027 I RoboRoar: SCOOP cmd=0.455 rangeIn=50.11985511719391 state=IDLE
+12-22 18:48:14.822  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=0.0 worstMs=0.0 turretDeg=0.0 turretEncDeg=NaN turretErrorDeg=NaN turretSettled=false volleyReferenceDeg=NaN turretServo=0.39335 status=CANCELLED pose=47.999998077632874/23.999999038816437/90.00000250447816 tag=null
+12-22 18:48:14.825  3818  4027 I RoboRoar: TRIAL STOPPED POLLEN IDLE P=0 N=0 Paused. Verify position, release controls, then RB.
+12-22 18:48:15.086  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=22.005346751091807 worstMs=32.0 turretDeg=0.0 turretEncDeg=NaN turretErrorDeg=NaN turretSettled=false volleyReferenceDeg=NaN turretServo=0.39335 status=CANCELLED pose=48.00104576771654/24.000928983913635/90.00401865571014 tag=null
+12-22 18:48:15.341  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=23.18964728531727 worstMs=41.0 turretDeg=0.0 turretEncDeg=NaN turretErrorDeg=NaN turretSettled=false volleyReferenceDeg=NaN turretServo=0.393 status=CANCELLED pose=48.00285279281496/24.00256539892963/90.01101276942023 tag=null
+12-22 18:48:15.413  3818  3918 D Uvc     : [device.cpp:303] ...libusb_reset_device() called
+12-22 18:48:15.413  3818  3918 D Uvc     : [device.cpp:311] libusb_open() = 0
+12-22 18:48:15.413  3818  3918 D Uvc     : [libuvc_internal.h:658] uvc_device_handle::uvc_device_handle()...
+12-22 18:48:15.413  3818  3918 D Uvc     : [libuvc_internal.h:658] ...uvc_device_handle::uvc_device_handle()
+12-22 18:48:15.413  3818  3918 D Uvc     : [device.cpp:386] uvc_get_device_info()...
+12-22 18:48:15.413  3818  3918 D libusb  : [37.748634] [00000f4e] libusb: debug [op_get_config_descriptor] op_get_config_descriptor: config_index=0
+12-22 18:48:15.413  3818  3918 D libusb  : [37.748682] [00000f4e] libusb: debug [op_get_config_descriptor] op_get_config_descriptor: config_index=0
+12-22 18:48:15.413  3818  3918 D Uvc     : [device.cpp:986] uvc_scan_control()...
+12-22 18:48:15.413  3818  3918 D Uvc     : [device.cpp:1041] uvc_parse_vc_header()...
+12-22 18:48:15.413  3818  3918 D Uvc     : [device.cpp:1284] uvc_scan_streaming()...
+12-22 18:48:15.413  3818  3918 D Uvc     : [device.cpp:1340] uvc_parse_vs_input_header()...
+12-22 18:48:15.413  3818  3918 D Uvc     : [device.cpp:1340] ...uvc_parse_vs_input_header() rc=0
+12-22 18:48:15.413  3818  3918 D Uvc     : [device.cpp:1389] uvc_parse_vs_format_uncompressed()...
+12-22 18:48:15.413  3818  3918 D Uvc     : [device.cpp:1389] ...uvc_parse_vs_format_uncompressed() rc=0
+12-22 18:48:15.413  3818  3918 V Uvc     : [device.cpp:1630] unsupported descriptor subtype: 13 UVC_VS_COLORFORMAT
+12-22 18:48:15.413  3818  3918 D Uvc     : [device.cpp:1449] uvc_parse_vs_format_mjpeg()...
+12-22 18:48:15.413  3818  3918 D Uvc     : [device.cpp:1449] ...uvc_parse_vs_format_mjpeg() rc=0
+12-22 18:48:15.414  3818  3918 V Uvc     : [device.cpp:1630] unsupported descriptor subtype: 13 UVC_VS_COLORFORMAT
+12-22 18:48:15.414  3818  3918 D Uvc     : [device.cpp:1284] ...uvc_scan_streaming() rc=0
+12-22 18:48:15.414  3818  3918 D Uvc     : [device.cpp:1041] ...uvc_parse_vc_header() rc=0
+12-22 18:48:15.414  3818  3918 D Uvc     : [device.cpp:1083] uvc_parse_vc_input_terminal()...
+12-22 18:48:15.414  3818  3918 D Uvc     : [device.cpp:1083] ...uvc_parse_vc_input_terminal() rc=0
+12-22 18:48:15.414  3818  3918 D Uvc     : [device.cpp:1156] uvc_parse_vc_processing_unit()...
+12-22 18:48:15.414  3818  3918 D Uvc     : [device.cpp:1156] ...uvc_parse_vc_processing_unit() rc=0
+12-22 18:48:15.414  3818  3918 D Uvc     : [device.cpp:986] ...uvc_scan_control() rc=0
+12-22 18:48:15.414  3818  3918 D Uvc     : [device.cpp:386] ...uvc_get_device_info() rc=0
+12-22 18:48:15.414  3818  3918 D Uvc     : [device.cpp:326] claiming control interface 0
+12-22 18:48:15.414  3818  3918 D Uvc     : [libuvc_internal.h:692] uvc_device_handle::claimInterface(idx=0)...
+12-22 18:48:15.414  3818  3918 D UvcDevice: claimInterface(0)
+12-22 18:48:15.415  3818  3918 D UvcDevice: claimInterface(0) succeeded
+12-22 18:48:15.415  3818  3918 D Uvc     : [libuvc_internal.h:705] claimInterface(0) succeeded
+12-22 18:48:15.415  3818  3918 D Uvc     : [libuvc_internal.h:692] ...uvc_device_handle::claimInterface() rc=0
+12-22 18:48:15.415  3818  3918 D Uvc     : [device.cpp:279] ...uvc_open() rc=0
+12-22 18:48:15.415  3818  3918 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeOpenDeviceHandle: ...exit
+12-22 18:48:15.415  3818  3918 D Uvc     : [jni_device.cpp:233] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeOpenDeviceHandle()
+12-22 18:48:15.415  3818  3918 V UvcDeviceHandle: construct(pointer=0x7d28a0c000)
+12-22 18:48:15.416  3818  3918 V CameraImpl: construct(0x05c4b743)
+12-22 18:48:15.417  3818  3918 D UsbResiliantWebcam.InterveningStateCallback: onOpened() camera=CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002)))...
+12-22 18:48:15.417  3818  3918 D UsbResiliantWebcam: changeDelegatedCamera(null->CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002))))...
+12-22 18:48:15.418  3818  3918 D UvcApiFocusControl: isModeSupported(Auto)...
+12-22 18:48:15.418  3818  3918 D UvcApiFocusControl: ...isModeSupported(Auto): false
+12-22 18:48:15.419  3818  3918 D UvcApiFocusControl: isModeSupported(ContinuousAuto)...
+12-22 18:48:15.419  3818  3918 D UvcApiFocusControl: ...isModeSupported(ContinuousAuto): false
+12-22 18:48:15.419  3818  3918 D UvcApiFocusControl: isModeSupported(Macro)...
+12-22 18:48:15.419  3818  3918 D UvcApiFocusControl: ...isModeSupported(Macro): false
+12-22 18:48:15.420  3818  3918 D UvcApiFocusControl: isModeSupported(Infinity)...
+12-22 18:48:15.420  3818  3918 D UvcApiFocusControl: ...isModeSupported(Infinity): false
+12-22 18:48:15.420  3818  3918 D UvcApiFocusControl: isModeSupported(Fixed)...
+12-22 18:48:15.420  3818  3918 D UvcApiFocusControl: ...isModeSupported(Fixed): true
+12-22 18:48:15.420  3818  3918 D UvcApiFocusControl: isFocusLengthSupported...
+12-22 18:48:15.421  3818  3918 D UvcApiFocusControl: ...isFocusLengthSupported: false
+12-22 18:48:15.423  3818  3918 D CachingExposureControl: onCameraChanged(null->CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002))))...
+12-22 18:48:15.424  3818  3918 D UvcApiExposureControl: isModeSupported(Auto)...
+12-22 18:48:15.425  3818  3918 D UvcApiExposureControl: ...isModeSupported(Auto): false
+12-22 18:48:15.426  3818  3918 D UvcApiExposureControl: isModeSupported(ContinuousAuto)...
+12-22 18:48:15.427  3818  3918 D UvcApiExposureControl: ...isModeSupported(ContinuousAuto): false
+12-22 18:48:15.427  3818  3918 D UvcApiExposureControl: isModeSupported(Manual)...
+12-22 18:48:15.429  3818  3918 D UvcApiExposureControl: ...isModeSupported(Manual): true
+12-22 18:48:15.429  3818  3918 D UvcApiExposureControl: isModeSupported(ShutterPriority)...
+12-22 18:48:15.431  3818  3918 D UvcApiExposureControl: ...isModeSupported(ShutterPriority): false
+12-22 18:48:15.431  3818  3918 D UvcApiExposureControl: isModeSupported(AperturePriority)...
+12-22 18:48:15.433  3818  3918 D UvcApiExposureControl: ...isModeSupported(AperturePriority): true
+12-22 18:48:15.433  3818  3918 D UvcApiExposureControl: isExposureSupported()...
+12-22 18:48:15.433  3818  3918 D UvcApiExposureControl: ...isExposureSupported(): true
+12-22 18:48:15.433  3818  3918 D UvcApiExposureControl: getMinExposure(NANOSECONDS)...
+12-22 18:48:15.434  3818  3918 D Uvc     : [jni_devicehandle.cpp:654] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetMinExposure()...
+12-22 18:48:15.435  3818  3918 D Uvc     : [jni_devicehandle.cpp:654] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetMinExposure()
+12-22 18:48:15.436  3818  3918 D UvcApiExposureControl: ...getMinExposure(NANOSECONDS): 100000
+12-22 18:48:15.436  3818  3918 D UvcApiExposureControl: getMaxExposure(NANOSECONDS)...
+12-22 18:48:15.438  3818  3918 D UvcApiExposureControl: ...getMaxExposure(NANOSECONDS): 1000000000
+12-22 18:48:15.438  3818  3918 D UvcApiExposureControl: getMode()...
+12-22 18:48:15.438  3818  3918 D Uvc     : [jni_devicehandle.cpp:502] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetExposureModeId()...
+12-22 18:48:15.439  3818  3918 D Uvc     : [jni_devicehandle.cpp:502] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetExposureModeId()
+12-22 18:48:15.440  3818  3918 D UvcApiExposureControl: ...getMode(): AperturePriority
+12-22 18:48:15.442  3818  3918 D CachingExposureControl: ...onCameraChanged(null->CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002))))
+12-22 18:48:15.442  3818  3918 D UvcApiPtzControl: getMinZoom()...
+12-22 18:48:15.443  3818  3918 E UvcDeviceHandle: [jni_devicehandle.cpp:218] Failed to get min zoom : error -9
+12-22 18:48:15.443  3818  3918 D UvcApiPtzControl: ...getMinZoom(): 0
+12-22 18:48:15.443  3818  3918 D UvcApiPtzControl: getMaxZoom()...
+12-22 18:48:15.444  3818  3918 E UvcDeviceHandle: [jni_devicehandle.cpp:241] Failed to get max zoom : error -9
+12-22 18:48:15.445  3818  3918 D UvcApiPtzControl: ...getMaxZoom(): 0
+12-22 18:48:15.445  3818  3918 D UvcApiPtzControl: getMinPanTilt()...
+12-22 18:48:15.446  3818  3918 E UvcDeviceHandle: [jni_devicehandle.cpp:364] Failed to get min pan/tilt : error -9
+12-22 18:48:15.446  3818  3918 D UvcApiPtzControl: ...getMinPanTilt(): org.firstinspires.ftc.robotcore.external.hardware.camera.controls.PtzControl$PanTiltHolder@56aa1c0
+12-22 18:48:15.446  3818  3918 D UvcApiPtzControl: getMaxPanTilt()...
+12-22 18:48:15.447  3818  3918 E UvcDeviceHandle: [jni_devicehandle.cpp:332] Failed to get max pan/tilt : error -9
+12-22 18:48:15.448  3818  3918 D UvcApiPtzControl: ...getMaxPanTilt(): org.firstinspires.ftc.robotcore.external.hardware.camera.controls.PtzControl$PanTiltHolder@62f8ef9
+12-22 18:48:15.448  3818  3918 D UvcApiPtzControl: getZoom()...
+12-22 18:48:15.449  3818  3918 E UvcDeviceHandle: [jni_devicehandle.cpp:195] Failed to get zoom : error -9
+12-22 18:48:15.449  3818  3918 D UvcApiPtzControl: ...getZoom(): 0
+12-22 18:48:15.449  3818  3918 D UvcApiPtzControl: getPanTilt()...
+12-22 18:48:15.450  3818  3918 E UvcDeviceHandle: [jni_devicehandle.cpp:300] Failed to get pan/tilt : error -9
+12-22 18:48:15.451  3818  3918 D UvcApiPtzControl: ...getPanTilt(): org.firstinspires.ftc.robotcore.external.hardware.camera.controls.PtzControl$PanTiltHolder@d65ee3e
+12-22 18:48:15.451  3818  3918 D UvcApiGainControl: getMinGain()...
+12-22 18:48:15.451  3818  3918 D Uvc     : [jni_devicehandle.cpp:903] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetMinGain()...
+12-22 18:48:15.453  3818  3918 D Uvc     : [jni_devicehandle.cpp:903] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetMinGain()
+12-22 18:48:15.453  3818  3918 D UvcApiGainControl: ...getMinGain(): 0
+12-22 18:48:15.453  3818  3918 D UvcApiGainControl: getMaxGain()...
+12-22 18:48:15.453  3818  3918 D Uvc     : [jni_devicehandle.cpp:926] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetMaxGain()...
+12-22 18:48:15.455  3818  3918 D Uvc     : [jni_devicehandle.cpp:926] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetMaxGain()
+12-22 18:48:15.455  3818  3918 D UvcApiGainControl: ...getMaxGain(): 255
+12-22 18:48:15.455  3818  3918 D UvcApiGainControl: getGain()...
+12-22 18:48:15.455  3818  3918 D Uvc     : [jni_devicehandle.cpp:949] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetGain()...
+12-22 18:48:15.457  3818  3918 D Uvc     : [jni_devicehandle.cpp:949] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetGain()
+12-22 18:48:15.457  3818  3918 D UvcApiGainControl: ...getGain(): 0
+12-22 18:48:15.457  3818  3918 D UvcApiWhiteBalanceControl: getMinWhiteBalanceTemperature()...
+12-22 18:48:15.457  3818  3918 D Uvc     : [jni_devicehandle.cpp:735] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetMinWhiteBalanceTemperature()...
+12-22 18:48:15.458  3818  3918 D Uvc     : [jni_devicehandle.cpp:735] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetMinWhiteBalanceTemperature()
+12-22 18:48:15.459  3818  3918 D UvcApiWhiteBalanceControl: ...getMinWhiteBalanceTemperature(): 0
+12-22 18:48:15.459  3818  3918 D UvcApiWhiteBalanceControl: getMaxWhiteBalanceTemperature()...
+12-22 18:48:15.459  3818  3918 D Uvc     : [jni_devicehandle.cpp:757] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetMaxWhiteBalanceTemperature()...
+12-22 18:48:15.460  3818  3918 D Uvc     : [jni_devicehandle.cpp:757] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetMaxWhiteBalanceTemperature()
+12-22 18:48:15.461  3818  3918 D UvcApiWhiteBalanceControl: ...getMaxWhiteBalanceTemperature(): 10000
+12-22 18:48:15.461  3818  3918 D UvcApiWhiteBalanceControl: getWhiteBalanceTemperature()...
+12-22 18:48:15.461  3818  3918 D Uvc     : [jni_devicehandle.cpp:802] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetWhiteBalanceTemperature()...
+12-22 18:48:15.462  3818  3918 D Uvc     : [jni_devicehandle.cpp:802] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetWhiteBalanceTemperature()
+12-22 18:48:15.463  3818  3918 D UvcApiWhiteBalanceControl: ...getWhiteBalanceTemperature(): 4000
+12-22 18:48:15.463  3818  3918 D UsbResiliantWebcam: ...changeDelegatedCamera(null->CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002))))
+12-22 18:48:15.463  3818  3918 D UsbResiliantWebcam: openSelfAndReport()...
+12-22 18:48:15.463  3818  3918 V CameraImpl: construct(0x04f1849f)
+12-22 18:48:15.464  3818  3918 D UsbResiliantWebcam: ...openSelfAndReport()
+12-22 18:48:15.464  3818  3918 D UsbResiliantWebcam.InterveningStateCallback: ...onOpened() camera=CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002)))
+12-22 18:48:15.464  3818  3918 D UvcDevice: ...open()
+12-22 18:48:15.464  3818  3913 D CameraManager: camera reports opened: CameraImpl(UsbResiliantWebcam(Webcam(6519A810)))
+12-22 18:48:15.464  3818  3918 D UsbResiliantWebcam: ...openAssumingPermission()
+12-22 18:48:15.464  3818  3918 D CameraManager: ...asyncOpenWebcam(Webcam(6519A810))
+12-22 18:48:15.464  3818  3918 D CameraManager: ...asyncOpenCamera(Webcam(6519A810))
+12-22 18:48:15.464  3818  3913 D ContinuationSynchronizer: finish("camera reports opened: Webcam(6519A810)": CameraImpl(UsbResiliantWebcam(Webcam(6519A810))))...
+12-22 18:48:15.465  3818  3913 D ContinuationSynchronizer: ...finish("camera reports opened: Webcam(6519A810)": CameraImpl(UsbResiliantWebcam(Webcam(6519A810))))
+12-22 18:48:15.465  3818  4028 D ContinuationSynchronizer: ...awaiting(camera open)
+12-22 18:48:15.465  3818  4028 D CameraManager: ...doOpenCamera()
+12-22 18:48:15.469  3818  4028 D UvcContext: usb device is *not* UVC compatible, /dev/bus/usb/003/005
+12-22 18:48:15.469  3818  4028 D UvcContext: usb device is *not* UVC compatible, /dev/bus/usb/003/003
+12-22 18:48:15.470  3818  4028 D UvcContext: found webcam: usbPath=/dev/bus/usb/001/002 vid=0x46D pid=0x825 serial=6519A810 product=C270 HD WEBCAM
+12-22 18:48:15.470  3818  4028 D Uvc     : [jni_context.cpp:120] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcContext_nativeCreateUvcDevice()...
+12-22 18:48:15.470  3818  4028 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcContext_nativeCreateUvcDevice: enter...
+12-22 18:48:15.470  3818  4028 D libusb  : [37.805997] [00000fbc] libusb: debug [op_create] op_create: szUsbPath=/dev/bus/usb/001/002 szSysfsDir=1-1
+12-22 18:48:15.470  3818  4028 D Uvc     : [device.cpp:613] uvc_create_uvc_device()...
+12-22 18:48:15.470  3818  4028 D Uvc     : [libuvc_internal.h:276] uvc_device::uvc_device()...
+12-22 18:48:15.470  3818  4028 D Uvc     : [libuvc_internal.h:305] acquired vid=1133 & pid=2085
+12-22 18:48:15.470  3818  4028 D Uvc     : [libuvc_internal.h:276] ...uvc_device::uvc_device()
+12-22 18:48:15.470  3818  4028 D Uvc     : [device.cpp:613] ...uvc_create_uvc_device() rc=0
+12-22 18:48:15.471  3818  4028 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcContext_nativeCreateUvcDevice: ...exit
+12-22 18:48:15.471  3818  4028 D Uvc     : [jni_context.cpp:120] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcContext_nativeCreateUvcDevice()
+12-22 18:48:15.471  3818  4028 V UvcDevice: construct(pointer=0x7d28b20ac0|null)
+12-22 18:48:15.471  3818  4028 D Uvc     : [jni_device.cpp:108] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeGetLibUsbDevice()...
+12-22 18:48:15.471  3818  4028 D Uvc     : [jni_device.cpp:108] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeGetLibUsbDevice()
+12-22 18:48:15.472  3818  4028 V LibUsbDevice: construct(pointer=0x7d43fec700)
+12-22 18:48:15.472  3818  4028 V UvcApiCameraCharacteristicsBuilder: construct(0x033819ec)
+12-22 18:48:15.472  3818  4028 D Uvc     : [jni_device.cpp:290] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeGetDeviceInfo()...
+12-22 18:48:15.472  3818  4028 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeGetDeviceInfo: enter...
+12-22 18:48:15.472  3818  4028 D Uvc     : [device.cpp:386] uvc_get_device_info()...
+12-22 18:48:15.472  3818  4028 D libusb  : [37.808056] [00000fbc] libusb: debug [op_get_config_descriptor] op_get_config_descriptor: config_index=0
+12-22 18:48:15.472  3818  4028 D libusb  : [37.808099] [00000fbc] libusb: debug [op_get_config_descriptor] op_get_config_descriptor: config_index=0
+12-22 18:48:15.472  3818  4028 D Uvc     : [device.cpp:986] uvc_scan_control()...
+12-22 18:48:15.472  3818  4028 D Uvc     : [device.cpp:1041] uvc_parse_vc_header()...
+12-22 18:48:15.472  3818  4028 D Uvc     : [device.cpp:1284] uvc_scan_streaming()...
+12-22 18:48:15.472  3818  4028 D Uvc     : [device.cpp:1340] uvc_parse_vs_input_header()...
+12-22 18:48:15.472  3818  4028 D Uvc     : [device.cpp:1340] ...uvc_parse_vs_input_header() rc=0
+12-22 18:48:15.472  3818  4028 D Uvc     : [device.cpp:1389] uvc_parse_vs_format_uncompressed()...
+12-22 18:48:15.472  3818  4028 D Uvc     : [device.cpp:1389] ...uvc_parse_vs_format_uncompressed() rc=0
+12-22 18:48:15.473  3818  4028 V Uvc     : [device.cpp:1630] unsupported descriptor subtype: 13 UVC_VS_COLORFORMAT
+12-22 18:48:15.473  3818  4028 D Uvc     : [device.cpp:1449] uvc_parse_vs_format_mjpeg()...
+12-22 18:48:15.473  3818  4028 D Uvc     : [device.cpp:1449] ...uvc_parse_vs_format_mjpeg() rc=0
+12-22 18:48:15.473  3818  4028 V Uvc     : [device.cpp:1630] unsupported descriptor subtype: 13 UVC_VS_COLORFORMAT
+12-22 18:48:15.473  3818  4028 D Uvc     : [device.cpp:1284] ...uvc_scan_streaming() rc=0
+12-22 18:48:15.473  3818  4028 D Uvc     : [device.cpp:1041] ...uvc_parse_vc_header() rc=0
+12-22 18:48:15.473  3818  4028 D Uvc     : [device.cpp:1083] uvc_parse_vc_input_terminal()...
+12-22 18:48:15.473  3818  4028 D Uvc     : [device.cpp:1083] ...uvc_parse_vc_input_terminal() rc=0
+12-22 18:48:15.473  3818  4028 D Uvc     : [device.cpp:1156] uvc_parse_vc_processing_unit()...
+12-22 18:48:15.473  3818  4028 D Uvc     : [device.cpp:1156] ...uvc_parse_vc_processing_unit() rc=0
+12-22 18:48:15.473  3818  4028 D Uvc     : [device.cpp:986] ...uvc_scan_control() rc=0
+12-22 18:48:15.473  3818  4028 D Uvc     : [device.cpp:386] ...uvc_get_device_info() rc=0
+12-22 18:48:15.473  3818  4028 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeGetDeviceInfo: ...exit
+12-22 18:48:15.473  3818  4028 D Uvc     : [jni_device.cpp:290] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeGetDeviceInfo()
+12-22 18:48:15.474  3818  4028 V UvcDeviceInfo: construct(pointer=0x7d28b3d120)
+12-22 18:48:15.474  3818  4028 V UvcStreamingInterface: construct(pointer=0x7d28b20b40)
+12-22 18:48:15.553  3818  4028 V UvcStreamingInterface: destroy(pointer=0x7d28b20b40)
+12-22 18:48:15.554  3818  4028 V UvcDeviceInfo: destroy(pointer=0x7d28b3d120)
+12-22 18:48:15.554  3818  4028 D Uvc     : [jni_deviceinfo.cpp:63] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceInfo_nativeFreeDeviceInfo()...
+12-22 18:48:15.554  3818  4028 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceInfo_nativeFreeDeviceInfo: enter...
+12-22 18:48:15.554  3818  4028 D Uvc     : [device.cpp:433] uvc_free_device_info()...
+12-22 18:48:15.554  3818  4028 D Uvc     : [device.cpp:433] ...uvc_free_device_info()
+12-22 18:48:15.554  3818  4028 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceInfo_nativeFreeDeviceInfo: ...exit
+12-22 18:48:15.554  3818  4028 D Uvc     : [jni_deviceinfo.cpp:63] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceInfo_nativeFreeDeviceInfo()
+12-22 18:48:15.555  3818  4028 V UvcApiCameraCharacteristicsBuilder: destroy(hash=0x033819ec)
+12-22 18:48:15.555  3818  4028 V UvcDevice: destroy(pointer=0x7d28b20ac0|/dev/bus/usb/001/002)
+12-22 18:48:15.555  3818  4028 D Uvc     : [jni_device.cpp:126] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeReleaseRefDevice()...
+12-22 18:48:15.555  3818  4028 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeReleaseRefDevice: enter...
+12-22 18:48:15.555  3818  4028 D Uvc     : [device.cpp:882] uvc_unref_device()...
+12-22 18:48:15.555  3818  4028 D Uvc     : [device.cpp:882] ...uvc_unref_device()
+12-22 18:48:15.555  3818  4028 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeReleaseRefDevice: ...exit
+12-22 18:48:15.555  3818  4028 D Uvc     : [jni_device.cpp:126] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeReleaseRefDevice()
+12-22 18:48:15.555  3818  4028 V LibUsbDevice: destroy(pointer=0x7d43fec700)
+12-22 18:48:15.556  3818  4028 D Uvc     : [jni_libusb_device.cpp:64] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_LibUsbDevice_nativeReleaseRefDevice()...
+12-22 18:48:15.556  3818  4028 D Uvc     : [jni_libusb_device.cpp:64] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_LibUsbDevice_nativeReleaseRefDevice()
+12-22 18:48:15.557  3818  4028 D CameraCalibrationManager: CameraCalibration(VendorProductCalibrationIdentity(vid=0x046d,pid=0x0825) 640x480 f=822.317,822.317)
+12-22 18:48:15.558  3818  4028 D CameraCalibrationManager: getCameraCalibration(): CameraCalibration(VendorProductCalibrationIdentity(vid=0x046d,pid=0x0825) 640x480 f=822.317,822.317)
+12-22 18:48:15.560  3818  4028 D UsbResiliantWebcam: createCaptureSession()...
+12-22 18:48:15.560  3818  4028 V DelCaptureSession: construct(0x0f5121b5)
+12-22 18:48:15.562  3818  4028 D UsbResiliantWebcam|DelCaptureSession: onCameraChange(null->CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002))))...
+12-22 18:48:15.563  3818  4028 D UsbResiliantWebcam|DelCaptureSession: ...onCameraChange(null->CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002))))
+12-22 18:48:15.564  3818  4028 D CachingExposureControl: onCameraChanged(CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002)))->CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002))))...
+12-22 18:48:15.564  3818  4028 D CachingExposureControl: ...onCameraChanged(CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002)))->CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002))))
+12-22 18:48:15.565  3818  4028 D UsbResiliantWebcam: ...createCaptureSession()
+12-22 18:48:15.565  3818  4000 D UsbResiliantWebcam|DelCaptureSession: startCapture()...
+12-22 18:48:15.566  3818  4000 V DelCaptureSequence: construct(0x04ceb04a)
+12-22 18:48:15.566  3818  4000 D UsbResiliantWebcam|DelCaptureSequence: onCameraChange(null->CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002))))...
+12-22 18:48:15.567  3818  4000 D UsbResiliantWebcam|DelCaptureSequence: pauseStreaming(Stopped)...
+12-22 18:48:15.567  3818  4000 D UsbResiliantWebcam|DelCaptureSequence: ...pauseStreaming(Stopped)
+12-22 18:48:15.567  3818  4000 D UsbResiliantWebcam|DelCaptureSequence: resumeStreaming(Stopped)...
+12-22 18:48:15.567  3818  4000 D UsbResiliantWebcam|DelCaptureSequence: ...resumeStreaming(Stopped)
+12-22 18:48:15.567  3818  4000 D UsbResiliantWebcam|DelCaptureSequence: ...onCameraChange(null->CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002))))
+12-22 18:48:15.568  3818  4000 D UsbResiliantWebcam|DelCaptureSequence: startStreaming(Stopped)...
+12-22 18:48:15.568  3818  4000 D UsbResiliantWebcam|DelCaptureSequence: doStreaming()...
+12-22 18:48:15.568  3818  4000 V UvcApiCaptureSession: construct(0x08f3cbbb)
+12-22 18:48:15.569  3818  3913 D UsbResiliantWebcam|DelCaptureSession: camera session is configured: Webcam(6519A810)
+12-22 18:48:15.570  3818  4000 V UvcApiCameraCaptureSequence: construct(0x0582e8d8)
+12-22 18:48:15.570  3818  4000 D UvcDeviceHandle: getStreamControl(640x480 30)...
+12-22 18:48:15.571  3818  4000 V UvcStreamCtrl: construct(0x0abf2431)
+12-22 18:48:15.571  3818  4000 D Uvc     : [jni_devicehandle.cpp:114] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetStreamControlFormatSize()...
+12-22 18:48:15.571  3818  4000 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetStreamControlFormatSize: enter...
+12-22 18:48:15.571  3818  4000 D Uvc     : [stream.cpp:373] uvc_get_stream_ctrl_format_size()...
+12-22 18:48:15.571  3818  4000 D Uvc     : [libuvc_internal.h:692] uvc_device_handle::claimInterface(idx=1)...
+12-22 18:48:15.571  3818  4000 D UvcDevice: claimInterface(1)
+12-22 18:48:15.572  3818  4000 D UvcDevice: claimInterface(1) succeeded
+12-22 18:48:15.572  3818  4000 D Uvc     : [libuvc_internal.h:705] claimInterface(1) succeeded
+12-22 18:48:15.572  3818  4000 D Uvc     : [libuvc_internal.h:692] ...uvc_device_handle::claimInterface() rc=0
+12-22 18:48:15.572  3818  4000 D UvcStream: [stream.cpp:412] 640x480 30fps
+12-22 18:48:15.572  3818  4000 D Uvc     : [stream.cpp:162] uvc_query_stream_ctrl()...
+12-22 18:48:15.576  3818  4000 D Uvc     : [stream.cpp:162] ...uvc_query_stream_ctrl() rc=0
+12-22 18:48:15.576  3818  4000 D Uvc     : [libuvc_internal.h:715] uvc_device_handle::releaseInterface()...
+12-22 18:48:15.576  3818  4000 D Uvc     : [libuvc_internal.h:729] CamCompatFeature::ResetAltSettingOnRelease() activated
+12-22 18:48:15.576  3818  4000 D Uvc     : [libuvc_internal.h:747] uvc_device_handle::setInterfaceAltSetting(setInterfaceAltSetting(intf=1 alt=0))...
+12-22 18:48:15.576  3818  4000 D UvcDevice: setInterfaceAltSetting(1,0)
+12-22 18:48:15.577  3818  4000 D UvcDevice: setInterfaceAltSetting(1,0) succeeded
+12-22 18:48:15.577  3818  4000 D Uvc     : [libuvc_internal.h:747] ...uvc_device_handle::setInterfaceAltSetting() rc=0
+12-22 18:48:15.577  3818  4000 D UvcDevice: releaseInterface(1)
+12-22 18:48:15.577  3818  4000 D UvcDevice: releaseInterface(1) succeeded
+12-22 18:48:15.577  3818  4000 D Uvc     : [libuvc_internal.h:715] ...uvc_device_handle::releaseInterface() rc=0
+12-22 18:48:15.577  3818  4000 D Uvc     : [stream.cpp:523] uvc_probe_stream_ctrl()...
+12-22 18:48:15.577  3818  4000 D Uvc     : [libuvc_internal.h:692] uvc_device_handle::claimInterface(idx=1)...
+12-22 18:48:15.577  3818  4000 D UvcDevice: claimInterface(1)
+12-22 18:48:15.577  3818  4000 D UvcDevice: claimInterface(1) succeeded
+12-22 18:48:15.578  3818  4000 D Uvc     : [libuvc_internal.h:705] claimInterface(1) succeeded
+12-22 18:48:15.578  3818  4000 D Uvc     : [libuvc_internal.h:692] ...uvc_device_handle::claimInterface() rc=0
+12-22 18:48:15.578  3818  4000 D Uvc     : [stream.cpp:162] uvc_query_stream_ctrl()...
+12-22 18:48:15.581  3818  4000 D Uvc     : [stream.cpp:162] ...uvc_query_stream_ctrl() rc=0
+12-22 18:48:15.581  3818  4000 D Uvc     : [stream.cpp:162] uvc_query_stream_ctrl()...
+12-22 18:48:15.585  3818  4000 D Uvc     : [stream.cpp:162] ...uvc_query_stream_ctrl() rc=0
+12-22 18:48:15.585  3818  4000 D Uvc     : [stream.cpp:523] ...uvc_probe_stream_ctrl() rc=0
+12-22 18:48:15.585  3818  4000 D Uvc     : [stream.cpp:373] ...uvc_get_stream_ctrl_format_size() rc=0
+12-22 18:48:15.585  3818  4000 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetStreamControlFormatSize: ...exit
+12-22 18:48:15.585  3818  4000 D Uvc     : [jni_devicehandle.cpp:114] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeGetStreamControlFormatSize()
+12-22 18:48:15.585  3818  4000 D UvcDeviceHandle: ...getStreamControl(640x480 30)
+12-22 18:48:15.585  3818  4000 D Uvc     : [jni_streamcontrol.cpp:101] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamCtrl_nativeOpen()...
+12-22 18:48:15.585  3818  4000 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamCtrl_nativeOpen: enter...
+12-22 18:48:15.585  3818  4000 D Uvc     : [devicehandle.cpp:46] uvc_device_handle::openStreamControl()...
+12-22 18:48:15.586  3818  4000 D Uvc     : [streamhandle.cpp:58] uvc_stream_handle::claimInterface()...
+12-22 18:48:15.586  3818  4000 D Uvc     : [libuvc_internal.h:692] uvc_device_handle::claimInterface(idx=1)...
+12-22 18:48:15.586  3818  4000 D UvcDevice: claimInterface(1)
+12-22 18:48:15.586  3818  4000 D UvcDevice: claimInterface(1) succeeded
+12-22 18:48:15.586  3818  4000 D Uvc     : [libuvc_internal.h:705] claimInterface(1) succeeded
+12-22 18:48:15.586  3818  4000 D Uvc     : [libuvc_internal.h:692] ...uvc_device_handle::claimInterface() rc=0
+12-22 18:48:15.586  3818  4000 D Uvc     : [streamhandle.cpp:58] ...uvc_stream_handle::claimInterface() rc=0
+12-22 18:48:15.586  3818  4000 D Uvc     : [stream.cpp:162] uvc_query_stream_ctrl()...
+12-22 18:48:15.589  3818  4000 D Uvc     : [stream.cpp:162] ...uvc_query_stream_ctrl() rc=0
+12-22 18:48:15.589  3818  4000 D Uvc     : [devicehandle.cpp:46] ...uvc_device_handle::openStreamControl() rc=0
+12-22 18:48:15.590  3818  4000 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamCtrl_nativeOpen: ...exit
+12-22 18:48:15.590  3818  4000 D Uvc     : [jni_streamcontrol.cpp:101] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamCtrl_nativeOpen()
+12-22 18:48:15.590  3818  4000 V UvcStreamHandle: construct(pointer=0x7d3482a600)
+12-22 18:48:15.590  3818  4000 D Uvc     : [jni_streamhandle.cpp:184] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStopStreaming()...
+12-22 18:48:15.590  3818  4000 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStopStreaming: enter...
+12-22 18:48:15.590  3818  4000 D Uvc     : [stream.cpp:1515] uvc_stream_stop()...
+12-22 18:48:15.590  3818  4000 D Uvc     : [stream.cpp:1515] ...uvc_stream_stop() rc=0
+12-22 18:48:15.590  3818  4000 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStopStreaming: ...exit
+12-22 18:48:15.590  3818  4000 D Uvc     : [jni_streamhandle.cpp:184] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStopStreaming()
+12-22 18:48:15.590  3818  4000 V UvcFrameCallback: construct(0x0f4f8716)
+12-22 18:48:15.591  3818  4000 V UvcFrameCallbackData: construct(pointer=0x7d28b861d0)
+12-22 18:48:15.591  3818  4000 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStartStreaming: enter...
+12-22 18:48:15.591  3818  4000 D Uvc     : [stream.cpp:970] uvc_stream_start_bandwidth()...
+12-22 18:48:15.591  3818  4000 D Uvc     : [stream.cpp:1173] uvc_stream_handle::startIsochronousStreaming()...
+12-22 18:48:15.591  3818  4000 D Uvc     : [libuvc_internal.h:747] uvc_device_handle::setInterfaceAltSetting(setInterfaceAltSetting(intf=1 alt=11))...
+12-22 18:48:15.591  3818  4000 D UvcDevice: setInterfaceAltSetting(1,11)
+12-22 18:48:15.599  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=21.040243495320937 worstMs=41.0 turretDeg=0.0 turretEncDeg=NaN turretErrorDeg=NaN turretSettled=false volleyReferenceDeg=NaN turretServo=0.393 status=CANCELLED pose=48.00285279281496/24.00257020484744/90.0110400901769 tag=null
+12-22 18:48:15.608  3818  4000 D UvcDevice: setInterfaceAltSetting(1,11) succeeded
+12-22 18:48:15.608  3818  4000 D Uvc     : [libuvc_internal.h:747] ...uvc_device_handle::setInterfaceAltSetting() rc=0
+12-22 18:48:15.608  3818  4000 D Uvc     : [stream.cpp:1173] ...uvc_stream_handle::startIsochronousStreaming() rc=0
+12-22 18:48:15.608  3818  4000 D Uvc     : [stream.cpp:1201] uvc_stream_handle::startUserCallbackThread()...
+12-22 18:48:15.608  3818  4032 D UvcStream: [stream.cpp:1265] User Callback thread started
+12-22 18:48:15.608  3818  4000 D Uvc     : [stream.cpp:1201] ...uvc_stream_handle::startUserCallbackThread() rc=0
+12-22 18:48:15.608  3818  4000 D Uvc     : [stream.cpp:1221] uvc_stream_handle::submitTransfers()...
+12-22 18:48:15.609  3818  4000 D Uvc     : [stream.cpp:1221] ...uvc_stream_handle::submitTransfers() rc=0
+12-22 18:48:15.609  3818  4000 D Uvc     : [stream.cpp:970] ...uvc_stream_start_bandwidth() rc=0
+12-22 18:48:15.610  3818  4000 D UvcStreamHandle: [jni_streamhandle.cpp:150] successfully started streaming
+12-22 18:48:15.610  3818  4000 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStartStreaming: ...exit
+12-22 18:48:15.610  3818  4000 V UvcStreamCtrl: destroy(pointer=0x7d28b20ac0)
+12-22 18:48:15.610  3818  4000 D UsbResiliantWebcam|DelCaptureSequence: ...doStreaming()
+12-22 18:48:15.610  3818  4000 D UsbResiliantWebcam|DelCaptureSequence: ...startStreaming(Stopped)
+12-22 18:48:15.610  3818  4000 D UsbResiliantWebcam|DelCaptureSession: ...startCapture()
+12-22 18:48:15.610  3818  4000 I System.out: OpenCvWebcam: onConfigured
+12-22 18:48:15.611  3818  4028 I System.out: OpenCvWebcam: streaming started
+12-22 18:48:15.612  3818  3967 D UvcStream: [stream.cpp:729] this is the UVC processTransfer() stream processing thread
+12-22 18:48:15.869  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=23.51187130041541 worstMs=47.0 turretDeg=0.0 turretEncDeg=NaN turretErrorDeg=NaN turretSettled=false volleyReferenceDeg=NaN turretServo=0.393 status=CANCELLED pose=48.00285279281496/24.00257020484744/90.0110400901769 tag=null
+12-22 18:48:16.119  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=22.069030950848255 worstMs=47.0 turretDeg=0.0 turretEncDeg=NaN turretErrorDeg=NaN turretSettled=false volleyReferenceDeg=NaN turretServo=0.393 status=CANCELLED pose=48.00285279281496/24.00257020484744/90.0110400901769 tag=null
+12-22 18:48:16.258  3818  4027 I RoboRoar: TRIAL Shot arrived station 1 pose=48.00285279281496/24.00257020484744/90.0110400901769 speedIps=3.637802366727826E-4 turnDps=0.0010428661661031407 tag=null
+12-22 18:48:16.291  3818  4027 I RoboRoar: TRIAL READY POLLEN IDLE P=0 N=0 Drive off. Check aim and raised cell. Load only at LOAD.
+12-22 18:48:16.356  3818  4027 I RoboRoar: TRIAL READY POLLEN IDLE P=0 N=0 Verify load. Check Manual READY before holding A.
+12-22 18:48:16.399  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.3810944444444444/0.5239 loopMs=30.998406950815298 worstMs=79.0 turretDeg=28.4 turretEncDeg=0.0 turretErrorDeg=-28.4 turretSettled=false volleyReferenceDeg=NaN turretServo=0.42715952380952377 status=CANCELLED pose=48.00285279281496/24.00257020484744/90.0110400901769 tag=null
+12-22 18:48:16.671  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.3810944444444444/0.5239 loopMs=32.71590525456207 worstMs=79.0 turretDeg=28.4 turretEncDeg=18.0615234375 turretErrorDeg=-9.415624999999999 turretSettled=false volleyReferenceDeg=NaN turretServo=0.42715952380952377 status=CANCELLED pose=48.00491453155758/24.002639890655757/90.01144307133794 tag=null
+12-22 18:48:16.947  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.3810944444444444/0.5239 loopMs=38.85466740438972 worstMs=79.0 turretDeg=28.4 turretEncDeg=27.1142578125 turretErrorDeg=-1.1099609374999986 turretSettled=false volleyReferenceDeg=NaN turretServo=0.42715952380952377 status=CANCELLED pose=48.00372746985728/24.001599409448822/90.00694880686407 tag=null
+12-22 18:48:17.249  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.3810944444444444/0.5239 loopMs=37.4950454330456 worstMs=79.0 turretDeg=28.4 turretEncDeg=28.9599609375 turretErrorDeg=0.5599609375000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42715952380952377 status=CANCELLED pose=48.00372746985728/24.001599409448822/90.00694880686407 tag=null
+12-22 18:48:17.511  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.3810944444444444/0.5239 loopMs=43.8574393777591 worstMs=81.0 turretDeg=28.4 turretEncDeg=28.9599609375 turretErrorDeg=0.5599609375000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42715952380952377 status=CANCELLED pose=48.00372746985728/24.001599409448822/90.00694880686407 tag=null
+12-22 18:48:17.776  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.3810944444444444/0.5239 loopMs=42.07188644035568 worstMs=81.0 turretDeg=28.4 turretEncDeg=29.00390625 turretErrorDeg=0.6039062500000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42715952380952377 status=CANCELLED pose=48.00372746985728/24.001599409448822/90.00694880686407 tag=null
+12-22 18:48:18.047  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.3810944444444444/0.5239 loopMs=47.86067822416563 worstMs=85.0 turretDeg=28.4 turretEncDeg=29.00390625 turretErrorDeg=0.6039062500000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42715952380952377 status=CANCELLED pose=48.00372746985728/24.001599409448822/90.00694880686407 tag=null
+12-22 18:48:18.317  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.3810944444444444/0.5239 loopMs=46.028587696128824 worstMs=85.0 turretDeg=28.4 turretEncDeg=29.00390625 turretErrorDeg=0.6039062500000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42715952380952377 status=CANCELLED pose=48.00372746985728/24.001599409448822/90.00694880686407 tag=null
+12-22 18:48:18.574  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.3810944444444444/0.5239 loopMs=47.64443074868712 worstMs=85.0 turretDeg=28.4 turretEncDeg=29.00390625 turretErrorDeg=0.6039062500000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42715952380952377 status=CANCELLED pose=48.00372746985728/24.001599409448822/90.00694880686407 tag=null
+12-22 18:48:18.841  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.3810944444444444/0.5239 loopMs=45.92174392151303 worstMs=85.0 turretDeg=28.4 turretEncDeg=29.00390625 turretErrorDeg=0.6039062500000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42715952380952377 status=CANCELLED pose=48.00372746985728/24.001599409448822/90.00694880686407 tag=null
+12-22 18:48:18.908  3818  4027 I RoboRoar: TRIAL Shot travel 1 to 2 pose=48.00372746985728/24.001599409448822/90.00694880686407 speedIps=5.438420639701655E-7 turnDps=1.5590679061977418E-6 tag=null
+12-22 18:48:18.941  3818  4027 I RoboRoar: TRIAL Drive IDLE remaining=12.00 volts=12.048 startV=12.048 minV=12.048 FL/FR/BL/BR cmd,power,ticks,amps +0.000,+0.000,0,0.00 +0.000,-0.000,0,0.00 +0.000,+0.000,0,0.00 +0.000,-0.000,0,0.00 pathLimit=0.3
+12-22 18:48:18.945  3818  4027 I RoboRoar: TRIAL Drive path speed limit 0.4
+12-22 18:48:18.946  3818  4027 I RoboRoar: BUTTON pad=1 key=RB down=true
+12-22 18:48:18.956  3818  4027 I RoboRoar: TRIAL TRAVEL POLLEN IDLE P=0 N=0 Driving to stop 2 | B brakes
+12-22 18:48:19.021  3818  4027 I RoboRoar: TRIAL Drive FOLLOW remaining=12.00 volts=11.069 startV=12.048 minV=11.069 FL/FR/BL/BR cmd,power,ticks,amps +0.493,+0.493,0,1.96 -0.493,-0.493,0,1.84 -0.493,-0.493,0,2.02 +0.493,+0.493,0,1.23 pathLimit=0.4
+12-22 18:48:19.061  3818  4027 I RoboRoar: BUTTON pad=1 key=RB down=false
+12-22 18:48:19.122  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=53.0525561869047 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.00920621616635/23.99965541569267/89.99005774904663 tag=null
+12-22 18:48:19.173  3818  4027 I RoboRoar: TRIAL Drive FOLLOW remaining=12.00 volts=11.200 startV=12.048 minV=11.069 FL/FR/BL/BR cmd,power,ticks,amps +0.203,+0.203,0,2.80 -0.192,-0.192,0,2.41 -0.197,-0.197,0,2.69 +0.208,+0.208,0,2.21 pathLimit=0.4
+12-22 18:48:19.173  3818  4027 I RoboRoar: TRIAL Drive path speed limit 0.3
+12-22 18:48:19.349  3818  4027 I RoboRoar: TRIAL Drive FOLLOW remaining=12.00 volts=11.514 startV=12.048 minV=11.069 FL/FR/BL/BR cmd,power,ticks,amps +0.370,+0.370,0,2.26 -0.367,-0.367,0,1.51 -0.370,-0.370,0,1.91 +0.373,+0.373,0,1.57 pathLimit=0.3
+12-22 18:48:19.427  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.49050000000000005/0.5235 loopMs=50.138330512524824 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.00370344026821/24.00000865065207/89.99152623971818 tag=null
+12-22 18:48:19.536  3818  4027 I RoboRoar: TRIAL Drive FOLLOW remaining=12.00 volts=11.300 startV=12.048 minV=11.069 FL/FR/BL/BR cmd,power,ticks,amps +0.371,+0.371,0,3.36 -0.366,-0.366,0,2.36 -0.369,-0.369,0,3.02 +0.374,+0.374,0,2.02 pathLimit=0.3
+12-22 18:48:19.684  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=51.075082784340786 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.00419844980315/24.00045319804995/89.99332257946989 tag=null
+12-22 18:48:19.730  3818  4027 I RoboRoar: TRIAL Drive FOLLOW remaining=12.00 volts=11.506 startV=12.048 minV=11.069 FL/FR/BL/BR cmd,power,ticks,amps +0.200,+0.200,0,2.58 -0.197,-0.197,0,1.72 -0.200,-0.200,0,2.77 +0.203,+0.203,0,1.71 pathLimit=0.3
+12-22 18:48:19.786  3818  4027 I RoboRoar: TRIAL Shot no drive progress to station 2 pose=48.005207692544296/24.00134950172244/89.99711333445926 speedIps=0.0014888570303782417 turnDps=0.0042681774583420325 tag=null
+12-22 18:48:19.806  3818  4027 I RoboRoar: TRIAL STOPPED POLLEN IDLE P=0 N=0 No drive progress. STOP and check wheels, path and Pinpoint.
+12-22 18:48:19.952  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.49050000000000005/0.5235 loopMs=47.246914069992854 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.00700510580709/24.00471124123401/90.01161382606719 tag=null
+12-22 18:48:20.199  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=37.20621691081958 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:20.451  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=36.75948620917258 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:20.706  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=32.97572737949599 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:20.964  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=35.602399780858065 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:21.218  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=32.64356689297059 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:21.486  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=35.85762794985047 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:21.744  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=33.43955435079017 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:21.995  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=35.041639883364454 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:22.247  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=32.517755474416624 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:22.497  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=37.04460848707945 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:22.774  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=32.61153301787788 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:23.023  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=34.80154054669865 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:23.284  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=33.22806778283925 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:23.538  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=35.071578813521896 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:23.798  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=33.047607222151875 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:24.056  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=35.41992108677286 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:24.328  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=31.642237027778958 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:24.604  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.49050000000000005/0.5235 loopMs=33.032270901506706 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:24.869  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.4908/0.5239 loopMs=32.85815298493577 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:25.131  3818  4027 I RoboRoar: IDLE gateCmd=closed near=false P=0 N=0 L=none R=none intake=0.0 belt=0.0 feeding=false rpm=0/0 target=0/0 standby=false bedCmd=1/1 hoodCmd=0.49050000000000005/0.5235 loopMs=34.68707991242053 worstMs=127.0 turretDeg=28.4 turretEncDeg=29.0478515625 turretErrorDeg=0.6478515625000014 turretSettled=true volleyReferenceDeg=NaN turretServo=0.42700000000000005 status=CANCELLED pose=48.007096418245574/24.004790538877955/90.01196899590403 tag=null
+12-22 18:48:25.193  3818  3946 V Robocol : received command: CMD_INIT_OP_MODE(10830) $Stop$Robot$
+12-22 18:48:25.241  3818  4027 V RobotCore: nack rec'd mod=2 msg#=0 ref#=0 reason=CANCELLED_FOR_SAFETY:259
+12-22 18:48:25.244  3818  4027 V RobotCore: nack rec'd mod=2 msg#=0 ref#=0 reason=CANCELLED_FOR_SAFETY:259
+12-22 18:48:25.245  3818  4027 V RobotCore: nack rec'd mod=173 msg#=0 ref#=0 reason=CANCELLED_FOR_SAFETY:259
+12-22 18:48:25.246  3818  4027 V RobotCore: nack rec'd mod=173 msg#=0 ref#=0 reason=CANCELLED_FOR_SAFETY:259
+12-22 18:48:25.248  3818  4027 V RobotCore: nack rec'd mod=173 msg#=0 ref#=0 reason=CANCELLED_FOR_SAFETY:259
+12-22 18:48:25.249  3818  4027 V RobotCore: nack rec'd mod=173 msg#=0 ref#=0 reason=CANCELLED_FOR_SAFETY:259
+12-22 18:48:25.251  3818  4027 V RobotCore: nack rec'd mod=2 msg#=0 ref#=0 reason=CANCELLED_FOR_SAFETY:259
+12-22 18:48:25.252  3818  4027 V RobotCore: nack rec'd mod=2 msg#=0 ref#=0 reason=CANCELLED_FOR_SAFETY:259
+12-22 18:48:25.283  3818  4027 I RoboRoar: TRIAL PAUSED B=false
+12-22 18:48:25.389  3818  4035 D UsbResiliantWebcam|DelCaptureSession: stopCapture()...
+12-22 18:48:25.390  3818  4035 D UsbResiliantWebcam|DelCaptureSequence: undoStreaming()...
+12-22 18:48:25.391  3818  4035 D UvcApiCaptureSession: stopCapture()...
+12-22 18:48:25.391  3818  4035 D Uvc     : [jni_streamhandle.cpp:184] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStopStreaming()...
+12-22 18:48:25.391  3818  4035 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStopStreaming: enter...
+12-22 18:48:25.391  3818  4035 D Uvc     : [stream.cpp:1515] uvc_stream_stop()...
+12-22 18:48:25.391  3818  4035 D UvcStream: [stream.cpp:1543] cancelling extant transfers
+12-22 18:48:25.393  3818  4035 D Uvc     : [stream.cpp:1472] (waitForAllTransfers(waiting for cancelled transfers))...
+12-22 18:48:25.394  3818  4035 D UvcStream: [stream.cpp:1486] no extant active transfers: continuing
+12-22 18:48:25.394  3818  4035 D Uvc     : [stream.cpp:1472] ...()
+12-22 18:48:25.394  3818  4035 D Uvc     : [stream.cpp:1189] uvc_stream_handle::stopIsochronousStreaming()...
+12-22 18:48:25.394  3818  4035 D Uvc     : [libuvc_internal.h:747] uvc_device_handle::setInterfaceAltSetting(setInterfaceAltSetting(intf=1 alt=0))...
+12-22 18:48:25.394  3818  4035 D UvcDevice: setInterfaceAltSetting(1,0)
+12-22 18:48:25.395  3818  4027 V RobotCore: thread: ...terminating 'OpModeThread'
+12-22 18:48:25.400  3818  4035 D UvcDevice: setInterfaceAltSetting(1,0) succeeded
+12-22 18:48:25.400  3818  4035 D Uvc     : [libuvc_internal.h:747] ...uvc_device_handle::setInterfaceAltSetting() rc=0
+12-22 18:48:25.400  3818  4035 D Uvc     : [stream.cpp:1189] ...uvc_stream_handle::stopIsochronousStreaming() rc=0
+12-22 18:48:25.400  3818  4035 D UvcStream: [stream.cpp:1559] awakening user thread
+12-22 18:48:25.400  3818  4035 D UvcStream: [stream.cpp:1568] waiting for user callback thread to finish
+12-22 18:48:25.400  3818  4032 D UvcStream: [stream.cpp:1330] user callback thread stopped
+12-22 18:48:25.400  3818  4035 D Uvc     : [stream.cpp:1515] ...uvc_stream_stop() rc=0
+12-22 18:48:25.400  3818  4035 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStopStreaming: ...exit
+12-22 18:48:25.400  3818  4035 D Uvc     : [jni_streamhandle.cpp:184] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStopStreaming()
+12-22 18:48:25.401  3818  4035 V UvcFrameCallback: destroy(hash=0x0f4f8716)
+12-22 18:48:25.401  3818  4035 V UvcFrameCallbackData: destroy(pointer=0x7d28b861d0)
+12-22 18:48:25.402  3818  4035 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcFrameCallback_nativeReleaseCallbackState: enter...
+12-22 18:48:25.402  3818  4035 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcFrameCallback_nativeReleaseCallbackState: ...exit
+12-22 18:48:25.402  3818  4035 V UvcStreamHandle: destroy(pointer=0x7d3482a600)
+12-22 18:48:25.402  3818  4035 D Uvc     : [jni_streamhandle.cpp:184] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStopStreaming()...
+12-22 18:48:25.402  3818  4035 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStopStreaming: enter...
+12-22 18:48:25.402  3818  4035 D Uvc     : [stream.cpp:1515] uvc_stream_stop()...
+12-22 18:48:25.402  3818  4035 D Uvc     : [stream.cpp:1515] ...uvc_stream_stop() rc=0
+12-22 18:48:25.402  3818  4035 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStopStreaming: ...exit
+12-22 18:48:25.402  3818  4035 D Uvc     : [jni_streamhandle.cpp:184] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeStopStreaming()
+12-22 18:48:25.402  3818  4035 D Uvc     : [jni_streamhandle.cpp:200] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeCloseStreamHandle()...
+12-22 18:48:25.402  3818  4035 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeCloseStreamHandle: enter...
+12-22 18:48:25.402  3818  4035 D Uvc     : [stream.cpp:1585] uvc_stream_close()...
+12-22 18:48:25.402  3818  4035 D Uvc     : [streamhandle.cpp:45] uvc_stream_handle::~uvc_stream_handle()...
+12-22 18:48:25.402  3818  4035 D Uvc     : [streamhandle.cpp:66] uvc_stream_handle::releaseInterface()...
+12-22 18:48:25.402  3818  4035 D Uvc     : [libuvc_internal.h:715] uvc_device_handle::releaseInterface()...
+12-22 18:48:25.402  3818  4035 D Uvc     : [libuvc_internal.h:729] CamCompatFeature::ResetAltSettingOnRelease() activated
+12-22 18:48:25.402  3818  4035 D Uvc     : [libuvc_internal.h:747] uvc_device_handle::setInterfaceAltSetting(setInterfaceAltSetting(intf=1 alt=0))...
+12-22 18:48:25.403  3818  4035 D UvcDevice: setInterfaceAltSetting(1,0)
+12-22 18:48:25.403  3818  4035 D UvcDevice: setInterfaceAltSetting(1,0) succeeded
+12-22 18:48:25.403  3818  4035 D Uvc     : [libuvc_internal.h:747] ...uvc_device_handle::setInterfaceAltSetting() rc=0
+12-22 18:48:25.403  3818  4035 D UvcDevice: releaseInterface(1)
+12-22 18:48:25.404  3818  4035 D UvcDevice: releaseInterface(1) succeeded
+12-22 18:48:25.404  3818  4035 D Uvc     : [libuvc_internal.h:715] ...uvc_device_handle::releaseInterface() rc=0
+12-22 18:48:25.404  3818  4035 D Uvc     : [streamhandle.cpp:66] ...uvc_stream_handle::releaseInterface()
+12-22 18:48:25.404  3818  4035 D Uvc     : [streamhandle.cpp:45] ...uvc_stream_handle::~uvc_stream_handle()
+12-22 18:48:25.404  3818  4035 D Uvc     : [stream.cpp:1585] ...uvc_stream_close()
+12-22 18:48:25.404  3818  4035 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeCloseStreamHandle: ...exit
+12-22 18:48:25.404  3818  4035 D Uvc     : [jni_streamhandle.cpp:200] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcStreamHandle_nativeCloseStreamHandle()
+12-22 18:48:25.407  3818  4000 D RobotCore: capture sequence DelegatingCaptureSequenceId(1) reports completed: lastFrame=327
+12-22 18:48:25.408  3818  3950 V Robocol : sending CMD_STREAM_CHANGE(9183), attempt: 0
+12-22 18:48:25.408  3818  4035 V UvcApiCameraCaptureSequence: destroy(hash=0x0582e8d8)
+12-22 18:48:25.408  3818  4035 D UvcApiCaptureSession: ...stopCapture()
+12-22 18:48:25.408  3818  4035 D UvcApiCaptureSession: doClose()...
+12-22 18:48:25.409  3818  3913 D UsbResiliantWebcam|DelCaptureSession: camera session is closed: Webcam(6519A810)
+12-22 18:48:25.409  3818  4035 D UvcApiCaptureSession: ...doClose()
+12-22 18:48:25.410  3818  4035 V UvcApiCaptureSession: destroy(hash=0x08f3cbbb)
+12-22 18:48:25.410  3818  4035 D UvcApiCaptureSession: destructor...
+12-22 18:48:25.410  3818  4035 D UvcApiCaptureSession: ...destructor
+12-22 18:48:25.410  3818  4035 D UsbResiliantWebcam|DelCaptureSequence: ...undoStreaming()
+12-22 18:48:25.410  3818  4035 V UsbResiliantWebcam|DelCaptureSequence: destroy(hash=0x04ceb04a)
+12-22 18:48:25.410  3818  4000 D RobotCore: capture sequence DelegatingCaptureSequenceId(1) reports completed: lastFrame=327
+12-22 18:48:25.410  3818  4035 D UsbResiliantWebcam|DelCaptureSession: ...stopCapture()
+12-22 18:48:25.411  3818  4035 D UsbResiliantWebcam|DelCaptureSession: doClose()...
+12-22 18:48:25.411  3818  4035 D UsbResiliantWebcam|DelCaptureSession: ...doClose()
+12-22 18:48:25.411  3818  4035 V UsbResiliantWebcam|DelCaptureSession: destroy(hash=0x0f5121b5)
+12-22 18:48:25.411  3818  4035 D UsbResiliantWebcam|DelCaptureSession: destructor()...
+12-22 18:48:25.412  3818  4035 D UsbResiliantWebcam|DelCaptureSession: ...destructor()
+12-22 18:48:25.412  3818  4035 V CameraImpl: destroy(hash=0x04f1849f)
+12-22 18:48:25.412  3818  4035 D UsbResiliantWebcam: CameraImpl.destructor()...
+12-22 18:48:25.412  3818  4035 D UsbResiliantWebcam: externalDestructor()...
+12-22 18:48:25.413  3818  3913 D CameraManager: camera reports closed: CameraImpl(UsbResiliantWebcam(Webcam(6519A810)))
+12-22 18:48:25.414  3818  4035 V CameraImpl: destroy(hash=0x05c4b743)
+12-22 18:48:25.414  3818  4035 D UvcDeviceHandle: CameraImpl.destructor()...
+12-22 18:48:25.414  3818  4035 D UvcDeviceHandle: externalDestructor()...
+12-22 18:48:25.415  3818  4035 D UsbResiliantWebcam: changeDelegatedCamera(CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002)))->null)...
+12-22 18:48:25.416  3818  4035 D CachingExposureControl: onCameraChanged(CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002)))->null)...
+12-22 18:48:25.416  3818  4035 D CachingExposureControl: ...onCameraChanged(CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002)))->null)
+12-22 18:48:25.416  3818  4035 D UsbResiliantWebcam: ...changeDelegatedCamera(CameraImpl(UvcDeviceHandle(pointer=0x7d28a0c000|UvcDevice(/dev/bus/usb/001/002)))->null)
+12-22 18:48:25.416  3818  4035 D UvcDeviceHandle: ...externalDestructor()
+12-22 18:48:25.416  3818  4035 V UvcDeviceHandle: destroy(pointer=0x7d28a0c000)
+12-22 18:48:25.416  3818  4035 D UvcDeviceHandle: destructor...
+12-22 18:48:25.416  3818  4035 D Uvc     : [jni_devicehandle.cpp:86] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeReleaseRefDeviceHandle()...
+12-22 18:48:25.416  3818  4035 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeReleaseRefDeviceHandle: enter...
+12-22 18:48:25.416  3818  4035 D Uvc     : [libuvc_internal.h:794] uvc_device_handle::~uvc_device_handle()...
+12-22 18:48:25.416  3818  4035 D Uvc     : [libuvc_internal.h:762] uvc_device_handle::deconstruct()...
+12-22 18:48:25.416  3818  4035 D Uvc     : [libuvc_internal.h:678] uvc_device_handle::stop()...
+12-22 18:48:25.416  3818  4035 D Uvc     : [libuvc_internal.h:678] ...uvc_device_handle::stop()
+12-22 18:48:25.416  3818  4035 D Uvc     : [libuvc_internal.h:787] uvc_device_handle::close()...
+12-22 18:48:25.417  3818  4035 E libusb  : [47.752373] [00000fc3] libusb: error [do_close] Device handle closed while transfer was still being processed, but the device is still connected as far as we know
+12-22 18:48:25.417  3818  4035 E libusb  : [47.752430] [00000fc3] libusb: error [do_close] A cancellation hasn't even been scheduled on the transfer for which the device is closing
+12-22 18:48:25.417  3818  4035 D Uvc     : [libuvc_internal.h:787] ...uvc_device_handle::close()
+12-22 18:48:25.417  3818  4035 D Uvc     : [libuvc_internal.h:762] ...uvc_device_handle::deconstruct()
+12-22 18:48:25.417  3818  4035 D Uvc     : [device.cpp:433] uvc_free_device_info()...
+12-22 18:48:25.417  3818  4035 D Uvc     : [device.cpp:433] ...uvc_free_device_info()
+12-22 18:48:25.417  3818  4035 D Uvc     : [libuvc_internal.h:794] ...uvc_device_handle::~uvc_device_handle()
+12-22 18:48:25.417  3818  4035 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeReleaseRefDeviceHandle: ...exit
+12-22 18:48:25.417  3818  4035 D Uvc     : [jni_devicehandle.cpp:86] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDeviceHandle_nativeReleaseRefDeviceHandle()
+12-22 18:48:25.417  3818  4035 V UvcDevice: destroy(pointer=0x7d28b20880|/dev/bus/usb/001/002)
+12-22 18:48:25.417  3818  4035 D UsbDeviceConnectionJNI: close
+12-22 18:48:25.417  3818  4035 D Uvc     : [jni_device.cpp:126] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeReleaseRefDevice()...
+12-22 18:48:25.417  3818  4035 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeReleaseRefDevice: enter...
+12-22 18:48:25.417  3818  4035 D Uvc     : [device.cpp:882] uvc_unref_device()...
+12-22 18:48:25.418  3818  4035 D Uvc     : [device.cpp:882] ...uvc_unref_device()
+12-22 18:48:25.418  3818  4035 V Uvc     : API: Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeReleaseRefDevice: ...exit
+12-22 18:48:25.418  3818  4035 D Uvc     : [jni_device.cpp:126] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_UvcDevice_nativeReleaseRefDevice()
+12-22 18:48:25.418  3818  4035 V LibUsbDevice: destroy(pointer=0x7d43fec700)
+12-22 18:48:25.418  3818  4035 D Uvc     : [jni_libusb_device.cpp:64] Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_LibUsbDevice_nativeReleaseRefDevice()...
+12-22 18:48:25.418  3818  4035 D Uvc     : [jni_libusb_device.cpp:64] ...Java_org_firstinspires_ftc_robotcore_internal_camera_libuvc_nativeobject_LibUsbDevice_nativeReleaseRefDevice()
+12-22 18:48:25.418  3818  4035 D UvcDeviceHandle: ...destructor
+12-22 18:48:25.418  3818  4035 D UvcDeviceHandle: ...CameraImpl.destructor()
+12-22 18:48:25.419  3818  4035 D UsbResiliantWebcam: ...externalDestructor()
+12-22 18:48:25.419  3818  4035 V UsbResiliantWebcam: destroy(hash=0x079547a7)
+12-22 18:48:25.419  3818  4035 D UsbResiliantWebcam: destructor()...
+12-22 18:48:25.419  3818  4035 D UsbResiliantWebcam: ...destructor()
+12-22 18:48:25.419  3818  4035 D UsbResiliantWebcam: ...CameraImpl.destructor()
+12-22 18:48:25.420  3818  3972 I RobotCore: Attempting to switch to OpMode $Stop$Robot$
+12-22 18:48:25.422  3818  3972 I RobotCore: ******************** STOP - OPMODE /storage/emulated/0/FIRST/matchlogs/Match-0-Shot_Route_Drive.txt ********************
+12-22 18:48:25.428  3818  4037 I RobotCore: saving match logcat to /storage/emulated/0/FIRST/matchlogs/Match-0-Shot_Route_Drive.txt
+12-22 18:48:25.428  3818  3972 D HardwareMap: Clearing which device instances have been retrieved
+12-22 18:48:25.428  3818  4037 I RobotCore: logging command line: exec logcat -d -T '12-22 18:48:13.000' -f '/storage/emulated/0/FIRST/matchlogs/Match-0-Shot_Route_Drive.txt' -n4 -v threadtime UsbRequestJNI:S UsbRequest:S art:W ThreadPool:W System:W ExtendedExtractor:W OMXClient:W MediaPlayer:W dalvikvm:W  *:V
+12-22 18:48:25.433  3818  4040 V RobotCore: thread: 'OpModeThread' starting...
+12-22 18:48:25.448  3818  3950 V Robocol : sending CMD_NOTIFY_INIT_OP_MODE(9189), attempt: 0
+12-22 18:48:25.449  3818  3950 V Robocol : sending CMD_NOTIFY_RUN_OP_MODE(9191), attempt: 0

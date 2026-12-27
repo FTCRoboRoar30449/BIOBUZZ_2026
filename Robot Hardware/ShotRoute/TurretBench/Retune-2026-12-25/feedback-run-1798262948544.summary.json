@@ -1,0 +1,20 @@
+[
+  {
+    "phase": 1,
+    "pulse_deg": 0.0,
+    "ticks_delta": 161,
+    "rpm_max": 557.14,
+    "amps_max": 1.837,
+    "v0_min": 13.988,
+    "v1_min": 13.922
+  },
+  {
+    "phase": 2,
+    "pulse_deg": -90.0,
+    "ticks_delta": 10,
+    "rpm_max": 42.86,
+    "amps_max": 2.154,
+    "v0_min": 13.962,
+    "v1_min": 13.892
+  }
+]

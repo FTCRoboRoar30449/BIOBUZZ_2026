@@ -1,0 +1,10 @@
+# First hour for the next agent
+
+1. Recreate the parent/child layout in the root README and verify code HEAD is `6baeeea2bb89e68e82df6fcf38a2f6dfa05cd4ca`. Read parent `AGENTS.md`, `.codex/project-vision.md`, current status, plan and system audit. Preserve mixed-encoding source notes; append ASCII bytes rather than rewriting the entire project-vision file.
+2. Open the knowledge viewer locally. Search `shot`, `storage`, `turret`, `milestone` and inspect evidence/source links. The semantic graph supplements the code graph; an EXTRACTED statement is documented evidence, not automatic physical acceptance.
+3. Extract `evidence/robot-hardware-text-logs.zip` at the workspace root. Verify archive/source checksums. Find session IDs through the evidence ledger; use each session's metadata/events/telemetry/intake/inventory/volleys/balls/learning and model-start/end together.
+4. Confirm actual robot/app model revision and inventory with the drivers. Latest baseline: robot center (48,24), heading90 degrees, +Y forward, station1. Do not substitute the older intake-edge (48,0) marker. Ask for the current physical robot state before any powered action; previous clearances do not establish current clearance.
+5. Run the next fixed-setting pair: full4 Pollen storage/volley/review, then full3 Nectar on the SAME current build/settings. Collect actual launches, scores, retained balls and all grades, then pull complete logs including new exit_evidence.csv. Do not change RPM, hood, feed gaps and logic simultaneously during this comparison.
+6. Analyze the observer against RPM dips, signed forward belt motion, actual bed passage, voltage sag and driver truth. Include a partial/held-ball negative control before accepting any fused count. Correct software tests cannot prove a counterfactual motor motion physically succeeded.
+
+Host drive is prohibited. Powered tests require current operator clearance; no hardware test is implied by reading this handoff. Match RED/BLUE promotion, encoderless operation and moving shots remain gated. Keep the proven stationary baseline independently recoverable.

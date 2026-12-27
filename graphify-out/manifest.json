@@ -1,0 +1,1250 @@
+{
+  ".codex/field-and-vision.md": {
+    "mtime": 1797808052.5477257,
+    "seen": 1797810154.717227,
+    "ast_hash": "a8f81893e7f685d3989e24b4d5109b9b",
+    "semantic_hash": ""
+  },
+  ".codex/hardware-map.md": {
+    "mtime": 1797808514.077662,
+    "seen": 1797810154.7172334,
+    "ast_hash": "ac7c01f2268d523d41e36e14753b4986",
+    "semantic_hash": ""
+  },
+  ".codex/project-vision.md": {
+    "mtime": 1797810103.1564097,
+    "seen": 1797810154.7172475,
+    "ast_hash": "f13afbb12f5777fe957a19994abc1090",
+    "semantic_hash": ""
+  },
+  ".codex/robot.md": {
+    "mtime": 1797808676.2271774,
+    "seen": 1797810154.717254,
+    "ast_hash": "8b078485b3c4e85b163c426f9b1ae7fc",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797810103.1519854,
+    "seen": 1797810154.717271,
+    "ast_hash": "5aede5406b293085c514fb0687d4c01c",
+    "semantic_hash": ""
+  },
+  "doc/controls/controls.md": {
+    "mtime": 1797810103.2179582,
+    "seen": 1797810154.7173045,
+    "ast_hash": "3bbe5426fe9196e3645d830e329bf119",
+    "semantic_hash": ""
+  },
+  "doc/controls/Controller-1-Driver.png": {
+    "mtime": 1797810114.893725,
+    "seen": 1797810154.7173436,
+    "ast_hash": "475fa8ffa8eb0458164353cd30652b6c",
+    "semantic_hash": ""
+  },
+  "doc/controls/Controller-1-Driver.svg": {
+    "mtime": 1797810103.147055,
+    "seen": 1797810154.717349,
+    "ast_hash": "8e3c35bf8a4a771c1a8a1d008f0e316c",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/build.gradle": {
+    "mtime": 1797806080.3079402,
+    "seen": 1797810509.4647448,
+    "ast_hash": "ee04282639e0307bd405d74b46aeed0d",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/BasicOmniOpMode_Linear.java": {
+    "mtime": 1797806080.3189402,
+    "seen": 1797810509.4647784,
+    "ast_hash": "b360c739d93e17040e8180313ff89b34",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/BasicOpMode_Iterative.java": {
+    "mtime": 1797806080.3219366,
+    "seen": 1797810509.4647923,
+    "ast_hash": "35e0b0ac15f5e40907cb5b5a79417d65",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/BasicOpMode_Linear.java": {
+    "mtime": 1797806080.3229344,
+    "seen": 1797810509.4648046,
+    "ast_hash": "fb34742f949cec2103fc9a02deec2069",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTag.java": {
+    "mtime": 1797806080.3239367,
+    "seen": 1797810509.4648135,
+    "ast_hash": "4bfcf1a4f218e381400aa39012fbee8a",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagEasy.java": {
+    "mtime": 1797806080.3259358,
+    "seen": 1797810509.4648201,
+    "ast_hash": "bd0ef9b9b01f3b04676f52496bc38c23",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagLocalization.java": {
+    "mtime": 1797806080.32694,
+    "seen": 1797810509.464826,
+    "ast_hash": "5fdc4c3e1c901666dff95134e175cf93",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagMultiPortal.java": {
+    "mtime": 1797806080.32694,
+    "seen": 1797810509.4648328,
+    "ast_hash": "45adde4f376bbcff0cbfb2ef8a148450",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagOptimizeExposure.java": {
+    "mtime": 1797806080.3289337,
+    "seen": 1797810509.4648385,
+    "ast_hash": "068a2baf9d043827f80310623f0640cc",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagSwitchableCameras.java": {
+    "mtime": 1797806080.3309355,
+    "seen": 1797810509.464844,
+    "ast_hash": "002399b27d8481c03534023b5ef9f5d0",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptBlackboard.java": {
+    "mtime": 1797806080.3329341,
+    "seen": 1797810509.4648497,
+    "ast_hash": "7811c1e9240ace84ad2bb1b992e432c6",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptExploringIMUOrientation.java": {
+    "mtime": 1797806080.3339443,
+    "seen": 1797810509.4648552,
+    "ast_hash": "ec1c889ff0f5d0bf04119976a1bb9545",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptGamepadEdgeDetection.java": {
+    "mtime": 1797806080.3349326,
+    "seen": 1797810509.4648607,
+    "ast_hash": "920ae049b28a85b841f2e39c1b92b352",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptGamepadRumble.java": {
+    "mtime": 1797806080.3363109,
+    "seen": 1797810509.4648654,
+    "ast_hash": "ec0180d4832456be4cbc3ee983d3de8c",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptGamepadTouchpad.java": {
+    "mtime": 1797806080.3373346,
+    "seen": 1797810509.4648745,
+    "ast_hash": "4f279ff054a50703798eaac34b492038",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptLEDStick.java": {
+    "mtime": 1797806080.3383324,
+    "seen": 1797810509.4648802,
+    "ast_hash": "20ec0c46a779d35da22ede27b39b6fc2",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptMotorBulkRead.java": {
+    "mtime": 1797806080.34134,
+    "seen": 1797810509.4648857,
+    "ast_hash": "2415391cbf01520efce441012ea0ff2c",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptNullOp.java": {
+    "mtime": 1797806080.3423398,
+    "seen": 1797810509.464891,
+    "ast_hash": "d87f19a642e40fcefc36fc49235e83e2",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptRampMotorSpeed.java": {
+    "mtime": 1797806080.343337,
+    "seen": 1797810509.4648962,
+    "ast_hash": "95cd98d56a4f4dbfd74223e10183a1d1",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptRevLED.java": {
+    "mtime": 1797806080.3443334,
+    "seen": 1797810509.4649014,
+    "ast_hash": "0407b1e56c3ee7fc6a458f59d71ab093",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptRevSPARKMini.java": {
+    "mtime": 1797806080.3463292,
+    "seen": 1797810509.4649067,
+    "ast_hash": "d6ebd706cafe4012030f92419668964e",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptScanServo.java": {
+    "mtime": 1797806080.3473296,
+    "seen": 1797810509.4649117,
+    "ast_hash": "e6c1adecda8b9eade81400e154705c12",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsASJava.java": {
+    "mtime": 1797806080.349329,
+    "seen": 1797810509.4649165,
+    "ast_hash": "ba65bc021f8860c39e13713bb511ea46",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsOnBotJava.java": {
+    "mtime": 1797806080.3503346,
+    "seen": 1797810509.4649212,
+    "ast_hash": "69ef37a1916408d4f8e8223401df75da",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsSKYSTONE.java": {
+    "mtime": 1797806080.3523374,
+    "seen": 1797810509.4649265,
+    "ast_hash": "a07eeec8558abefcaee7e35ef1fd0212",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptTelemetry.java": {
+    "mtime": 1797806080.3543363,
+    "seen": 1797810509.4649315,
+    "ast_hash": "390f08965307411f4710f631ad7a2ba1",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorLocator_Circle.java": {
+    "mtime": 1797806080.3555703,
+    "seen": 1797810509.464938,
+    "ast_hash": "dedc827f8cf19324733dca6199c01652",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorLocator_Rectangle.java": {
+    "mtime": 1797806080.3565922,
+    "seen": 1797810509.4649432,
+    "ast_hash": "00df58e8fb79940c106af80850cff9c9",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorSensor.java": {
+    "mtime": 1797806080.3575978,
+    "seen": 1797810509.4649477,
+    "ast_hash": "2eaca21f67ca1de8f7b7153e6efed779",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveByEncoder_Linear.java": {
+    "mtime": 1797806080.359594,
+    "seen": 1797810509.4649525,
+    "ast_hash": "7c87ccb1966ffc40f088b204e0891fe8",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveByGyro_Linear.java": {
+    "mtime": 1797806080.361592,
+    "seen": 1797810509.4649572,
+    "ast_hash": "7f94002fa57f428f2d833c5893629d17",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveByTime_Linear.java": {
+    "mtime": 1797806080.3628805,
+    "seen": 1797810509.4649622,
+    "ast_hash": "3e9d77a16c9fdaba077a370befc5cfc8",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveToAprilTagOmni.java": {
+    "mtime": 1797806080.3638995,
+    "seen": 1797810509.4649675,
+    "ast_hash": "454944c2140db373818c2e58354ef3c4",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveToAprilTagTank.java": {
+    "mtime": 1797806080.364934,
+    "seen": 1797810509.4649727,
+    "ast_hash": "fc94be4f83e7a8a81cbc61f406309fb4",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveToLine_Linear.java": {
+    "mtime": 1797806080.3659608,
+    "seen": 1797810509.464978,
+    "ast_hash": "06b37304538a82aa7d3ac51bd95900d3",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotTeleopMecanumFieldRelativeDrive.java": {
+    "mtime": 1797806080.3679535,
+    "seen": 1797810509.4649866,
+    "ast_hash": "4b3d3ae883597e85483737477cf7a31b",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotTeleopPOV_Linear.java": {
+    "mtime": 1797806080.3689516,
+    "seen": 1797810509.4649916,
+    "ast_hash": "2c0e4952ae438ff2b9f1748f4df0e914",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotTeleopTank_Iterative.java": {
+    "mtime": 1797806080.3699539,
+    "seen": 1797810509.4649966,
+    "ast_hash": "c340dadf398d53857f92f84ee39327bc",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SampleRevBlinkinLedDriver.java": {
+    "mtime": 1797806080.3723521,
+    "seen": 1797810509.465002,
+    "ast_hash": "46c6ed2d08a051d2762ce7fab8eb702e",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorAndyMarkIMUNonOrthogonal.java": {
+    "mtime": 1797806080.3733861,
+    "seen": 1797810509.4650073,
+    "ast_hash": "2d25cf5c81bb0ae0dd8959fdf4dfada0",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorAndyMarkIMUOrthogonal.java": {
+    "mtime": 1797806080.3743746,
+    "seen": 1797810509.4650126,
+    "ast_hash": "856f0dd5191e7ef7c97abfc194e25002",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorAndyMarkTOF.java": {
+    "mtime": 1797806080.3753703,
+    "seen": 1797810509.4650173,
+    "ast_hash": "272137f2ad95fb90dcfef0cafa888a33",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorBNO055IMU.java": {
+    "mtime": 1797806080.3777661,
+    "seen": 1797810509.4650226,
+    "ast_hash": "315626dceda9106e10c2d8df89ffe80a",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorBNO055IMUCalibration.java": {
+    "mtime": 1797806080.3789759,
+    "seen": 1797810509.4650276,
+    "ast_hash": "2476d641df36859794e1ea29fa50b5b9",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorColor.java": {
+    "mtime": 1797806080.3789759,
+    "seen": 1797810509.4650335,
+    "ast_hash": "96170bb2a94c219101d78efef9275319",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorDigitalTouch.java": {
+    "mtime": 1797806080.3810003,
+    "seen": 1797810509.4650388,
+    "ast_hash": "5f6c3d92dc1899165bc14d5aa98b2b1a",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorGoBildaPinpoint.java": {
+    "mtime": 1797806080.381998,
+    "seen": 1797810509.4650443,
+    "ast_hash": "c0bbbd8e2dc32a9f511ff44b7763817e",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorHuskyLens.java": {
+    "mtime": 1797806080.3891897,
+    "seen": 1797810509.465049,
+    "ast_hash": "20959ab3ee3436d1052b20b926f95f38",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorIMUNonOrthogonal.java": {
+    "mtime": 1797806080.390529,
+    "seen": 1797810509.4650545,
+    "ast_hash": "d5af1c1ea3a104dfcd5c2c2d3feaaa93",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorIMUOrthogonal.java": {
+    "mtime": 1797806080.3918633,
+    "seen": 1797810509.4650595,
+    "ast_hash": "1b1c87c1311e1288c167bc0a61fa0781",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorKLNavxMicro.java": {
+    "mtime": 1797806080.392889,
+    "seen": 1797810509.4650652,
+    "ast_hash": "5f9c52a4aad7576c629b5cce25f37658",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorLimelight3A.java": {
+    "mtime": 1797806080.3938887,
+    "seen": 1797810509.46507,
+    "ast_hash": "33c7c4cd383a56f07b69da05cfd7c144",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRColor.java": {
+    "mtime": 1797806080.3948834,
+    "seen": 1797810509.4650755,
+    "ast_hash": "cc9d390010dc0cdb4f17337a539453da",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRGyro.java": {
+    "mtime": 1797806080.3953977,
+    "seen": 1797810509.4650803,
+    "ast_hash": "257a3a2b47d55c95f4e68dbc2d402e33",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorMROpticalDistance.java": {
+    "mtime": 1797806080.3964145,
+    "seen": 1797810509.4650855,
+    "ast_hash": "b4bf9e9b2139152becb7a1eccd6bcb97",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRRangeSensor.java": {
+    "mtime": 1797806080.3974178,
+    "seen": 1797810509.4650903,
+    "ast_hash": "b25fa2e566819a897afbe7761b6d50b9",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorOctoQuad.java": {
+    "mtime": 1797806080.399414,
+    "seen": 1797810509.4650953,
+    "ast_hash": "8d8a3d37ac1454c61710142b732925f5",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorOctoQuadAdv.java": {
+    "mtime": 1797806080.4014134,
+    "seen": 1797810509.4651003,
+    "ast_hash": "c5c9e14eae9f6587ec6c0fcdb31ff72c",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorOctoQuadLocalization.java": {
+    "mtime": 1797806080.4024189,
+    "seen": 1797810509.4651053,
+    "ast_hash": "5bb0d403d01c406dec4dec0799fd9b03",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorREV2mDistance.java": {
+    "mtime": 1797806080.403418,
+    "seen": 1797810509.46511,
+    "ast_hash": "d75ffbf3262ee3ed986ac5decd327d6c",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorSparkFunOTOS.java": {
+    "mtime": 1797806080.4044156,
+    "seen": 1797810509.4651148,
+    "ast_hash": "a2e2f72b6e0f1916d16e8a365cb0ebc1",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorTouch.java": {
+    "mtime": 1797806080.4069488,
+    "seen": 1797810509.4651206,
+    "ast_hash": "debddb2a4bd460278eb1bb61d3048add",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/UtilityCameraFrameCapture.java": {
+    "mtime": 1797806080.4080112,
+    "seen": 1797810509.4651253,
+    "ast_hash": "b0dcc117c1884d082666901c47dd29e3",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/UtilityOctoQuadConfigMenu.java": {
+    "mtime": 1797806080.4104898,
+    "seen": 1797810509.465131,
+    "ast_hash": "ccdfe824694c2d126be39fc17c2cbc32",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/externalhardware/ConceptExternalHardwareClass.java": {
+    "mtime": 1797806080.4124918,
+    "seen": 1797810509.465136,
+    "ast_hash": "3d3831f14c32e69d4038b446d35e6f72",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/externalhardware/RobotHardware.java": {
+    "mtime": 1797806080.4139292,
+    "seen": 1797810509.465141,
+    "ast_hash": "8190f925c28b0625a220d04b48050c5e",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/utilities/UtilityTestGamepad.java": {
+    "mtime": 1797806080.4185152,
+    "seen": 1797810509.465146,
+    "ast_hash": "3df5af871a801b49a994b8b23ee28d52",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/utilities/UtilityTestHardware.java": {
+    "mtime": 1797806080.4200416,
+    "seen": 1797810509.465151,
+    "ast_hash": "3490f860583077f147ee9e8c73d146e8",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/internal/FtcOpModeRegister.java": {
+    "mtime": 1797806080.4240446,
+    "seen": 1797810509.465156,
+    "ast_hash": "98dadb380ee0fa888641773ec443c57d",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/internal/FtcRobotControllerActivity.java": {
+    "mtime": 1797806080.4250393,
+    "seen": 1797810509.4651606,
+    "ast_hash": "6949b21261c3699c5e479a14debe3252",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/internal/PermissionValidatorWrapper.java": {
+    "mtime": 1797806080.4274874,
+    "seen": 1797810509.465166,
+    "ast_hash": "ebfad5f76f6f7e3fe2911f14fc5a2369",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/build.gradle": {
+    "mtime": 1797900997.3059373,
+    "seen": 1797901119.9331107,
+    "ast_hash": "945617543b35b0daf2e142b81ed1e86d",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/Constants.java": {
+    "mtime": 1797901130.5472884,
+    "seen": 1797901167.5563028,
+    "ast_hash": "36294a1140316151798a252e24b00417",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/Teleop_MechBlue.java": {
+    "mtime": 1797881656.5496447,
+    "seen": 1797881706.9062092,
+    "ast_hash": "98815de1dbf7ecaa3f4f2eb13ac8787a",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/Teleop_MechRed.java": {
+    "mtime": 1797881656.5546508,
+    "seen": 1797881706.9062154,
+    "ast_hash": "ce13ab0cf6caefb6b105bdd63843d018",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/build.common.gradle": {
+    "mtime": 1797881226.0148597,
+    "seen": 1797881301.7247112,
+    "ast_hash": "da2bd2d52efa8ac8c375a122580ea076",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/build.dependencies.gradle": {
+    "mtime": 1797881656.5606422,
+    "seen": 1797881706.9062278,
+    "ast_hash": "9b8c024bd08910679452cdc05580222c",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/build.gradle": {
+    "mtime": 1797881656.5646443,
+    "seen": 1797881706.9062335,
+    "ast_hash": "6d79d6030185567351afc0406754dd36",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/gradlew": {
+    "mtime": 1797806080.4968722,
+    "seen": 1797810509.4652276,
+    "ast_hash": "b84dad39ab1ea2c5421d4421fcf6fd06",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/settings.gradle": {
+    "mtime": 1797806080.500873,
+    "seen": 1797810509.4652333,
+    "ast_hash": "e80351aeba6423e05f3a8005b7756006",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/.github/CONTRIBUTING.md": {
+    "mtime": 1797806080.3029351,
+    "seen": 1797810509.4652386,
+    "ast_hash": "e698f009df7831f5a6758434309e24a8",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/.github/PULL_REQUEST_TEMPLATE.md": {
+    "mtime": 1797806080.304935,
+    "seen": 1797810509.4652436,
+    "ast_hash": "bd97fd9138aa59510544a2e4a45ea322",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/readme.md": {
+    "mtime": 1797806080.4149482,
+    "seen": 1797810509.4652486,
+    "ast_hash": "0e004e02b4f4f7f8dfbbbfafcd6c76f4",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/sample_conventions.md": {
+    "mtime": 1797806080.416206,
+    "seen": 1797810509.4652538,
+    "ast_hash": "1d744fce32529de97a2c2437bca6f007",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/README.md": {
+    "mtime": 1797881225.901008,
+    "seen": 1797881301.724768,
+    "ast_hash": "8996b0fbc436e9c62e4585958c3daa07",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/readme.md": {
+    "mtime": 1797918216.2683494,
+    "seen": 1797950878.1494844,
+    "ast_hash": "758707a24cb34fe2e3e474884db5d889",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/doc/legal/AudioBlocksSounds.txt": {
+    "mtime": 1797806080.4825382,
+    "seen": 1797810509.4652758,
+    "ast_hash": "db2d371547ea089aa449842826979289",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/doc/legal/Exhibit A - LEGO Open Source License Agreement.txt": {
+    "mtime": 1797806080.4848318,
+    "seen": 1797810509.4652812,
+    "ast_hash": "5a1747dee5745929495cca185e569473",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/libs/README.txt": {
+    "mtime": 1797806080.498873,
+    "seen": 1797810509.4652858,
+    "ast_hash": "1679921576aa87860fec3aeff7b9b046",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/doc/legal/LEGO Open Source License.pdf": {
+    "mtime": 1797806080.4878762,
+    "seen": 1797810509.465291,
+    "ast_hash": "d2a8421a3763d402d48c8c53c1b5554a",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/res/drawable-xhdpi/icon_menu.png": {
+    "mtime": 1797806080.4304867,
+    "seen": 1797810509.465296,
+    "ast_hash": "a102e12482c0295d6e11fb6216e93a0b",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/res/drawable-xhdpi/icon_robotcontroller.png": {
+    "mtime": 1797806080.4324868,
+    "seen": 1797810509.4653013,
+    "ast_hash": "5304bec04f011d9d8f6757c5fec3ab4c",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/doc/media/PullRequest.PNG": {
+    "mtime": 1797806080.489875,
+    "seen": 1797810509.4653065,
+    "ast_hash": "9325136677ef409f63202045def2556b",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/res/raw/gold.wav": {
+    "mtime": 1797806080.4404545,
+    "seen": 1797810509.4653118,
+    "ast_hash": "e653e8151b42123f398730dfad9d85dd",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/FtcRobotController/src/main/res/raw/silver.wav": {
+    "mtime": 1797806080.4434545,
+    "seen": 1797810509.4653168,
+    "ast_hash": "6b3744e29dd5cd82ca032082589fbe32",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/assets/images/biobuzz.png": {
+    "mtime": 1797822829.9400291,
+    "seen": 1797823109.7434645,
+    "ast_hash": "ba4a911b7b885a59fe0386601494d582",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_B1_S_G_P.java": {
+    "mtime": 1797902515.611572,
+    "seen": 1797902555.832121,
+    "ast_hash": "beeae88827ca458b77335b75c7028176",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_B2_S_F_S_P.java": {
+    "mtime": 1797902515.6129434,
+    "seen": 1797902555.8321307,
+    "ast_hash": "8defda0474f88d4c2a70420cce8690e1",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_Base.java": {
+    "mtime": 1797961873.4149442,
+    "seen": 1797962000.519524,
+    "ast_hash": "3569163065ea0c0be87ed77880a7cea2",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_Blue.java": {
+    "mtime": 1797902515.6140525,
+    "seen": 1797902555.832138,
+    "ast_hash": "b84f9489c003ef14e33d1f3be454b977",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_BlueS1.java": {
+    "mtime": 1797902515.6150537,
+    "seen": 1797902555.8321414,
+    "ast_hash": "c3e9a2c123bf84a3be01672032ab2e08",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_BlueS2.java": {
+    "mtime": 1797902515.616057,
+    "seen": 1797902555.8321445,
+    "ast_hash": "8f29b8f4f27315595f9cdd0909fb36e6",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_BlueS3.java": {
+    "mtime": 1797902515.6185758,
+    "seen": 1797902555.8321474,
+    "ast_hash": "0b1c0f32451d534ce066750527a6216c",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_R1_S_G_P.java": {
+    "mtime": 1797902515.6206095,
+    "seen": 1797902555.8321507,
+    "ast_hash": "2d83ab361a6986bcab3970ed53ac38d2",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_R2_S_F_S_P.java": {
+    "mtime": 1797902515.623017,
+    "seen": 1797902555.8321536,
+    "ast_hash": "667c218930f06649e3c86791edfce26b",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_Red.java": {
+    "mtime": 1797902515.6270435,
+    "seen": 1797902555.8321564,
+    "ast_hash": "422ad74fe0931defa2a75a84de210d20",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_RedS1.java": {
+    "mtime": 1797902515.6293585,
+    "seen": 1797902555.832159,
+    "ast_hash": "6f94ba814f8436992b6b0999be8d7545",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_RedS2.java": {
+    "mtime": 1797902515.6313412,
+    "seen": 1797902555.832162,
+    "ast_hash": "ab432209023557a59f207281533b1a5d",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/Auto_RedS3.java": {
+    "mtime": 1797902515.6343257,
+    "seen": 1797902555.8321645,
+    "ast_hash": "f458b35df8325be65ed583d8f8ae2123",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/BLUE_A_Shoot_PreL_Park_field.java": {
+    "mtime": 1797902515.6366248,
+    "seen": 1797902555.8321676,
+    "ast_hash": "23aefbcb11a7fe11b27a801adcaca546",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/BLUE_S_Shoot_PreL_Park_field.java": {
+    "mtime": 1797902515.6386154,
+    "seen": 1797902555.8321707,
+    "ast_hash": "96aada4098dd7cc8e39f7e708da03803",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/RED_A_Shoot_PreL_Park_field.java": {
+    "mtime": 1797902515.641058,
+    "seen": 1797902555.8321733,
+    "ast_hash": "95967227481f6c000005db031d29f4b5",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/RED_S_Shoot_PreL_Park_field.java": {
+    "mtime": 1797902515.6440628,
+    "seen": 1797902555.8321764,
+    "ast_hash": "b1d9ddc1429f42f9e863c7902f23873c",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/HoldTuning.java": {
+    "mtime": 1797881656.5103855,
+    "seen": 1797881706.9061785,
+    "ast_hash": "3b260b97ab28c08b20d8b40d9e363a6f",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/TeleopBase.java": {
+    "mtime": 1798350883.6608772,
+    "seen": 1798351129.757899,
+    "ast_hash": "70f88962e1709628fa7941d76e9cd6dd",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/RobotSetup.java": {
+    "mtime": 1797965234.3250923,
+    "seen": 1797965579.1781561,
+    "ast_hash": "c54441f27139403e33d6fd4c261b331b",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/field/Blue.java": {
+    "mtime": 1797900508.0344276,
+    "seen": 1797900604.1495538,
+    "ast_hash": "7a530f6077927c2e577aa85d3df23dc4",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/field/MatchState.java": {
+    "mtime": 1797900508.0444226,
+    "seen": 1797900604.1495616,
+    "ast_hash": "110aed3ac2acb576153735b1405c102a",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/field/Red.java": {
+    "mtime": 1797900508.050791,
+    "seen": 1797900604.1495647,
+    "ast_hash": "c8b1830767fb1b2c98eb2326c1ceec1d",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/field/ShooterBlue.java": {
+    "mtime": 1797902049.8712769,
+    "seen": 1797902268.674132,
+    "ast_hash": "d2de62730b84ce8ff444cea6dff4c10b",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/field/ShooterRed.java": {
+    "mtime": 1797957180.503772,
+    "seen": 1797957503.6406012,
+    "ast_hash": "68a1c089c4cadef4c64e27d4ed982e9d",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/ActiveHold.java": {
+    "mtime": 1797900508.0074215,
+    "seen": 1797900604.149582,
+    "ast_hash": "36c8a5487230b8e051d9cfeb61a041a6",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/BallDetector.java": {
+    "mtime": 1798054940.3721771,
+    "seen": 1798055209.0705135,
+    "ast_hash": "7571947899a070dbc341bbd91869b485",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/BallSeek.java": {
+    "mtime": 1797918216.2563572,
+    "seen": 1797950878.1493003,
+    "ast_hash": "ff225333de9cf5ed5412be100127b44e",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/BenchLog.java": {
+    "mtime": 1798054394.3106365,
+    "seen": 1798054692.340407,
+    "ast_hash": "8a0a48cda5a86cca955d9254100ea394",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/DriveController.java": {
+    "mtime": 1797900508.0154266,
+    "seen": 1797900604.149594,
+    "ast_hash": "2c5b7fe73b5182a337ac50b6d6245a14",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/DriveOpMode.java": {
+    "mtime": 1798353782.0882075,
+    "seen": 1798354506.720966,
+    "ast_hash": "906a59dcce047742fbf0266da18d74d6",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/DriveStandby.java": {
+    "mtime": 1797900508.1195536,
+    "seen": 1797900604.1496,
+    "ast_hash": "0fc5e220aea3d10ef9ab9279d40b38ce",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/HiveGuard.java": {
+    "mtime": 1798350490.8252108,
+    "seen": 1798351129.7578425,
+    "ast_hash": "0f5b2af95a6824f1cff81bd292046cf9",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/HiveSnapshot.java": {
+    "mtime": 1797957225.3908145,
+    "seen": 1797957503.6407895,
+    "ast_hash": "8a3de38950b3c854edde1491303f46bf",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/HoodMap.java": {
+    "mtime": 1797911368.5274394,
+    "seen": 1797911407.4964852,
+    "ast_hash": "69b96aa93ea80201ce808252181776a8",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/MechController.java": {
+    "mtime": 1798354211.7712395,
+    "seen": 1798354506.720982,
+    "ast_hash": "c4ee3c0439064583917e36243e2cc397",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/MechState.java": {
+    "mtime": 1797900508.1714857,
+    "seen": 1797900604.1496277,
+    "ast_hash": "8fe47bc238a93dbad38c90bf7f7f8d7f",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/RobotHardware.java": {
+    "mtime": 1797961842.784798,
+    "seen": 1797962000.519885,
+    "ast_hash": "9b37288b6c4930b0cddac69d5a808825",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/RunLog.java": {
+    "mtime": 1798054394.3096523,
+    "seen": 1798054692.340427,
+    "ast_hash": "9c22f1b8b83e87ecec5ab6ed273ea90e",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/TurretController.java": {
+    "mtime": 1798350883.6558833,
+    "seen": 1798351129.7578926,
+    "ast_hash": "1daa9c868cf4f19aec7d5c05e203851c",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/VisionController.java": {
+    "mtime": 1798351331.7255962,
+    "seen": 1798351598.2975373,
+    "ast_hash": "62c13cc1d7e2d25aebb03bd7ebc5fd7b",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/test/HoldPosition.java": {
+    "mtime": 1797961873.344357,
+    "seen": 1797962000.5199332,
+    "ast_hash": "e9bda29f36c973910ea3c9bb851b4d74",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/Tuning.java": {
+    "mtime": 1797900997.300926,
+    "seen": 1797901119.9332383,
+    "ast_hash": "06a3ff6f0d01b594897b18d37bbbf073",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/ForesightTuner.java": {
+    "mtime": 1797901075.3697505,
+    "seen": 1797901119.9332433,
+    "ast_hash": "4f669e5ca9b51351f1fc132668d3aecb",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/MecanumTuner.java": {
+    "mtime": 1797900996.973801,
+    "seen": 1797901119.9332476,
+    "ast_hash": "ea3cc5b73eac37c4117bdb4d548cb8b4",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/OTOSTuner.java": {
+    "mtime": 1797900996.976826,
+    "seen": 1797901119.9332511,
+    "ast_hash": "94ee4994040341e4effd840d04ad7126",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/OctoQuadTuner.java": {
+    "mtime": 1797900996.9790719,
+    "seen": 1797901119.933255,
+    "ast_hash": "d8897cd8969ab2b5b43927d66242aa88",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/PinpointTuner.java": {
+    "mtime": 1797900996.9811418,
+    "seen": 1797901119.9332583,
+    "ast_hash": "3a8cd3e95d4efcc3cfb20fa20fbf09ef",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/Tests.java": {
+    "mtime": 1797901075.3719165,
+    "seen": 1797901119.933262,
+    "ast_hash": "a24b05436fc878ffe4f82fb88081aa4e",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/ThreeWheelIMUTuner.java": {
+    "mtime": 1797901075.3729348,
+    "seen": 1797901119.933266,
+    "ast_hash": "57416df603b9d2c2f404aa545b7e700e",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/ThreeWheelTuner.java": {
+    "mtime": 1797901075.3750477,
+    "seen": 1797901119.9332695,
+    "ast_hash": "d294c6c8dc690683b2084c8ffb22f0a5",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/TwoWheelTuner.java": {
+    "mtime": 1797900996.991045,
+    "seen": 1797901119.9332733,
+    "ast_hash": "d3a8bf5fa5a45de83dda6f143347a3db",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/ShotPlanner.java": {
+    "mtime": 1798056519.784936,
+    "seen": 1798057067.6986964,
+    "ast_hash": "3d5b88599de77190c35ddf99afd9fad7",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/IntakeController.java": {
+    "mtime": 1798354600.2273896,
+    "seen": 1798354690.9238687,
+    "ast_hash": "5b4ff6577926e6e4a4734471951b43c6",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotLog.java": {
+    "mtime": 1797997057.3927374,
+    "seen": 1797997118.446571,
+    "ast_hash": "de8a219c533f89de6a1c5aa2979ef792",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotRoute.java": {
+    "mtime": 1798004690.0776544,
+    "seen": 1798004755.9354076,
+    "ast_hash": "912dd0172989fba6d0bacbc5571ed49f",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotRouteOpMode.java": {
+    "mtime": 1797998692.9403813,
+    "seen": 1797998800.6705596,
+    "ast_hash": "54b6a080e8c2ab0fe2f85f650d605ca2",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotFrames.java": {
+    "mtime": 1797968161.9669952,
+    "seen": 1797968393.5394273,
+    "ast_hash": "81e25d03108fa736a7387a9cacdf2e35",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/LimelightStream.java": {
+    "mtime": 1797957225.3415449,
+    "seen": 1797957503.640811,
+    "ast_hash": "565dead97733e6450431e948c4149e9d",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/OdometryPush.java": {
+    "mtime": 1797961873.3116987,
+    "seen": 1797962000.5196254,
+    "ast_hash": "d61f5d591d83712e1e90c800423a25f0",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotAdjust.java": {
+    "mtime": 1798004298.685676,
+    "seen": 1798004755.9353821,
+    "ast_hash": "4dfb97bcb0261545328c0b97ab5c1877",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/DashboardLimelight.java": {
+    "mtime": 1797961873.2626722,
+    "seen": 1797962000.5198052,
+    "ast_hash": "e90443b58394107a6bc5e5a0627ec252",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/PreloadTrial.java": {
+    "mtime": 1797988749.4666333,
+    "seen": 1797988898.080065,
+    "ast_hash": "f6d0af1496faac9dc6680fb3c602a6f8",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/VolleyIndexGain.java": {
+    "mtime": 1797979941.5283375,
+    "seen": 1797979975.7013257,
+    "ast_hash": "0deaff0bbb773d54370ffa1f075a16fb",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotRouteStationTwo.java": {
+    "mtime": 1797982070.2608364,
+    "seen": 1797982115.9683163,
+    "ast_hash": "e4ea80c1ccf7b1ab0ab7aff8bfd5e7a4",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotRouteDrive.java": {
+    "mtime": 1797993069.874793,
+    "seen": 1797993113.054925,
+    "ast_hash": "1e0d2e2ccb53c45e35b697ab56a6d64e",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/NectarFeed.java": {
+    "mtime": 1797986829.3824592,
+    "seen": 1797986953.1544814,
+    "ast_hash": "738ccfec32d84bdd6b7c862d095674a4",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/calibration/ShotRouteMain.java": {
+    "mtime": 1798004690.137663,
+    "seen": 1798004755.9354215,
+    "ast_hash": "04d233a223eb1477a33eda7507d270d6",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/field/RedStations.java": {
+    "mtime": 1798004689.9466968,
+    "seen": 1798004755.9354692,
+    "ast_hash": "a2d5c53ad79e0f95fa6e1f806ac8c955",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/HiveTestLog.java": {
+    "mtime": 1798054394.311636,
+    "seen": 1798054692.3404152,
+    "ast_hash": "dddfb01271aa39cc655dcd94419b251d",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/RedShotMap.java": {
+    "mtime": 1798053472.494232,
+    "seen": 1798053532.8987873,
+    "ast_hash": "dd7c7219abc15b940a48695b0ab61ccb",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/PracticeLog.java": {
+    "mtime": 1798008231.3289864,
+    "seen": 1798008527.857949,
+    "ast_hash": "c01d426bd78cc086bb4c1dfd0b2d1d84",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/PracticeVolley.java": {
+    "mtime": 1798008231.3339925,
+    "seen": 1798008527.8579564,
+    "ast_hash": "304c0fb4e72eea5cff680e753e5a8a37",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/ShotPractice.java": {
+    "mtime": 1798008342.4636967,
+    "seen": 1798008527.8579893,
+    "ast_hash": "b7bd4c1341d8e4a6dc8f124736862285",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/work/shooter-surface.html": {
+    "mtime": 1798053361.4024334,
+    "seen": 1798053532.8988323,
+    "ast_hash": "ba72466f77c33ce93ebe03bafba1038f",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/SeekRecoveryTest.java": {
+    "mtime": 1798055145.8504663,
+    "seen": 1798055209.070556,
+    "ast_hash": "7b1121a12cc6d23905a78b73daaf590e",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptiveModelStore.java": {
+    "mtime": 1798056485.5194066,
+    "seen": 1798057067.6986203,
+    "ast_hash": "bbe4e9597c378ddfc1d91d051060d196",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptivePracticeLog.java": {
+    "mtime": 1798354083.291758,
+    "seen": 1798354506.7209518,
+    "ast_hash": "07d16ffc5f0a09de1f71268d85c133ae",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptiveShotModel.java": {
+    "mtime": 1798056685.3892176,
+    "seen": 1798057067.6986275,
+    "ast_hash": "ed8da71e097f1b443313f61d59aac309",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptiveShotPracticeRed.java": {
+    "mtime": 1798354211.77324,
+    "seen": 1798354506.7209554,
+    "ast_hash": "3d5f1ffc4695edf18d80475bc7bfba10",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/PracticeCoverage.java": {
+    "mtime": 1798056685.3915467,
+    "seen": 1798057067.6986773,
+    "ast_hash": "793733d87d8cc70bd8797f620f303081",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/ShotFeedback.java": {
+    "mtime": 1798059783.5206127,
+    "seen": 1798060075.7275531,
+    "ast_hash": "871b18ae6abb1b42ac09061d56354019",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/ShotRecoveryModel.java": {
+    "mtime": 1798056540.6219985,
+    "seen": 1798057067.6987019,
+    "ast_hash": "40d87450a82bcc6b9814ab6d2b6d9f77",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/AdaptivePracticeLogTest.java": {
+    "mtime": 1798354139.579629,
+    "seen": 1798354506.7210212,
+    "ast_hash": "a05a10f7a907e0ac5a3167488541f951",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/AdaptiveShotModelTest.java": {
+    "mtime": 1798056685.3925626,
+    "seen": 1798057067.6987226,
+    "ast_hash": "d76d15f669becd68092dd99344fff105",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/CheckAdaptiveFeedback.java": {
+    "mtime": 1798056873.7468705,
+    "seen": 1798057067.6987247,
+    "ast_hash": "30072c30fca7838086e229eb079d169e",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/PracticePose.java": {
+    "mtime": 1798059720.1486487,
+    "seen": 1798060075.7275434,
+    "ast_hash": "f33dc84282208c1e64beb72d653d2525",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/AdaptiveRecoveryTest.java": {
+    "mtime": 1798354139.5749936,
+    "seen": 1798354506.7210226,
+    "ast_hash": "17b195d58f0721d8cbbd0fbdf18825f4",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptivePollenDip.java": {
+    "mtime": 1798244645.0575633,
+    "seen": 1798244707.4912894,
+    "ast_hash": "f847c97fa4c99c3cc13d7b6126870740",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/AdaptivePollenDipTest.java": {
+    "mtime": 1798244486.2191937,
+    "seen": 1798244707.4915228,
+    "ast_hash": "dfcccb60e6cdd4275ff4213cda90a294",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptivePollenSpeed.java": {
+    "mtime": 1798259465.888437,
+    "seen": 1798341368.4842286,
+    "ast_hash": "d1eb18ee6de4a2dbda0dbea8313bd508",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/AdaptivePollenSpeedTest.java": {
+    "mtime": 1798345440.0652304,
+    "seen": 1798345515.1192331,
+    "ast_hash": "7046089fe3ae2081950327dba5bb4b58",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptiveTurretAim.java": {
+    "mtime": 1798072052.8718197,
+    "seen": 1798072279.3352604,
+    "ast_hash": "74870315f49023a4237154a7dc95dfa5",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/HANDOFF.md": {
+    "mtime": 1798244646.9450283,
+    "seen": 1798244707.4916153,
+    "ast_hash": "d36918d4d31b71b80b6d5e886cd837ec",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/AdaptiveIntakeColor.java": {
+    "mtime": 1798351331.7226295,
+    "seen": 1798351598.2973597,
+    "ast_hash": "f8d53f3d0e34fdf9725d4d971e97f541",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/AdaptiveIntakeColorTest.java": {
+    "mtime": 1798351371.1213262,
+    "seen": 1798351598.297593,
+    "ast_hash": "26638e78ec9246d2635f708ef56b09fa",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/PreparedTurretAim.java": {
+    "mtime": 1798254208.2375917,
+    "seen": 1798257634.613483,
+    "ast_hash": "e08ec2256e119c6b7347c5ac828daf99",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/EncoderlessTurretAim.java": {
+    "mtime": 1798350840.918546,
+    "seen": 1798351129.75784,
+    "ast_hash": "d39ee4d586dfcefa9a9d42b51d5575e2",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/Teleop_MechRed_Encoderless.java": {
+    "mtime": 1798350840.9195485,
+    "seen": 1798351129.7579055,
+    "ast_hash": "e9916a621c2296dcdca72981217b73dc",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/EncoderlessTurretAimTest.java": {
+    "mtime": 1798350950.5101862,
+    "seen": 1798351129.7579248,
+    "ast_hash": "d2573b368829302a005d30823ba89f0b",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/OccupiedBedArrival.java": {
+    "mtime": 1798352453.1762347,
+    "seen": 1798352756.4448893,
+    "ast_hash": "32c5449352e3e58e89dd5ba1ca7f4e10",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/OccupiedBedArrivalTest.java": {
+    "mtime": 1798352618.147454,
+    "seen": 1798352756.4449568,
+    "ast_hash": "6d034fe7139d60b3b01918ee394c7018",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/FeedProgressGuard.java": {
+    "mtime": 1798354208.9140942,
+    "seen": 1798354506.720971,
+    "ast_hash": "01b737744f5747e97b99fa0fea653e97",
+    "semantic_hash": ""
+  },
+  "BIOBUZZ_2026/TeamCode/src/test/java/org/firstinspires/ftc/teamcode/robot/FeedProgressGuardTest.java": {
+    "mtime": 1798354208.916094,
+    "seen": 1798354506.7210283,
+    "ast_hash": "8185b4ca659238940d7bee3f772ec43d",
+    "semantic_hash": ""
+  }
+}

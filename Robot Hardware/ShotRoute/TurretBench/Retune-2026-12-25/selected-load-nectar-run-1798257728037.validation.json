@@ -1,0 +1,110 @@
+{
+  "summary": {
+    "file": "selected-load-nectar-run-1798257728037.csv",
+    "n": 7,
+    "acquired": 7,
+    "future_outside": [],
+    "unacquired": [],
+    "ready_median_ms": 5036
+  },
+  "targets": [
+    {
+      "step": 1,
+      "goal": 20.0,
+      "last_ms": 12002,
+      "final_median": 21.401367,
+      "final_error": 1.4013670000000005,
+      "tail_spread": 0.0,
+      "acquired_ms": 5036,
+      "post_acquire_peak": 1.4453129999999987,
+      "ready_duty": 0.9791666666666666,
+      "p_rpm_min": -0.0,
+      "p_amps_max": 5.409,
+      "volts_min": 10.527
+    },
+    {
+      "step": 2,
+      "goal": 45.0,
+      "last_ms": 12030,
+      "final_median": 46.010742,
+      "final_error": 1.0107420000000005,
+      "tail_spread": 0.04394500000000079,
+      "acquired_ms": 3177,
+      "post_acquire_peak": 1.0546879999999987,
+      "ready_duty": 0.9193548387096774,
+      "p_rpm_min": 3000.0,
+      "p_amps_max": 1.242,
+      "volts_min": 11.619
+    },
+    {
+      "step": 3,
+      "goal": -50.0,
+      "last_ms": 12004,
+      "final_median": -49.614258,
+      "final_error": 0.3857420000000005,
+      "tail_spread": 0.04394500000000079,
+      "acquired_ms": 7177,
+      "post_acquire_peak": 0.42968700000000126,
+      "ready_duty": 1.0,
+      "p_rpm_min": 1414.29,
+      "p_amps_max": 4.381,
+      "volts_min": 11.051
+    },
+    {
+      "step": 4,
+      "goal": 45.0,
+      "last_ms": 12002,
+      "final_median": 45.65918,
+      "final_error": 0.6591799999999992,
+      "tail_spread": 0.04394500000000079,
+      "acquired_ms": 3589,
+      "post_acquire_peak": 0.703125,
+      "ready_duty": 0.8934426229508197,
+      "p_rpm_min": 2957.14,
+      "p_amps_max": 2.69,
+      "volts_min": 11.252
+    },
+    {
+      "step": 5,
+      "goal": 85.0,
+      "last_ms": 11964,
+      "final_median": 86.220703,
+      "final_error": 1.2207030000000003,
+      "tail_spread": 0.0,
+      "acquired_ms": 7029,
+      "post_acquire_peak": 1.2207030000000003,
+      "ready_duty": 0.8493150684931506,
+      "p_rpm_min": 3000.0,
+      "p_amps_max": 1.217,
+      "volts_min": 11.541
+    },
+    {
+      "step": 6,
+      "goal": 45.0,
+      "last_ms": 12002,
+      "final_median": 46.538086,
+      "final_error": 1.5380859999999998,
+      "tail_spread": 0.0,
+      "acquired_ms": 5726,
+      "post_acquire_peak": 1.5380859999999998,
+      "ready_duty": 0.9662921348314607,
+      "p_rpm_min": 3000.0,
+      "p_amps_max": 1.097,
+      "volts_min": 11.501
+    },
+    {
+      "step": 7,
+      "goal": 0.0,
+      "last_ms": 11962,
+      "final_median": 1.889648,
+      "final_error": 1.889648,
+      "tail_spread": 0.0,
+      "acquired_ms": 2822,
+      "post_acquire_peak": 1.889648,
+      "ready_duty": 0.9253731343283582,
+      "p_rpm_min": 2957.14,
+      "p_amps_max": 1.082,
+      "volts_min": 11.523
+    }
+  ]
+}

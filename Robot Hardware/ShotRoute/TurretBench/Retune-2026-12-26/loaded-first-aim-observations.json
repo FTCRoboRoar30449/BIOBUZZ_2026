@@ -1,0 +1,35 @@
+[
+  {
+    "session": "Session-1798346269138",
+    "attempt": "1",
+    "lane": "N",
+    "goal": 20.139047965524952,
+    "err": 1.3502098469750479,
+    "spread": 0.0,
+    "samples": 13,
+    "volts": 12.205,
+    "first_ms": 3450
+  },
+  {
+    "session": "Session-1798346269138",
+    "attempt": "2",
+    "lane": "N",
+    "goal": 20.180655005690276,
+    "err": 1.7041106193097235,
+    "spread": 0.0439453125,
+    "samples": 15,
+    "volts": 12.144,
+    "first_ms": 3607
+  },
+  {
+    "session": "Session-1798351342606",
+    "attempt": "1",
+    "lane": "N",
+    "goal": 20.13092120665717,
+    "err": 1.4462272308428297,
+    "spread": 0.0,
+    "samples": 15,
+    "volts": 12.288,
+    "first_ms": 8172
+  }
+]

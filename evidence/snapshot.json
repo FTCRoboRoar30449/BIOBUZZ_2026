@@ -1,0 +1,23 @@
+{
+  "export_date": "2026-12-27",
+  "code_repository": "https://github.com/FTCRoboRoar30449/BIOBUZZ_2026",
+  "code_branch": "refactor/robot-structure",
+  "source_commit": "6baeeea2bb89e68e82df6fcf38a2f6dfa05cd4ca",
+  "handoff_branch": "handoff/2026-12-27",
+  "graphify_original_built_at_commit": "7258484a8a226c274fc7b05a4bd20488edf98b50",
+  "graphify_refresh": "Wrapper update ran 2026-12-27 and reported none of 200 scanned files differ. Original built_at_commit metadata retained; see update log and source manifest.",
+  "code_graph_nodes": 2868,
+  "code_graph_edges": 8057,
+  "installed_apk_sha256": "a1746fb4605188591ac59bef745194ee0feea8859a1077788bd194c044c2b9c9",
+  "final_install_success": true,
+  "final_robot_stopped_ready": true,
+  "final_readback_verified": false,
+  "final_readback_limitation": "Device disconnected after successful installation; earlier integrated APK readback verified, not final APK.",
+  "desktop_suites_recorded_pass": 11,
+  "physical_acceptance_current_integrated_build": "PENDING",
+  "untracked_work_excluded": true,
+  "graphify_output_outside_android_checkout": true,
+  "publication_authorization": "User explicitly requested GitHub handoff publication on 2026-12-27. Older no-Git notes are historical.",
+  "archive_files": 1609,
+  "omitted_binary_files": 5133
+}

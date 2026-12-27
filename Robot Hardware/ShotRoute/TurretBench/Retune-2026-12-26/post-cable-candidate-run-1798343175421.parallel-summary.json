@@ -1,0 +1,41 @@
+[
+  {
+    "step": 1,
+    "goal": 20.0,
+    "acquired_ms": 3173,
+    "first_p_speed_ms": 1705,
+    "overlap_samples": 12,
+    "p_tail_rpm": 3042.86,
+    "n_tail_rpm": 3300.0,
+    "p_max_amps": 6.473,
+    "n_max_amps": 6.065,
+    "belt_max_amps": 1.523,
+    "volts_min": 10.671
+  },
+  {
+    "step": 2,
+    "goal": -45.0,
+    "acquired_ms": 6155,
+    "first_p_speed_ms": 30,
+    "overlap_samples": 40,
+    "p_tail_rpm": 3042.86,
+    "n_tail_rpm": 3257.14,
+    "p_max_amps": 1.425,
+    "n_max_amps": 1.552,
+    "belt_max_amps": 1.509,
+    "volts_min": 11.702
+  },
+  {
+    "step": 3,
+    "goal": 45.0,
+    "acquired_ms": 4146,
+    "first_p_speed_ms": 30,
+    "overlap_samples": 28,
+    "p_tail_rpm": 3042.86,
+    "n_tail_rpm": 3257.14,
+    "p_max_amps": 1.297,
+    "n_max_amps": 1.512,
+    "belt_max_amps": 1.479,
+    "volts_min": 11.685
+  }
+]

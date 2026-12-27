@@ -1,0 +1,8 @@
+
+### 2026-12-22 | Station 2 Red manual shooting
+Driver placed robot at (60,24,90). Use Shot Route 2 (60,24) for the fixed start. Both fixed and guided stop 2 start Pollen at 3035 RPM, 70 degrees and model -9.49 degrees (earlier 3035 trials in Route-1797982850989.csv at station 1). Nectar uses the differences from the approved station 1 Nectar shot 1797993105884 attempt 3, adding 200.18 RPM rounded to a 5 RPM step, -1 degree hood and -8.20 degrees turret to the new model. Trial is 3160 RPM, 73 degrees and -1.74 degrees. Both are unverified at this station. LS increments volley_hits in combined and lane CSVs. Pollen volley /4, single Pollen /1, Nectar /3. Another click wraps to zero. BACK incomplete. Nectar preload_count 1 denotes the existing feed command, not a measured quantity. No feed timing changes.
+### 2026-12-22 | Red station 2 Pollen approved settings
+Driver approved session 1797998736948 attempt 3 at (60,24,90). Use 3010 RPM, 70 degrees hood and -9.49 degrees turret for Pollen. Supersedes the 3035 RPM trial. The controller recorded ABORTED after 4847 ms of feed and no hit count. Approval applies to the settings only. Raw row retained in POLLEN-Red-60-24-Approved-1797998736948-3.csv with separate preset_status. Installed preset still starts at 3035. Nectar unchanged.
+
+### 2026-12-22 | Red station 2 Nectar approved settings
+At (60,24,90), driver selected Nectar 3160 RPM, 72 degrees hood, -1.75 degrees turret. Session 1797998736948 attempt 10, feed RPM 3171.4. Score blank and result PENDING. Saved NECTAR-Red-60-24-Approved-1797998736948-10.csv with separate preset_status. Supersedes the 73 degree estimate. Installed defaults unchanged. Retain Pollen 3010 / 70 / -9.49.

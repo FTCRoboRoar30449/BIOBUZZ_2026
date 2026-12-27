@@ -1,0 +1,5 @@
+plan=start,auto;gains,p,3.2,.25,0,14.50;gains,n,3.2,.25,0,14.08;load,stationary;goal,pulse,hold_ms;-92,-90.0000000,16000;-70,-66.7101897,16000;-45,-41.7193375,16000;-20,-18.6378500,16000;0,0.7614890,16000;20,20.0258200,16000;45,45.9510653,16000;70,72.1414580,16000;92,94.0000000,16000;
+startStaggerMs=705
+P_PIDF=PIDFCoefficients(p=3.199997 i=0.250000 d=0.000000 f=14.500000 alg=PIDF)
+N_PIDF=PIDFCoefficients(p=3.199997 i=0.250000 d=0.000000 f=14.080002 alg=PIDF)
+scale=840 encoderSign=-1 ticksPerRev=8192 center=.39335

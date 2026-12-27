@@ -1,0 +1,143 @@
+{
+  "Barcode": [],
+  "Classifier": [],
+  "Detector": [],
+  "Fiducial": [],
+  "PythonOut": [],
+  "Retro": [],
+  "botorient": {
+    "alpha": 0.001,
+    "imumode": 0,
+    "interpbotyaw": 0
+  },
+  "botpose": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "botpose_avgarea": 0,
+  "botpose_avgdist": 0,
+  "botpose_orb": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "botpose_orb_wpiblue": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "botpose_orb_wpired": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "botpose_span": 0,
+  "botpose_tagcount": 0,
+  "botpose_wpiblue": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "botpose_wpired": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "cl": 28.73301124572754,
+  "fidx": 159407,
+  "focus_metric": 0,
+  "hw": {
+    "cid": "",
+    "cpu": 56.5,
+    "dfree": 222,
+    "dtot": 672,
+    "hailo": {
+      "power": 0,
+      "present": 0,
+      "temp": 0,
+      "throttle": 0,
+      "type": ""
+    },
+    "ram": 30.75045394897461,
+    "temp": 56.96500015258789
+  },
+  "hwtype": 7,
+  "ignorent": 1,
+  "imgsrc": 0,
+  "imu": {
+    "data": [],
+    "quat": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "yaw": 0
+  },
+  "ntconnected": 0,
+  "pID": 1,
+  "pTYPE": "pipe_fiducial",
+  "rewind": {
+    "bufferUsage": 0,
+    "enabled": 0,
+    "flushing": 0,
+    "frameCount": 0,
+    "latpen": 0,
+    "storedSeconds": 0
+  },
+  "stdev_mt1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "stdev_mt2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "t6c_rs": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "ta": 0,
+  "tl": 11.595647811889648,
+  "ts": 4701234.2733269995,
+  "ts_nt": 1716851212686317,
+  "ts_sys": 1716851212674711,
+  "ts_us": 4693789461,
+  "tx": 0,
+  "txnc": 0,
+  "ty": 0,
+  "tync": 0,
+  "uirefresh": 0,
+  "v": 0
+}

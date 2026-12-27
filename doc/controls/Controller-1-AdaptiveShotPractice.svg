@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1500" height="900" viewBox="0 0 1500 900" role="img" aria-labelledby="title desc">
+  <title id="title">Gamepad 1 · Driver</title>
+  <desc id="desc">Adaptive Shot Practice RED. G1 drives and holds RB for intake. G2 shoots and grades. Hold either B to cancel. Aim and spin-up run together; feeding still waits for angle and RPM. Mixed-load held-edge recovery requires a fresh Pollen crossing and partner movement. First valid color gets its practice vote window for both lanes; bed evidence remains required. Unknown entrance readings on either side stay in WAITING_FOR_BALL until color or fresh bed evidence. Corroborated arrival pauses only the roller for 120 ms; conveyor has no capture override. P175/N175; Nectar reverse500 ms, Pollen400 ms. Both shooter storage/pre-shot reverse commands are -20%. Adaptive roller holds the next ball during storage; queued color is processed after storage. Empty intake can wait indefinitely. Both Pollen and Nectar recover aim between shots with conveyor stopped, beds engaged and fresh encoder readiness. Both-ball close entrance capture pauses roller120ms without starting transport; glancing Nectar evidence spans brief occlusions up to400ms, with conflict/stale reset. Occupied Pollen/Nectar beds can confirm a fresh same-color arrival only after paired bed movement and stable return; static coverage never increments counts. Short drive-only safety pauses stop outputs and preserve storage; long interruptions require verification. One feed-progress reload per lane is automatic, counts preserved. Actual bed exit signals are logged.</desc>
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#455b92"/><stop offset=".46" stop-color="#233767"/><stop offset="1" stop-color="#111d3c"/>
+    </linearGradient>
+    <linearGradient id="rubber" x2=".4" y2="1">
+      <stop stop-color="#505969"/><stop offset=".55" stop-color="#272e3c"/><stop offset="1" stop-color="#121924"/>
+    </linearGradient>
+    <radialGradient id="cap" cx=".4" cy=".33" r=".67">
+      <stop stop-color="#353d4b"/><stop offset=".75" stop-color="#242a38"/><stop offset="1" stop-color="#495365"/>
+    </radialGradient>
+    <g id="stick">
+      <circle r="85" fill="#152038" stroke="#425783" stroke-width="3"/>
+      <circle r="73" fill="#0e1522" stroke="#101a2f" stroke-width="4"/>
+      <circle r="57" fill="url(#cap)" stroke="#586172" stroke-width="3"/>
+      <circle r="50" fill="none" stroke="#9aa6b4" stroke-width="2" stroke-dasharray="2 5"/>
+      <circle r="68" fill="none" stroke="#5bdfb4" stroke-width="4"/>
+    </g>
+    <path id="handle" d="M467 309 Q400 340 384 458 L353 617 Q340 702 392 715 Q446 728 493 640 L556 532Z" fill="url(#rubber)" stroke="#151d2b" stroke-width="6"/>
+    <g id="shoulder">
+      <path d="M444 291 L456 239 Q460 223 487 223 H536 Q558 224 559 246 L565 290Z" fill="#293341" stroke="#111827" stroke-width="5"/>
+      <rect x="427" y="271" width="157" height="54" rx="22" fill="url(#rubber)" stroke="#171d2c" stroke-width="5"/>
+    </g>
+    <g id="face"><circle r="33" fill="#10192c"/><circle r="27" fill="url(#cap)" stroke="#667185" stroke-width="2"/></g>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#132239}
+      .tag {font-weight:bold;letter-spacing:2px;font-size:18px;fill:#087051}
+      .action {font-weight:bold;font-size:27px}
+      .detail {font-size:20px;fill:#414f63}
+      .leader {fill:none;stroke:#138365;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+      .key {font-size:15px;font-weight:bold;fill:#d2d8e2;text-anchor:middle}
+      .letter {font-weight:bold;font-size:28px;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1500" height="900" fill="#f6f8fb"/>
+  <path d="M60 58h12v78H60z" fill="#efb732"/>
+  <text x="96" y="79" class="tag" style="fill:#536279">BIOBUZZ 2026   /   PRACTICE   /   RED</text>
+  <text x="94" y="135" font-size="50" font-weight="bold">Gamepad 1 · Driver</text>
+  <text x="1440" y="91" text-anchor="end" font-size="28" font-weight="bold">Logitech F310</text>
+  <text x="1440" y="128" text-anchor="end" class="detail">Adaptive Shot Practice RED</text>
+  <path d="M60 163H1440" stroke="#ccd5df" stroke-width="2"/>
+  <path d="M750 309V222Q750 194 786 194H822" fill="none" stroke="#253045" stroke-width="13" stroke-linecap="round"/>
+  <use xlink:href="#handle"/><use xlink:href="#handle" transform="translate(1500 0) scale(-1 1)"/>
+  <use xlink:href="#shoulder"/><use xlink:href="#shoulder" transform="translate(1500 0) scale(-1 1)"/>
+  <text x="507" y="255" class="key">LT</text>
+  <text x="993" y="255" class="key">RT</text>
+  <text x="503" y="295" class="key">LB</text><text x="997" y="295" class="key">RB</text>
+  <path d="M409 373Q423 301 506 301H994Q1077 301 1091 373L1116 500Q1119 553 1064 574L991 591Q950 668 887 659Q820 658 796 604H704Q680 658 613 659Q550 668 509 591L436 574Q381 553 384 500Z" fill="url(#shell)" stroke="#162238" stroke-width="6"/>
+  <circle cx="525" cy="431" r="108" fill="#1e2c50" stroke="#536590" stroke-width="3"/>
+  <circle cx="525" cy="431" r="88" fill="#151f33" stroke="#10172a" stroke-width="4"/>
+  <path d="M501 352H549V407H604V455H549V510H501V455H446V407H501Z" fill="url(#rubber)" stroke="#606b7a" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="525" cy="431" r="20" fill="#2c3544"/>
+  <g transform="translate(975 429)">
+    <use xlink:href="#face" y="-69"/><use xlink:href="#face" y="69"/>
+    <use xlink:href="#face" x="-69"/><use xlink:href="#face" x="69"/>
+    <circle cx="69" r="33" stroke="#ff7166" stroke-width="4" fill="none"/>
+    <text class="letter" y="-59" style="fill:#ffce4f">Y</text><text class="letter" y="79" style="fill:#7bd969">A</text>
+    <text class="letter" x="-69" y="10" style="fill:#6db8ff">X</text><text class="letter" x="69" y="10" style="fill:#ff7166">B</text>
+  </g>
+  <rect x="636" y="373" width="58" height="24" rx="12" fill="#151c2a"/><rect x="806" y="373" width="58" height="24" rx="12" fill="#151c2a"/>
+  <text x="665" y="363" class="key">BACK</text><text x="835" y="363" class="key">START</text>
+  <circle cx="750" cy="385" r="38" fill="url(#rubber)" stroke="#98a4b5" stroke-width="4"/>
+  <text x="750" y="392" class="key" style="font-size:18px">F310</text>
+  <rect x="710" y="446" width="80" height="26" rx="13" fill="#111a2b"/><text x="750" y="465" class="key">MODE</text>
+  <use xlink:href="#stick" x="619" y="569"/><use xlink:href="#stick" x="881" y="569"/>
+  <text x="56" y="215" class="tag">LT  /  HOLD</text>
+  <text x="56" y="253" class="action">Precision drive</text>
+  <text x="56" y="287" class="detail">Past halfway, limit drive</text>
+  <text x="56" y="316" class="detail">and turn to 35%.</text>
+  <text x="56" y="395" class="tag">D-PAD  /  TAP</text>
+  <text x="56" y="433" class="action">Idle inventory</text>
+  <text x="56" y="467" class="detail">Pollen ↑ +1 / → −1</text>
+  <text x="56" y="496" class="detail">Nectar ↓ +1 / ← −1</text>
+  <text x="56" y="525" class="detail">Check bed first.</text>
+  <text x="56" y="575" class="tag">LEFT STICK</text>
+  <text x="56" y="613" class="action">Drive and strafe</text>
+  <text x="56" y="647" class="detail">Field-relative movement.</text>
+  <text x="56" y="676" class="detail">Moving ends a shot.</text>
+  <text x="1160" y="215" class="tag">RB  /  HOLD</text>
+  <text x="1160" y="253" class="action">Rear pickup</text>
+  <text x="1160" y="287" class="detail">P / N. Verify route + count.</text>
+  <text x="1160" y="316" class="detail">Verify each P1 to P4.</text>
+  <text x="1160" y="345" class="detail">P4 stops intake.</text>
+  <text x="1160" y="395" class="tag">FACE BUTTONS  /  TAP</text>
+  <text x="1160" y="433" class="action">Idle controls</text>
+  <text x="1160" y="467" class="detail">X   Index Pollen</text>
+  <text x="1160" y="496" class="detail">Y   Index Nectar</text>
+  <text x="1160" y="525" class="detail">A   Verify if prompted</text>
+  <text x="1160" y="575" class="tag">RIGHT STICK</text>
+  <text x="1160" y="613" class="action">Turn</text>
+  <text x="1160" y="647" class="detail">Move left or right.</text>
+  <text x="1160" y="676" class="detail">Red audience only.</text>
+  <path d="M56 753H1444" stroke="#ccd5df" stroke-width="2"/>
+<text x="56" y="806" font-size="24" font-weight="bold">Either B cancels. G2 A shoots. Wait for storage; release RB and stop before shooting.</text><text x="56" y="853" class="detail">Storage P200/N175; reverse -20%. RB collects. Short drive pause preserves unfinished storage.</text>
+<text x="56" y="886" class="detail">RB + SHOT LOCKED   Release RB. Check beds and counts. At rest tap G1 A, release, then tap G2 A to shoot.</text></svg>
+

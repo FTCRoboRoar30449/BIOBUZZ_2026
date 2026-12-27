@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "a1746fb4605188591ac59bef745194ee0feea8859a1077788bd194c044c2b9c9",
+  "robot_serial": "7c39aa9f19f0a212",
+  "install_success": true,
+  "robot_stopped_ready_after_install": true,
+  "final_readback_verified": false,
+  "final_readback_reason": "Robot disconnected after successful install; adb devices empty",
+  "earlier_build_readback_verified": "2bf74160593a78b88837fe1eba87ef4c972acb8bc1433905773b7e40b7e77ab7",
+  "desktop_test_suites": 11,
+  "physical_validation": "pending",
+  "commit": "6baeeea2bb89e68e82df6fcf38a2f6dfa05cd4ca",
+  "branch": "refactor/robot-structure",
+  "robot_installed_before_git_push": true
+}

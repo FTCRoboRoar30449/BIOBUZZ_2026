@@ -1,0 +1,8 @@
+{
+  "apk_sha256": "f98cfa1d3a63d7e2f74e148de4768c923fedad30452ca5939b63b97ced22f0e3",
+  "installed_sha256": "f98cfa1d3a63d7e2f74e148de4768c923fedad30452ca5939b63b97ced22f0e3",
+  "verified": true,
+  "host_motor_tests": false,
+  "drive_commands": false,
+  "physical_validation": "pending"
+}

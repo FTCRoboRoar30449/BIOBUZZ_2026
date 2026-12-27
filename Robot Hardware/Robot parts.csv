@@ -1,0 +1,818 @@
+﻿Viewer ID,STEP entity,Assembly,Body,CAD path,X mm,Y mm,Z mm,Width X,Depth Y,Height Z,Triangles before reduction
+R001,840,Frame & covers,Outer Plate Left,,-204.76,0.0,168.52,3.17,451.35,317.05,2956
+R002,1057,Sorter & gate,Old Nectar Stopper,,-44.47,-89.07,132.83,43.69,31.21,39.52,394
+R003,3381,Turret & feedback,SHDRRA6W50P0X200_1X6_1390X760X480P_CMP-002-00071-3,,-0.08,-47.43,319.3,13.9,7.6,8.2,560
+R004,4151,Turret & feedback,Body4,,0.0,8.93,262.32,27.0,26.88,2.0,712
+R005,8264,Frame & covers,Inner Plate Left,,-145.59,0.0,168.52,3.18,451.35,317.05,11296
+R006,59400,Intake & Flower scoop,"3410 Series Servo-Mount Winch Pulley (25T Spline, Dual Spool, 112mm Circumference) 3410-0025-0112",,133.48,-95.0,47.05,16.0,42.5,42.41,71671
+R007,59534,Turret & feedback,FP-PCM12SMTR-MFG_CMPL-001-0011-2,,9.35,-33.38,321.88,1.9,0.4,0.15,12
+R008,60910,Conveyor & transmission,1611-0514-4008,,167.68,-14.2,83.42,5.0,14.94,15.0,3984
+R009,60996,Turret & feedback,REV-29-8500,,0.0,-15.07,322.6,22.9,23.0,4.0,272
+R010,65777,Power & hubs,Battery Holder,,-163.68,-48.82,264.06,33.0,140.5,104.0,13392
+R011,66470,Power & hubs,12V Slim Battery (REV-31-1302),,-164.18,-31.94,269.28,23.0,147.25,90.5,1868
+R012,70040,Turret & feedback,2806-0005-0004 v8:3__Body1,,-0.0,8.93,262.82,5.0,5.0,4.0,1912
+R013,70390,Power & hubs,Switch Plate,,-175.18,-136.56,277.87,56.0,28.78,97.37,592
+R014,79189,Pollen bed & tunnel,Pollen Bed,,73.79,41.07,114.44,139.45,250.9,206.59,9230
+R015,79518,Intake & Flower scoop,"3"" Intake Spacer",,-29.93,-258.59,96.44,76.2,14.41,12.48,48
+R016,80439,Rear webcam,C270 Logitech Camera,,27.5,-155.53,310.14,107.9,19.42,37.59,904
+R017,89728,Nectar bed & tunnel,Nectar Bed,,-74.32,43.88,114.42,156.02,255.75,206.65,10164
+R018,89935,Turret & feedback,Turret Spacer,,0.01,-15.06,266.42,14.99,14.99,9.8,160
+R019,90835,Turret & feedback,FP-PCM12SMTR-MFG_CMPL-001-0011-2,,10.63,-35.63,322.23,2.6,6.3,1.85,516
+R020,96151,Intake & Flower scoop,20T Spur Gear + Spacer,,-133.75,-258.59,96.44,29.85,43.9,43.9,7260
+R021,111459,Turret & feedback,Magnetic Limit Switch REV-31-1462,,100.7,25.68,298.5,41.5,15.0,17.0,14685
+R022,124121,Turret & feedback,REV-11-3174-P02-CUSTOMER-BLANK,,-0.0,-22.54,315.5,49.99,57.47,11.0,9349
+R023,125120,Rear webcam,C270 Mount,,27.5,-117.34,314.1,107.95,73.75,28.08,1192
+R024,134463,Turret & feedback,Body1,,0.0,8.93,282.32,25.51,25.6,7.0,5030
+R025,139070,Limelight mount,91292A317_18-8 Stainless Steel Socket Head Screw,,0.0,-15.07,373.02,7.0,6.99,69.0,10529
+R026,141591,Intake & Flower scoop,Flower Intake A,,122.18,-219.96,128.42,40.0,143.1,93.91,5756
+R027,142039,Turret & feedback,cross recessed thread forming screws gb_GB_CROSS_SCREWS_TYPE138 M2X8X7.2-N,,10.5,-45.07,320.34,3.98,4.0,9.59,1698
+R028,158915,Pollen shooter · right,Pollen Hood,,100.0,103.75,357.64,141.64,132.45,73.61,10499
+R029,159865,Frame & covers,Outer Plate Right,,204.76,0.0,168.52,3.17,451.35,317.05,3096
+R030,159986,Turret & feedback,FP-PCM12SMTR-MFG_CMPL-001-0011-2,,9.35,-34.88,321.88,1.9,0.4,0.15,12
+R031,160080,Turret & feedback,REV-29-8500_1,,0.0,-15.07,315.0,22.99,22.95,4.0,272
+R032,160498,Conveyor & transmission,3428-0019-0014,,171.18,-14.2,83.42,12.0,22.4,22.5,1360
+R033,160830,Pollen bed & tunnel,Pollen Swan,,97.5,165.24,180.92,5.0,26.96,39.36,428
+R034,161035,Sorter & gate,Old Pollen Stopper,,43.85,-68.86,111.97,39.17,30.14,33.55,396
+R035,178807,Nectar shooter · left,Nectar Hood,,-100.0,104.44,363.26,144.12,145.95,85.94,9007
+R036,179217,Turret & feedback,Turret Plate,,0.0,-3.07,258.24,34.0,60.0,3.18,996
+R037,186575,Sorter & gate,Pollen Gate,,-18.82,-125.58,165.45,109.62,46.98,69.28,4098
+R038,193339,Intake & Flower scoop,Flower Intake B,,164.59,-220.08,127.0,44.82,143.34,96.76,8694
+R039,352373,Power & hubs,Control Hub REV-31-1152,,16.34,113.28,125.91,29.5,103.0,143.0,100598
+R040,352817,Turret & feedback,cross recessed thread forming screws gb_GB_CROSS_SCREWS_TYPE138 M2X8X7.2-N_2,,-10.0,-26.32,320.34,3.98,4.0,9.59,1698
+R041,358807,Odometry,GB Pinpoint Computer,,-120.0,-104.0,33.0,40.0,42.5,18.0,5180
+R042,471821,Power & hubs,Expansion Hub,,-16.34,113.28,125.91,29.5,103.0,143.0,66580
+R043,479084,Pollen shooter · right,Pollen Top,,100.0,103.27,357.77,141.64,182.0,109.63,8643
+R044,482245,Rear webcam,C270 Camera Cover,,27.5,-143.88,311.71,71.0,33.13,30.34,6947
+R045,569469,Pollen shooter · right,Pollen Bottom,,100.0,105.0,286.89,143.9,143.9,32.12,38110
+R046,569973,Turret & feedback,2106 Series 8mm REX e-clip,,-0.04,-15.06,261.17,11.69,11.79,0.7,464
+R047,575200,Turret & feedback,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 96mm Length)",,0.0,-15.07,305.52,7.0,8.0,96.0,11738
+R048,575328,Turret & feedback,FP-PCM12SMTR-MFG_CMPL-001-0011-2,,9.35,-37.88,321.88,1.9,0.4,0.15,12
+R049,662875,Nectar shooter · left,Nectar Bottom,,-100.0,105.0,286.89,143.9,143.9,32.12,38584
+R050,664186,Limelight mount,Limelight 3A Camera,,0.0,-18.25,431.07,72.11,43.92,43.92,4490
+R051,675021,Turret & feedback,REV-11-3174-P01-CUSTOMER-BLANK,,0.0,-26.31,323.1,27.57,49.94,5.4,5832
+R052,677600,Intake & Flower scoop,82T Spur Gear,,-144.09,-197.93,192.18,10.18,55.49,57.71,2866
+R053,715091,Turret & feedback,REV-11-1271-P03,,0.0,-15.07,318.8,19.96,20.0,12.5,17354
+R054,755498,Turret & feedback,"1802 Series Servo Frame (43mm Width, for Standard Size Servos) 1802-0043-0001",,0.05,80.84,309.0,43.0,62.73,6.0,41427
+R055,757834,Frame & covers,Center Plate,,0.0,75.78,148.41,3.18,250.0,276.82,6048
+R056,758301,Turret & feedback,cross recessed thread forming screws gb_GB_CROSS_SCREWS_TYPE138 M2X8X7.2-N_3,,10.0,-26.32,320.34,3.98,4.0,9.59,1698
+R057,788175,Nectar shooter · left,19T Herringbone Gear,,-72.01,20.11,403.03,15.0,31.39,31.36,11237
+R058,788680,Conveyor & transmission,2106 Series 8mm REX e-clip,,199.52,-14.2,83.11,0.7,11.77,11.16,464
+R059,793948,Conveyor & transmission,2106-4008-0640,,175.18,-14.2,83.42,56.0,7.0,8.0,11738
+R060,808216,Turret & feedback,[LS] GT2-2 belt 92 teeth,,0.23,36.59,265.82,26.13,81.52,6.0,12608
+R061,810088,Nectar shooter · left,94645A101_High-Strength Steel Nylon-Insert Locknut,,-121.15,164.97,405.4,5.0,8.04,7.01,3148
+R062,842712,Pollen shooter · right,20T Herringbone Gear,,94.01,25.42,391.16,15.0,32.9,32.9,11768
+R063,843071,Intake & Flower scoop,"1""+ Intake Spacer",,-176.86,-258.59,96.44,30.28,16.0,15.93,184
+R064,844445,Conveyor & transmission,1611-0514-4008_1,,172.68,-14.2,83.42,5.0,14.94,15.0,3984
+R065,908674,Turret & feedback,47T Herringbone Gear,,-0.01,70.6,273.16,73.4,73.4,24.68,25775
+R066,910012,Turret & feedback,FP-PCM12SMTR-MFG_CMPL-001-0011-2,,10.63,-35.64,322.5,2.65,7.35,1.4,322
+R067,918916,Turret & feedback,Body3,,0.0,8.93,265.82,24.91,24.91,7.0,6976
+R068,934842,Turret & feedback,1516-4008-0320:1__Body1,,0.0,8.93,273.32,7.0,8.0,32.0,9188
+R069,938459,Rear webcam,C270 Camera Base,,27.5,-141.26,310.98,107.9,49.3,40.61,3469
+R070,938701,Turret & feedback,FP-PCM12SMTR-MFG_CMPL-001-0011-2,,12.23,-34.98,322.6,1.5,1.3,0.8,28
+R071,943538,Frame & covers,Inner Plate Right,,145.59,0.0,168.52,3.18,451.35,317.05,11624
+R072,950742,Turret & feedback,Body1,,0.0,8.92,269.82,15.0,14.97,18.0,4416
+R073,956340,Nectar shooter · left,Nectar Top,,-100.0,102.36,362.85,141.64,198.71,119.79,7842
+R074,956713,Nectar bed & tunnel,Nectar Swan,,-97.5,165.24,180.93,5.0,26.96,39.36,432
+R075,957440,Turret & feedback,Body2,,0.0,8.93,269.32,27.0,27.0,2.0,716
+R076,963021,Turret & feedback,Magnet REV-40-1467 (Part of Limit Switch Kit),,100.0,25.68,320.05,22.64,9.14,6.1,8748
+R077,964192,Limelight mount,Limelight Holder,,0.0,-25.93,367.23,72.11,39.86,151.81,1226
+R078,964627,Turret & feedback,cross recessed thread forming screws gb_GB_CROSS_SCREWS_TYPE138 M2X8X7.2-N_1,,-10.5,-45.07,320.34,3.98,4.0,9.59,1698
+R079,966056,Frame & covers,Top Plate,,0.0,67.1,288.41,406.35,295.14,3.18,5000
+R080,757849,Conveyor & transmission,1611-0514-4008,,165.62,-20.6,83.42,0.3,0.3,0.0,32
+R081,757866,Conveyor & transmission,1611-0514-4008,,165.62,-19.11,87.54,0.3,0.23,0.19,32
+R082,843086,Conveyor & transmission,1611-0514-4008,,169.74,-20.6,83.42,0.3,0.3,0.0,32
+R083,843101,Conveyor & transmission,1611-0514-4008,,169.74,-19.11,87.54,0.3,0.23,0.19,32
+R084,844460,Conveyor & transmission,1611-0514-4008_1,,170.62,-20.6,83.42,0.3,0.3,0.0,32
+R085,844477,Conveyor & transmission,1611-0514-4008_1,,170.62,-19.11,79.31,0.3,0.23,0.19,32
+R086,844492,Conveyor & transmission,1611-0514-4008_1,,174.74,-20.6,83.42,0.3,0.3,0.0,32
+R087,844507,Conveyor & transmission,1611-0514-4008_1,,174.74,-19.11,79.31,0.3,0.23,0.19,32
+R088,966167,Nectar shooter · left,2801 Series Zinc-Plated Steel Washer (4mm ID x 11mm OD)  2801-0004-0011,2801 Series Zinc-Plated Steel Washer (4mm ID x 11mm OD)  2801-0004-0011,-30.19,164.91,382.77,1.5,11.0,10.97,272
+R089,966489,Intake & Flower scoop,Unnamed roller component,,-179.3,-258.59,115.84,23.19,23.19,12.0,3678
+R090,966806,Intake & Flower scoop,Unnamed roller component,,-179.3,-258.59,77.04,23.19,23.19,12.0,3678
+R091,967122,Intake & Flower scoop,Unnamed roller component,,-179.3,-275.4,106.14,23.19,16.9,21.69,3678
+R092,967438,Intake & Flower scoop,Unnamed roller component,,-179.3,-241.78,86.74,23.19,16.9,21.69,3678
+R093,1003391,Intake & Flower scoop,Unnamed roller component,,-173.95,-258.59,96.44,14.7,49.42,45.28,34450
+R094,1003704,Intake & Flower scoop,Unnamed roller component,,-179.3,-275.39,86.74,23.19,16.91,21.69,3678
+R095,1039352,Intake & Flower scoop,Unnamed roller component,,-184.65,-258.59,96.44,14.7,49.42,45.28,34450
+R096,1039662,Intake & Flower scoop,Unnamed roller component,,-179.3,-241.78,106.14,23.19,16.91,21.69,3678
+R097,1040515,Pollen shooter · right,Fixed Base,Fixed Base,88.32,112.6,300.0,164.99,165.24,20.0,2514
+R098,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",-140.0,-76.47,258.82,8.0,8.0,56.0,9744
+R099,1058594,Game pieces,am-5851: Pollen__am-5851: Pollen,am-5851: Pollen__am-5851: Pollen,94.14,86.82,146.29,71.09,70.95,70.95,6080
+R100,1058659,Conveyor & transmission,1611-0514-4008,1611-0514-4008,-3.03,176.96,240.57,0.3,0.18,0.24,32
+R101,1058676,Conveyor & transmission,1611-0514-4008,1611-0514-4008,-3.03,179.42,244.18,0.3,0.29,0.07,32
+R102,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,-36.03,-29.82,188.16,8.5,15.0,14.96,6694
+R103,1071889,Intake & Flower scoop,Body3,Body3,164.68,-165.44,138.0,7.0,18.54,18.59,5376
+R104,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,-84.9,-3.4,209.73,8.5,15.0,14.96,6694
+R105,1072101,Conveyor & transmission,"1501 Series M4 x 0.7mm Standoff (6mm OD, 27mm Length)","1501 Series M4 x 0.7mm Standoff (6mm OD, 27mm Length)",12.0,-28.07,273.32,5.95,5.92,27.0,682
+R106,1072220,Conveyor & transmission,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000",158.5,164.52,220.65,1.0,10.98,11.0,272
+R107,1078889,Conveyor & transmission,2106-4008-2880,2106-4008-2880,0.0,-29.82,188.18,288.0,8.0,7.0,11744
+R108,1058594,Game pieces,am-5851: Pollen__am-5851: Pollen,am-5851: Pollen__am-5851: Pollen,100.02,105.0,325.4,71.0,70.24,70.95,6080
+R109,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,6.84,-34.22,24.17,8.5,15.0,14.97,6694
+R110,1058659,Conveyor & transmission,1611-0514-4008,1611-0514-4008,-3.03,31.85,241.68,0.3,0.23,0.19,32
+R111,1058676,Conveyor & transmission,1611-0514-4008,1611-0514-4008,-3.03,35.63,239.46,0.3,0.05,0.3,32
+R112,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,-163.68,42.31,207.15,10.0,24.77,24.73,7132
+R113,1104625,Color sensors,Color Sensor V3 REV-31-1557,Color Sensor V3 REV-31-1557,18.17,-18.62,105.73,29.37,41.34,21.16,15754
+R114,1105735,Game pieces,am-5852: Red Nectar,am-5852: Red Nectar,-83.44,48.85,118.39,91.86,91.36,91.92,6546
+R115,1111345,Pollen shooter · right,Small Cage,Small Cage,79.03,157.48,372.61,6.75,65.05,65.05,11364
+R116,1131969,Conveyor & transmission,"2808 Series Stainless Steel Threaded Rod (M4 x 0.7mm, 80mm Length) - 2808-0004-0080","2808 Series Stainless Steel Threaded Rod (M4 x 0.7mm, 80mm Length) - 2808-0004-0080",119.23,142.29,116.93,4.0,28.06,76.91,36104
+R117,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",-175.18,-220.02,15.66,56.0,11.31,11.31,9744
+R118,1149820,Conveyor & transmission,"2303 Series Steel, MOD 0.8 Pinion Gear (8mm REX Bore, 30 Tooth) 2303-4008-0030","2303 Series Steel, MOD 0.8 Pinion Gear (8mm REX Bore, 30 Tooth) 2303-4008-0030",-155.43,173.22,245.76,14.0,25.52,25.6,15002
+R119,966167,Nectar shooter · left,2801 Series Zinc-Plated Steel Washer (4mm ID x 11mm OD)  2801-0004-0011,2801 Series Zinc-Plated Steel Washer (4mm ID x 11mm OD)  2801-0004-0011,-172.81,164.91,382.77,1.5,10.96,11.0,272
+R120,1153183,Nectar bed & tunnel,"1900 Series Single Servo Arm (25 Tooth Spline, 32mm Length) 1900-0025-0104","1900 Series Single Servo Arm (25 Tooth Spline, 32mm Length) 1900-0025-0104",-126.63,115.73,51.68,7.75,27.55,35.05,2062
+R121,1172000,Conveyor & transmission,Body2,Body2,100.0,163.06,244.6,16.0,11.99,12.0,19316
+R122,1172118,Intake & Flower scoop,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.25mm Thickness) - 12 Pack 2807-0811-0250","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.25mm Thickness) - 12 Pack 2807-0811-0250",132.55,-258.59,96.44,0.25,10.98,10.99,272
+R123,1191784,Pollen shooter · right,Part 1,Part 1,30.68,157.48,372.61,14.0,7.0,6.98,6402
+R124,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,153.68,32.14,154.02,10.0,24.77,24.73,7132
+R125,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",175.18,162.48,146.26,56.0,8.0,8.0,9744
+R126,1192589,Intake & Flower scoop,Body2,Body2,-168.18,-165.44,138.0,2.0,20.95,20.99,712
+R127,1192709,Intake & Flower scoop,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",154.43,-165.44,138.0,0.5,10.98,11.0,272
+R128,1192833,Drive · left,Ref Wheel,Ref Wheel,-173.68,173.68,52.0,38.0,103.86,103.86,328
+R129,1215610,Frame & covers,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,138.0,218.42,52.0,12.0,9.5,43.0,22486
+R130,1216102,Nectar shooter · left,91292A118_M4X0.7X16MM SHCS_91292A118,91292A118_M4X0.7X16MM SHCS_91292A118,-35.44,164.91,382.77,20.0,6.98,7.0,654
+R131,1215610,Frame & covers,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,-138.0,218.42,52.0,12.0,9.5,43.0,22486
+R132,1319329,Conveyor & transmission,3613-4008-0032 v2,3613-4008-0032 v2,-84.0,42.31,207.15,16.0,32.0,31.93,165236
+R133,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,163.68,48.99,182.4,10.0,24.73,24.77,7132
+R134,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,-86.47,-34.21,24.17,8.5,15.0,14.97,6694
+R135,1421858,Conveyor & transmission,Body1,Body1,-100.0,173.22,245.76,16.0,48.0,48.0,234700
+R136,1423493,Frame & covers,Number Holder Right,Number Holder Right,210.29,71.75,244.3,7.88,75.0,75.0,6972
+R137,1192833,Drive · right,Ref Wheel,Ref Wheel,173.68,173.68,52.0,38.0,103.86,103.86,328
+R138,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,153.68,48.99,182.4,10.0,24.77,24.73,7132
+R139,1424050,Conveyor & transmission,2106 Series 8mm REX e-clip,2106 Series 8mm REX e-clip,-2.24,173.23,245.75,0.7,11.77,11.78,464
+R140,1429326,Conveyor & transmission,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length)","2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length)",-94.59,173.22,245.76,192.0,7.82,7.69,11738
+R141,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <45> / inner race",145.67,32.14,154.02,5.0,9.8,9.78,584
+R142,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <45> / outer race",145.67,32.14,154.02,5.0,14.99,14.97,6994
+R143,1434017,Conveyor & transmission,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920","2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920",89.41,55.4,214.81,192.0,11.79,11.69,12180
+R144,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",-175.18,-119.6,319.91,56.0,9.8,9.8,9744
+R145,1465121,Nectar shooter · left,1309 Series Sonic Hub (8mm REX Bore) 1309-0016-4008,1309 Series Sonic Hub (8mm REX Bore) 1309-0016-4008,-63.74,164.91,382.77,10.0,32.0,32.0,41440
+R146,1465232,Intake & Flower scoop,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) - 12 Pack 2807-0811-1000","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) - 12 Pack 2807-0811-1000",-148.68,-165.44,138.0,1.0,11.0,10.98,272
+R147,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <26> / inner race",0.09,-34.22,24.17,5.0,9.8,9.78,584
+R148,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <26> / outer race",0.09,-34.22,24.17,5.0,15.0,14.94,6994
+R149,1480764,Frame & covers,"1121 Series Low-Side U-Channel (11 Hole, 288mm Length) 1121-0011-0288","1121 Series Low-Side U-Channel (11 Hole, 288mm Length) 1121-0011-0288",0.0,217.18,52.0,288.0,12.0,48.0,30504
+R150,1319329,Conveyor & transmission,3613-4008-0032 v2,3613-4008-0032 v2,82.0,48.99,182.4,16.0,31.93,32.0,165236
+R151,1482381,Frame & covers,Number Holder Left,Number Holder Left,-210.29,71.75,244.3,7.88,75.0,75.0,6972
+R152,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,-31.11,-34.22,24.17,8.5,15.0,14.97,6694
+R153,1064996,Intake & Flower scoop,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,23.54,-258.59,96.43,8.5,15.0,14.96,6694
+R154,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,85.68,-3.4,209.73,8.5,15.0,14.96,6694
+R155,1482519,Conveyor & transmission,"2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000","2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000",-2.09,156.45,251.99,1.0,6.98,7.0,272
+R156,1562088,Conveyor & transmission,Body1,Body1,68.0,6.28,133.53,16.0,31.93,32.0,174264
+R157,1568576,Nectar shooter · left,Cage Top,Cage Top,-100.0,105.0,310.0,129.33,129.34,3.5,14258
+R158,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,82.95,-34.22,24.17,8.5,15.0,14.97,6694
+R159,1072101,Conveyor & transmission,"1501 Series M4 x 0.7mm Standoff (6mm OD, 27mm Length)","1501 Series M4 x 0.7mm Standoff (6mm OD, 27mm Length)",12.0,-4.07,273.42,5.95,5.92,27.0,682
+R160,1064996,Intake & Flower scoop,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,34.19,-165.44,138.01,8.5,15.0,14.96,6694
+R161,1078889,Conveyor & transmission,2106-4008-2880,2106-4008-2880,0.0,-42.1,254.3,288.0,8.0,7.0,11744
+R162,1574970,Conveyor & transmission,31T GT2-2 Pulley,31T GT2-2 Pulley,171.18,-34.22,24.17,10.0,22.23,22.19,6556
+R163,1104625,Color sensors,Color Sensor V3 REV-31-1557,Color Sensor V3 REV-31-1557,94.23,-48.76,103.62,29.37,41.34,21.16,15754
+R164,1480764,Frame & covers,"1121 Series Low-Side U-Channel (11 Hole, 288mm Length) 1121-0011-0288","1121 Series Low-Side U-Channel (11 Hole, 288mm Length) 1121-0011-0288",0.0,-104.47,301.05,288.0,48.0,12.0,30504
+R165,1105735,Game pieces,am-5852: Red Nectar,am-5852: Red Nectar,-100.0,85.43,396.77,90.52,91.9,91.92,6546
+R166,966489,Intake & Flower scoop,Unnamed roller component,,-29.92,-258.59,77.04,23.19,23.19,12.0,3678
+R167,966806,Intake & Flower scoop,Unnamed roller component,,-29.92,-258.59,115.84,23.19,23.19,12.0,3678
+R168,967122,Intake & Flower scoop,Unnamed roller component,,-29.92,-275.4,86.74,23.19,16.9,21.69,3678
+R169,967438,Intake & Flower scoop,Unnamed roller component,,-29.92,-241.78,106.14,23.19,16.9,21.69,3678
+R170,1003391,Intake & Flower scoop,Unnamed roller component,,-35.28,-258.59,96.44,14.7,49.42,45.28,34450
+R171,1003704,Intake & Flower scoop,Unnamed roller component,,-29.92,-275.39,106.14,23.19,16.91,21.69,3678
+R172,1039352,Intake & Flower scoop,Unnamed roller component,,-24.58,-258.59,96.44,14.7,49.42,45.28,34450
+R173,1039662,Intake & Flower scoop,Unnamed roller component,,-29.92,-241.78,86.74,23.19,16.91,21.69,3678
+R174,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <54> / outer race",145.67,163.06,244.6,5.0,15.0,14.95,6994
+R175,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <54> / inner race",145.67,163.06,244.6,5.0,9.8,9.78,584
+R176,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",175.18,47.9,126.26,56.0,8.0,8.0,9744
+R177,1586156,Conveyor & transmission,"2mm Pitch GT2 Pinion Timing Pulley (8mm REX Bore, 20 Tooth)  3422-4008-0020","2mm Pitch GT2 Pinion Timing Pulley (8mm REX Bore, 20 Tooth)  3422-4008-0020",-167.67,-34.22,24.17,18.0,15.01,15.0,10602
+R178,966167,Nectar shooter · left,2801 Series Zinc-Plated Steel Washer (4mm ID x 11mm OD)  2801-0004-0011,2801 Series Zinc-Plated Steel Washer (4mm ID x 11mm OD)  2801-0004-0011,-156.31,164.91,382.77,1.5,10.95,11.0,272
+R179,1588068,Pollen shooter · right,91292A107_18-8 Stainless Steel Socket Head Screw,91292A107_18-8 Stainless Steel Socket Head Screw,44.68,157.48,372.61,10.0,7.0,6.98,4192
+R180,1596764,Conveyor & transmission,1621-1632-0001,1621-1632-0001,5.09,46.94,244.6,5.0,41.53,42.29,19310
+R181,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <36> / inner race",-151.68,-258.59,96.44,5.0,9.76,9.8,584
+R182,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <36> / outer race",-151.68,-258.59,96.44,5.0,15.0,14.94,6994
+R183,1568576,Pollen shooter · right,Cage Top,Cage Top,99.99,105.0,310.0,129.32,129.31,3.5,14258
+R184,1601751,Turret & feedback,"1501 Series M4 x 0.7mm Standoff (6mm OD, 16mm Length) - 4 Pack 1501-0006-0160","1501 Series M4 x 0.7mm Standoff (6mm OD, 16mm Length) - 4 Pack 1501-0006-0160",-15.95,58.7,298.0,5.92,5.95,16.0,7494
+R185,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <58> / inner race",204.85,164.52,220.65,5.0,9.79,9.79,584
+R186,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <58> / outer race",204.85,164.52,220.65,5.0,15.0,14.94,6994
+R187,1071889,Intake & Flower scoop,Body3,Body3,164.68,-258.59,96.44,7.0,18.53,18.59,5376
+R188,1625010,Pollen shooter · right,"3614 Series Rhino Wheel (14mm Bore, 72mm Diameter, 30A Durometer) 3614-0014-0072","3614 Series Rhino Wheel (14mm Bore, 72mm Diameter, 30A Durometer) 3614-0014-0072",100.0,157.48,372.61,32.15,71.94,71.94,16396
+R189,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <60> / inner race",180.18,-258.59,96.44,5.0,9.8,9.76,584
+R190,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <60> / outer race",180.18,-258.59,96.44,5.0,14.94,15.0,6994
+R191,1431285,Turret & feedback,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <13> / outer race",0.0,-15.07,288.32,14.94,15.0,5.0,6994
+R192,1430094,Turret & feedback,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <13> / inner race",0.0,-15.07,288.33,9.8,9.78,5.0,584
+R193,1058594,Game pieces,am-5851: Pollen__am-5851: Pollen,am-5851: Pollen__am-5851: Pollen,100.02,99.68,413.04,71.0,70.24,70.95,6080
+R194,1192709,Intake & Flower scoop,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",154.43,-258.59,96.44,0.5,10.95,11.0,272
+R195,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",-175.18,162.48,146.26,56.0,8.0,8.0,9744
+R196,1562088,Conveyor & transmission,Body1,Body1,-69.0,2.39,155.88,16.0,31.93,32.0,174264
+R197,1319329,Conveyor & transmission,3613-4008-0032 v2,3613-4008-0032 v2,-76.0,26.92,177.95,16.0,32.0,31.93,165236
+R198,1216102,Pollen shooter · right,91292A118_M4X0.7X16MM SHCS_91292A118,91292A118_M4X0.7X16MM SHCS_91292A118,164.56,157.48,372.61,20.0,6.98,7.0,654
+R199,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,-6.66,-34.22,24.16,8.5,14.99,14.99,6694
+R200,1626665,Conveyor & transmission,"1501 Series M4 x 0.7mm Standoff (6mm OD, 5mm Length) - 4 Pack 1501-0006-0050","1501 Series M4 x 0.7mm Standoff (6mm OD, 5mm Length) - 4 Pack 1501-0006-0050",149.68,-63.06,34.33,5.0,5.95,5.94,2678
+R201,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <37> / outer race",157.18,-165.44,138.0,5.0,14.94,15.0,6994
+R202,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <37> / inner race",157.18,-165.44,138.0,5.0,9.8,9.78,584
+R203,1482519,Conveyor & transmission,"2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000","2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000",-2.09,41.86,262.91,1.0,6.98,7.0,272
+R204,1636131,Nectar bed & tunnel,Servo Case,2000 Series Dual Mode Servo (25-2) 2000-0025-0002 <1> / 2000 Series Dual Mode Servo (25-2) 2000-0025-0002 <1> / Servo Case,-151.05,106.95,49.0,39.9,20.0,54.3,15124
+R205,1644861,Nectar bed & tunnel,Servo Spline,2000 Series Dual Mode Servo (25-2) 2000-0025-0002 <1> / 2000 Series Dual Mode Servo (25-2) 2000-0025-0002 <1> / Servo Spline,-130.85,106.94,39.15,7.5,5.99,5.99,8358
+R206,1424050,Conveyor & transmission,2106 Series 8mm REX e-clip,2106 Series 8mm REX e-clip,2.24,163.07,244.6,0.7,11.77,11.79,464
+R207,1429326,Conveyor & transmission,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length)","2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length)",94.59,163.06,244.6,192.0,7.82,7.69,11738
+R208,1644938,Conveyor & transmission,1611-0514-4008,1611-0514-4008,7.15,167.99,240.52,0.3,0.23,0.19,32
+R209,1644954,Conveyor & transmission,1611-0514-4008,1611-0514-4008,7.15,164.21,238.31,0.3,0.05,0.3,32
+R210,1625010,Nectar shooter · left,"3614 Series Rhino Wheel (14mm Bore, 72mm Diameter, 30A Durometer) 3614-0014-0072","3614 Series Rhino Wheel (14mm Bore, 72mm Diameter, 30A Durometer) 3614-0014-0072",-100.0,164.91,382.77,32.15,72.0,72.0,16396
+R211,1651023,Conveyor & transmission,29T GT2-2 Pulley,29T GT2-2 Pulley,-153.68,42.31,207.15,10.0,20.92,20.95,6268
+R212,1651265,Intake & Flower scoop,"Intake Roller Wheel (8mm REX, 12mm Diameter, 16mm Width, 30A Durometer) 3618-4008-0012","Intake Roller Wheel (8mm REX, 12mm Diameter, 16mm Width, 30A Durometer) 3618-4008-0012",155.18,-217.18,93.32,16.0,11.95,12.0,160
+R213,1656113,Intake & Flower scoop,1516-4008-0560,1516-4008-0560,175.18,-217.18,93.32,56.0,7.0,8.0,8824
+R214,1153183,Pollen bed & tunnel,"1900 Series Single Servo Arm (25 Tooth Spline, 32mm Length) 1900-0025-0104","1900 Series Single Servo Arm (25 Tooth Spline, 32mm Length) 1900-0025-0104",126.63,115.74,51.67,7.75,27.57,35.04,2062
+R215,1192709,Conveyor & transmission,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",-148.43,36.78,245.76,0.5,11.0,10.98,272
+R216,1672924,Conveyor & transmission,Body2,Body2,68.0,6.28,133.53,16.0,11.95,11.99,18904
+R217,1672924,Conveyor & transmission,Body2,Body2,57.0,-25.48,124.56,16.0,11.95,11.99,18904
+R218,1673122,Conveyor & transmission,2913-0004-0241 ball__Mirror1,2913-0004-0241 ball__Mirror1,119.23,125.56,65.2,7.05,9.46,9.49,888
+R219,1680926,Intake & Flower scoop,Body1,Body1,168.68,-165.44,138.0,18.0,15.0,14.97,4666
+R220,1689106,Nectar shooter · left,Cage Bottom,Cage Bottom,-100.0,105.0,297.03,121.03,121.04,7.45,16726
+R221,1480764,Frame & covers,"1121 Series Low-Side U-Channel (11 Hole, 288mm Length) 1121-0011-0288","1121 Series Low-Side U-Channel (11 Hole, 288mm Length) 1121-0011-0288",0.0,208.68,262.82,288.0,12.0,48.0,30504
+R222,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",-199.18,22.08,258.82,8.0,8.0,56.0,9744
+R223,1689234,Drive · left,Ref Motor,Ref Motor,-120.0,-106.02,102.45,37.34,130.6,100.94,268
+R224,1424050,Conveyor & transmission,2106 Series 8mm REX e-clip,2106 Series 8mm REX e-clip,-2.24,36.79,245.76,0.7,11.77,11.79,464
+R225,1429326,Conveyor & transmission,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length)","2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length)",-94.59,36.78,245.76,192.0,7.82,7.69,11738
+R226,1586156,Conveyor & transmission,"2mm Pitch GT2 Pinion Timing Pulley (8mm REX Bore, 20 Tooth)  3422-4008-0020","2mm Pitch GT2 Pinion Timing Pulley (8mm REX Bore, 20 Tooth)  3422-4008-0020",-167.67,-28.41,144.03,18.0,15.01,15.0,10602
+R227,1058594,Game pieces,am-5851: Pollen__am-5851: Pollen,am-5851: Pollen__am-5851: Pollen,58.05,-25.34,74.89,71.09,70.95,70.95,6080
+R228,1078889,Conveyor & transmission,2106-4008-2880,2106-4008-2880,0.0,179.66,206.41,288.0,8.0,7.0,11744
+R229,1482519,Conveyor & transmission,"2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000","2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000",2.09,157.98,261.76,1.0,6.98,7.0,272
+R230,966167,Pollen shooter · right,2801 Series Zinc-Plated Steel Washer (4mm ID x 11mm OD)  2801-0004-0011,2801 Series Zinc-Plated Steel Washer (4mm ID x 11mm OD)  2801-0004-0011,28.43,157.48,372.61,1.5,10.96,11.0,272
+R231,1058594,Game pieces,am-5851: Pollen__am-5851: Pollen,am-5851: Pollen__am-5851: Pollen,78.91,39.47,95.46,71.09,70.95,70.95,6080
+R232,1431285,Pollen shooter · right,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <10> / outer race",166.56,157.48,372.61,5.0,14.95,15.0,6994
+R233,1430094,Pollen shooter · right,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <10> / inner race",166.56,157.48,372.61,5.0,9.8,9.78,584
+R234,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <28> / inner race",-79.72,-34.22,24.17,5.0,9.8,9.78,584
+R235,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <28> / outer race",-79.72,-34.22,24.17,5.0,15.0,14.94,6994
+R236,1431285,Nectar shooter · left,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <1> / outer race",-38.94,164.91,382.77,5.0,15.0,14.94,6994
+R237,1430094,Nectar shooter · left,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <1> / inner race",-38.94,164.91,382.77,5.0,9.79,9.79,584
+R238,1104625,Color sensors,Color Sensor V3 REV-31-1557,Color Sensor V3 REV-31-1557,-89.72,-57.47,132.52,27.44,42.04,21.72,15754
+R239,1698841,Frame & covers,"1120 Series U-Channel (2 Hole, 72mm Length) 1120-0002-0072","1120 Series U-Channel (2 Hole, 72mm Length) 1120-0002-0072",120.0,176.17,63.74,48.0,61.92,80.41,14536
+R240,1713960,Conveyor & transmission,3613-4008-0032 v2,3613-4008-0032 v2,76.0,32.14,154.02,16.0,11.99,11.95,12996
+R241,966489,Intake & Flower scoop,Unnamed roller component,,-106.12,-258.59,77.04,23.19,23.19,12.0,3678
+R242,966806,Intake & Flower scoop,Unnamed roller component,,-106.12,-258.59,115.84,23.19,23.19,12.0,3678
+R243,967122,Intake & Flower scoop,Unnamed roller component,,-106.12,-275.4,86.74,23.19,16.9,21.69,3678
+R244,967438,Intake & Flower scoop,Unnamed roller component,,-106.12,-241.78,106.14,23.19,16.9,21.69,3678
+R245,1003391,Intake & Flower scoop,Unnamed roller component,,-111.48,-258.59,96.44,14.7,49.42,45.28,34450
+R246,1003704,Intake & Flower scoop,Unnamed roller component,,-106.12,-275.39,106.14,23.19,16.91,21.69,3678
+R247,1039352,Intake & Flower scoop,Unnamed roller component,,-100.78,-258.59,96.44,14.7,49.42,45.28,34450
+R248,1039662,Intake & Flower scoop,Unnamed roller component,,-106.12,-241.78,86.74,23.19,16.91,21.69,3678
+R249,1716716,Intake & Flower scoop,2806-0005-0004 v8:6__Body1_1,2806-0005-0004 v8:6__Body1_1,173.17,-261.48,101.36,5.0,5.41,5.14,2170
+R250,1719979,Sorter & gate,"8mm REX Servo Shaft (25 Tooth Spline, 36mm Length) 1922-0025-0036","8mm REX Servo Shaft (25 Tooth Spline, 36mm Length) 1922-0025-0036",23.5,-144.53,164.65,9.96,36.33,10.22,1552
+R251,1656113,Conveyor & transmission,1516-4008-0560,1516-4008-0560,175.18,164.52,220.65,56.0,8.0,7.02,8824
+R252,1713960,Conveyor & transmission,3613-4008-0032 v2,3613-4008-0032 v2,82.0,48.99,182.4,16.0,11.95,11.99,12996
+R253,1111345,Nectar shooter · left,Small Cage,Small Cage,-120.97,164.91,382.77,6.75,65.05,65.05,11364
+R254,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <51> / outer race",-145.68,26.92,177.95,5.0,14.99,14.97,6994
+R255,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <51> / inner race",-145.67,26.92,177.95,5.0,9.8,9.78,584
+R256,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <33> / outer race",-145.67,-34.22,24.17,5.0,14.97,14.99,6994
+R257,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <33> / inner race",-145.67,-34.22,24.17,5.0,9.8,9.78,584
+R258,1072220,Conveyor & transmission,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000",-157.5,170.67,221.9,1.0,11.0,10.98,272
+R259,1482519,Conveyor & transmission,"2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000","2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000",2.09,41.86,227.45,1.0,6.98,7.0,272
+R260,1713960,Conveyor & transmission,3613-4008-0032 v2,3613-4008-0032 v2,-76.0,26.92,177.95,16.0,11.99,11.95,12996
+R261,1192709,Pollen shooter · right,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",33.43,157.48,372.61,0.5,10.98,11.0,272
+R262,1719979,Pollen shooter · right,"8mm REX Servo Shaft (25 Tooth Spline, 36mm Length) 1922-0025-0036","8mm REX Servo Shaft (25 Tooth Spline, 36mm Length) 1922-0025-0036",82.5,25.42,391.16,36.0,9.99,9.99,1552
+R263,1482519,Conveyor & transmission,"2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000","2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000",2.09,168.14,227.45,1.0,6.98,7.0,272
+R264,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",-175.18,-60.0,58.0,56.0,8.0,8.0,9744
+R265,1723476,Intake & Flower scoop,Intake Link,Intake Link,157.26,-210.03,119.19,3.17,125.12,73.5,2800
+R266,1726184,Intake & Flower scoop,2806-0005-0004 v8:6__Body1,2806-0005-0004 v8:6__Body1,-173.17,-160.53,140.99,5.0,5.15,5.54,2170
+R267,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <20> / inner race",0.09,-28.4,144.03,5.0,9.8,9.78,584
+R268,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <20> / outer race",0.09,-28.4,144.03,5.0,15.0,14.94,6994
+R269,1172118,Intake & Flower scoop,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.25mm Thickness) - 12 Pack 2807-0811-0250","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.25mm Thickness) - 12 Pack 2807-0811-0250",-159.8,-258.59,96.44,0.25,10.95,11.0,272
+R270,1730483,Nectar shooter · left,Body1,Body1,-57.74,164.91,382.77,6.0,59.78,59.78,5424
+R271,1421858,Conveyor & transmission,Body1,Body1,100.0,163.06,244.6,16.0,48.0,48.0,234700
+R272,1192709,Turret & feedback,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",0.0,-15.07,291.08,10.98,11.0,0.5,272
+R273,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,153.68,-25.48,124.56,10.0,24.69,24.78,7132
+R274,1731210,Nectar shooter · left,Shooter Top,Shooter Top,-123.87,153.78,384.05,13.55,51.37,82.51,868
+R275,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <29> / outer race",76.2,-34.22,24.17,5.0,15.0,14.94,6994
+R276,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <29> / inner race",76.2,-34.22,24.17,5.0,9.8,9.78,584
+R277,1680926,Intake & Flower scoop,Body1,Body1,-160.17,-115.31,197.75,18.0,14.97,15.0,4666
+R278,1742766,Intake & Flower scoop,REV-40-2700,REV-41-2702 <4> / REV-40-2700,74.27,-258.59,96.44,11.61,25.4,101.58,21790
+R279,1760547,Intake & Flower scoop,REV-40-1955,REV-41-2702 <4> / REV-40-1955,74.27,-258.59,96.44,15.0,23.5,23.4,46398
+R280,1760674,Intake & Flower scoop,Part 1,Part 1,-160.83,-258.59,96.44,1.8,15.93,16.0,272
+R281,1431285,Pollen shooter · right,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <9> / outer race",161.06,157.48,372.61,5.0,14.95,15.0,6994
+R282,1430094,Pollen shooter · right,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <9> / inner race",161.06,157.48,372.61,5.0,9.8,9.78,584
+R283,1760674,Intake & Flower scoop,Part 1,Part 1,131.52,-258.59,96.44,1.8,15.97,15.99,272
+R284,1656113,Conveyor & transmission,1516-4008-0560,1516-4008-0560,-175.18,170.67,221.9,56.0,8.0,7.02,8824
+R285,1673122,Conveyor & transmission,2913-0004-0241 ball__Mirror1,2913-0004-0241 ball__Mirror1,119.23,158.98,168.66,7.05,9.46,9.49,888
+R286,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",5.59,114.6,258.82,8.0,8.0,56.0,9744
+R287,1672924,Conveyor & transmission,Body2,Body2,-69.0,2.39,155.88,16.0,11.95,11.99,18904
+R288,1651023,Conveyor & transmission,29T GT2-2 Pulley,29T GT2-2 Pulley,-153.68,36.78,245.76,10.0,20.89,20.96,6268
+R289,1764323,Intake & Flower scoop,5203 Shaft,"5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / 5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / 5203 Shaft",-147.2,-115.3,197.75,40.6,8.97,8.94,5392
+R290,1840280,Intake & Flower scoop,5203 gearbox,"5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / 5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / 5203 gearbox",-127.32,-115.3,197.75,33.37,36.0,35.96,68956
+R291,1840495,Intake & Flower scoop,Motor Sleeve,"5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / 5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / Modern Robotics/MATRIX 12VDC Motor 5000-0002-0001 <1> / Motor Sleeve",-88.71,-115.27,197.76,34.15,37.43,37.47,260
+R292,1858616,Intake & Flower scoop,Motor Part,"5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / 5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / Modern Robotics/MATRIX 12VDC Motor 5000-0002-0001 <1> / Motor Part",-75.81,-115.3,197.75,78.95,36.9,36.9,22126
+R293,1858773,Intake & Flower scoop,Axle Part,"5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / 5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / Modern Robotics/MATRIX 12VDC Motor 5000-0002-0001 <1> / Axle Part",-114.52,-115.3,197.75,12.89,3.17,3.17,880
+R294,1149820,Conveyor & transmission,"2303 Series Steel, MOD 0.8 Pinion Gear (8mm REX Bore, 30 Tooth) 2303-4008-0030","2303 Series Steel, MOD 0.8 Pinion Gear (8mm REX Bore, 30 Tooth) 2303-4008-0030",155.43,163.06,244.6,14.0,25.52,25.6,15002
+R295,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,-36.03,-3.4,209.73,8.5,15.0,14.96,6694
+R296,1105735,Game pieces,am-5852: Red Nectar,am-5852: Red Nectar,-59.18,-33.13,85.96,91.86,91.36,91.92,6546
+R297,1726184,Intake & Flower scoop,2806-0005-0004 v8:6__Body1,2806-0005-0004 v8:6__Body1,173.17,-253.09,96.44,5.0,4.0,5.0,2170
+R298,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",140.0,-76.47,258.82,8.0,8.0,56.0,9744
+R299,1859596,Intake & Flower scoop,Body4,Body4,-167.67,-115.3,197.75,2.0,20.93,21.0,712
+R300,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",175.18,220.02,15.66,56.0,11.31,11.31,9744
+R301,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",175.18,-72.47,304.44,56.0,8.0,8.0,9744
+R302,1040515,Nectar shooter · left,Fixed Base,Fixed Base,-88.32,112.6,300.0,164.99,165.24,20.0,2514
+R303,1058594,Game pieces,am-5851: Pollen__am-5851: Pollen,am-5851: Pollen__am-5851: Pollen,100.02,87.99,384.82,71.0,70.24,70.95,6080
+R304,1865894,Nectar shooter · left,Servo Case,"2000 Series Dual Mode Servo (25-3, Speed) 2000-0025-0003 <2> / Servo Case",-99.95,20.11,393.18,39.9,20.0,54.3,15124
+R305,1868319,Nectar shooter · left,Servo Spline,"2000 Series Dual Mode Servo (25-3, Speed) 2000-0025-0003 <2> / Servo Spline",-79.75,20.11,403.02,7.5,5.99,5.98,8358
+R306,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <56> / outer race",145.5,164.52,220.65,5.0,15.0,14.94,6994
+R307,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <56> / inner race",145.5,164.52,220.65,5.0,9.8,9.78,584
+R308,1680926,Intake & Flower scoop,Body1,Body1,168.68,-258.57,96.44,18.0,14.97,15.0,4666
+R309,1434017,Conveyor & transmission,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920","2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920",-89.41,42.31,207.11,192.0,11.79,11.69,12180
+R310,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,163.68,6.28,133.53,10.0,24.78,24.69,7132
+R311,1105735,Game pieces,am-5852: Red Nectar,am-5852: Red Nectar,44.0,-216.69,45.71,90.52,91.9,91.92,6546
+R312,1726184,Intake & Flower scoop,2806-0005-0004 v8:6__Body1,2806-0005-0004 v8:6__Body1,-155.68,-120.53,199.97,5.0,4.96,5.5,2170
+R313,1879646,Conveyor & transmission,2913-0004-0241 housing__Fillet13,2913-0004-0241 housing__Fillet13,-119.23,128.05,74.04,7.91,18.82,31.41,17007
+R314,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <57> / inner race",-145.5,170.67,221.9,5.0,9.8,9.78,584
+R315,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <57> / outer race",-145.5,170.67,221.9,5.0,15.0,14.94,6994
+R316,1879646,Conveyor & transmission,2913-0004-0241 housing__Fillet13,2913-0004-0241 housing__Fillet13,-119.23,156.62,159.79,7.91,18.82,31.41,17007
+R317,1644938,Conveyor & transmission,1611-0514-4008,1611-0514-4008,-7.15,176.96,240.57,0.3,0.18,0.24,32
+R318,1644954,Conveyor & transmission,1611-0514-4008,1611-0514-4008,-7.15,179.42,244.18,0.3,0.29,0.07,32
+R319,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",-175.18,-142.89,232.98,56.0,9.8,9.8,9744
+R320,1586156,Conveyor & transmission,"2mm Pitch GT2 Pinion Timing Pulley (8mm REX Bore, 20 Tooth)  3422-4008-0020","2mm Pitch GT2 Pinion Timing Pulley (8mm REX Bore, 20 Tooth)  3422-4008-0020",-167.68,36.78,245.75,18.0,14.99,14.99,10602
+R321,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <24> / outer race",-0.09,-25.48,124.56,5.0,15.0,14.94,6994
+R322,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <24> / inner race",-0.09,-25.48,124.56,5.0,9.76,9.8,584
+R323,1881203,Conveyor & transmission,1611-0514-4008,1611-0514-4008,-5.09,173.22,245.76,5.0,14.96,15.0,3984
+R324,1430094,Pollen shooter · right,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <12> / inner race",41.68,157.48,372.61,5.0,9.8,9.78,584
+R325,1431285,Pollen shooter · right,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <12> / outer race",41.68,157.48,372.61,5.0,14.94,15.0,6994
+R326,1601751,Turret & feedback,"1501 Series M4 x 0.7mm Standoff (6mm OD, 16mm Length) - 4 Pack 1501-0006-0160","1501 Series M4 x 0.7mm Standoff (6mm OD, 16mm Length) - 4 Pack 1501-0006-0160",16.05,106.7,298.0,5.92,5.95,16.0,7494
+R327,1058594,Game pieces,am-5851: Pollen__am-5851: Pollen,am-5851: Pollen__am-5851: Pollen,44.02,-258.59,35.52,71.0,70.24,70.95,6080
+R328,1689106,Pollen shooter · right,Cage Bottom,Cage Bottom,99.99,105.0,297.03,121.02,121.01,7.45,16726
+R329,1192709,Conveyor & transmission,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",-148.43,-34.22,24.17,0.5,11.0,10.98,272
+R330,1698841,Frame & covers,"1120 Series U-Channel (2 Hole, 72mm Length) 1120-0002-0072","1120 Series U-Channel (2 Hole, 72mm Length) 1120-0002-0072",-120.0,176.17,63.74,48.0,61.92,80.41,14536
+R331,1881396,Conveyor & transmission,"2807 Series Stainless Steel Shim (6mm ID x 9mm OD, 0.25mm Thickness) - 12 Pack 2807-0609-0250","2807 Series Stainless Steel Shim (6mm ID x 9mm OD, 0.25mm Thickness) - 12 Pack 2807-0609-0250",148.3,163.06,244.6,0.25,8.98,9.0,272
+R332,1881203,Conveyor & transmission,1611-0514-4008,1611-0514-4008,-5.09,36.78,245.76,5.0,14.99,14.98,3984
+R333,966167,Pollen shooter · right,2801 Series Zinc-Plated Steel Washer (4mm ID x 11mm OD)  2801-0004-0011,2801 Series Zinc-Plated Steel Washer (4mm ID x 11mm OD)  2801-0004-0011,44.93,157.48,372.61,1.5,10.98,11.0,272
+R334,1888693,Conveyor & transmission,37T GT2-2 Pulley,37T GT2-2 Pulley,153.68,46.94,244.6,10.0,25.97,26.05,7420
+R335,1482519,Conveyor & transmission,"2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000","2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000",-2.09,20.01,239.53,1.0,6.98,7.0,272
+R336,1172000,Conveyor & transmission,Body2,Body2,100.0,46.94,244.6,16.0,11.99,12.0,19316
+R337,1434017,Conveyor & transmission,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920","2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920",89.41,49.0,182.44,192.0,11.79,11.69,12180
+R338,1730483,Pollen shooter · right,Body1,Body1,142.26,157.48,372.61,6.0,60.0,60.0,5424
+R339,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,-5.84,-42.1,254.29,8.5,15.0,14.96,6694
+R340,1889039,Intake & Flower scoop,Unnamed roller component,,117.93,-275.39,86.74,23.19,16.9,21.68,3678
+R341,1889347,Intake & Flower scoop,Unnamed roller component,,117.93,-241.78,106.14,23.19,16.9,21.68,3678
+R342,1889655,Intake & Flower scoop,Unnamed roller component,,117.93,-275.39,106.14,23.19,16.91,21.7,3678
+R343,1924251,Intake & Flower scoop,Unnamed roller component,,112.57,-258.59,96.44,14.7,49.42,45.28,34618
+R344,1958773,Intake & Flower scoop,Unnamed roller component,,123.28,-258.59,96.44,14.7,49.42,45.28,34618
+R345,1959077,Intake & Flower scoop,Unnamed roller component,,117.93,-258.59,115.84,23.19,23.19,12.0,3678
+R346,1959381,Intake & Flower scoop,Unnamed roller component,,117.93,-241.79,86.74,23.19,16.91,21.7,3678
+R347,1959685,Intake & Flower scoop,Unnamed roller component,,117.93,-258.59,77.04,23.19,23.19,12.0,3678
+R348,1104625,Color sensors,Color Sensor V3 REV-31-1557,Color Sensor V3 REV-31-1557,95.65,-44.23,45.59,29.82,41.11,21.98,15754
+R349,1879646,Conveyor & transmission,2913-0004-0241 housing__Fillet13,2913-0004-0241 housing__Fillet13,119.23,128.05,74.03,7.91,18.78,31.42,17007
+R350,1105735,Game pieces,am-5852: Red Nectar,am-5852: Red Nectar,-98.11,98.38,193.84,91.86,91.36,91.92,6546
+R351,1644938,Conveyor & transmission,1611-0514-4008,1611-0514-4008,7.15,43.2,239.41,0.3,0.18,0.24,32
+R352,1644954,Conveyor & transmission,1611-0514-4008,1611-0514-4008,7.15,40.74,243.03,0.3,0.29,0.07,32
+R353,1962606,Nectar shooter · left,1516-4008-0100,1516-4008-0100,-163.06,164.91,382.77,10.0,7.01,8.0,4908
+R354,1215610,Frame & covers,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,-138.0,209.92,262.82,12.0,9.5,43.0,22486
+R355,1482519,Conveyor & transmission,"2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000","2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000",2.09,63.71,250.83,1.0,7.0,6.98,272
+R356,1072220,Conveyor & transmission,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000",157.5,164.52,220.65,1.0,10.98,11.0,272
+R357,1192833,Drive · right,Ref Wheel,Ref Wheel,173.68,-173.68,52.0,38.0,103.9,103.9,328
+R358,1482519,Conveyor & transmission,"2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000","2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000",-2.09,189.99,239.53,1.0,6.98,7.0,272
+R359,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <59> / inner race",-204.85,170.67,221.9,5.0,9.76,9.8,584
+R360,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <59> / outer race",-204.85,170.67,221.9,5.0,14.94,15.0,6994
+R361,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",-5.59,114.6,258.82,8.0,8.0,56.0,9744
+R362,1760674,Pollen shooter · right,Part 1,Part 1,146.16,157.48,372.61,1.8,15.98,15.99,272
+R363,1319329,Conveyor & transmission,3613-4008-0032 v2,3613-4008-0032 v2,83.5,55.4,214.77,16.0,32.0,31.93,165236
+R364,1191784,Nectar shooter · left,Part 1,Part 1,-170.56,164.91,382.77,14.0,7.0,6.97,6402
+R365,1131969,Conveyor & transmission,"2808 Series Stainless Steel Threaded Rod (M4 x 0.7mm, 80mm Length) - 2808-0004-0080","2808 Series Stainless Steel Threaded Rod (M4 x 0.7mm, 80mm Length) - 2808-0004-0080",-119.23,142.36,116.92,4.0,28.07,76.87,36104
+R366,1689234,Drive · right,Ref Motor,Ref Motor,120.0,-106.02,102.45,37.34,130.6,100.94,268
+R367,1149820,Conveyor & transmission,"2303 Series Steel, MOD 0.8 Pinion Gear (8mm REX Bore, 30 Tooth) 2303-4008-0030","2303 Series Steel, MOD 0.8 Pinion Gear (8mm REX Bore, 30 Tooth) 2303-4008-0030",0.0,-15.07,278.32,25.6,25.51,14.0,15002
+R368,1689234,Drive · left,Ref Motor,Ref Motor,-120.0,192.22,129.27,37.34,61.63,145.09,268
+R369,1431285,Pollen shooter · right,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <15> / outer race",80.5,25.28,391.19,5.0,14.94,15.0,6994
+R370,1430094,Pollen shooter · right,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <15> / inner race",80.5,25.28,391.19,5.0,9.79,9.79,584
+R371,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",199.18,22.08,258.82,8.0,8.0,56.0,9744
+R372,1764323,Conveyor & transmission,5203 Shaft,"5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <2> / 5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / 5203 Shaft",147.2,-111.39,215.17,40.6,8.97,8.94,5392
+R373,1840280,Conveyor & transmission,5203 gearbox,"5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <2> / 5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / 5203 gearbox",127.32,-111.39,215.17,33.37,36.0,35.96,68956
+R374,1840495,Conveyor & transmission,Motor Sleeve,"5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <2> / 5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / Modern Robotics/MATRIX 12VDC Motor 5000-0002-0001 <1> / Motor Sleeve",88.71,-111.35,215.16,34.15,37.43,37.47,260
+R375,1858616,Conveyor & transmission,Motor Part,"5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <2> / 5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / Modern Robotics/MATRIX 12VDC Motor 5000-0002-0001 <1> / Motor Part",75.81,-111.39,215.17,78.95,36.9,36.9,22126
+R376,1858773,Conveyor & transmission,Axle Part,"5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <2> / 5203 Series Yellow Jacket Planetary Gear Motor (5.2:1 Ratio, 24mm Length 8mm REX Shaft, 1150 RPM, 3.3 - 5V Encoder) 5203-2402-0005 <1> / Modern Robotics/MATRIX 12VDC Motor 5000-0002-0001 <1> / Axle Part",114.52,-111.39,215.17,12.89,3.17,3.17,880
+R377,1698841,Frame & covers,"1120 Series U-Channel (2 Hole, 72mm Length) 1120-0002-0072","1120 Series U-Channel (2 Hole, 72mm Length) 1120-0002-0072",120.0,-163.85,58.88,48.0,86.51,80.62,14536
+R378,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,85.68,-29.82,188.16,8.5,15.0,14.96,6694
+R379,1698841,Frame & covers,"1120 Series U-Channel (2 Hole, 72mm Length) 1120-0002-0072","1120 Series U-Channel (2 Hole, 72mm Length) 1120-0002-0072",-120.0,-163.85,58.88,48.0,86.51,80.62,14536
+R380,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",-175.18,220.02,15.66,56.0,11.31,11.31,9744
+R381,1574970,Conveyor & transmission,31T GT2-2 Pulley,31T GT2-2 Pulley,171.18,-25.48,124.56,10.0,22.23,22.15,6556
+R382,1651265,Intake & Flower scoop,"Intake Roller Wheel (8mm REX, 12mm Diameter, 16mm Width, 30A Durometer) 3618-4008-0012","Intake Roller Wheel (8mm REX, 12mm Diameter, 16mm Width, 30A Durometer) 3618-4008-0012",-155.18,-217.18,93.32,16.0,11.95,12.0,160
+R383,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,163.68,55.4,214.77,10.0,24.73,24.77,7132
+R384,966489,Intake & Flower scoop,Unnamed roller component,,-80.72,-258.59,77.04,23.19,23.19,12.0,3678
+R385,966806,Intake & Flower scoop,Unnamed roller component,,-80.72,-258.59,115.84,23.19,23.19,12.0,3678
+R386,967122,Intake & Flower scoop,Unnamed roller component,,-80.72,-275.4,86.74,23.19,16.9,21.69,3678
+R387,967438,Intake & Flower scoop,Unnamed roller component,,-80.72,-241.78,106.14,23.19,16.9,21.69,3678
+R388,1003391,Intake & Flower scoop,Unnamed roller component,,-86.07,-258.59,96.44,14.7,49.42,45.28,34450
+R389,1003704,Intake & Flower scoop,Unnamed roller component,,-80.72,-275.39,106.14,23.19,16.91,21.69,3678
+R390,1039352,Intake & Flower scoop,Unnamed roller component,,-75.38,-258.59,96.44,14.7,49.42,45.28,34450
+R391,1039662,Intake & Flower scoop,Unnamed roller component,,-80.72,-241.78,86.74,23.19,16.91,21.69,3678
+R392,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,37.34,-3.4,209.73,8.5,15.0,14.96,6694
+R393,1215610,Frame & covers,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,138.0,209.92,262.82,12.0,9.5,43.0,22486
+R394,1963953,Pollen shooter · right,Shooter B,Shooter B,83.92,157.48,372.61,16.15,60.18,60.18,1220
+R395,1064996,Intake & Flower scoop,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,23.5,-158.33,165.85,14.95,9.03,15.35,6694
+R396,966489,Intake & Flower scoop,Unnamed roller component,,-4.53,-258.59,77.04,23.19,23.19,12.0,3678
+R397,966806,Intake & Flower scoop,Unnamed roller component,,-4.53,-258.59,115.84,23.19,23.19,12.0,3678
+R398,967122,Intake & Flower scoop,Unnamed roller component,,-4.53,-275.4,86.74,23.19,16.9,21.69,3678
+R399,967438,Intake & Flower scoop,Unnamed roller component,,-4.53,-241.78,106.14,23.19,16.9,21.69,3678
+R400,1003391,Intake & Flower scoop,Unnamed roller component,,-9.88,-258.59,96.44,14.7,49.42,45.28,34450
+R401,1003704,Intake & Flower scoop,Unnamed roller component,,-4.53,-275.39,106.14,23.19,16.91,21.69,3678
+R402,1039352,Intake & Flower scoop,Unnamed roller component,,0.82,-258.59,96.44,14.7,49.42,45.28,34450
+R403,1039662,Intake & Flower scoop,Unnamed roller component,,-4.53,-241.78,86.74,23.19,16.91,21.69,3678
+R404,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,37.34,-29.82,188.16,8.5,15.0,14.96,6694
+R405,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <42> / outer race",140.68,-258.59,96.44,5.0,14.94,15.0,6994
+R406,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <42> / inner race",140.67,-258.59,96.44,5.0,9.78,9.8,584
+R407,1881203,Conveyor & transmission,1611-0514-4008,1611-0514-4008,5.09,163.06,244.6,5.0,14.99,14.98,3984
+R408,1058594,Game pieces,am-5851: Pollen__am-5851: Pollen,am-5851: Pollen__am-5851: Pollen,44.02,-138.97,79.86,71.0,70.24,70.95,6080
+R409,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",175.18,-132.36,194.19,56.0,8.0,8.0,9744
+R410,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <30> / outer race",145.68,-165.44,138.0,5.0,14.94,15.0,6994
+R411,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <30> / inner race",145.67,-165.44,138.0,5.0,9.8,9.78,584
+R412,1626665,Conveyor & transmission,"1501 Series M4 x 0.7mm Standoff (6mm OD, 5mm Length) - 4 Pack 1501-0006-0050","1501 Series M4 x 0.7mm Standoff (6mm OD, 5mm Length) - 4 Pack 1501-0006-0050",149.68,-104.62,58.33,5.0,5.95,5.94,2678
+R413,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <25> / outer race",-37.86,-34.22,24.17,5.0,15.0,14.94,6994
+R414,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <25> / inner race",-37.86,-34.22,24.17,5.0,9.8,9.78,584
+R415,1482519,Conveyor & transmission,"2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000","2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000",2.09,146.29,250.83,1.0,6.98,7.0,272
+R416,1434017,Conveyor & transmission,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920","2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920",89.41,6.27,133.78,192.0,11.79,11.26,12180
+R417,1058594,Game pieces,am-5851: Pollen__am-5851: Pollen,am-5851: Pollen__am-5851: Pollen,44.02,-212.3,35.52,71.0,70.24,70.95,6080
+R418,1644861,Pollen bed & tunnel,Servo Spline,2000 Series Dual Mode Servo (25-2) 2000-0025-0002 <2> / 2000 Series Dual Mode Servo (25-2) 2000-0025-0002 <1> / Servo Spline,130.85,106.95,39.14,7.5,5.99,5.98,8358
+R419,1636131,Pollen bed & tunnel,Servo Case,2000 Series Dual Mode Servo (25-2) 2000-0025-0002 <2> / 2000 Series Dual Mode Servo (25-2) 2000-0025-0002 <1> / Servo Case,151.05,106.95,49.0,39.9,20.0,54.3,15124
+R420,1424050,Conveyor & transmission,2106 Series 8mm REX e-clip,2106 Series 8mm REX e-clip,2.24,46.95,244.61,0.7,11.77,11.78,464
+R421,1429326,Conveyor & transmission,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length)","2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length)",94.59,46.94,244.6,192.0,7.82,7.69,11738
+R422,1881396,Conveyor & transmission,"2807 Series Stainless Steel Shim (6mm ID x 9mm OD, 0.25mm Thickness) - 12 Pack 2807-0609-0250","2807 Series Stainless Steel Shim (6mm ID x 9mm OD, 0.25mm Thickness) - 12 Pack 2807-0609-0250",-148.3,173.22,245.76,0.25,8.98,9.0,272
+R423,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <53> / inner race",-145.67,36.78,245.76,5.0,9.8,9.78,584
+R424,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <53> / outer race",-145.67,36.78,245.76,5.0,15.0,14.95,6994
+R425,1482381,Frame & covers,Number Holder Left,Number Holder Left,210.29,-127.25,244.3,7.88,75.0,75.0,6972
+R426,1215610,Frame & covers,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,-138.0,-104.0,16.75,12.0,43.0,9.5,22486
+R427,1965042,Intake & Flower scoop,2824-0001-0060 v8:1__Body1,2106-4008-3840 <2> / 2824-0001-0060 v8:1__Body1,188.35,-165.44,136.98,0.7,12.36,10.37,536
+R428,1986335,Intake & Flower scoop,Body1,2106-4008-3840 <2> / Body1,0.0,-165.44,138.0,384.0,8.0,7.0,12120
+R429,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,163.68,32.14,154.02,10.0,24.73,24.77,7132
+R430,1192589,Intake & Flower scoop,Body2,Body2,-160.67,-115.3,197.75,2.0,20.93,21.0,712
+R431,1192833,Drive · left,Ref Wheel,Ref Wheel,-173.68,-173.68,52.0,38.0,103.9,103.9,328
+R432,1465232,Intake & Flower scoop,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) - 12 Pack 2807-0811-1000","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) - 12 Pack 2807-0811-1000",148.68,-165.44,138.0,1.0,11.0,10.98,272
+R433,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",175.18,0.0,304.44,56.0,8.0,8.0,9744
+R434,1104625,Color sensors,Color Sensor V3 REV-31-1557,Color Sensor V3 REV-31-1557,91.34,-161.65,18.54,27.33,41.09,29.46,15754
+R435,1596764,Conveyor & transmission,1621-1632-0001,1621-1632-0001,-5.09,173.22,245.76,5.0,41.53,42.29,19310
+R436,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,5.84,-42.1,254.29,8.5,15.0,14.96,6694
+R437,1963953,Nectar shooter · left,Shooter B,Shooter B,-116.08,164.91,382.77,16.15,60.35,60.35,1220
+R438,1672924,Conveyor & transmission,Body2,Body2,-59.0,-28.4,144.03,16.0,11.95,11.99,18904
+R439,966167,Pollen shooter · right,2801 Series Zinc-Plated Steel Washer (4mm ID x 11mm OD)  2801-0004-0011,2801 Series Zinc-Plated Steel Washer (4mm ID x 11mm OD)  2801-0004-0011,169.81,157.48,372.61,1.5,11.0,10.98,272
+R440,1421858,Conveyor & transmission,Body1,Body1,-100.0,36.78,245.76,16.0,48.0,48.0,234700
+R441,1986725,Nectar shooter · left,Shooter A,Shooter A,-80.37,164.89,382.74,39.26,67.95,67.95,992
+R442,1586156,Conveyor & transmission,"2mm Pitch GT2 Pinion Timing Pulley (8mm REX Bore, 20 Tooth)  3422-4008-0020","2mm Pitch GT2 Pinion Timing Pulley (8mm REX Bore, 20 Tooth)  3422-4008-0020",168.0,164.52,220.64,18.0,14.99,14.99,10602
+R443,1716716,Conveyor & transmission,2806-0005-0004 v8:6__Body1_1,3422-4008-0030 <6> / 2806-0005-0004 v8:6__Body1_1,152.68,-37.17,29.1,5.0,5.54,5.14,2170
+R444,1859596,Conveyor & transmission,Body4,3422-4008-0030 <6> / Body4,164.68,-34.22,24.17,2.0,20.99,20.95,712
+R445,1071889,Conveyor & transmission,Body3,3422-4008-0030 <6> / Body3,161.18,-34.22,24.17,7.0,18.54,18.59,5376
+R446,1726184,Conveyor & transmission,2806-0005-0004 v8:6__Body1,3422-4008-0030 <6> / 2806-0005-0004 v8:6__Body1,152.68,-37.13,19.26,5.0,5.41,5.15,2170
+R447,1192589,Conveyor & transmission,Body2,3422-4008-0030 <6> / Body2,157.68,-34.22,24.17,2.0,20.99,20.95,712
+R448,1680926,Conveyor & transmission,Body1,3422-4008-0030 <6> / Body1,157.18,-34.22,24.17,18.0,14.99,14.97,4666
+R449,1430094,Pollen shooter · right,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <7> / inner race",150.06,157.48,372.61,5.0,9.79,9.79,584
+R450,1431285,Pollen shooter · right,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <7> / outer race",150.06,157.48,372.61,5.0,15.0,14.94,6994
+R451,1723476,Intake & Flower scoop,Intake Link,Intake Link,151.59,-210.02,119.19,3.17,125.11,73.5,2800
+R452,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",-175.18,-21.11,170.72,56.0,8.0,8.0,9744
+R453,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <67> / outer race",23.5,-151.56,165.66,14.94,5.58,15.02,6994
+R454,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <67> / inner race",23.5,-151.55,165.58,9.8,5.39,9.95,584
+R455,1859596,Intake & Flower scoop,Body4,Body4,-161.18,-165.44,138.0,2.0,20.95,20.99,712
+R456,1601751,Turret & feedback,"1501 Series M4 x 0.7mm Standoff (6mm OD, 16mm Length) - 4 Pack 1501-0006-0160","1501 Series M4 x 0.7mm Standoff (6mm OD, 16mm Length) - 4 Pack 1501-0006-0160",16.05,58.7,298.0,5.92,5.95,16.0,7494
+R457,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <39> / outer race",151.67,-258.59,96.44,5.0,14.95,15.0,6994
+R458,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <39> / inner race",151.68,-258.59,96.44,5.0,9.76,9.8,584
+R459,1058659,Conveyor & transmission,1611-0514-4008,1611-0514-4008,3.03,43.2,239.41,0.3,0.18,0.24,32
+R460,1058676,Conveyor & transmission,1611-0514-4008,1611-0514-4008,3.03,40.74,243.03,0.3,0.29,0.07,32
+R461,1596764,Conveyor & transmission,1621-1632-0001,1621-1632-0001,5.09,163.06,244.6,5.0,41.53,42.29,19310
+R462,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <52> / inner race",-145.67,42.31,207.15,5.0,9.8,9.78,584
+R463,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <52> / outer race",-145.67,42.31,207.15,5.0,14.99,14.97,6994
+R464,1423493,Frame & covers,Number Holder Right,Number Holder Right,-210.29,-127.25,244.3,7.88,75.0,75.0,6972
+R465,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <44> / inner race",145.67,6.28,133.53,5.0,9.8,9.78,584
+R466,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <44> / outer race",145.67,6.28,133.53,5.0,14.94,15.0,6994
+R467,1434017,Conveyor & transmission,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920","2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920",-89.11,2.49,155.89,192.0,11.6,11.78,12180
+R468,1879646,Conveyor & transmission,2913-0004-0241 housing__Fillet13,2913-0004-0241 housing__Fillet13,119.23,156.48,159.83,7.91,18.78,31.42,17007
+R469,1859596,Intake & Flower scoop,Body4,Body4,161.18,-165.44,138.0,2.0,20.99,20.95,712
+R470,1192589,Intake & Flower scoop,Body2,Body2,168.18,-165.44,138.0,2.0,20.99,20.95,712
+R471,1192709,Turret & feedback,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",0.0,-15.07,285.58,11.0,10.98,0.5,272
+R472,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <19> / outer race",-0.09,48.99,182.4,5.0,15.0,14.94,6994
+R473,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <19> / inner race",-0.09,48.99,182.4,5.0,9.8,9.78,584
+R474,1588068,Nectar shooter · left,91292A107_18-8 Stainless Steel Socket Head Screw,91292A107_18-8 Stainless Steel Socket Head Screw,-156.56,164.91,382.77,10.0,7.0,6.97,4192
+R475,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <34> / outer race",-151.68,-165.44,138.0,5.0,15.0,14.94,6994
+R476,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <34> / inner race",-151.67,-165.44,138.0,5.0,9.8,9.78,584
+R477,1482519,Conveyor & transmission,"2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000","2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000",2.09,52.02,261.76,1.0,7.0,6.98,272
+R478,1192709,Intake & Flower scoop,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",-154.43,-165.44,138.0,0.5,11.0,10.98,272
+R479,1105735,Game pieces,am-5852: Red Nectar,am-5852: Red Nectar,44.0,-138.96,90.04,90.52,91.9,91.92,6546
+R480,1072101,Conveyor & transmission,"1501 Series M4 x 0.7mm Standoff (6mm OD, 27mm Length)","1501 Series M4 x 0.7mm Standoff (6mm OD, 27mm Length)",-12.0,-28.07,273.32,5.95,5.92,27.0,682
+R481,1723476,Intake & Flower scoop,Intake Link,Intake Link,-151.59,-210.03,119.19,3.17,125.12,73.5,2800
+R482,1072220,Conveyor & transmission,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000",156.5,164.52,220.65,1.0,10.98,11.0,272
+R483,1431285,Nectar shooter · left,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <4> / outer race",-33.44,164.91,382.77,5.0,15.0,14.94,6994
+R484,1430094,Nectar shooter · left,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <4> / inner race",-33.44,164.91,382.77,5.0,9.8,9.77,584
+R485,1430094,Nectar shooter · left,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <14> / inner race",-59.4,20.11,403.03,5.0,9.8,9.78,584
+R486,1431285,Nectar shooter · left,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <14> / outer race",-59.4,20.11,403.03,5.0,14.94,15.0,6994
+R487,1434017,Conveyor & transmission,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920","2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920",-89.41,26.93,177.91,192.0,11.79,11.69,12180
+R488,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <38> / inner race",151.67,-165.44,138.0,5.0,9.8,9.78,584
+R489,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <38> / outer race",151.67,-165.44,138.0,5.0,14.95,15.0,6994
+R490,1431285,Nectar shooter · left,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <6> / outer race",-44.44,164.91,382.77,5.0,14.94,15.0,6994
+R491,1430094,Nectar shooter · left,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <6> / inner race",-44.44,164.91,382.77,5.0,9.8,9.77,584
+R492,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <65> / inner race",0.0,-15.07,258.32,9.8,9.78,5.0,584
+R493,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <65> / outer race",0.0,-15.07,258.32,14.94,15.0,5.0,6994
+R494,1431285,Pollen shooter · right,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <8> / outer race",155.56,157.48,372.61,5.0,14.94,15.0,6994
+R495,1430094,Pollen shooter · right,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <8> / inner race",155.56,157.48,372.61,5.0,9.8,9.78,584
+R496,1072220,Conveyor & transmission,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000",155.5,164.52,220.65,1.0,10.98,11.0,272
+R497,1072220,Conveyor & transmission,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000",-155.5,170.67,221.9,1.0,11.0,10.98,272
+R498,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <32> / inner race",145.67,-34.22,24.17,5.0,9.8,9.78,584
+R499,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <32> / outer race",145.67,-34.22,24.17,5.0,14.97,14.99,6994
+R500,1430094,Nectar shooter · left,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <2> / inner race",-165.06,164.91,382.77,5.0,9.76,9.8,584
+R501,1431285,Nectar shooter · left,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <2> / outer race",-165.06,164.91,382.77,5.0,14.94,15.0,6994
+R502,1172000,Conveyor & transmission,Body2,Body2,-100.0,36.78,245.76,16.0,11.99,12.0,19316
+R503,1430094,Pollen shooter · right,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <11> / inner race",36.18,157.48,372.61,5.0,9.8,9.78,584
+R504,1431285,Pollen shooter · right,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <11> / outer race",36.18,157.48,372.61,5.0,14.94,15.0,6994
+R505,1995834,Intake & Flower scoop,Topcase,"2000 Series 5-Turn, Dual Mode Servo (25-4, Super Speed) 2000-0025-0504 <1>",148.38,-86.34,42.0,12.8,55.74,43.19,12706
+R506,1996288,Intake & Flower scoop,Midcase,"2000 Series 5-Turn, Dual Mode Servo (25-4, Super Speed) 2000-0025-0504 <1>",164.78,-86.34,42.0,20.0,43.91,36.59,796
+R507,1998584,Intake & Flower scoop,Wire Seal,"2000 Series 5-Turn, Dual Mode Servo (25-4, Super Speed) 2000-0025-0504 <1>",177.02,-105.85,53.08,4.2,7.38,7.89,3842
+R508,2001711,Intake & Flower scoop,Botcase,"2000 Series 5-Turn, Dual Mode Servo (25-4, Super Speed) 2000-0025-0504 <1>",178.38,-86.54,42.12,7.2,43.91,36.59,4490
+R509,2037563,Intake & Flower scoop,Side Label,"2000 Series 5-Turn, Dual Mode Servo (25-4, Super Speed) 2000-0025-0504 <1>",164.82,-81.3,50.7,16.92,30.32,17.55,15616
+R510,2049868,Intake & Flower scoop,Spline,"2000 Series 5-Turn, Dual Mode Servo (25-4, Super Speed) 2000-0025-0504 <1>",142.02,-95.0,47.0,8.1,6.1,6.1,6211
+R511,2073112,Intake & Flower scoop,Top Label,"2000 Series 5-Turn, Dual Mode Servo (25-4, Super Speed) 2000-0025-0504 <1>",143.65,-79.63,38.12,0.15,15.69,17.71,10508
+R512,2084706,Intake & Flower scoop,Screw,"2000 Series 5-Turn, Dual Mode Servo (25-4, Super Speed) 2000-0025-0504 <1> / Screw",165.42,-97.95,57.36,32.69,3.77,3.77,12082
+R513,2084706,Intake & Flower scoop,Screw,"2000 Series 5-Turn, Dual Mode Servo (25-4, Super Speed) 2000-0025-0504 <1> / Screw",165.42,-75.14,26.87,32.69,3.77,3.77,12082
+R514,2084706,Intake & Flower scoop,Screw,"2000 Series 5-Turn, Dual Mode Servo (25-4, Super Speed) 2000-0025-0504 <1> / Screw",165.42,-105.45,44.37,32.69,3.77,3.77,12082
+R515,2084706,Intake & Flower scoop,Screw,"2000 Series 5-Turn, Dual Mode Servo (25-4, Super Speed) 2000-0025-0504 <1> / Screw",165.42,-67.64,39.86,32.69,3.77,3.77,12082
+R516,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <23> / inner race",-0.09,6.28,133.53,5.0,9.76,9.8,584
+R517,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <23> / outer race",-0.09,6.28,133.53,5.0,15.0,14.94,6994
+R518,2088423,Turret & feedback,"1501 Series M4 x 0.7mm Standoff (6mm OD, 20mm Length) - 4 Pack 1501-0006-0200","1501 Series M4 x 0.7mm Standoff (6mm OD, 20mm Length) - 4 Pack 1501-0006-0200",-19.73,-31.06,300.0,5.95,5.92,20.0,9274
+R519,1192709,Conveyor & transmission,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",148.43,46.94,244.6,0.5,10.99,10.99,272
+R520,1192709,Pollen shooter · right,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",158.31,157.48,372.61,0.5,10.98,11.0,272
+R521,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <27> / outer race",34.19,-34.22,24.17,5.0,15.0,14.94,6994
+R522,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <27> / inner race",34.19,-34.22,24.17,5.0,9.8,9.78,584
+R523,1723476,Intake & Flower scoop,Intake Link,Intake Link,-157.26,-210.03,119.19,3.17,125.12,73.5,2800
+R524,1601751,Turret & feedback,"1501 Series M4 x 0.7mm Standoff (6mm OD, 16mm Length) - 4 Pack 1501-0006-0160","1501 Series M4 x 0.7mm Standoff (6mm OD, 16mm Length) - 4 Pack 1501-0006-0160",-15.95,106.7,298.0,5.92,5.95,16.0,7494
+R525,1586156,Conveyor & transmission,"2mm Pitch GT2 Pinion Timing Pulley (8mm REX Bore, 20 Tooth)  3422-4008-0020","2mm Pitch GT2 Pinion Timing Pulley (8mm REX Bore, 20 Tooth)  3422-4008-0020",-168.0,170.67,221.89,18.0,15.0,15.01,10602
+R526,1434017,Conveyor & transmission,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920","2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920",89.41,32.15,154.07,192.0,11.79,11.69,12180
+R527,1965042,Intake & Flower scoop,2824-0001-0060 v8:1__Body1,2106-4008-3840 <1> / 2824-0001-0060 v8:1__Body1,188.35,-258.59,95.42,0.7,12.36,10.37,536
+R528,1986335,Intake & Flower scoop,Body1,2106-4008-3840 <1> / Body1,0.0,-258.59,96.44,384.0,8.0,7.0,12120
+R529,1104625,Color sensors,Color Sensor V3 REV-31-1557,Color Sensor V3 REV-31-1557,-15.27,-35.99,128.07,27.38,41.97,21.28,15754
+R530,1482519,Conveyor & transmission,"2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000","2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000",-2.09,168.14,262.91,1.0,6.98,7.0,272
+R531,2100330,Conveyor & transmission,2322-4008-0030-REV0 v2,2322-4008-0030-REV0 v2,-151.5,170.67,221.9,7.0,25.6,25.52,7408
+R532,1626665,Conveyor & transmission,"1501 Series M4 x 0.7mm Standoff (6mm OD, 5mm Length) - 4 Pack 1501-0006-0050","1501 Series M4 x 0.7mm Standoff (6mm OD, 5mm Length) - 4 Pack 1501-0006-0050",149.68,-68.06,25.67,5.0,5.95,5.94,2678
+R533,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,-163.68,26.92,177.95,10.0,24.73,24.77,7132
+R534,1865894,Turret & feedback,Servo Case,"2000 Series Dual Mode Servo (25-3, Speed) 2000-0025-0003 <3> / Servo Case",0.0,80.45,321.75,20.0,54.3,39.9,15124
+R535,1868319,Turret & feedback,Servo Spline,"2000 Series Dual Mode Servo (25-3, Speed) 2000-0025-0003 <3> / Servo Spline",-0.0,70.6,301.55,5.99,5.99,7.5,8358
+R536,2100753,Intake & Flower scoop,"2"" Intake Spacer","2"" Intake Spacer",-93.43,-258.59,96.44,50.8,14.41,12.48,48
+R537,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <16> / inner race",0.39,2.39,155.88,5.0,9.78,9.79,584
+R538,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <16> / outer race",0.39,2.39,155.88,5.0,15.0,14.94,6994
+R539,2100753,Intake & Flower scoop,"2"" Intake Spacer","2"" Intake Spacer",105.22,-258.59,96.44,50.8,14.41,12.48,48
+R540,966489,Intake & Flower scoop,Unnamed roller component,,-55.32,-258.59,77.04,23.19,23.19,12.0,3678
+R541,966806,Intake & Flower scoop,Unnamed roller component,,-55.32,-258.59,115.84,23.19,23.19,12.0,3678
+R542,967122,Intake & Flower scoop,Unnamed roller component,,-55.32,-275.4,86.74,23.19,16.9,21.69,3678
+R543,967438,Intake & Flower scoop,Unnamed roller component,,-55.32,-241.78,106.14,23.19,16.9,21.69,3678
+R544,1003391,Intake & Flower scoop,Unnamed roller component,,-60.68,-258.59,96.44,14.7,49.42,45.28,34450
+R545,1003704,Intake & Flower scoop,Unnamed roller component,,-55.32,-275.39,106.14,23.19,16.91,21.69,3678
+R546,1039352,Intake & Flower scoop,Unnamed roller component,,-49.98,-258.59,96.44,14.7,49.42,45.28,34450
+R547,1039662,Intake & Flower scoop,Unnamed roller component,,-55.32,-241.78,86.74,23.19,16.91,21.69,3678
+R548,1596764,Conveyor & transmission,1621-1632-0001,1621-1632-0001,-5.09,36.78,245.76,5.0,41.53,42.29,19310
+R549,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <43> / inner race",145.67,-25.48,124.56,5.0,9.8,9.78,584
+R550,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <43> / outer race",145.67,-25.48,124.56,5.0,14.94,15.0,6994
+R551,1192709,Pollen shooter · right,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",147.31,157.48,372.61,0.5,10.99,10.99,272
+R552,1434017,Conveyor & transmission,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920","2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920",-89.41,-28.4,143.98,192.0,11.79,11.69,12180
+R553,1673122,Conveyor & transmission,2913-0004-0241 ball__Mirror1,2913-0004-0241 ball__Mirror1,-119.23,125.5,65.22,7.05,9.46,9.49,888
+R554,1719979,Turret & feedback,"8mm REX Servo Shaft (25 Tooth Spline, 36mm Length) 1922-0025-0036","8mm REX Servo Shaft (25 Tooth Spline, 36mm Length) 1922-0025-0036",0.0,70.6,283.3,9.98,10.0,36.0,1552
+R555,1716716,Conveyor & transmission,2806-0005-0004 v8:6__Body1_1,3422-4008-0030 <7> / 2806-0005-0004 v8:6__Body1_1,152.68,-115.86,211.44,5.0,5.25,5.45,2170
+R556,1192589,Conveyor & transmission,Body2,3422-4008-0030 <7> / Body2,157.67,-111.39,215.17,2.0,20.92,21.0,712
+R557,1071889,Conveyor & transmission,Body3,3422-4008-0030 <7> / Body3,161.17,-111.39,215.17,7.0,18.58,18.58,5376
+R558,1859596,Conveyor & transmission,Body4,3422-4008-0030 <7> / Body4,164.67,-111.39,215.17,2.0,20.92,21.0,712
+R559,1680926,Conveyor & transmission,Body1,3422-4008-0030 <7> / Body1,157.17,-111.37,215.17,18.0,14.97,15.0,4666
+R560,1726184,Conveyor & transmission,2806-0005-0004 v8:6__Body1,3422-4008-0030 <7> / 2806-0005-0004 v8:6__Body1,152.68,-106.13,213.12,5.0,4.93,5.42,2170
+R561,1465121,Pollen shooter · right,1309 Series Sonic Hub (8mm REX Bore) 1309-0016-4008,1309 Series Sonic Hub (8mm REX Bore) 1309-0016-4008,136.26,157.48,372.61,10.0,31.91,31.14,41440
+R562,1562088,Conveyor & transmission,Body1,Body1,57.0,-25.48,124.56,16.0,31.93,32.0,174264
+R563,1434017,Conveyor & transmission,"2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920","2106 Series Stainless Steel REX Shaft (8mm Diameter, 192mm Length) 2106-4008-1920",89.41,-25.48,124.55,192.0,11.79,11.78,12180
+R564,1078889,Conveyor & transmission,2106-4008-2880,2106-4008-2880,0.0,147.28,23.5,288.0,8.0,7.0,11744
+R565,1192709,Nectar shooter · left,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",-41.69,164.91,382.77,0.5,10.96,11.0,272
+R566,1719979,Nectar shooter · left,"8mm REX Servo Shaft (25 Tooth Spline, 36mm Length) 1922-0025-0036","8mm REX Servo Shaft (25 Tooth Spline, 36mm Length) 1922-0025-0036",-61.5,20.11,403.03,36.0,9.98,9.99,1552
+R567,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <49> / outer race",-145.67,-28.4,144.03,5.0,14.99,14.97,6994
+R568,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <49> / inner race",-145.67,-28.4,144.03,5.0,9.8,9.78,584
+R569,1071889,Intake & Flower scoop,Body3,Body3,-164.17,-115.3,197.75,7.0,18.58,18.59,5376
+R570,1868319,Sorter & gate,Servo Spline,"2000 Series Dual Mode Servo (25-3, Speed) 2000-0025-0003 <4> / Servo Spline",23.51,-126.34,164.58,5.98,7.68,6.16,8358
+R571,1865894,Sorter & gate,Servo Case,"2000 Series Dual Mode Servo (25-3, Speed) 2000-0025-0003 <4> / Servo Case",23.5,-105.65,173.9,20.0,41.29,54.41,15124
+R572,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <35> / inner race",-157.18,-165.44,138.0,5.0,9.78,9.8,584
+R573,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <35> / outer race",-157.18,-165.44,138.0,5.0,14.94,15.0,6994
+R574,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <64> / outer race",0.0,8.93,258.32,14.94,15.0,5.0,6994
+R575,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <64> / inner race",0.0,8.93,258.32,9.8,9.76,5.0,584
+R576,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",175.18,-220.02,15.66,56.0,11.31,11.31,9744
+R577,1586156,Conveyor & transmission,"2mm Pitch GT2 Pinion Timing Pulley (8mm REX Bore, 20 Tooth)  3422-4008-0020","2mm Pitch GT2 Pinion Timing Pulley (8mm REX Bore, 20 Tooth)  3422-4008-0020",167.68,47.04,244.71,18.0,15.2,15.19,10602
+R578,1713960,Conveyor & transmission,3613-4008-0032 v2,3613-4008-0032 v2,-84.0,42.31,207.15,16.0,11.99,11.95,12996
+R579,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,-163.38,2.39,155.88,10.0,24.74,24.77,7132
+R580,1716716,Intake & Flower scoop,2806-0005-0004 v8:6__Body1_1,2806-0005-0004 v8:6__Body1_1,173.17,-170.94,138.02,5.0,4.01,5.01,2170
+R581,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <21> / outer race",-0.09,55.4,214.77,5.0,15.0,14.94,6994
+R582,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <21> / inner race",-0.09,55.4,214.77,5.0,9.8,9.78,584
+R583,1888693,Conveyor & transmission,37T GT2-2 Pulley,37T GT2-2 Pulley,153.68,55.4,214.77,10.0,26.0,26.05,7420
+R584,1859596,Intake & Flower scoop,Body4,Body4,161.18,-258.59,96.44,2.0,20.91,21.0,712
+R585,1071889,Intake & Flower scoop,Body3,Body3,-164.68,-165.44,138.0,7.0,18.59,18.54,5376
+R586,1430094,Turret & feedback,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <63> / inner race",0.0,8.93,288.32,9.8,9.76,5.0,584
+R587,1431285,Turret & feedback,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <63> / outer race",0.0,8.93,288.32,14.94,15.0,5.0,6994
+R588,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",-175.18,220.02,281.17,56.0,8.0,8.0,9744
+R589,1673122,Conveyor & transmission,2913-0004-0241 ball__Mirror1,2913-0004-0241 ball__Mirror1,-119.23,159.17,168.62,7.05,9.46,9.49,888
+R590,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <31> / inner race",-145.67,-165.44,138.0,5.0,9.8,9.78,584
+R591,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <31> / outer race",-145.68,-165.44,138.0,5.0,14.94,15.0,6994
+R592,1716716,Intake & Flower scoop,2806-0005-0004 v8:6__Body1_1,2806-0005-0004 v8:6__Body1_1,-155.68,-114.48,192.26,5.0,5.25,4.44,2170
+R593,1889039,Intake & Flower scoop,Unnamed roller component,,92.52,-275.39,86.74,23.19,16.9,21.68,3678
+R594,1889347,Intake & Flower scoop,Unnamed roller component,,92.52,-241.78,106.14,23.19,16.9,21.68,3678
+R595,1889655,Intake & Flower scoop,Unnamed roller component,,92.52,-275.39,106.14,23.19,16.91,21.7,3678
+R596,1924251,Intake & Flower scoop,Unnamed roller component,,87.18,-258.59,96.44,14.7,49.42,45.28,34618
+R597,1958773,Intake & Flower scoop,Unnamed roller component,,97.88,-258.59,96.44,14.7,49.42,45.28,34618
+R598,1959077,Intake & Flower scoop,Unnamed roller component,,92.52,-258.59,115.84,23.19,23.19,12.0,3678
+R599,1959381,Intake & Flower scoop,Unnamed roller component,,92.52,-241.79,86.74,23.19,16.91,21.7,3678
+R600,1959685,Intake & Flower scoop,Unnamed roller component,,92.52,-258.59,77.04,23.19,23.19,12.0,3678
+R601,2088423,Turret & feedback,"1501 Series M4 x 0.7mm Standoff (6mm OD, 20mm Length) - 4 Pack 1501-0006-0200","1501 Series M4 x 0.7mm Standoff (6mm OD, 20mm Length) - 4 Pack 1501-0006-0200",19.73,0.93,300.0,5.92,5.95,20.0,9274
+R602,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <17> / outer race",0.09,26.92,177.95,5.0,15.0,14.94,6994
+R603,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <17> / inner race",0.09,26.92,177.95,5.0,9.8,9.78,584
+R604,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",-175.18,30.73,278.56,56.0,8.0,8.0,9744
+R605,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",-175.18,47.9,126.26,56.0,8.0,8.0,9744
+R606,1482519,Conveyor & transmission,"2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000","2807 Series Stainless Steel Shim (4mm ID x 7mm OD, 1mm Thickness) 2807-0407-1000",-2.09,53.55,251.99,1.0,6.98,7.0,272
+R607,1881203,Conveyor & transmission,1611-0514-4008,1611-0514-4008,5.09,46.94,244.6,5.0,14.96,15.0,3984
+R608,1421858,Conveyor & transmission,Body1,Body1,100.0,46.94,244.6,16.0,48.0,48.0,234700
+R609,1319329,Conveyor & transmission,3613-4008-0032 v2,3613-4008-0032 v2,76.0,32.14,154.02,16.0,32.0,31.93,165236
+R610,1868319,Pollen shooter · right,Servo Spline,"2000 Series Dual Mode Servo (25-3, Speed) 2000-0025-0003 <1> / Servo Spline",100.75,25.42,391.16,7.5,5.99,5.99,8358
+R611,1865894,Pollen shooter · right,Servo Case,"2000 Series Dual Mode Servo (25-3, Speed) 2000-0025-0003 <1> / Servo Case",120.95,25.42,381.31,39.9,20.0,54.3,15124
+R612,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,-84.9,-29.82,188.16,8.5,15.0,14.96,6694
+R613,1215610,Frame & covers,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,138.0,-104.47,299.8,12.0,43.0,9.5,22486
+R614,1680926,Intake & Flower scoop,Body1,Body1,-168.68,-165.44,138.0,18.0,14.97,15.0,4666
+R615,1644938,Conveyor & transmission,1611-0514-4008,1611-0514-4008,-7.15,31.85,241.68,0.3,0.23,0.19,32
+R616,1644954,Conveyor & transmission,1611-0514-4008,1611-0514-4008,-7.15,35.63,239.46,0.3,0.05,0.3,32
+R617,1760674,Nectar shooter · left,Part 1,Part 1,-53.84,164.91,382.77,1.8,15.98,15.98,272
+R618,1713960,Conveyor & transmission,3613-4008-0032 v2,3613-4008-0032 v2,83.5,55.4,214.77,16.0,11.99,11.95,12996
+R619,1078889,Conveyor & transmission,2106-4008-2880,2106-4008-2880,0.0,-3.4,209.74,288.0,8.0,7.0,11744
+R620,2101690,Intake & Flower scoop,Clip,3408 Series V-Groove Pulley 3408-0001-0001 <1> / Clip,137.44,-206.33,88.13,0.3,0.19,0.23,32
+R621,2101711,Intake & Flower scoop,Clip,3408 Series V-Groove Pulley 3408-0001-0001 <1> / Clip,137.44,-203.68,87.16,0.3,0.0,0.3,32
+R622,2102061,Intake & Flower scoop,Sleeve,3408 Series V-Groove Pulley 3408-0001-0001 <1> / Sleeve,140.0,-203.68,87.29,8.0,8.0,15.98,572
+R623,2102915,Intake & Flower scoop,Roller,3408 Series V-Groove Pulley 3408-0001-0001 <1> / Roller,140.0,-203.68,91.3,6.0,12.98,12.99,3808
+R624,2101690,Intake & Flower scoop,Clip,3408 Series V-Groove Pulley 3408-0001-0001 <1> / Clip,142.56,-206.33,88.13,0.3,0.19,0.23,32
+R625,2101711,Intake & Flower scoop,Clip,3408 Series V-Groove Pulley 3408-0001-0001 <1> / Clip,142.56,-203.68,87.16,0.3,0.0,0.3,32
+R626,2103047,Intake & Flower scoop,Shim,3408 Series V-Groove Pulley 3408-0001-0001 <1> / Shim,143.1,-203.68,91.3,0.2,7.0,6.97,272
+R627,2103047,Intake & Flower scoop,Shim,3408 Series V-Groove Pulley 3408-0001-0001 <1> / Shim,136.9,-203.68,91.3,0.2,7.0,6.97,272
+R628,1656113,Intake & Flower scoop,1516-4008-0560,1516-4008-0560,-175.18,-217.18,93.32,56.0,7.0,8.0,8824
+R629,1986725,Pollen shooter · right,Shooter A,Shooter A,119.63,157.45,372.62,39.26,67.95,67.92,992
+R630,1104625,Color sensors,Color Sensor V3 REV-31-1557,Color Sensor V3 REV-31-1557,-95.62,-49.82,40.71,30.96,40.67,25.64,15754
+R631,1192589,Intake & Flower scoop,Body2,Body2,168.18,-258.59,96.44,2.0,20.91,21.0,712
+R632,1064996,Intake & Flower scoop,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,64.46,-258.59,96.45,8.5,15.0,14.96,6694
+R633,966489,Intake & Flower scoop,Unnamed roller component,,-131.52,-258.59,77.04,23.19,23.19,12.0,3678
+R634,966806,Intake & Flower scoop,Unnamed roller component,,-131.52,-258.59,115.84,23.19,23.19,12.0,3678
+R635,967122,Intake & Flower scoop,Unnamed roller component,,-131.52,-275.4,86.74,23.19,16.9,21.69,3678
+R636,967438,Intake & Flower scoop,Unnamed roller component,,-131.52,-241.78,106.14,23.19,16.9,21.69,3678
+R637,1003391,Intake & Flower scoop,Unnamed roller component,,-136.88,-258.59,96.44,14.7,49.42,45.28,34450
+R638,1003704,Intake & Flower scoop,Unnamed roller component,,-131.52,-275.39,106.14,23.19,16.91,21.69,3678
+R639,1039352,Intake & Flower scoop,Unnamed roller component,,-126.18,-258.59,96.44,14.7,49.42,45.28,34450
+R640,1039662,Intake & Flower scoop,Unnamed roller component,,-131.52,-241.78,86.74,23.19,16.91,21.69,3678
+R641,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <61> / outer race",185.5,-258.59,96.44,5.0,14.94,15.0,6994
+R642,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <61> / inner race",185.5,-258.59,96.44,5.0,9.76,9.8,584
+R643,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <40> / outer race",-157.18,-258.59,96.44,5.0,15.0,14.94,6994
+R644,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <40> / inner race",-157.18,-258.59,96.44,5.0,9.8,9.76,584
+R645,1742766,Intake & Flower scoop,REV-40-2700,REV-41-2702 <1> / REV-40-2700,13.73,-258.59,96.44,11.61,25.4,101.58,21790
+R646,1760547,Intake & Flower scoop,REV-40-1955,REV-41-2702 <1> / REV-40-1955,13.73,-258.59,96.44,15.0,23.5,23.4,46398
+R647,1064996,Intake & Flower scoop,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,53.81,-165.44,138.01,8.5,15.0,14.96,6694
+R648,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",175.18,0.0,58.0,56.0,8.0,8.0,9744
+R649,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <50> / outer race",-145.37,2.39,155.88,5.0,14.97,14.99,6994
+R650,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <50> / inner race",-145.37,2.39,155.88,5.0,9.8,9.78,584
+R651,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <62> / outer race",135.18,-258.59,96.44,5.0,15.0,14.94,6994
+R652,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <62> / inner race",135.18,-258.59,96.44,5.0,9.8,9.78,584
+R653,1430094,Nectar shooter · left,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <5> / inner race",-49.94,164.91,382.77,5.0,9.8,9.78,584
+R654,1431285,Nectar shooter · left,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <5> / outer race",-49.94,164.91,382.77,5.0,15.0,14.94,6994
+R655,1072220,Conveyor & transmission,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000",-158.5,170.67,221.9,1.0,11.0,10.98,272
+R656,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,-153.68,-28.4,144.03,10.0,24.73,24.77,7132
+R657,1626665,Conveyor & transmission,"1501 Series M4 x 0.7mm Standoff (6mm OD, 5mm Length) - 4 Pack 1501-0006-0050","1501 Series M4 x 0.7mm Standoff (6mm OD, 5mm Length) - 4 Pack 1501-0006-0050",149.68,-109.62,49.67,5.0,5.95,5.94,2678
+R658,1430094,Turret & feedback,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <66> / inner race",0.0,70.6,288.5,9.8,9.78,5.0,584
+R659,1431285,Turret & feedback,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <66> / outer race",0.0,70.6,288.5,14.94,15.0,5.0,6994
+R660,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <22> / inner race",-0.09,32.14,154.02,5.0,9.8,9.78,584
+R661,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <22> / outer race",-0.09,32.14,154.02,5.0,15.0,14.94,6994
+R662,2104302,Nectar shooter · left,Motor Plate,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <1> / Motor Plate,-72.74,164.92,382.77,4.0,41.99,41.99,1576
+R663,2105138,Nectar shooter · left,PH Countersunk flat head screw M3x0.5 x 6,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <1> / PH Countersunk flat head screw M3x0.5 x 6,-74.32,156.08,373.93,6.0,5.48,5.5,911
+R664,2105138,Nectar shooter · left,PH Countersunk flat head screw M3x0.5 x 6,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <1> / PH Countersunk flat head screw M3x0.5 x 6,-74.32,173.75,391.61,6.0,5.48,5.5,911
+R665,2108210,Nectar shooter · left,Hex Axle,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <1> / Hex Axle,-53.74,164.91,382.77,30.0,7.76,7.77,5300
+R666,1858616,Nectar shooter · left,Motor Part,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <1> / Modern Robotics/MATRIX 12VDC Motor 5000-0002-0001 <1> / Motor Part,-110.22,164.91,382.77,78.95,36.9,36.9,22126
+R667,1840495,Nectar shooter · left,Motor Sleeve,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <1> / Modern Robotics/MATRIX 12VDC Motor 5000-0002-0001 <1> / Motor Sleeve,-97.31,164.88,382.78,34.15,37.43,37.47,260
+R668,1858773,Nectar shooter · left,Axle Part,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <1> / Modern Robotics/MATRIX 12VDC Motor 5000-0002-0001 <1> / Axle Part,-71.5,164.91,382.77,12.89,3.17,3.17,880
+R669,1058659,Conveyor & transmission,1611-0514-4008,1611-0514-4008,3.03,167.99,240.52,0.3,0.23,0.19,32
+R670,1058676,Conveyor & transmission,1611-0514-4008,1611-0514-4008,3.03,164.21,238.31,0.3,0.05,0.3,32
+R671,1731210,Pollen shooter · right,Shooter Top,Shooter Top,76.13,146.34,373.89,13.55,51.37,82.51,868
+R672,1072220,Conveyor & transmission,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 1mm Thickness) 2807-0811-1000",-156.5,170.67,221.9,1.0,11.0,10.98,272
+R673,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",175.18,220.02,281.17,56.0,8.0,8.0,9744
+R674,1986335,Conveyor & transmission,Body1,2106-4008-3840 <3> / Body1,0.0,-34.22,24.17,384.0,7.02,8.0,12120
+R675,1965042,Conveyor & transmission,2824-0001-0060 v8:1__Body1,2106-4008-3840 <3> / 2824-0001-0060 v8:1__Body1,188.35,-34.21,23.98,0.7,12.38,12.03,536
+R676,1105735,Game pieces,am-5852: Red Nectar,am-5852: Red Nectar,44.0,-258.58,45.71,90.52,91.9,91.92,6546
+R677,1962606,Pollen shooter · right,1516-4008-0100,1516-4008-0100,38.18,157.48,372.61,10.0,8.0,7.02,4908
+R678,2100330,Conveyor & transmission,2322-4008-0030-REV0 v2,2322-4008-0030-REV0 v2,151.5,164.52,220.65,7.0,25.52,25.6,7408
+R679,1726184,Intake & Flower scoop,2806-0005-0004 v8:6__Body1,2806-0005-0004 v8:6__Body1,173.17,-162.45,142.91,5.0,5.54,5.15,2170
+R680,2102061,Intake & Flower scoop,Sleeve,3408 Series V-Groove Pulley 3408-0001-0001 <3> / Sleeve,140.0,-78.82,86.16,8.0,16.38,13.46,572
+R681,2103047,Intake & Flower scoop,Shim,3408 Series V-Groove Pulley 3408-0001-0001 <3> / Shim,136.9,-83.02,83.43,0.2,6.99,7.0,272
+R682,2101690,Intake & Flower scoop,Clip,3408 Series V-Groove Pulley 3408-0001-0001 <3> / Clip,142.56,-81.61,87.32,0.3,0.1,0.28,32
+R683,2101711,Intake & Flower scoop,Clip,3408 Series V-Groove Pulley 3408-0001-0001 <3> / Clip,142.56,-79.44,85.5,0.3,0.26,0.15,32
+R684,2103047,Intake & Flower scoop,Shim,3408 Series V-Groove Pulley 3408-0001-0001 <3> / Shim,143.1,-83.02,83.43,0.2,6.99,7.0,272
+R685,2102915,Intake & Flower scoop,Roller,3408 Series V-Groove Pulley 3408-0001-0001 <3> / Roller,140.0,-83.02,83.43,6.0,12.98,12.99,3808
+R686,2101690,Intake & Flower scoop,Clip,3408 Series V-Groove Pulley 3408-0001-0001 <3> / Clip,137.44,-81.61,87.32,0.3,0.1,0.28,32
+R687,2101711,Intake & Flower scoop,Clip,3408 Series V-Groove Pulley 3408-0001-0001 <3> / Clip,137.44,-79.44,85.5,0.3,0.26,0.15,32
+R688,1172000,Conveyor & transmission,Body2,Body2,-100.0,173.22,245.76,16.0,11.99,12.0,19316
+R689,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <48> / outer race",145.67,46.94,244.6,5.0,14.95,15.0,6994
+R690,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <48> / inner race",145.68,46.94,244.6,5.0,9.79,9.79,584
+R691,2103047,Intake & Flower scoop,Shim,3408 Series V-Groove Pulley 3408-0001-0001 <2> / Shim,143.1,-108.61,146.76,0.2,7.0,6.97,272
+R692,2102915,Intake & Flower scoop,Roller,3408 Series V-Groove Pulley 3408-0001-0001 <2> / Roller,140.0,-108.61,146.76,6.0,12.98,12.99,3808
+R693,2101690,Intake & Flower scoop,Clip,3408 Series V-Groove Pulley 3408-0001-0001 <2> / Clip,142.56,-111.26,149.92,0.3,0.19,0.23,32
+R694,2101711,Intake & Flower scoop,Clip,3408 Series V-Groove Pulley 3408-0001-0001 <2> / Clip,142.56,-108.61,150.89,0.3,0.0,0.3,32
+R695,2103047,Intake & Flower scoop,Shim,3408 Series V-Groove Pulley 3408-0001-0001 <2> / Shim,136.9,-108.61,146.76,0.2,7.0,6.97,272
+R696,2101690,Intake & Flower scoop,Clip,3408 Series V-Groove Pulley 3408-0001-0001 <2> / Clip,137.44,-111.26,149.92,0.3,0.19,0.23,32
+R697,2101711,Intake & Flower scoop,Clip,3408 Series V-Groove Pulley 3408-0001-0001 <2> / Clip,137.44,-108.61,150.89,0.3,0.0,0.3,32
+R698,2102061,Intake & Flower scoop,Sleeve,3408 Series V-Groove Pulley 3408-0001-0001 <2> / Sleeve,140.0,-108.61,150.77,8.0,8.0,15.98,572
+R699,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,153.68,6.28,133.53,10.0,24.69,24.78,7132
+R700,1192709,Conveyor & transmission,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",-148.43,-28.4,144.03,0.5,11.0,10.98,272
+R701,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <55> / outer race",-145.67,173.22,245.76,5.0,15.0,14.95,6994
+R702,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <55> / inner race",-145.67,173.22,245.76,5.0,9.8,9.78,584
+R703,2108210,Pollen shooter · right,Hex Axle,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <2> / Hex Axle,146.26,157.48,372.61,30.0,7.74,7.79,5300
+R704,1840495,Pollen shooter · right,Motor Sleeve,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <2> / Modern Robotics/MATRIX 12VDC Motor 5000-0002-0001 <1> / Motor Sleeve,102.68,157.46,372.6,34.15,37.41,37.46,260
+R705,1858773,Pollen shooter · right,Axle Part,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <2> / Modern Robotics/MATRIX 12VDC Motor 5000-0002-0001 <1> / Axle Part,128.5,157.48,372.61,12.89,3.17,3.17,880
+R706,1858616,Pollen shooter · right,Motor Part,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <2> / Modern Robotics/MATRIX 12VDC Motor 5000-0002-0001 <1> / Motor Part,89.78,157.48,372.63,78.95,36.88,36.81,22126
+R707,2105138,Pollen shooter · right,PH Countersunk flat head screw M3x0.5 x 6,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <2> / PH Countersunk flat head screw M3x0.5 x 6,125.68,157.48,360.11,6.0,5.49,5.49,911
+R708,2105138,Pollen shooter · right,PH Countersunk flat head screw M3x0.5 x 6,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <2> / PH Countersunk flat head screw M3x0.5 x 6,125.68,157.48,385.11,6.0,5.49,5.49,911
+R709,2104302,Pollen shooter · right,Motor Plate,(8mm REX Pinion Shaft) Modern Robotics/MATRIX 12VDC Motor 5000-0002-4008 <2> / Motor Plate,127.26,157.48,372.62,4.0,55.22,55.22,1576
+R710,2109764,Odometry,A Arm Pin,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / A Arm Pin,-166.67,-9.04,41.08,34.2,5.0,4.99,1750
+R711,2119856,Odometry,side plate,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / side plate,-160.73,-3.05,31.58,7.0,25.99,50.99,6824
+R712,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Outer Race,-159.23,-9.04,41.08,4.0,9.5,9.46,2040
+R713,2134723,Odometry,Encoder Cover,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / Encoder Cover,-185.73,-3.05,17.08,5.0,25.98,22.0,19142
+R714,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Outer Race,-174.82,-9.04,51.08,4.0,9.5,9.46,2040
+R715,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Inner Race,-186.27,19.72,54.78,4.0,4.19,4.2,544
+R716,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Inner Race,-159.23,-9.04,51.08,4.0,4.19,4.2,544
+R717,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Inner Race,-151.08,19.72,44.78,4.0,4.19,4.2,544
+R718,2163771,Odometry,A arm,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / A arm,-167.67,5.74,43.08,33.2,37.56,12.0,38805
+R719,2178247,Odometry,2800-0003-0016,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 2800-0003-0016,-167.23,-13.24,34.62,19.0,5.48,5.5,13200
+R720,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Outer Race,-186.27,19.72,54.78,4.0,9.5,9.46,2040
+R721,2179445,Odometry,8x12 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 8x12 Outer Race,-162.48,-0.04,16.08,3.5,13.49,13.48,7486
+R722,2186364,Odometry,spring (0) v5,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / spring (0) v5,-168.68,16.4,58.9,24.75,11.3,13.2,15568
+R723,2240985,Odometry,Quad Block Mount,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / Quad Block Mount,-168.68,19.72,51.78,43.0,11.0,43.0,32808
+R724,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Inner Race,-174.82,-9.04,51.08,4.0,4.19,4.2,544
+R725,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Outer Race,-159.23,-9.04,51.08,4.0,9.5,9.46,2040
+R726,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Outer Race,-151.08,19.72,54.78,4.0,9.5,9.46,2040
+R727,2178247,Odometry,2800-0003-0016,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 2800-0003-0016,-167.23,-3.18,46.08,19.0,5.48,5.5,13200
+R728,2109764,Odometry,A Arm Pin,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / A Arm Pin,-166.67,-9.04,51.08,34.2,5.0,4.99,1750
+R729,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Inner Race,-186.27,19.72,44.78,4.0,4.19,4.2,544
+R730,2179445,Odometry,8x12 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 8x12 Outer Race,-178.23,-0.04,16.08,3.5,13.5,13.44,7486
+R731,2246260,Odometry,JST + PCB,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / JST + PCB,-183.98,-3.04,19.3,8.3,21.1,21.55,2186
+R732,2247249,Odometry,Quad Block Pin,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / Quad Block Pin,-168.42,19.72,54.78,41.7,5.0,4.99,1748
+R733,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Outer Race,-186.27,19.72,44.78,4.0,9.5,9.46,2040
+R734,2247474,Odometry,8x12 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 8x12 Inner Race,-178.23,-0.04,16.08,3.5,9.01,9.01,982
+R735,2254238,Odometry,Wheel Adaptor,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / Wheel Adaptor,-172.45,-0.04,16.08,15.55,11.99,11.99,11744
+R736,2290147,Odometry,Main Body,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / Main Body,-172.23,-3.05,31.58,24.0,25.98,51.0,73506
+R737,2247474,Odometry,8x12 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 8x12 Inner Race,-162.48,-0.04,16.08,3.5,9.02,9.02,982
+R738,2404999,Odometry,32mm Omni Wheel,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 32mm Omni Wheel,-168.68,-0.04,16.08,14.4,31.95,31.95,170054
+R739,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Outer Race,-174.82,-9.04,41.08,4.0,9.5,9.46,2040
+R740,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Inner Race,-151.08,19.72,54.78,4.0,4.19,4.2,544
+R741,2409599,Odometry,2815-0002-0008,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 2815-0002-0008,-182.73,5.86,11.13,10.0,3.78,3.8,6520
+R742,2409599,Odometry,2815-0002-0008,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 2815-0002-0008,-182.73,-13.74,25.78,10.0,3.78,3.8,6520
+R743,2163771,Odometry,A arm,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / A arm,-167.67,5.74,53.08,33.2,37.56,12.0,38805
+R744,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Inner Race,-159.23,-9.04,41.08,4.0,4.19,4.2,544
+R745,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Inner Race,-174.82,-9.04,41.08,4.0,4.19,4.2,544
+R746,2247249,Odometry,Quad Block Pin,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / Quad Block Pin,-168.42,19.72,44.78,41.7,5.0,4.99,1748
+R747,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <1> / 3x8 Outer Race,-151.08,19.72,44.78,4.0,9.5,9.46,2040
+R748,1430094,Nectar shooter · left,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <3> / inner race",-159.56,164.91,382.77,5.0,9.8,9.76,584
+R749,1431285,Nectar shooter · left,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <3> / outer race",-159.56,164.91,382.77,5.0,14.94,15.0,6994
+R750,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <47> / outer race",145.67,55.4,214.77,5.0,14.99,14.97,6994
+R751,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <47> / inner race",145.67,55.4,214.77,5.0,9.8,9.78,584
+R752,1104625,Color sensors,Color Sensor V3 REV-31-1557,Color Sensor V3 REV-31-1557,20.19,-13.88,43.33,28.76,41.17,21.54,15754
+R753,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <46> / outer race",145.67,48.99,182.4,5.0,14.99,14.97,6994
+R754,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <46> / inner race",145.67,48.99,182.4,5.0,9.8,9.78,584
+R755,1716716,Intake & Flower scoop,2806-0005-0004 v8:6__Body1_1,2806-0005-0004 v8:6__Body1_1,-173.17,-165.42,132.5,5.0,5.01,4.01,2170
+R756,2420586,Sorter & gate,Ramp,Sorter <1>,0.0,-176.57,77.59,287.0,97.97,149.18,7229
+R757,2428224,Pollen bed & tunnel,Pollen Tunnel Top,Sorter <1>,72.99,31.62,144.64,136.51,174.77,146.21,7226
+R758,2445132,Sorter & gate,Sorter,Sorter <1>,0.0,-83.29,114.04,287.0,99.31,180.07,14611
+R759,2453487,Nectar bed & tunnel,Nectar Tunnel Top,Sorter <1>,-76.53,19.49,139.26,150.44,183.94,156.95,7916
+R760,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,-153.38,2.39,155.88,10.0,24.77,24.74,7132
+R761,1215610,Frame & covers,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,1205 Series Dual Block Mount (1-5) - 2 Pack 1205-0001-0005,-138.0,-104.47,299.8,12.0,43.0,9.5,22486
+R762,1192709,Nectar shooter · left,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",-52.69,164.91,382.77,0.5,11.0,10.98,272
+R763,1689234,Drive · right,Ref Motor,Ref Motor,120.0,192.22,129.27,37.34,61.63,145.09,268
+R764,1192709,Intake & Flower scoop,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",-154.43,-258.59,96.44,0.5,10.95,11.0,272
+R765,2246260,Odometry,JST + PCB,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / JST + PCB,6.68,174.38,18.7,21.1,8.3,21.55,2186
+R766,2109764,Odometry,A Arm Pin,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / A Arm Pin,12.68,191.68,50.47,5.0,34.2,5.0,1750
+R767,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Inner Race,12.68,199.12,40.47,4.2,4.0,4.19,544
+R768,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Outer Race,-16.0,207.27,54.78,9.5,4.0,9.46,2040
+R769,2179445,Odometry,8x12 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 8x12 Outer Race,3.68,180.12,15.47,13.5,3.5,13.44,7486
+R770,2178247,Odometry,2800-0003-0016,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 2800-0003-0016,6.82,191.12,45.47,5.48,19.0,5.5,13200
+R771,2247474,Odometry,8x12 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 8x12 Inner Race,3.68,180.12,15.47,9.02,3.5,9.02,982
+R772,2290147,Odometry,Main Body,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / Main Body,6.69,186.12,30.97,25.98,24.0,51.0,73506
+R773,2247249,Odometry,Quad Block Pin,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / Quad Block Pin,-16.0,189.93,54.78,5.0,41.7,5.0,1748
+R774,2409599,Odometry,2815-0002-0008,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 2815-0002-0008,17.38,175.62,25.17,3.78,10.0,3.8,6520
+R775,2409599,Odometry,2815-0002-0008,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 2815-0002-0008,-2.22,175.62,10.52,3.78,10.0,3.8,6520
+R776,2163771,Odometry,A arm,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / A arm,-2.06,190.68,42.8,37.47,33.2,12.65,38805
+R777,2404999,Odometry,32mm Omni Wheel,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 32mm Omni Wheel,3.68,189.68,15.47,31.86,14.4,31.86,170054
+R778,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Outer Race,-16.0,207.27,44.78,9.5,4.0,9.46,2040
+R779,2247249,Odometry,Quad Block Pin,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / Quad Block Pin,-16.0,189.93,44.78,5.0,41.7,5.0,1748
+R780,2247474,Odometry,8x12 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 8x12 Inner Race,3.68,195.88,15.47,9.02,3.5,9.02,982
+R781,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Outer Race,12.68,183.52,50.47,9.5,4.0,9.46,2040
+R782,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Outer Race,-16.0,172.08,44.78,9.5,4.0,9.46,2040
+R783,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Outer Race,12.68,183.52,40.47,9.5,4.0,9.46,2040
+R784,2254238,Odometry,Wheel Adaptor,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / Wheel Adaptor,3.68,185.9,15.48,12.0,15.55,11.99,11744
+R785,2109764,Odometry,A Arm Pin,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / A Arm Pin,12.68,191.68,40.47,5.0,34.2,5.0,1750
+R786,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Inner Race,-16.0,172.08,44.78,4.2,4.0,4.19,544
+R787,2119856,Odometry,side plate,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / side plate,6.68,197.62,30.98,25.99,7.0,50.99,6824
+R788,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Inner Race,-16.0,172.08,54.78,4.2,4.0,4.19,544
+R789,2134723,Odometry,Encoder Cover,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / Encoder Cover,6.69,172.62,16.47,25.98,5.0,22.0,19142
+R790,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Inner Race,12.68,183.53,40.47,4.2,4.0,4.19,544
+R791,2163771,Odometry,A arm,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / A arm,-2.06,190.68,52.8,37.47,33.2,12.65,38805
+R792,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Inner Race,-16.0,207.28,54.78,4.2,4.0,4.18,544
+R793,2186364,Odometry,spring (0) v5,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / spring (0) v5,-12.68,189.68,58.9,11.3,24.75,13.2,15568
+R794,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Outer Race,12.68,199.12,50.47,9.5,4.0,9.46,2040
+R795,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Outer Race,12.68,199.12,40.47,9.5,4.0,9.46,2040
+R796,2179445,Odometry,8x12 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 8x12 Outer Race,3.68,195.88,15.47,13.5,3.5,13.44,7486
+R797,2178247,Odometry,2800-0003-0016,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 2800-0003-0016,16.88,191.12,34.02,5.48,19.0,5.5,13200
+R798,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Inner Race,12.68,183.53,50.47,4.2,4.0,4.19,544
+R799,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Inner Race,12.68,199.12,50.47,4.2,4.0,4.19,544
+R800,2120427,Odometry,3x8 Outer Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Outer Race,-16.0,172.08,54.78,9.5,4.0,9.46,2040
+R801,2134946,Odometry,3x8 Inner Race,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / 3x8 Inner Race,-16.0,207.28,44.78,4.2,4.0,4.18,544
+R802,2240985,Odometry,Quad Block Mount,4-Bar Odometry Pod (32mm Wheel) 3110-0001-0002 <2> / Quad Block Mount,-16.0,189.68,51.78,11.0,43.0,43.0,32808
+R803,1086230,Conveyor & transmission,35T GT2-2 Pulley,35T GT2-2 Pulley,-153.68,26.92,177.95,10.0,24.77,24.73,7132
+R804,1192709,Nectar shooter · left,"2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500","2807 Series Stainless Steel Shim (8mm ID x 11mm OD, 0.50mm Thickness) - 12 Pack 2807-0811-0500",-167.81,164.91,382.77,0.5,10.96,11.0,272
+R805,1072101,Conveyor & transmission,"1501 Series M4 x 0.7mm Standoff (6mm OD, 27mm Length)","1501 Series M4 x 0.7mm Standoff (6mm OD, 27mm Length)",-12.0,-4.07,273.32,5.95,5.92,27.0,682
+R806,1562088,Conveyor & transmission,Body1,Body1,-59.0,-28.4,144.03,16.0,31.93,32.0,174264
+R807,1430094,Intake & Flower scoop,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <41> / inner race",157.18,-258.59,96.44,5.0,9.76,9.8,584
+R808,1431285,Intake & Flower scoop,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <41> / outer race",157.18,-258.59,96.44,5.0,14.94,15.0,6994
+R809,1104625,Color sensors,Color Sensor V3 REV-31-1557,Color Sensor V3 REV-31-1557,-18.09,-27.69,42.43,28.7,41.83,22.77,15754
+R810,1104625,Color sensors,Color Sensor V3 REV-31-1557,Color Sensor V3 REV-31-1557,-0.05,-160.67,18.42,27.33,41.08,29.46,15754
+R811,1064996,Conveyor & transmission,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,2920 Series Steel Set-Screw Collar (8mm REX Bore)  2920-0001-4008,27.44,-34.21,24.17,8.5,15.0,14.97,6694
+R812,1057481,Frame & covers,"1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056","1106 Series Square Beam (7 Hole, 56mm Length) 1106-0007-0056",175.18,-21.11,170.72,56.0,8.0,8.0,9744
+R813,1105735,Game pieces,am-5852: Red Nectar,am-5852: Red Nectar,-100.0,105.01,328.66,90.52,91.9,91.92,6546
+R814,1431285,Conveyor & transmission,outer race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <18> / outer race",0.09,42.31,207.15,5.0,15.0,14.94,6994
+R815,1430094,Conveyor & transmission,inner race,"1611 Series Flanged Ball Bearing (8mm REX ID x 14mm OD, 5mm Thickness) 1611-0514-4008 <18> / inner race",0.09,42.31,207.15,5.0,9.8,9.78,584
+R816,1760547,Intake & Flower scoop,REV-40-1955,REV-41-2702 <2> / REV-40-1955,44.0,-165.44,138.0,15.0,23.5,23.4,46398
+R817,1742766,Intake & Flower scoop,REV-40-2700,REV-41-2702 <2> / REV-40-2700,44.0,-165.44,138.0,11.61,25.4,101.58,21790

@@ -1,0 +1,153 @@
+{
+  "source": "loaded-map-run-1798261025459.csv",
+  "plan": "loaded-map-plan.csv",
+  "complete": false,
+  "metadata_source": "loaded-map-run-1798261025459.meta.txt",
+  "metadata": {
+    "startStaggerMs": "705",
+    "P_PIDF": "PIDFCoefficients(p=3.199997 i=0.250000 d=0.000000 f=14.500000 alg=PIDF)",
+    "N_PIDF": "PIDFCoefficients(p=3.199997 i=0.250000 d=0.000000 f=14.080002 alg=PIDF)",
+    "scale": "840 encoderSign=-1 ticksPerRev=8192 center=.39335"
+  },
+  "expected_steps": 9,
+  "valid_steps": 0,
+  "steps": [
+    {
+      "step": 1,
+      "goal": -92.0,
+      "pulse": -90.0,
+      "tail_samples": 35,
+      "tail_duration_ms": 1970,
+      "angle_median": -96.064453,
+      "angle_spread": 0.17578100000000063,
+      "angle_slope_dps": 0.07555728692944992,
+      "angle_half_change": 0.06591749999998342,
+      "volts_mean": 11.546857142857142,
+      "volts_min": 10.286,
+      "volts_max": 11.973,
+      "valid": false,
+      "issues": [
+        "incomplete hold",
+        "load inactive during final window",
+        "P mean wheel speed outside +/-2% of desired",
+        "P count-derived wheel speed outside +/-2% of desired",
+        "N mean wheel speed outside +/-2% of desired",
+        "N count-derived wheel speed outside +/-2% of desired"
+      ],
+      "warnings": [
+        "tail supply varies by more than0.25V",
+        "P tail current sample exceeds4.5A"
+      ],
+      "p_rpm_mean": 35.51,
+      "p_rpm_median": -0.0,
+      "p_rpm_from_counts": 38.35165340373555,
+      "p_request_mean": 953.8571428571429,
+      "n_rpm_mean": 0.0,
+      "n_rpm_median": -0.0,
+      "n_rpm_from_counts": 0.0,
+      "n_request_mean": 0.0,
+      "p_amps_mean": 1.7956857142857143,
+      "p_amps_max": 7.581,
+      "n_amps_mean": 0.00017142857142857143,
+      "n_amps_max": 0.003,
+      "belt_amps_mean": 0.3686857142857143,
+      "belt_amps_max": 1.589
+    },
+    {
+      "step": 2,
+      "goal": -70.0,
+      "pulse": -66.7101897,
+      "valid": false,
+      "issues": [
+        "missing step"
+      ],
+      "warnings": []
+    },
+    {
+      "step": 3,
+      "goal": -45.0,
+      "pulse": -41.7193375,
+      "valid": false,
+      "issues": [
+        "missing step"
+      ],
+      "warnings": []
+    },
+    {
+      "step": 4,
+      "goal": -20.0,
+      "pulse": -18.63785,
+      "valid": false,
+      "issues": [
+        "missing step"
+      ],
+      "warnings": []
+    },
+    {
+      "step": 5,
+      "goal": 0.0,
+      "pulse": 0.761489,
+      "valid": false,
+      "issues": [
+        "missing step"
+      ],
+      "warnings": []
+    },
+    {
+      "step": 6,
+      "goal": 20.0,
+      "pulse": 20.02582,
+      "valid": false,
+      "issues": [
+        "missing step"
+      ],
+      "warnings": []
+    },
+    {
+      "step": 7,
+      "goal": 45.0,
+      "pulse": 45.9510653,
+      "valid": false,
+      "issues": [
+        "missing step"
+      ],
+      "warnings": []
+    },
+    {
+      "step": 8,
+      "goal": 70.0,
+      "pulse": 72.141458,
+      "valid": false,
+      "issues": [
+        "missing step"
+      ],
+      "warnings": []
+    },
+    {
+      "step": 9,
+      "goal": 92.0,
+      "pulse": 94.0,
+      "valid": false,
+      "issues": [
+        "missing step"
+      ],
+      "warnings": []
+    }
+  ],
+  "zero_reference_ticks": 562.0000028444442,
+  "zero_reference_spread_ticks": 2.133333350684552e-05,
+  "measured_support": null,
+  "monotone": false,
+  "desired_support_bracketed": false,
+  "all_training_conditions_valid": false,
+  "run_issues": [
+    "missing or unexpected positive steps; run is partial",
+    "valid measured-angle/pulse knots are not strictly monotone",
+    "valid measured support does not bracket every desired knot; no extrapolation"
+  ],
+  "proposed_table": [],
+  "leave_one_internal_pose_out": [],
+  "loo_mae_deg": null,
+  "loo_peak_deg": null,
+  "caveat": "Interpolation fits training medians by construction. LOO is descriptive; new physical holdouts and real shots remain unvalidated."
+}

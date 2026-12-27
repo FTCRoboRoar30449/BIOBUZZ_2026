@@ -1,0 +1,51 @@
+{
+  "source": "Check-1797965882872.csv",
+  "steps": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "units": "degrees CW",
+  "zeroMean": -0.5934999999999999,
+  "zeroSpread": 0.483,
+  "notes": "Centered values are diagnostic only. The gate uses the unadjusted encoder. Approximate camera changes use common tags 34, 35, 36, pitch 45 degrees and per-tag bearing atan2(tan(tx),cos(pitch)-sin(pitch)*tan(ty)). Sensor axes and rotation center offsets remain unverified.",
+  "measures": [
+    {
+      "step": 1,
+      "cmd": 15,
+      "encoder": 15.117,
+      "error": 0.117,
+      "relativeEncoder": 15.711,
+      "relativeCamera": 15.257,
+      "aligned": true
+    },
+    {
+      "step": 2,
+      "cmd": 0,
+      "encoder": -0.835,
+      "error": -0.835,
+      "relativeEncoder": -0.242,
+      "relativeCamera": -0.262,
+      "aligned": true
+    },
+    {
+      "step": 3,
+      "cmd": -15,
+      "encoder": -14.854,
+      "error": 0.146,
+      "relativeEncoder": -14.26,
+      "relativeCamera": -13.658,
+      "aligned": true
+    },
+    {
+      "step": 4,
+      "cmd": 0,
+      "encoder": -0.352,
+      "error": -0.352,
+      "relativeEncoder": 0.241,
+      "relativeCamera": 0.262,
+      "aligned": true
+    }
+  ]
+}

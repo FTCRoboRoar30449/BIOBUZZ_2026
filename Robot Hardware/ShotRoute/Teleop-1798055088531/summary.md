@@ -1,0 +1,7 @@
+﻿# RED TeleOp 1798055088531 | 23 December
+Driver reports pollen may be a little short and misses on rapid repeats. Nectar contacts the hive and bounces out. These are session-level reports. Physical counts and attribution to individual feed transitions are unknown. Do not label the speed targets as hits or automatic RPM corrections.
+
+Plan 8 near (71.03, 11.30, 87.23 degrees) targeted 3117 RPM pollen. All 13 feed transitions were below target at 3000-3086 RPM. The trace alternates feed and speed checks. Inventory showed one pollen and zero pollen exits were counted in that plan. Feed transitions are not physical launch times. First-feed turret error was -4.87 degrees. The controller voltage minimum 8.097 V occurred at 199231 ms during spin-up, before first feed at 201756 ms (11.807 V).
+
+Nectar plan 3 (78.54, 19.90, 115.16 degrees) 3052 target / 2957 first feed, hood 70, turret error +4.03 degrees. Plan 10 (71.02, 11.29, 87.17 degrees) 3095 / 2957, hood 68, error +1.21 degrees. No evidence of overspeed at first feed. Evaluate trajectory and impact point before changing RPM. Repeat under stable voltage with a confirmed load and score order. Compare the measured recovery with the current 95% threshold.
+Offline fit only: session 088531 uses exploratory +5 RPM pollen (plans 1/2 and 8), -5 RPM nectar (3 and 10). Plans 5 and 6 are unrated. No individual outcomes confirmed. Raw log reached 4 MiB at 383.46 s.
