@@ -22,6 +22,7 @@ import org.firstinspires.ftc.teamcode.robot.VisionController;
 public abstract class TeleopBase extends DriveOpMode {
     private boolean xHeldIntake;
     protected abstract boolean blueAlliance();
+    protected boolean encoderlessTurret() {return false;}
 
     private DriveController controller;
     private MechController mech;
@@ -52,6 +53,7 @@ public abstract class TeleopBase extends DriveOpMode {
                 ? ShotPlanner.Alliance.BLUE : ShotPlanner.Alliance.RED);
         vision = new VisionController(robot, shooter);
         turret = new TurretController(robot);
+        if(encoderlessTurret())turret.useEncoderlessCompetition();
         mech = new MechController(robot, vision, shooter, turret);
         if (!blue) {
             mech.startRunLog("TeleopTuned");

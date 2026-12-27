@@ -32,6 +32,7 @@ public final class AdaptivePracticeLogTest {
         String block = new String(new char[20000]).replace('\0','a');
         for (int i=0; i<1000; i++) log.row("telemetry", i + "," + block);
         log.row("events", "7000,1,example,made");
+        log.row("exit_evidence","7000,1,100,2,2,500,1,0,1000,0,3200,0,3200,NaN,NaN,6,7,12,0,1,0,2,0,1,10,50,90");
         log.commitModel(1, snapshot(1));
         await(log, 1);
         File session = new File(dir,log.id);
@@ -39,6 +40,8 @@ public final class AdaptivePracticeLogTest {
         assert new File(session,"telemetry-002.csv").length() > 100;
         assert read(session, "metadata.json").contains("\"savedAttempt\":1");
         assert read(session, "events.csv").contains("7000,1,example,made");
+        assert read(session,"exit_evidence.csv").contains("p_l_mm,p_r_mm,n_l_mm,n_r_mm");
+        assert read(session,"exit_evidence.csv").contains("7000,1,100,2,2,500");
         assert store.load(true).equals("{}") && store.load(false).equals(snapshot(1).toJson());
         log.commitModel(2, snapshot(2));
         await(log, 2);

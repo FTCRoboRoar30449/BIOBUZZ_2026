@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
 /** Single-producer practice journal. Only the writer thread accesses files during a run. */
 final class AdaptivePracticeLog {
     private static final int MIB = 1024 * 1024;
-    private static final String[] TABLES = {"telemetry", "inventory", "events", "volleys", "balls", "learning","intake"};
+    private static final String[] TABLES = {"telemetry", "inventory", "events", "volleys", "balls", "learning","intake","exit_evidence"};
     private static final String[] HEADERS = {
         "attempt,ms,phase,x_in,y_in,heading_deg,speed_ips,turn_dps,volts,"
             + "p_rpm,p_target_rpm,n_rpm,n_target_rpm,p_ticks,n_ticks,p_hood_deg,n_hood_deg,"
@@ -32,7 +32,10 @@ final class AdaptivePracticeLog {
         "session_ms,phase,entrance_l_mm,entrance_r_mm,color_l,color_r,vote,p_l_mm,p_r_mm,n_l_mm,n_r_mm,"
             + "bed_edges,roller_cmd,belt_cmd,gate_open,pollen,nectar,event,"
             + "p_bed_engaged_cmd,n_bed_engaged_cmd,p_power_cmd,n_power_cmd,belt_ticks,p_ticks,n_ticks,p_rpm,n_rpm,"
-            + "belt_mode,belt_target_ticks,p_servo_cmd,n_servo_cmd,decision_ms"
+            + "belt_mode,belt_target_ticks,p_servo_cmd,n_servo_cmd,decision_ms",
+        "session_ms,attempt,volley_ms,lane_mask,feed_mask,belt_ticks,belt_power,p_ticks,n_ticks,"
+            + "p_rpm,n_rpm,p_target_rpm,n_target_rpm,p_l_mm,p_r_mm,n_l_mm,n_r_mm,volts,"
+            + "p_exit_est,n_exit_est,p_inventory,n_inventory,p_bed_cmd,n_bed_cmd,read_ms,loop_avg_ms,loop_max_ms"
     };
 
     final String id;

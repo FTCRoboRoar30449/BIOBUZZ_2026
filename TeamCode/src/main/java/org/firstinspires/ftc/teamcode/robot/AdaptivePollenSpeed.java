@@ -5,6 +5,16 @@ package org.firstinspires.ftc.teamcode.robot;
 final class AdaptivePollenSpeed {
     // PollenBench rpm-1798071625633, trial 2, unloaded at 3030 RPM.
     static final double KP=3.20, KI=.075, KD=0, KF=13.45;
+    // Combined empty-load trials, Dec 25. Kept local to Adaptive practice.
+    static final double LOW_KP=3.20, LOW_KI=.25, LOW_P_KF=14.50, LOW_N_KF=14.08;
+    static final long DUAL_START_MS=300;
+    static long dualStartDelay(double startVolts) {
+        if(!Double.isFinite(startVolts))return DUAL_START_MS;
+        return Math.max(DUAL_START_MS,Math.min(800,Math.round(DUAL_START_MS+Math.max(0,12.1-startVolts)*3000)));
+    }
+    static boolean lowLoadProfile(double startVolts) {
+        return Double.isFinite(startVolts) && startVolts>=11.9 && startVolts<12.6;
+    }
     // Measured on the practice battery near 12.65 V before spin-up.
     static boolean combinedProfile(double startVolts) {
         return startVolts>=12.6 && startVolts<=12.9;

@@ -2,6 +2,24 @@ package org.firstinspires.ftc.teamcode.robot;
 
 /** Hardware-independent checks. Keep geometric solutions intact for diagnostics. */
 final class HiveGuard {
+    // Waiting inventory must not disable the lane currently preparing to feed.
+    // A shared two-lane aim needs its own overlap check, not a single-lane trim.
+    static ShotPlanner.Ball singleAimLane(boolean pollen, boolean nectar, int storedPollen, int storedNectar) {
+        if (pollen==nectar) return null;
+        if (pollen) return storedPollen>0 ? ShotPlanner.Ball.POLLEN : null;
+        return storedNectar>0 ? ShotPlanner.Ball.NECTAR : null;
+    }
+
+    // Recovery is allowed before first feed and between shots. A historical
+    // travel anchor must never permanently disqualify a stopped conveyor.
+    static boolean aimCorrectionAllowed(boolean feeding,boolean loading,boolean moving) {
+        return !feeding && !loading && !moving;
+    }
+
+    static boolean preparedMotionAllowed(boolean feeding,boolean finiteSpeeds,long now,long bedsReadyAt) {
+        return !feeding && finiteSpeeds && now>=bedsReadyAt;
+    }
+
     // First feed requires full speed after the near-target dwell.
     static boolean nearTrialSpeed(double actual, double target) {
         return atSpeed(actual, target, .985);

@@ -400,10 +400,14 @@ public class VisionController {
     }
     private int colL = 0, colR = 0, lvlL = 0, lvlR = 0;
     private double minSeenL = 999, minSeenR = 999;
+    private final AdaptiveIntakeColor adaptiveIntakeColor=new AdaptiveIntakeColor();
+    private boolean combinedIntakeSample, sampledIntakeL, sampledIntakeR;
+    private final int[] rgbL=new int[3], rgbR=new int[3];
     private final float[] hsvL = new float[3], hsvR = new float[3];
 
     public int ballColor(RevColorSensorV3 sensorL, RevColorSensorV3 sensorR,
                          IntakeController intake, Runnable stopRoller) {
+        combinedIntakeSample=intake.practiceColorSampling();
         rawL = distL = sensorL.getDistance(DistanceUnit.MM);
         rawR = distR = sensorR.getDistance(DistanceUnit.MM);
         intake.distances(distL, distR, DISTANCE_INTAKE_MM, Math.max(DISTANCE_INTAKE_MM + 1, IntakeController.CLEAR_MM));
@@ -413,19 +417,34 @@ public class VisionController {
         if (!intake.rightArmed() || !IntakeController.valid(distR)) distR = Double.POSITIVE_INFINITY;
         rightColorMm = intake.rightTrigger(DISTANCE_INTAKE_MM);
         colL = readColorAt(sensorL, distL, hsvL, true, intake.leftColorLimit(DISTANCE_INTAKE_MM));
-        colR = readColorAt(sensorR, distR, hsvR, false, rightColorMm);
+        if(combinedIntakeSample)
+            colL=adaptiveIntakeColor.sample(System.nanoTime()/1000000L,intake.active(),distL,
+                    hsvL[0],hsvL[1],hsvL[2],lvlL,colL);
+        // Capture the right ramp while a ball is crossing, even outside
+        // its tight routing gate. Keep that extra evidence diagnostic only.
+        double rightSampleMm=combinedIntakeSample && intake.active()?Math.max(rightColorMm,40):rightColorMm;
+        colR = readColorAt(sensorR, distR, hsvR, false, rightSampleMm);
+        if(distR>=rightColorMm) colR=0;
         if (distL < minSeenL) minSeenL = distL;
         if (distR < minSeenR) minSeenR = distR;
         int color = combineColors(colL, colR, distL, distR);
         return color;
     }
 
-    public void resetIntakeMin() { minSeenL = 999; minSeenR = 999; }
+    public void resetIntakeMin() { minSeenL = 999; minSeenR = 999; adaptiveIntakeColor.reset(); }
+    void resetIntakeColorEvidence() {adaptiveIntakeColor.reset();}
 
     public String intakeRaw() {
         return String.format(java.util.Locale.US, "L %s | R %s  near %.0f/%.0f  gates %.0f/%.0fmm lvl %.0f",
                 one(rawL, hsvL, colL, lvlL, DISTANCE_INTAKE_MM), one(rawR, hsvR, colR, lvlR, rightColorMm),
                 minSeenL, minSeenR, DISTANCE_INTAKE_MM, rightColorMm, (double) MIN_LEVEL);
+    }
+
+    public String intakeColorFrame() {
+        return String.format(java.util.Locale.US,
+                "combined=%s scaledRGB65535 Ldist=%.2f Lrgb=%d/%d/%d Llevel=%d Lhsv=%.2f/%.4f/%.4f Lclass=%d Lsampled=%s Rdist=%.2f Rrgb=%d/%d/%d Rlevel=%d Rhsv=%.2f/%.4f/%.4f Rclass=%d Rsampled=%s",
+                combinedIntakeSample,rawL,rgbL[0],rgbL[1],rgbL[2],lvlL,hsvL[0],hsvL[1],hsvL[2],colL,sampledIntakeL,
+                rawR,rgbR[0],rgbR[1],rgbR[2],lvlR,hsvR[0],hsvR[1],hsvR[2],colR,sampledIntakeR);
     }
 
     private String one(double d, float[] hsv, int c, int lvl, double threshold) {
@@ -446,8 +465,17 @@ public class VisionController {
     private int readColorAt(RevColorSensorV3 sensor, double distMm, float[] hsv, boolean isLeft, double threshold) {
         hsv[0] = -1; hsv[1] = 0; hsv[2] = 0;
         if (isLeft) lvlL = 0; else lvlR = 0;
-        if (distMm >= threshold) return 0;
-        int r = sensor.red(), g = sensor.green(), b = sensor.blue();
+        int[] raw=isLeft?rgbL:rgbR;
+        java.util.Arrays.fill(raw,0);
+        if(isLeft) sampledIntakeL=false; else sampledIntakeR=false;
+        if (!Double.isFinite(distMm) || distMm >= threshold) return 0;
+        if(isLeft) sampledIntakeL=true; else sampledIntakeR=true;
+        int r,g,b;
+        if(combinedIntakeSample) {
+            com.qualcomm.robotcore.hardware.NormalizedRGBA frame=sensor.getNormalizedColors();
+            r=Math.round(frame.red*65535);g=Math.round(frame.green*65535);b=Math.round(frame.blue*65535);
+        } else { r=sensor.red();g=sensor.green();b=sensor.blue(); }
+        int[] rgb=isLeft?rgbL:rgbR;rgb[0]=r;rgb[1]=g;rgb[2]=b;
         int level = r + g + b;
         if (isLeft) lvlL = level; else lvlR = level;
         int max = Math.max(r, Math.max(g, b));

@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.robot;
 
 import com.qualcomm.robotcore.hardware.DigitalChannel;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
@@ -38,9 +39,23 @@ public class TurretController {
 
     public enum HomeState { NOT_HOMED, VERIFYING, NEEDS_SEARCH, SEARCHING, HOMED, FAILED }
 
-    private final RobotHardware robot;
+    private final DcMotor encoder;
     private final Servo servo;
     private final DigitalChannel limit;
+    private EncoderlessTurretAim encoderless;
+
+    /** Select only before initialization; practice/calibration retain feedback. */
+    public void useEncoderlessCompetition() {
+        if(homeState!=HomeState.NOT_HOMED || verifyForCalibration || fixedStation)
+            throw new IllegalStateException("Select encoderless mode before homing");
+        encoderless=new EncoderlessTurretAim();
+    }
+    public boolean encoderlessCompetition() {return encoderless!=null;}
+    double angleForPlanCheck() {return encoderless!=null?encoderless.goal():getMeasuredDeg();}
+    private void writeEncoderless() {
+        servo.setPosition(Math.max(0,Math.min(1,SERVO_AT_ZERO
+                +SERVO_SIGN*encoderless.pulse()/STATION_DEG_PER_SERVO_UNIT)));
+    }
 
     private HomeState homeState = HomeState.NOT_HOMED;
     private double commandedDeg = 0.0;
@@ -49,12 +64,28 @@ public class TurretController {
     private boolean verifyForCalibration;
     private boolean fixedStation;
     private boolean tunedHive;
+    // Adaptive practice only. Take up backlash in the same clockwise direction
+    // as the measured inverse map, then require real quiet encoder feedback.
+    private boolean preparedEnabled,preparedProfile,preparing,preparationBlocked,pendingPreparedMotion;
+    private double prePulse,quietEncoder,preparedGoal;
+    private long prepareStarted,preparedQuietSince=-1;
+    private double prepareQuietEncoder;
+    private long prepareQuietSince;
+    private boolean preparedFeedStarted,preparedStable;
+    private final long[] preparedTimes=new long[128];
+    private final double[] preparedReadings=new double[128];
+    private int preparedHead,preparedSamples;
+    private boolean preparedZero;
+    private int zeroPhase;
+    private long zeroMoveStarted;
 
     // Use the calibration scale and encoder gate only on tuned Red shots.
     void setTunedHive(boolean enabled, boolean nectar) {
+        if(encoderless!=null)return;
         if (fixedStation) return;
         if (enabled != tunedHive) {
             tunedHive = enabled;
+            cancelPreparedAim();
             // Never carry a practice pulse correction into another attempt,
             // even when the next requested angle is identical.
             practiceOffsetDeg = Double.NaN;
@@ -90,7 +121,10 @@ public class TurretController {
     }
 
     /** Instance-only. Shot Route requires a real reading at the feed gate. */
-    public void requireCalibrationFeedback() { verifyForCalibration = true; }
+    public void requireCalibrationFeedback() {
+        if(encoderless!=null)throw new IllegalStateException("Calibration needs encoder feedback");
+        verifyForCalibration = true;
+    }
     // Turret angle the encoder was zeroed at: HOME_OFFSET_DEG when the
     // switch set it, 0 when the stored servo zero did.
     private double encoderZeroDeg = 0.0;
@@ -109,9 +143,13 @@ public class TurretController {
     private long lastStepMs = 0;
 
     public TurretController(RobotHardware robot) {
-        this.robot = robot;
-        this.servo = robot.turretRot;
-        this.limit = robot.magneticLimitSwitch;
+        this(robot.turretRot,robot.intakeMot,robot.magneticLimitSwitch);
+    }
+
+    TurretController(Servo servo,DcMotor encoder,DigitalChannel limit) {
+        this.encoder=encoder;
+        this.servo=servo;
+        this.limit=limit;
 
         if (servo instanceof ServoImplEx) {
             ((ServoImplEx) servo).setPwmRange(new PwmControl.PwmRange(500, 2500));
@@ -179,6 +217,139 @@ public class TurretController {
                 && encoderZeroed && !zeroSettling);
     }
 
+    void cancelPreparedAim() {
+        preparing=preparedProfile=preparationBlocked=pendingPreparedMotion=false;
+        preparedFeedStarted=false;
+        clearPreparedStability();
+        preparedQuietSince=-1;
+    }
+
+    boolean isPreparingPracticeAim() {return preparing;}
+    boolean isWaitingPreparedMotion() {return pendingPreparedMotion;}
+    boolean finalCommandWaitElapsed(long now) {
+        return !preparing && !pendingPreparedMotion && !preparationBlocked && now-moveStartMs>=settleTimeMs();
+    }
+
+    void resetPreparedAcquisition() {
+        if(preparedProfile) {preparedFeedStarted=false;clearPreparedStability();}
+    }
+
+    boolean needsPreparedPracticeAim(double goal) {
+        if(encoderless!=null)return false;
+        return preparedEnabled && tunedHive && !fixedStation
+                && Double.isFinite(PreparedTurretAim.pulse(clampTurret(goal)))
+                && (!preparedProfile || Math.abs(clampTurret(goal)-preparedGoal)>.25);
+    }
+
+    void setPreparedPracticeDeg(double goal,boolean allowPreparation) {
+        setPreparedPracticeDeg(goal,allowPreparation,System.currentTimeMillis());
+    }
+
+    void setPreparedPracticeDeg(double goal,boolean allowPreparation,long now) {
+        if(encoderless!=null) {
+            encoderless.command(goal,now);commandedDeg=encoderless.goal();writeEncoderless();return;
+        }
+        if (preparedEnabled && zeroSettling) return;
+        double next=clampTurret(goal),pulse=PreparedTurretAim.pulse(next);
+        if(!preparedEnabled || !tunedHive || fixedStation || !isHomed() || !encoderZeroed
+                || zeroSettling || !Double.isFinite(pulse)) {
+            if(nectarTrial)setTurretDeg(next);else setPracticePollenDeg(next);
+            return;
+        }
+        boolean change=needsPreparedPracticeAim(next);
+        // A caller must stop feeding before requesting the preparation move.
+        if((change || pendingPreparedMotion) && !allowPreparation) {preparationBlocked=true;return;}
+        preparationBlocked=false;
+        preparedProfile=true;
+        if(change) {
+            preparedGoal=next;
+            preparedFeedStarted=false;
+            clearPreparedStability();
+            clearVolleyAim();stationTrimDeg=0;stationTrimCount=0;driftSince=-1;
+            pendingPreparedMotion=false;
+            lastMoveDeg=Math.abs(next-commandedDeg);moveStartMs=now;
+            quietEncoder=getMeasuredDeg();preparedQuietSince=moveStartMs;
+            prepareQuietEncoder=quietEncoder;prepareQuietSince=moveStartMs;
+            preparing=allowPreparation;
+            prepareStarted=moveStartMs;
+            prePulse=clampTurret(pulse-10);
+        }
+        if(pendingPreparedMotion) {
+            pendingPreparedMotion=false;
+            prepareStarted=moveStartMs=now;
+            quietEncoder=prepareQuietEncoder=getMeasuredDeg();
+            preparedQuietSince=prepareQuietSince=now;
+        }
+        commandedDeg=next;practiceOffsetDeg=pulse-next;
+        writeServo();
+    }
+
+    private void servicePreparedAim(long now) {
+        if(!preparedProfile || pendingPreparedMotion)return;
+        double measured=getMeasuredDeg();
+        if(!Double.isFinite(measured) || Math.abs(measured-quietEncoder)>.09) {
+            preparedQuietSince=now;quietEncoder=measured;
+        }
+        if(preparedQuietSince<0)preparedQuietSince=now;
+        if(!Double.isFinite(measured) || Math.abs(measured-prepareQuietEncoder)>.30) {
+            prepareQuietSince=now;prepareQuietEncoder=measured;
+        }
+        if(preparing && now-prepareStarted>=900 && now-prepareQuietSince>=200) {
+            preparing=false;moveStartMs=now;lastMoveDeg=10;preparedQuietSince=now;
+            clearPreparedStability();
+            writeServo();
+        }
+        if (!preparing) observePreparedStability(now,measured);
+    }
+
+    private void clearPreparedStability() {
+        preparedSamples=preparedHead=0;
+        preparedStable=false;
+    }
+
+    private void observePreparedStability(long now,double measured) {
+        if (!Double.isFinite(measured)) {clearPreparedStability();return;}
+        if (preparedSamples>0) {
+            long last=preparedTimes[(preparedHead+preparedSamples-1)%preparedTimes.length];
+            if(now==last)return;
+            if(now<last || now-last>150)clearPreparedStability();
+        }
+        if(preparedSamples==preparedTimes.length) {
+            preparedHead=(preparedHead+1)%preparedTimes.length;preparedSamples--;
+        }
+        int at=(preparedHead+preparedSamples)%preparedTimes.length;
+        preparedTimes[at]=now;preparedReadings[at]=measured;preparedSamples++;
+        while(preparedSamples>1 && preparedTimes[(preparedHead+1)%preparedTimes.length]<=now-500) {
+            preparedHead=(preparedHead+1)%preparedTimes.length;preparedSamples--;
+        }
+        double min=measured,max=measured;
+        for(int i=0;i<preparedSamples;i++) {
+            double value=preparedReadings[(preparedHead+i)%preparedTimes.length];
+            min=Math.min(min,value);max=Math.max(max,value);
+        }
+        preparedStable=preparedSamples>=4 && now-preparedTimes[preparedHead]>=500 && max-min<=.30;
+    }
+
+    private double preparedAimTolerance() {
+        // Use the validated lane tolerance, leaving one encoder tick of
+        // acquisition headroom. A separate1.5deg gate rejected stable loaded
+        // positions that already met the2.0/2.1deg firing requirement.
+        return preparedProfile && !preparedFeedStarted
+                ? Math.max(0,arrivalToleranceDeg()-360.0/ENCODER_TICKS_PER_REV) : arrivalToleranceDeg();
+    }
+
+    void markPreparedFeed(long now) {
+        if(preparedProfile && isSettled(now))preparedFeedStarted=true;
+    }
+
+    private boolean preparedQuiet(long now) {
+        long last=preparedSamples==0 ? -1 : preparedTimes[(preparedHead+preparedSamples-1)%preparedTimes.length];
+        return !preparationBlocked && (!preparedProfile
+                || (!preparing && last>=0 && now>=last && now-last<=150
+                    && (preparedFeedStarted || (preparedStable
+                        && preparedQuietSince>=0 && now-preparedQuietSince>=150))));
+    }
+
     double getPracticeOffsetDeg() { return practiceOffsetDeg; }
 
     private double pulseOffset() {
@@ -186,6 +357,11 @@ public class TurretController {
     }
 
     private void setTurretDeg(double turretDeg, boolean practice) {
+        if(encoderless!=null) {
+            encoderless.command(turretDeg,System.currentTimeMillis());
+            commandedDeg=encoderless.goal();writeEncoderless();return;
+        }
+        cancelPreparedAim();
         double next = clampTurret(turretDeg);
         double delta = Math.abs(next - commandedDeg);
         boolean change = practice != Double.isFinite(practiceOffsetDeg);
@@ -232,6 +408,12 @@ public class TurretController {
         return correctDrift(now, eligible && tunedHive && !fixedStation && !nectarTrial, true);
     }
 
+    boolean correctAdaptiveNectarDrift(long now, boolean eligible) {
+        // Session 1798246861024 settled 4.30 degrees beyond the Nectar aim.
+        // Keep each servo step and the firing gate unchanged.
+        return correctDrift(now,eligible && tunedHive && !fixedStation && nectarTrial,true,5.0);
+    }
+
     // One E3 tick moved the error between 1.998 and 2.043 degrees.
     // Leave headroom while a pre-feed correction is available. Keep
     // the normal arrival gate after the follow-up or a change of sign.
@@ -242,20 +424,29 @@ public class TurretController {
     }
 
     boolean practiceAimReady() {
+        if(encoderless!=null)return encoderless.ready();
         double error=getSlipDeg();
-        return Math.abs(error)<=practiceAimLimit(error);
+        return preparedQuiet(System.currentTimeMillis()) && Math.abs(error)<=(preparedProfile?preparedAimTolerance():practiceAimLimit(error));
     }
 
     private boolean correctDrift(long now, boolean eligible, boolean adaptive) {
-        if (!eligible || !isHomed() || !encoderZeroed || zeroSettling
-                || Math.abs(commandedDeg) < 2 || stationTrimCount >= 3 || now - moveStartMs < settleTimeMs()) {
+        return correctDrift(now,eligible,adaptive,3.5);
+    }
+
+    private boolean correctDrift(long now, boolean eligible, boolean adaptive, double maximumError) {
+        // Correction has its own 300 ms stable-error dwell below. Small encoder
+        // vibration must not prevent prefeed recovery; feeding keeps its stricter
+        // quiet gate and the original angular tolerance.
+        if (preparing || preparationBlocked || !eligible || !isHomed() || !encoderZeroed || zeroSettling
+                || (Math.abs(commandedDeg) < 2 && !preparedProfile) || stationTrimCount >= 3
+                || now - moveStartMs < Math.max(settleTimeMs(),preparedProfile?1000:0)) {
             driftSince = -1;
             return false;
         }
         double measured = getMeasuredDeg(), error = measured - commandedDeg;
         if (!Double.isFinite(error) || Math.abs(measured) > 105
-                || Math.abs(error) <= (adaptive?practiceAimLimit(error):arrivalToleranceDeg())
-                || Math.abs(error) > 3.5) {
+                || Math.abs(error) <= (adaptive && !preparedProfile?practiceAimLimit(error):preparedAimTolerance())
+                || Math.abs(error) > maximumError) {
             driftSince = -1;
             return false;
         }
@@ -268,10 +459,22 @@ public class TurretController {
         double trim;
         if (stationTrimCount == 0) {
             trim = -Math.copySign(Math.min(2.5, Math.abs(error)), error);
+        } else if (preparedProfile && error * firstTrimError < 0) {
+            // A prepared correction may cross the target. Unwind one bounded
+            // degree, then approach clockwise again rather than pushing blindly.
+            double unwind = Math.min(Math.abs(stationTrimDeg), Math.min(1.0, Math.abs(error)));
+            trim = stationTrimDeg - Math.copySign(unwind, stationTrimDeg);
         } else if (stationTrimCount == 1) {
             if (error * firstTrimError <= 0 || Math.abs(error) > Math.abs(firstTrimError) + .25)
                 return false;
             trim = stationTrimDeg - Math.copySign(1.0, error);
+        } else if(adaptive && maximumError>3.5 && error*firstTrimError>0) {
+            // Nectar run 1798247797627 responded slowly after step two.
+            // One final degree is allowed only after measurable convergence,
+            // an extra settle, and the usual stable-error observation.
+            if(Math.abs(error)>Math.abs(firstTrimError)-.5 || now-moveStartMs<1500)
+                return false;
+            trim=stationTrimDeg-Math.copySign(1.0,error);
         } else {
             // Only unwind the applied offset. Never cross the original
             // servo command or keep stepping if the encoder is stuck.
@@ -285,16 +488,33 @@ public class TurretController {
         stationTrimDeg = trim;
         driftSince = -1;
         moveStartMs = now;
+        if (preparedProfile) {
+            // Reverse pulse trims were absorbed by backlash in the combined-load
+            // +85 degree test. Acquire every corrected pulse by the same approach
+            // used to collect the inverse map. Keep the existing trim/count caps.
+            preparing = true;
+            pendingPreparedMotion = true;
+            preparedFeedStarted = false;
+            clearVolleyAim();
+            clearPreparedStability();
+            prepareStarted = now;
+            prePulse = clampTurret(commandedDeg + pulseOffset() + stationTrimDeg - 10);
+            quietEncoder = measured;
+            preparedQuietSince = now;
+            prepareQuietEncoder=measured;
+            prepareQuietSince=now;
+        }
         writeServo();
         return true;
     }
 
     private void writeServo() {
+        if(pendingPreparedMotion)return;
         if (fixedStation || tunedHive) {
             // INIT and both approaches to zero must use exactly the same pulse.
             // Keep this local fit independent of match lash and closed-loop trims.
             double limit = Double.isFinite(practiceOffsetDeg) ? Math.min(105, TURRET_LIMIT_DEG) : 105;
-            double angle = Math.max(-limit, Math.min(limit, commandedDeg + pulseOffset() + stationTrimDeg));
+            double angle = Math.max(-limit, Math.min(limit, (preparing?prePulse:commandedDeg + pulseOffset() + stationTrimDeg)));
             double pos = SERVO_AT_ZERO + SERVO_SIGN * angle / STATION_DEG_PER_SERVO_UNIT;
             servo.setPosition(Math.max(0, Math.min(1, pos)));
             return;
@@ -379,6 +599,7 @@ public class TurretController {
     }
 
     boolean holdsPracticeFeedAim(long now, double measured) {
+        if(preparedProfile)return false;
         // Session 1798072411596 toggled between 1.974 and 2.018 deg.
         double tick = Math.min(360.0 / 8192, 360.0 / ENCODER_TICKS_PER_REV);
         return ENCODER_TICKS_PER_REV > 0 && tick > 0 && practiceFeedSample(now, measured)
@@ -387,13 +608,15 @@ public class TurretController {
     }
 
     boolean encoderSettled(long now, double measured) {
-        return now - moveStartMs >= settleTimeMs() && !zeroSettling && Math.abs(measured) <= 105
-                && (Math.abs(measured - commandedDeg) <= arrivalToleranceDeg()
+        if(encoderless!=null)return encoderless.ready();
+        return preparedQuiet(now) && now - moveStartMs >= settleTimeMs() && !zeroSettling && Math.abs(measured) <= 105
+                && (Math.abs(measured - commandedDeg) <= preparedAimTolerance()
                     || withinVolleyAim(measured, VOLLEY_DRIFT_DEG));
     }
 
     boolean isSettled(long now) {
-        if (now - moveStartMs < settleTimeMs()) return false;
+        if(encoderless!=null)return encoderless.ready();
+        if (!preparedQuiet(now) || now - moveStartMs < settleTimeMs()) return false;
         if (verifyForCalibration || tunedHive) return encoderSettled(now, getMeasuredDeg());
         if (CLOSED_LOOP && ENCODER_COUPLED && encoderZeroed) {
             double s = getSlipDeg();
@@ -406,11 +629,16 @@ public class TurretController {
     }
 
     String diagnostic(long now, double measured) {
-        return " cmd=" + commandedDeg + " enc=" + measured + " err=" + (measured-commandedDeg)
+        return " mode="+(encoderless!=null?"MODEL_ONLY":"ENCODER")+" cmd=" + commandedDeg + " enc=" + measured + " err=" + (measured-commandedDeg)
                 + " tol=" + arrivalToleranceDeg() + " settleLeftMs=" + Math.max(0, settleTimeMs()-(now-moveStartMs))
+                + " acquireTol="+preparedAimTolerance()
                 + " settled=" + isSettled(now) + " home=" + homeState + " zeroing=" + zeroSettling
                 + " zeroTicks=" + encoderZeroTicks + " zeroDeg=" + encoderZeroDeg + " tuned=" + tunedHive
                 + " servo=" + servo.getPosition() + " lash=" + lashDir + " trimDeg=" + stationTrimDeg
+                + " preparing="+preparing+" prepared="+preparedProfile
+                + " prepareBlocked="+preparationBlocked
+                + " correctionPending="+pendingPreparedMotion
+                + " stable="+preparedStable+" acquired="+preparedFeedStarted
                 + " approachOffsetDeg=" + practiceOffsetDeg
                 + " servoTrim=" + servoTrim + " saturated=" + clSaturated + " ref=" + volleyReferenceDeg;
     }
@@ -418,13 +646,16 @@ public class TurretController {
     public double getCommandedDeg() { return commandedDeg; }
 
     public double getMeasuredDeg() {
-        if (!encoderZeroed) return Double.NaN;
-        int ticks = robot.intakeMot.getCurrentPosition() - encoderZeroTicks;
+        if (encoderless!=null || !encoderZeroed) return Double.NaN;
+        int ticks = encoder.getCurrentPosition() - encoderZeroTicks;
         return ENCODER_SIGN * ticks * 360.0 / ENCODER_TICKS_PER_REV
                 + encoderZeroDeg;
     }
 
-    public int getRawEncoderTicks() { return robot.intakeMot.getCurrentPosition(); }
+    public int getRawEncoderTicks() {
+        if(encoderless!=null)throw new IllegalStateException("Encoder disabled in model mode");
+        return encoder.getCurrentPosition();
+    }
 
     public double getSlipDeg() {
         double m = getMeasuredDeg();
@@ -441,6 +672,7 @@ public class TurretController {
     // ---- homing ----------------------------------------------------------
 
     public void beginHoming() {
+        if(encoderless!=null) {zeroAtServoZero();return;}
         homeState = HomeState.VERIFYING;
         phaseStartMs = System.currentTimeMillis();
         searchOffsetDeg = 0.0;
@@ -452,6 +684,7 @@ public class TurretController {
     // Match code: trust the stored zero. Only RobotSetup writes it.
 
     public void assumeHomed() {
+        if(encoderless!=null) {zeroAtServoZero();return;}
         homeState = HomeState.HOMED;
         phaseStartMs = System.currentTimeMillis();
         searchOffsetDeg = 0.0;
@@ -461,6 +694,7 @@ public class TurretController {
     }
 
     public void beginSearch() {
+        if(encoderless!=null)throw new IllegalStateException("Model mode uses stored servo center");
         homeState = HomeState.SEARCHING;
         phaseStartMs = System.currentTimeMillis();
         lastStepMs = 0;
@@ -468,10 +702,24 @@ public class TurretController {
         searchStep = 0;
     }
 
-    public void update() {
-        long now = System.currentTimeMillis();
+    public void update() { update(System.currentTimeMillis()); }
+
+    void update(long now) {
+        if(encoderless!=null) {
+            encoderless.update(now);writeEncoderless();
+            zeroSettling=!encoderless.homed();return;
+        }
         if (zeroSettling) {
-            int t = robot.intakeMot.getCurrentPosition();
+            int t = encoder.getCurrentPosition();
+            if(preparedZero) {
+                if(Math.abs(t-zeroLastTicks)>2) {zeroLastTicks=t;zeroQuietMs=now;}
+                if(zeroPhase==0 && now-zeroMoveStarted>=1000 && now-zeroQuietMs>=250) {
+                    servo.setPosition(SERVO_AT_ZERO);zeroPhase=1;zeroMoveStarted=zeroQuietMs=now;zeroLastTicks=t;
+                } else if(zeroPhase==1 && now-zeroMoveStarted>=1200 && now-zeroQuietMs>=ZERO_SETTLE_MS) {
+                    preparedZero=zeroSettling=false;commandedDeg=0;zeroEncoderHere(0);
+                }
+                return;
+            }
             if (Math.abs(t - zeroLastTicks) > ZERO_SETTLE_TICKS) {
                 zeroLastTicks = t;
                 zeroQuietMs = now;
@@ -482,6 +730,7 @@ public class TurretController {
             }
             return;
         }
+        servicePreparedAim(now);
         switch (homeState) {
             case VERIFYING:
                 if (now - phaseStartMs < VERIFY_SETTLE_MS) break;
@@ -534,7 +783,7 @@ public class TurretController {
 
     private void zeroEncoderHere(double atDeg) {
         clearVolleyAim();
-        encoderZeroTicks = robot.intakeMot.getCurrentPosition();
+        encoderZeroTicks = encoder.getCurrentPosition();
         encoderZeroDeg = atDeg;
         encoderZeroed = true;
     }
@@ -548,7 +797,24 @@ public class TurretController {
         try { zeroAtServoZero(); } finally { tunedHive = false; }
     }
 
+    void zeroForPreparedPractice() {
+        if(encoderless!=null)throw new IllegalStateException("Practice needs encoder feedback");
+        preparedEnabled=true;
+        zeroForRedMap();
+        if(ZERO_SETTLE_MS>0) {
+            preparedZero=true;zeroPhase=0;zeroMoveStarted=zeroQuietMs=System.currentTimeMillis();
+            zeroLastTicks=encoder.getCurrentPosition();
+            servo.setPosition(SERVO_AT_ZERO-12/STATION_DEG_PER_SERVO_UNIT);
+        }
+    }
+
     public void zeroAtServoZero() {
+        if(encoderless!=null) {
+            encoderless.home(System.currentTimeMillis());
+            commandedDeg=0;homeState=HomeState.HOMED;zeroSettling=true;
+            writeEncoderless();return;
+        }
+        preparedZero=false;
         clearVolleyAim();
         stationTrimDeg = 0;
         stationTrimCount = 0;
@@ -562,15 +828,17 @@ public class TurretController {
         setTurretDeg(0.0);
         zeroSettling = true;
         zeroQuietMs = System.currentTimeMillis();
-        zeroLastTicks = robot.intakeMot.getCurrentPosition();
+        zeroLastTicks = encoder.getCurrentPosition();
     }
 
     public boolean isZeroing() { return zeroSettling; }
 
     public HomeState getHomeState() { return homeState; }
-    public boolean isHomed() { return homeState == HomeState.HOMED; }
+    public boolean isHomed() { return encoderless!=null?encoderless.homed():homeState == HomeState.HOMED; }
 
     public String getHomeMessage() {
+        if(encoderless!=null)return "MODEL ONLY: "+encoderless.status()+" (no encoder verification)";
+        if (zeroSettling) return preparedZero ? "turret centering, wait for encoder" : "turret zero settling";
         switch (homeState) {
             case NOT_HOMED:    return "turret not homed - call beginHoming()";
             case VERIFYING:    return "turret moving to forward, confirming...";
@@ -586,13 +854,16 @@ public class TurretController {
         t.addData("Turret home", getHomeMessage());
         t.addData("Turret cmd (deg)", "%.1f", commandedDeg);
         double m = getMeasuredDeg();
-        t.addData("Turret enc (deg)", Double.isNaN(m) ? "not zeroed" : String.format("%.1f", m));
+        t.addData("Turret enc (deg)", Double.isNaN(m) ? (encoderless!=null?"disabled":"not zeroed") : String.format("%.1f", m));
         double s = getSlipDeg();
         t.addData("Turret slip (deg)", Double.isNaN(s) ? "-" : String.format("%.1f%s",
-                s, !ENCODER_COUPLED ? "  (ignored, encoder not coupled)"
+                s, !ENCODER_COUPLED && !verifyForCalibration && !tunedHive ? "  (ignored, encoder not coupled)"
                    : (isSlipping() ? "  <-- SLIP" : "")));
         t.addData("Turret settled", isSettled());
-        t.addData("Turret servo pos", "%.4f", servoPositionFor(commandedDeg));
+        t.addData("Turret servo pos", "%.4f", servo.getPosition());
+        if(preparedEnabled) t.addData("Turret feed gate", "acquire %.1f / run %.1f deg | %s",
+                preparedAimTolerance(),arrivalToleranceDeg(),
+                zeroSettling?"centering":pendingPreparedMotion?"applying correction":preparing?"taking up backlash":isSettled()?"aim ready":"waiting for stable aim");
         t.addData("Home switch", isAtHomeSwitch() ? "AT HOME" : "off");
     }
 }

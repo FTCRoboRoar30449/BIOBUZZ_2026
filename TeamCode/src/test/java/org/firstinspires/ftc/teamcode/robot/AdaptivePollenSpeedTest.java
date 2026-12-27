@@ -3,6 +3,13 @@ package org.firstinspires.ftc.teamcode.robot;
 /** Desktop regression checks for the Adaptive RED Pollen speed controller. */
 public final class AdaptivePollenSpeedTest {
     public static void main(String[] args) {
+        // Recorded single Nectar:3343RPM against3195.2 was accepted when
+        // the low-voltage profile bypassed the shared speed regulator.
+        AdaptivePollenSpeed nectar=new AdaptivePollenSpeed();
+        assert AdaptivePollenSpeed.overSpeed(3342.857,3195.198);
+        assert !AdaptivePollenSpeed.overSpeed(3214.286,3195.198);
+        for(int ms=0;ms<=300;ms+=50)nectar.update(ms,3342.857,3195.198,false);
+        assert nectar.commandRpm()<3195.198;
         AdaptivePollenSpeed s=new AdaptivePollenSpeed();
         assert AdaptivePollenSpeed.combinedProfile(12.6) && AdaptivePollenSpeed.combinedProfile(12.9);
         assert !AdaptivePollenSpeed.combinedProfile(12.59) && !AdaptivePollenSpeed.combinedProfile(13.1);

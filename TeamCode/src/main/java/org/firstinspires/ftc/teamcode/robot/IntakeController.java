@@ -27,6 +27,7 @@ public final class IntakeController {
 
     // Each side must see clear space before its first crossing.
     private boolean leftArmed, rightArmed, active, pending;
+    private boolean entranceProbe,closePairContact;
     private long clearSince = -1;
     private boolean entranceClear;
     private long unreadSince = -1;
@@ -59,8 +60,11 @@ public final class IntakeController {
     private boolean indexPulse;
     private long indexPulseMs=-1, indexClearMs=-1;
     // Per practice session. Never change Robot Setup's shared INDEX_TICKS.
-    private int practicePollenTicks=200;
+    private int practicePollenTicks=200, practiceNectarTicks=175;
+    private long practiceNectarReverseMs=500;
     int practicePollenTicks() { return practicePollenTicks; }
+    int practiceNectarTicks() { return practiceNectarTicks; }
+    long practiceNectarReverseMs() { return practiceNectarReverseMs; }
     void togglePracticePollenTicks() {
         if (practice && phase==Phase.READY) practicePollenTicks=practicePollenTicks==250?200:250;
     }
@@ -73,6 +77,7 @@ public final class IntakeController {
     private int entranceColors, bedCrossings, blockedPairs;
     private long pairStableSince=-1, bedSampleGeneration, sampledGeneration;
     private boolean recoveryConflict;
+    private final OccupiedBedArrival occupiedP=new OccupiedBedArrival(),occupiedN=new OccupiedBedArrival();
     private long firstEdgeMs=-1;
     private boolean conflictingLane;
     private boolean pollenAtEntrance, bothBlockedAtEntry, bothBlockedNow;
@@ -85,7 +90,26 @@ public final class IntakeController {
     private static final double OUTER_PARTNER_MM=60, STRONG_DROP_MM=25;
     String practiceEvent="";
     boolean practiceFault;
-    void enablePractice() { practice=true; }
+    private long readyBackgroundSince=-1;
+    private boolean freshColorArmed;
+    private long captureUntil,nextCaptureMs;
+    private int captureMs;
+    void enablePractice() { enablePractice(200,175,500); captureMs=120; }
+    // Explicit profiles also let recorded traces retain their original settings.
+    void enablePractice(int pollenTicks,int nectarTicks) {
+        enablePractice(pollenTicks,nectarTicks,REVERSE_MS);
+    }
+    void enablePractice(int pollenTicks,int nectarTicks,long nectarReverseMs) {
+        if(phase!=Phase.READY || pollenTicks<100 || pollenTicks>250 || nectarTicks<100 || nectarTicks>250
+                || nectarReverseMs<200 || nectarReverseMs>1000)
+            throw new IllegalArgumentException("practice storage profile");
+        practice=true;
+        captureMs=0;
+        practicePollenTicks=pollenTicks;
+        practiceNectarTicks=nectarTicks;
+        practiceNectarReverseMs=nectarReverseMs;
+    }
+    boolean practiceColorSampling() { return practice; }
     boolean stopForVote() { return pending && (!practice || busy()); }
 
     // The 21 Dec 21:32 build armed each entrance at the trigger distance,
@@ -100,6 +124,7 @@ public final class IntakeController {
         indexPulse=false;
         pairArmed=pairActive=false;
         leftArmed = rightArmed = active = pending = false;
+        entranceProbe=false;
         entranceClear = false;
         entranceBlocked = retryUsed = seekReject = false;
         unreadSince = -1;
@@ -114,6 +139,7 @@ public final class IntakeController {
     boolean rightArmed() { return rightArmed; }
     boolean crossingPending() { return pending; }
     boolean active() { return active; }
+    boolean confirmedEntrance() { return active && !entranceProbe; }
 
     void distances(double l, double r, double triggerMm, double clearMm) {
         boolean validEntrance = valid(l) && valid(r);
@@ -121,6 +147,7 @@ public final class IntakeController {
         if (pairEligible && l>=PAIR_CLEAR_MM && r>PAIR_RIGHT_MM) pairArmed=true;
         boolean pair=pairEligible && pairArmed && l>=triggerMm && l<PAIR_LEFT_MM
                 && r>=rightTrigger(triggerMm) && r<PAIR_RIGHT_MM;
+        closePairContact=validEntrance && l<25 && r<23;
         entranceBlocked = validEntrance && (l < triggerMm || r < rightTrigger(triggerMm));
         entranceBlocked |= pair;
         entranceClear = validEntrance && l >= clearMm && r >= rightRelease(clearMm);
@@ -133,6 +160,7 @@ public final class IntakeController {
                 && (!rightArmed || (valid(r) && r >= rightClear))) {
             active = false;
             pairActive=false;
+            // Keep unconfirmed bed observation alive after an unread crossing.
             // In Shot Route the ball can clear between the last color sample
             // and the deadline poll. Finish its vote without sampling empty
             // space. A new crossing below always starts a fresh vote.
@@ -140,9 +168,10 @@ public final class IntakeController {
         }
         if (!active && (pair || (leftArmed && valid(l) && l < triggerMm)
                 || (rightArmed && valid(r) && r < rightTrigger(triggerMm)))) {
+            boolean probe=practice && (phase==Phase.READY || storing()) && !pending;
             active = true;
             pairActive=pair;
-            pairArmed=false;
+            if(!probe)pairArmed=false;
             // Until bed confirmation any bounce is still the ball in transit.
             if (phase != Phase.TRANSPORT && phase != Phase.REJECT && phase != Phase.VERIFY_BED) {
                 indexPulse=practicePollen && phase==Phase.INDEX && !pending && validEntrance
@@ -156,8 +185,9 @@ public final class IntakeController {
                     armedBeds=0;
                     pollenAtEntrance=bothBlockedAtEntry=bothBlockedNow=false;
                 }
-                pending = true;
-                episodes++;
+                entranceProbe=probe;
+                pending = !probe;
+                if(!probe)episodes++;
                 resetVote();
             }
             clear = pair ? Math.max(clearMm,PAIR_CLEAR_MM) : clearMm;
@@ -169,14 +199,21 @@ public final class IntakeController {
     private int indexStart, indexTicks;
     private boolean skipIndex;
     private int routedColor;
+    private boolean shortNectarTransport;
     private final int[] votes = new int[4];
     private int samples, winner;
     private long voteUntil;
-    private int armedBeds;
+    private int armedBeds,bandArmedBeds,bandCandidateBeds;
+    private final double[] bandBaseline=new double[4];
+    private long pausedStorageAt=-1;
     double roller, belt, wheels;
     boolean bedsUp = true;
     int episodes, rejected, unread;
 
+    private boolean storing() {
+        return phase==Phase.DELAY || phase==Phase.RELEASE || phase==Phase.REVERSE
+                || phase==Phase.REENGAGE || phase==Phase.INDEX || phase==Phase.SETTLE || phase==Phase.GATE;
+    }
     boolean busy() { return phase != Phase.READY && phase != Phase.COLOR; }
     boolean waiting() { return pending && winner == 0; }
 
@@ -213,10 +250,12 @@ public final class IntakeController {
         phase = Phase.READY;
         return true;
     }
-    private boolean unclassified() { return phase==Phase.COLOR || phase==Phase.VERIFY_BED; }
+    private boolean unclassified() { return (entranceProbe && phase==Phase.READY) || phase==Phase.COLOR || phase==Phase.VERIFY_BED; }
     boolean needsBed() { return unclassified() || phase == Phase.TRANSPORT; }
     boolean gateOpen(long now) { return now < gateUntil; }
     String status() {
+        if(pausedStorageAt>=0)return "PAUSED_"+phase.name();
+        if(entranceProbe && phase==Phase.READY)return "WAITING_FOR_BALL";
         if (phase==Phase.VERIFY_BED) return phase.name();
         if (phase == Phase.TRANSPORT) return routedColor == 1 ? "POLLEN pending" : "NECTAR pending";
         if (busy() && pending) return phase.name() + (winner == 0 ? " + voting" : " + ball held");
@@ -232,11 +271,11 @@ public final class IntakeController {
     // single reading, even if the next poll arrives after the window closes.
     private void vote(long now, int color) {
         if (winner != 0 || (!active && voteUntil == 0)) return;
-        // A blank first poll can use the entire window before RGB arrives.
-        // In practice, give the first Pollen reading its full window without
-        // extending an existing vote or changing Nectar routing.
-        if (voteUntil == 0 || (practice && samples==0 && color==1)) voteUntil = now + VOTE_MS;
-        if (active && color >= 1 && color <= 3) {
+        // Blank polls cannot consume the first valid color's practice window.
+        // Once evidence exists, keep its original deadline for every lane.
+        boolean knownColor=color>=1 && color<=3;
+        if (voteUntil == 0 || (practice && samples==0 && knownColor)) voteUntil = now + VOTE_MS;
+        if (active && knownColor) {
             votes[color]++;
             samples++;
         }
@@ -251,11 +290,29 @@ public final class IntakeController {
     }
 
     // A clear reading on one sensor must never arm its already-blocked partner.
-    private boolean crossed(int bit, double mm, double threshold) {
-        if (!valid(mm)) return false;
-        if (mm > Math.max(BED_CLEAR_MM, threshold)) armedBeds |= bit;
-        if (mm >= threshold || (armedBeds & bit) == 0) return false;
-        armedBeds &= ~bit;
+    private boolean crossed(int bit, double mm, double threshold,double partner) {
+        if (!valid(mm)) {bandCandidateBeds&=~bit;return false;}
+        int channel=Integer.numberOfTrailingZeros(bit);
+        if (mm > Math.max(BED_CLEAR_MM, threshold)) {
+            armedBeds |= bit;bandArmedBeds &= ~bit;
+        } else if(practice && phase==Phase.READY && (pending || entranceProbe)
+                && mm>=threshold && (armedBeds&bit)==0) {
+            // At the start of a new pass40..45mm is genuinely outside the
+            // detection gate. Require a large drop before consuming this arm.
+            armedBeds|=bit;bandArmedBeds|=bit;bandBaseline[channel]=mm;
+        }
+        if (mm >= threshold || (armedBeds & bit) == 0) {bandCandidateBeds&=~bit;return false;}
+        if((bandArmedBeds&bit)!=0) {
+            boolean known=bit<=2?(entranceColors==(1<<1)||routedColor==1)
+                    :(entranceColors==(1<<2)||entranceColors==(1<<3)||routedColor>1);
+            if(!known)return false;
+            if(!valid(partner) || partner>55) {bandCandidateBeds&=~bit;return false;}
+            if((bandCandidateBeds&bit)==0) {
+                if(mm>20 && bandBaseline[channel]-mm<12)return false;
+                bandCandidateBeds|=bit;return false;
+            }
+        }
+        armedBeds &= ~bit;bandArmedBeds &= ~bit;bandCandidateBeds &= ~bit;
         return true;
     }
 
@@ -264,8 +321,8 @@ public final class IntakeController {
         if (indexPulse && !(valid(pl) && valid(pr) && valid(nl) && valid(nr)
                 && pl>Math.max(BED_CLEAR_MM,threshold) && pr>Math.max(BED_CLEAR_MM,threshold)))
             indexPulse=false;
-        boolean left = crossed(1, pl, threshold), right = crossed(2, pr, threshold);
-        boolean nlEdge=crossed(4,nl,threshold), nrEdge=crossed(8,nr,threshold);
+        boolean left = crossed(1, pl, threshold,pr), right = crossed(2, pr, threshold,pl);
+        boolean nlEdge=crossed(4,nl,threshold,nr), nrEdge=crossed(8,nr,threshold,nl);
         boolean nectar=nlEdge | nrEdge;
         if (practice && unclassified()) {
             bedSampleGeneration++;
@@ -276,11 +333,20 @@ public final class IntakeController {
             blockedPairs=(valid(pl) && valid(pr) && pl<threshold && pr<threshold?1:0)
                     | (valid(nl) && valid(nr) && nl<threshold && nr<threshold?2:0);
         }
-        if (practice && pending) {
+        if(practice && ((phase==Phase.READY && (pending || entranceProbe)) || phase==Phase.COLOR)) {
+            occupiedP.arm(pl,pr);occupiedN.arm(nl,nr);
+        }
+        if(practice && (phase==Phase.COLOR || phase==Phase.VERIFY_BED || phase==Phase.TRANSPORT)) {
+            occupiedP.observe(pl,pr);occupiedN.observe(nl,nr);
+        }
+        if (practice && (pending || entranceProbe)) {
             bothBlockedNow=valid(pl) && valid(pr) && pl<threshold && pr<threshold;
             if (phase==Phase.READY) {
                 bothBlockedAtEntry=bothBlockedNow;
-                if ((armedBeds & 3)==3) {
+                // Preserve a clear-to-close distance baseline even if one
+                // sensor is in the40..45mm hysteresis band. A fresh crossing
+                // on the other sensor is still mandatory for held recovery.
+                if (!valid(entryPL) && !valid(entryPR) && valid(pl) && valid(pr) && pl>=threshold && pr>=threshold) {
                     entryPL=pl;
                     entryPR=pr;
                 }
@@ -314,6 +380,7 @@ public final class IntakeController {
     }
 
     private void clearPairRecovery() {
+        occupiedP.reset();occupiedN.reset();bandArmedBeds=bandCandidateBeds=0;
         entranceColors=bedCrossings=blockedPairs=0;
         pairStableSince=-1;
         sampledGeneration=bedSampleGeneration;
@@ -330,6 +397,10 @@ public final class IntakeController {
     }
 
     void cancel() {
+        shortNectarTransport=false;
+        captureUntil=nextCaptureMs=0;pausedStorageAt=-1;
+        readyBackgroundSince=-1;
+        freshColorArmed=false;
         practicePollen=false;
         colorSince=transportSince=indexSince=-1;
         clearPracticeEvidence();
@@ -351,12 +422,42 @@ public final class IntakeController {
         armedBeds = routedColor = 0;
     }
 
+    private void startStorageReverse(long now) {
+        long duration=practice && !practicePollen ? practiceNectarReverseMs : REVERSE_MS;
+        phase=Phase.REVERSE;
+        deadline=now+duration;
+        if(practice && !practicePollen)practiceEvent="NECTAR_REVERSE_MS_"+duration;
+    }
+
+    boolean pauseStorage(long now) {
+        if(!practice || !storing())return false;
+        if(pausedStorageAt<0)pausedStorageAt=now;
+        roller=belt=wheels=0;
+        return true;
+    }
+    boolean storageTransaction() {return practice && storing();}
+
+    private void startColorCapture(long now) {
+        if(captureMs>0 && now>=nextCaptureMs) {
+            captureUntil=now+captureMs;
+            nextCaptureMs=now+1000;
+        }
+    }
+
     // route: 0 automatic, 1 Pollen only, 2 alliance Nectar only.
     // Return one inventory event on bed confirmation, never on entrance detection.
     int update(long now, boolean requested, int color, int alliance, int route,
                int pollen, int nectar, int edges, int ticks, long gateMs) {
         practiceEvent="";
         practiceFault=false;
+        if(pausedStorageAt>=0) {
+            long pause=now-pausedStorageAt;
+            pausedStorageAt=-1;
+            if(pause<0 || pause>1000)return practiceStop("STORAGE_INTERRUPTED");
+            deadline+=pause;
+            if(indexSince>=0)indexSince+=pause;
+            practiceEvent="STORAGE_RESUMED";
+        }
         int confirmed = 0;
         boolean full = pollen + nectar >= 4;
         boolean verifying=phase==Phase.VERIFY_BED;
@@ -368,6 +469,56 @@ public final class IntakeController {
             if (pending) unread++;
             cancel();
             return 0;
+        }
+        // Background distance may never clear between balls. A fresh color
+        // after a quiet interval can queue the next ball during storage. Its
+        // vote cannot reroute the gate or conveyor until storage finishes.
+        if(practice && !pending && !entranceProbe && (phase==Phase.READY || phase==Phase.TRANSPORT || storing())) {
+            if(color==0) {
+                if(readyBackgroundSince<0)readyBackgroundSince=now;
+                if(now-readyBackgroundSince>=150)freshColorArmed=true;
+            }
+            if(active && freshColorArmed && (phase==Phase.READY || storing())
+                    && (color!=0 || phase==Phase.READY)) {
+                if(phase==Phase.READY) {
+                    entranceProbe=true;
+                    clearPracticeEvidence();
+                    armedBeds=0;
+                } else {
+                    pending=true;
+                    episodes++;
+                    resetVote();
+                    startColorCapture(now);
+                    practiceEvent="QUEUED_FRESH_COLOR";
+                }
+                freshColorArmed=false;
+                readyBackgroundSince=-1;
+            } else if(color!=0)readyBackgroundSince=-1;
+        } else {
+            readyBackgroundSince=-1;
+            freshColorArmed=false;
+        }
+        // Either entrance can see the empty ramp/background. Distance alone
+        // cannot start a timed pass. Require color or a fresh bed crossing.
+        // Keep sampling without moving stored balls or inventing inventory.
+        if(entranceProbe && (phase==Phase.READY || storing())) {
+            if((color>=1 && color<=3) || (phase==Phase.READY && edges!=0)) {
+                entranceProbe=false;
+                startColorCapture(now);
+                if(practiceBedMask!=0 && firstEdgeMs<0)firstEdgeMs=now;
+                pending=true;
+                episodes++;
+                resetVote();
+            } else if(phase==Phase.READY) {
+                // Two close entrance readings corroborate an object without
+                // guessing its type or starting a transport/color deadline.
+                if(closePairContact)startColorCapture(now);
+                roller=now<captureUntil?0:ROLLER_POWER;
+                belt=wheels=0;
+                bedsUp=true;
+                practiceEvent=now<captureUntil?"COLOR_CAPTURE_ROLLER_PAUSE":"ENTRANCE_WAIT_COLOR";
+                return 0;
+            }
         }
         if (!requested || full) {
             pending = false;
@@ -420,7 +571,20 @@ public final class IntakeController {
             if (active && color==1) pollenAtEntrance=true;
             if (unclassified() && practiceBedMask!=0 && firstEdgeMs<0) firstEdgeMs=now;
         }
+        // A glancing Nectar can produce only one RGB sample. Route it while
+        // it is still at the splitter. Bed evidence remains mandatory to count.
+        boolean shortNectar=practice && pending && (phase==Phase.READY || phase==Phase.COLOR)
+                && entranceColors==(1<<alliance) && alliance>1 && route!=1 && nectar<3 && !full;
+        if(shortNectar && active && color==alliance) {
+            gateUntil=now+gateMs;
+            practiceEvent="NECTAR_ENTRANCE_GATE";
+        }
         if (pending) vote(now, color);
+        if(shortNectar && phase==Phase.COLOR && entranceClear && !active && winner==0) {
+            winner=alliance;
+            shortNectarTransport=true;
+            practiceEvent="NECTAR_SHORT_CROSSING_ROUTE";
+        }
         // A stored ball can keep one bed sensor covered. In that case require
         // a Pollen sample from this crossing and a newly rearmed bed sensor
         // returning to blocked while its partner is also blocked.
@@ -428,7 +592,7 @@ public final class IntakeController {
                 && !conflictingLane && route!=2 && !gateOpen(now);
         // Session 1798067087180: right stayed at 6.4 mm, left moved from
         // 68.6 to 47.2 mm. Keep the normal 40 mm threshold for all lanes.
-        boolean heldPollen=practice && phase==Phase.COLOR && pollen<4 && nectar==0
+        boolean heldPollen=practice && phase==Phase.COLOR && pollen+nectar<4
                 && pollenAtEntrance && heldPollenBit!=0 && practiceBedMask==heldPollenBit
                 && partnerApproached && edges==0 && firstEdgeMs>=0 && now-firstEdgeMs>=40
                 && colorSince>=0 && now-colorSince<=450;
@@ -453,6 +617,23 @@ public final class IntakeController {
             } else if (votedPollen) practiceEvent="POLLEN_VOTE_BED_EDGE";
             else practiceEvent=practiceBedMask==3?"POLLEN_BED_PAIR_NO_VOTE":"POLLEN_LOADED_BED_EDGE";
             if (verifying) practiceEvent="LATE_"+practiceEvent;
+        }
+        // Existing balls can cover both sensors throughout a new arrival.
+        // Require current entrance color plus a fresh two-sensor excursion
+        // and stable return; static occupied readings cannot add inventory.
+        if(practice && (phase==Phase.COLOR || phase==Phase.VERIFY_BED || phase==Phase.TRANSPORT)) {
+            int expected=phase==Phase.TRANSPORT?routedColor
+                    :entranceColors==(1<<1)?1:entranceColors==(1<<alliance)?alliance:0;
+            boolean isP=expected==1;
+            boolean allowed=expected!=0 && (isP?pollen>0:nectar>0&&nectar<3)
+                    && !recoveryConflict && (bedCrossings&(isP?12:3))==0
+                    && (route==0 || (route==1&&isP) || (route==2&&!isP))
+                    && (!isP || !gateOpen(now));
+            if(allowed && (isP?occupiedP:occupiedN).ready(now)) {
+                pending=false;resetVote();routedColor=expected;
+                phase=Phase.TRANSPORT;transportSince=now;edges=isP?1:2;
+                practiceEvent=isP?"POLLEN_OCCUPIED_BED_RETURN":"NECTAR_OCCUPIED_BED_RETURN";
+            }
         }
         switch (phase) {
             case READY:
@@ -493,6 +674,8 @@ public final class IntakeController {
                 break;
             case TRANSPORT:
                 if (edges == 0) break;
+                if(shortNectarTransport && edges!=2) return practiceStop("BED_LANE_MISMATCH");
+                shortNectarTransport=false;
                 // The physical lane wins. A simultaneous crossing uses the vote.
                 int lane = edges == 3 ? routedColor : edges == 1 ? 1 : alliance;
                 if (full || (lane != 1 && nectar >= 3)) {
@@ -516,14 +699,12 @@ public final class IntakeController {
                         deadline=now+BED_TRAVEL_MS;
                         break;
                     }
-                    phase = Phase.REVERSE;
-                    deadline = now + REVERSE_MS;
+                    startStorageReverse(now);
                 }
                 break;
             case RELEASE:
                 if (now>=deadline) {
-                    phase=Phase.REVERSE;
-                    deadline=now+REVERSE_MS;
+                    startStorageReverse(now);
                 }
                 break;
             case REVERSE:
@@ -544,7 +725,8 @@ public final class IntakeController {
                         break;
                     }
                     indexStart = ticks;
-                    indexTicks = practicePollen ? practicePollenTicks : INDEX_TICKS;
+                    indexTicks = practicePollen ? practicePollenTicks
+                            : practice ? practiceNectarTicks : INDEX_TICKS;
                     phase = Phase.INDEX;
                     indexSince=now;
                 }
@@ -553,14 +735,16 @@ public final class IntakeController {
                 long indexMs = now-indexSince;
                 // At gain 16 a moving belt can cross the target early and
                 // rebound. Give the Hub time to brake before dropping power.
-                boolean fastIndex = indexTicks==200;
+                boolean fastIndex = indexTicks<=200;
                 int tolerance = indexMs >= 1000 ? LOADED_TOLERANCE
                         : fastIndex && indexMs>=500 ? 3 : INDEX_TOLERANCE;
                 if (practicePollen && (!fastIndex || indexMs>=400) && Math.abs(indexTarget()-ticks)<=tolerance) {
                     phase=Phase.SETTLE;
                     deadline=now+SETTLE_MS;
-                } else if (!practicePollen && ticks - indexStart >= indexTicks)
+                } else if (!practicePollen && ticks - indexStart >= indexTicks) {
+                    if(practice)practiceEvent="NECTAR_INDEX_TICKS_"+(ticks-indexStart);
                     phase = gateOpen(now) ? Phase.GATE : Phase.READY;
+                }
                 break;
             case SETTLE:
                 if (now>=deadline) {
@@ -579,7 +763,7 @@ public final class IntakeController {
         if (practice) {
             if (!unclassified()) {
                 colorSince=clearSince=-1;
-                clearPracticeEvidence();
+                if(phase!=Phase.TRANSPORT)clearPracticeEvidence();
             }
             else if (phase==Phase.COLOR) {
                 if (colorSince<0) colorSince=now;
@@ -605,6 +789,15 @@ public final class IntakeController {
             if (elapsed<160 || (entranceBlocked && elapsed>=450 && elapsed<600))
                 roller=ROLLER_POWER;
         }
+        // A short roller-only capture also spans an early routing decision.
+        // Do not pause or restart the conveyor as part of RGB capture.
+        if (practice && now<captureUntil && phase!=Phase.REJECT) {
+            roller=0;
+            practiceEvent="COLOR_CAPTURE_ROLLER_PAUSE";
+        }
+        // Meter the next ball while the shared belt is storing the last one.
+        // Explicit historical profiles retain their recorded roller outputs.
+        if(captureMs>0 && storing())roller=0;
         if (phase == Phase.REJECT) roller = requested ? -REJECT_POWER : 0;
         boolean forward = phase == Phase.COLOR || phase == Phase.TRANSPORT || phase == Phase.DELAY;
         bedsUp = phase != Phase.REVERSE && phase != Phase.RELEASE;

@@ -95,6 +95,7 @@ public abstract class DriveOpMode extends OpMode {
         double dt = lastUpdate == 0 ? 0 : (now - lastUpdate) * 1e-9;
         lastUpdate = now;
         if (state == null || brakeHeld() || dt > 0.25) {
+            mechanismDisableReason=state==null?"POSE_INVALID":brakeHeld()?"BRAKE":"LOOP_DELAY";
             stopDrive();
             telemetry.addLine(state == null ? "Waiting for Pinpoint" :
                     brakeHeld() ? "Brake held" : "Drive paused after loop delay");
@@ -127,6 +128,7 @@ public abstract class DriveOpMode extends OpMode {
         DrivePowers command = hold.update(drive, state, input, limit, dt);
         if (!Double.isFinite(command.forward()) || !Double.isFinite(command.strafe())
                 || !Double.isFinite(command.turn())) {
+            mechanismDisableReason="INVALID_DRIVE_COMMAND";
             stopDrive();
             telemetry.addLine("Invalid drive command");
             return;
@@ -141,6 +143,9 @@ public abstract class DriveOpMode extends OpMode {
         telemetry.addData("FL / FR / BL / BR", "%.2f  %.2f  %.2f  %.2f",
                 drive.wheelPowers[0], drive.wheelPowers[1], drive.wheelPowers[2], drive.wheelPowers[3]);
     }
+
+    private String mechanismDisableReason="STOP";
+    protected String mechanismDisableReason() {return mechanismDisableReason;}
 
     protected void updateMechanisms(boolean enabled) {}
 
@@ -159,6 +164,7 @@ public abstract class DriveOpMode extends OpMode {
 
     @Override
     public void stop() {
+        mechanismDisableReason="STOP";
         if (drive != null) {
             stopDrive();
         }
