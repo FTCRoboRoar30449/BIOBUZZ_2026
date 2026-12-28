@@ -21,4 +21,26 @@ final class PreparedTurretAim {
         }
         return PULSE[PULSE.length - 1];
     }
+
+    static double adaptivePulse(double goal) {
+        double base = pulse(goal);
+        if (!Double.isFinite(base)) return base;
+        // Loaded Adaptive RED first approaches at Station 1 (+14.56) and
+        // Station 2 (-9.5, -1.77) settled 1.75-3.22 degrees high. Use the
+        // smallest observed bias in that local range, fading it out before
+        // untested angles. Encoderless competition keeps the original map.
+        double weight = goal < -10 ? (goal + 20) / 10
+                : goal > 15 ? (25 - goal) / 10 : 1;
+        return base - 1.75 * Math.max(0, Math.min(1, weight));
+    }
+
+    static double nectarPulse(double goal) {
+        double base = adaptivePulse(goal);
+        if (!Double.isFinite(base)) return base;
+        // Station 3 Nectar: the old -39 degree request actually landed near
+        // -37 degrees before correction. Match the new -37 degree target to
+        // that measured pulse, fading this local calibration at either side.
+        double weight = goal < -37 ? (goal + 45) / 8 : (-30 - goal) / 7;
+        return base - 1.2 * Math.max(0, Math.min(1, weight));
+    }
 }

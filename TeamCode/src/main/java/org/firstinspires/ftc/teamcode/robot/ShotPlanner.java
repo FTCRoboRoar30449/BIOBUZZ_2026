@@ -26,8 +26,13 @@ public final class ShotPlanner {
         public final double yawDeg;
         public final double sharedTurretDeg;
         public final Shot pollen, nectar;
+        public final boolean stationAverageTrial;
         FirePlan(boolean v, FireMode m, double yaw, double turret, Shot p, Shot n) {
+            this(v, m, yaw, turret, p, n, false);
+        }
+        FirePlan(boolean v, FireMode m, double yaw, double turret, Shot p, Shot n, boolean trial) {
             valid = v; mode = m; yawDeg = yaw; sharedTurretDeg = turret; pollen = p; nectar = n;
+            stationAverageTrial = trial;
         }
         static FirePlan invalid() {
             return new FirePlan(false, null, Double.NaN, Double.NaN,
@@ -52,6 +57,9 @@ public final class ShotPlanner {
     private final boolean calibrated;
     private boolean practice;
     private boolean sharedAllowed;
+    private boolean sequentialLocked;
+    private boolean stationAverageTrial;
+    private double trialStationX, trialStationY;
     // Only the adaptive OpMode installs these. Hold the settings through a
     // volley, including lane switches, without changing the shared solver.
     private Shot[] adaptiveShots;
@@ -77,8 +85,15 @@ public final class ShotPlanner {
     }
 
     boolean practice() { return practice; }
-    void resetPracticePair() { sharedAllowed = true; }
+    void resetPracticePair() { sharedAllowed = !sequentialLocked; }
     void sequentialOnly() { sharedAllowed = false; }
+    void lockSequential() { sequentialLocked = true; sharedAllowed = false; }
+    void stationAverageTrial(boolean enabled, double stationX, double stationY) {
+        if (!practice && enabled) throw new IllegalStateException("Practice only");
+        stationAverageTrial = enabled;
+        trialStationX = stationX;
+        trialStationY = stationY;
+    }
 
     public static ShotPlanner forTeleop(Alliance alliance) {
         return new ShotPlanner(alliance, alliance == Alliance.RED);
@@ -248,6 +263,11 @@ public final class ShotPlanner {
         if (practice) {
             double gap = wrap180(n.turretDeg - p.turretDeg);
             double center = p.turretDeg + .5 * gap;
+            // Explicit selected-station data trial. Normal dual geometry
+            // remains limited to three degrees.
+            if (stationTrialAtPose(t,x,y,yawDeg) && sharedAllowed
+                    && Math.abs(gap)<=15 && Math.abs(center)<=105)
+                return new FirePlan(true, FireMode.SIMULTANEOUS, yawDeg, center, p, n, true);
             if (sharedAllowed && t == Target.AUDIENCE_SIDE && RedShotMap.weight(x,y,yawDeg)==1
                     && Math.abs(gap)<=3 && Math.abs(center)<=105
                     && Math.abs(p.turretDeg)<=105 && Math.abs(n.turretDeg)<=105)
@@ -272,6 +292,31 @@ public final class ShotPlanner {
                             yawDeg, shared, p, n);
     }
 
+    private boolean stationTrialAtPose(Target t,double x,double y,double yawDeg) {
+        return practice && stationAverageTrial && t==Target.AUDIENCE_SIDE
+                && Double.isFinite(trialStationX) && Double.isFinite(trialStationY)
+                && Math.abs(x-trialStationX)<=1 && Math.abs(y-trialStationY)<=1
+                && Math.abs(wrap180(yawDeg-90))<=2
+                && RedShotMap.weight(x,y,yawDeg)>=.90;
+    }
+
+    private static Shot trialPollen(Shot s, boolean stationTwo) {
+        return !s.valid ? s : new Shot(true,s.turretDeg,
+                stationTwo?68:s.hoodDeg,
+                s.rpm+75,
+                s.rangeIn,s.bearingDeg,s.confidencePct);
+    }
+
+    private static Shot trialNectarHood(Shot s) {
+        return !s.valid ? s : new Shot(true,s.turretDeg,s.hoodDeg+1,s.rpm,
+                s.rangeIn,s.bearingDeg,s.confidencePct);
+    }
+
+    private static Shot trialStationThreeNectarAim(Shot s) {
+        return !s.valid ? s : new Shot(true,s.turretDeg+2.2,s.hoodDeg,s.rpm,
+                s.rangeIn,s.bearingDeg,s.confidencePct);
+    }
+
     public double divergenceDeg(Target t, double x, double y, double yawDeg) {
         return alliance == Alliance.RED
                 ? ShooterRed.divergenceDeg(red(t), x, y, yawDeg)
@@ -292,12 +337,22 @@ public final class ShotPlanner {
             if (!Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(yawDeg)) return Shot.invalid();
             if (adaptiveShots != null && t == Target.AUDIENCE_SIDE) return adaptiveShots[b.ordinal()];
             Shot raw = convert(ShooterRed.solve(redBall(b), red(t), x, y, yawDeg));
-            if (usesShotMap(t,x,y,yawDeg)) return RedShotMap.interpolate(raw,b,x,y,yawDeg,-1);
-            if (calibrated && t == Target.AUDIENCE_SIDE && b == Ball.NECTAR)
-                return RedShotMap.nectarBounceTrial(raw,x,y,yawDeg);
-            if (calibrated && t == Target.AUDIENCE_SIDE && b == Ball.POLLEN)
-                return RedShotMap.lowRimTrial(raw,x,y,yawDeg);
-            return raw;
+            Shot mapped = raw;
+            if (usesShotMap(t,x,y,yawDeg)) mapped = RedShotMap.interpolate(raw,b,x,y,yawDeg,-1);
+            else if (calibrated && t == Target.AUDIENCE_SIDE && b == Ball.NECTAR)
+                mapped = RedShotMap.nectarBounceTrial(raw,x,y,yawDeg);
+            else if (calibrated && t == Target.AUDIENCE_SIDE && b == Ball.POLLEN)
+                mapped = RedShotMap.lowRimTrial(raw,x,y,yawDeg);
+            if (stationTrialAtPose(t,x,y,yawDeg)) {
+                boolean stationTwo=Math.abs(trialStationX-60)<.01
+                        && Math.abs(trialStationY-24)<.01;
+                if (b == Ball.POLLEN) return trialPollen(mapped,stationTwo);
+                if (stationTwo)
+                    return trialNectarHood(mapped);
+                if (Math.abs(trialStationX-72)<.01 && Math.abs(trialStationY-24)<.01)
+                    return trialStationThreeNectarAim(mapped);
+            }
+            return mapped;
         }
         return convert(ShooterBlue.solve(blueBall(b), blue(t), x, y, yawDeg));
     }

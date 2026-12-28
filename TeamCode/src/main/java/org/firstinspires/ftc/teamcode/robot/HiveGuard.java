@@ -20,6 +20,11 @@ final class HiveGuard {
         return !feeding && finiteSpeeds && now>=bedsReadyAt;
     }
 
+    static boolean multiNectarBedSeated(double leftMm,double rightMm) {
+        return Double.isFinite(leftMm) && Double.isFinite(rightMm)
+                && leftMm<=20 && rightMm<=20;
+    }
+
     // First feed requires full speed after the near-target dwell.
     static boolean nearTrialSpeed(double actual, double target) {
         return atSpeed(actual, target, .985);
@@ -27,6 +32,10 @@ final class HiveGuard {
 
     static boolean reachedTrialSpeed(double actual, double target) {
         return atSpeed(actual, target, 1.0);
+    }
+
+    static boolean firstPracticeFeedSpeed(double actual, double target, boolean stationAverageTrial) {
+        return stationAverageTrial ? nearTrialSpeed(actual, target) : reachedTrialSpeed(actual, target);
     }
 
     static long setupReadyMs(boolean fixedStation, boolean feedStarted) {
@@ -55,6 +64,11 @@ final class HiveGuard {
     }
 
     static boolean bothAligned(ShotPlanner.FirePlan plan, double encoder) {
+        if (plan != null && plan.stationAverageTrial)
+            return plan.valid && plan.mode == ShotPlanner.FireMode.SIMULTANEOUS
+                    && plan.pollen.valid && plan.nectar.valid
+                    && Double.isFinite(plan.sharedTurretDeg)
+                    && Math.abs(encoder - plan.sharedTurretDeg) <= 1.0;
         return plan != null && plan.valid && plan.mode == ShotPlanner.FireMode.SIMULTANEOUS
                 && plan.pollen.valid && plan.nectar.valid
                 && Math.abs(encoder - plan.pollen.turretDeg) <= 2

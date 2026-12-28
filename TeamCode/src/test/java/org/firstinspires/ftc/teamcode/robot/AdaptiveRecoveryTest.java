@@ -107,7 +107,8 @@ public final class AdaptiveRecoveryTest {
                 confirmed+=n;
             }
             assert confirmed==(variant==0 || (variant==6 && lane==1) || (lane==2 && (variant==3 || variant==4))?lane:0):"pair lane/variant "+lane+"/"+variant;
-            if(variant==0 && lane==1) assert c.status().equals("RELEASE") && c.belt==0 && !c.bedsUp;
+            if(variant==0 && lane==1) assert (c.status().equals("RELEASE") || c.status().equals("REVERSE"))
+                    && c.belt<=0 && !c.bedsUp;
         }
     }
     private static void secondBall() {
@@ -158,7 +159,9 @@ public final class AdaptiveRecoveryTest {
             }
             assert sample(c,260,85,33,70,80,0)==0 && c.practiceEvent.equals("WAIT_BED_STOPPED");
             assert c.busy() && c.roller==0 && c.belt==0 && c.wheels==0;
-            assert sample(c,660,85,33,70,80,0)==0 && c.practiceFault && !c.busy();
+            assert sample(c,660,85,33,70,80,0)==0 && !c.practiceFault;
+            assert c.status().equals("RETRY_REVERSE") && c.roller<0 && c.belt==0;
+            assert c.practiceEvent.equals("INTAKE_RETRY_UNKNOWN_BED_UNCONFIRMED");
         }
     }
     private static void occupiedBed() {
@@ -280,8 +283,15 @@ public final class AdaptiveRecoveryTest {
             if (i==4) assert emptyBed(c,3451,87,6,6,0)==0;
             if (i==5) assert emptyBed(c,3110,87,6,6,2)==0;
             if (i==1 || i==5) assert emptyBed(c,3450,87,49,32,0)==0;
-            assert c.practiceFault && c.practiceEvent.equals("BED_UNCONFIRMED");
-            assert !c.busy() && c.bedsUp && c.belt==0 && c.wheels==0 && c.roller==0;
+            if (i==3) {
+                assert c.practiceFault && c.practiceEvent.equals("BED_UNCONFIRMED");
+                assert !c.busy() && c.roller==0;
+            } else {
+                assert !c.practiceFault && c.practiceEvent.equals("INTAKE_RETRY_POLLEN_BED_UNCONFIRMED")
+                        : "late bed variant="+i+" status="+c.status()+" event="+c.practiceEvent;
+                assert c.status().equals("RETRY_REVERSE") && c.roller<0;
+            }
+            assert c.bedsUp && c.belt==0 && c.wheels==0;
         }
     }
     private static void intake() {
@@ -294,13 +304,14 @@ public final class AdaptiveRecoveryTest {
         step(c,0,1,0);
         assert c.roller==1;
         step(c,160,0,0);
-        assert c.roller==0;
+        assert c.roller==1;
         step(c,450,0,0);
         assert c.roller==1;
         step(c,600,0,0);
-        assert c.roller==0;
+        assert c.roller==1;
         step(c,1200,0,0);
-        assert c.practiceFault && c.practiceEvent.equals("COLOR_TIMEOUT") && c.belt==0 && c.wheels==0;
+        assert !c.practiceFault && c.practiceEvent.equals("INTAKE_RETRY_POLLEN_COLOR_TIMEOUT")
+                && c.status().equals("RETRY_REVERSE") && c.roller<0 && c.belt==0 && c.wheels==0;
         c=start(true);
         step(c,48334,1,0);
         c.distances(100,100,50,55);
@@ -310,7 +321,9 @@ public final class AdaptiveRecoveryTest {
         step(c,48688,0,0);
         assert c.waiting() && c.busy() && c.roller==0 && c.belt==0 && c.unread==0;
         step(c,49088,0,0);
-        assert c.practiceFault && !c.busy() && c.roller==0 && c.belt==0 && c.unread==1;
+        assert !c.practiceFault && c.status().equals("RETRY_REVERSE")
+                && c.roller<0 && c.belt==0 && c.unread==1;
+        c=start(true);
         c.distances(100,100,50,55);
         c.distances(20,100,50,55);
         step(c,49100,1,0);
@@ -527,13 +540,14 @@ public final class AdaptiveRecoveryTest {
         assert !c.practiceFault && !c.crossingPending() && c.belt==0;
         // Once color corroborates arrival, retain bounded transport/jam handling.
         c.update(7300,true,1,2,0,0,0,0,0,1000);
-        assert c.roller==0 && c.practiceEvent.equals("COLOR_CAPTURE_ROLLER_PAUSE");
+        assert c.roller==1 && !c.practiceEvent.equals("COLOR_CAPTURE_ROLLER_PAUSE");
         c.update(7410,true,1,2,0,0,0,0,0,1000);
-        assert c.roller==0;
+        assert c.roller==1;
         c.update(7430,true,1,2,0,0,0,0,0,1000);
         assert c.roller==1;
         c.update(9500,true,0,2,0,0,0,0,0,1000);
-        assert c.practiceFault && c.practiceEvent.equals("BED_TIMEOUT");
+        assert !c.practiceFault && c.practiceEvent.equals("INTAKE_RETRY_POLLEN_BED_TIMEOUT");
+        assert c.status().equals("RETRY_REVERSE") && c.roller<0 && c.belt==0;
     }
     private static void storageProfile() {
         for(boolean stuck:new boolean[]{false,true}) for(int lane=1;lane<=2;lane++) {
@@ -719,7 +733,8 @@ public final class AdaptiveRecoveryTest {
                 boolean storing=state.startsWith("DELAY") || state.startsWith("RELEASE")
                         || state.startsWith("REVERSE") || state.startsWith("REENGAGE")
                         || state.startsWith("INDEX") || state.startsWith("SETTLE") || state.startsWith("GATE");
-                if(storing)assert c.roller==0 : "roller pushing during storage";
+                if(storing && (c.crossingPending() || c.active() || p+n>=4))
+                    assert c.roller==0 : "roller pushing a sensed ball during storage";
                 if(storing && c.crossingPending())queued=true;
                 if(result!=0) {
                     assert atBed && result==lane : "count without current bed evidence";
@@ -850,7 +865,12 @@ public final class AdaptiveRecoveryTest {
         assert !PracticePose.inField(145,22,80);
     }
     public static void main(String[] args) throws Exception {
-        storagePauseAndBandCrossing(); occupiedReturn(); unclassifiedCapture(); aimRecoveryInterlocks(); emptyRightWaiting(); storageProfile(); continuousArrivals(); lateNectarVote(); mixedNearClearBed(); intake(); indexPulse(); shortNectarRoute(); pairedLaneRecovery(); secondBall(); occupiedBed(); pairedEntrance(); lateBed(); shortIndex(); splitVote(); offCenterPollen(); fourthBall(); grades(); pose();
+        storagePauseAndBandCrossing(); occupiedReturn(); unclassifiedCapture(); aimRecoveryInterlocks(); emptyRightWaiting(); storageProfile(); continuousArrivals(); lateNectarVote(); mixedNearClearBed(); intake(); indexPulse(); shortNectarRoute(); pairedLaneRecovery(); secondBall(); occupiedBed(); pairedEntrance(); lateBed(); shortIndex(); splitVote(); offCenterPollen(); fourthBall();
+        if (args.length>0 && args[0].equals("intake-only")) {
+            System.out.println("Adaptive intake recovery replay passed");
+            return;
+        }
+        grades(); pose();
         System.out.println("Adaptive intake recovery, timeouts, four-hit override and pose round trip passed");
     }
 }

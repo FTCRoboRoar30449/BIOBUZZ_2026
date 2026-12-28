@@ -10,6 +10,7 @@ import java.util.Iterator;
 import org.firstinspires.ftc.robotcore.internal.system.AppUtil;
 import org.firstinspires.ftc.teamcode.field.Red;
 import org.firstinspires.ftc.teamcode.field.RedStations;
+import org.firstinspires.ftc.teamcode.calibration.ShotFrames;
 
 /** Two-person data collection. No target macros and no automatic ball seeking. */
 @TeleOp(name="Adaptive Shot Practice RED",group="calibration")
@@ -19,7 +20,7 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
     private final RedStations.Selector station=new RedStations.Selector(0);
     private final PracticePose.Tracker tracker=new PracticePose.Tracker();
     private PracticePose savedPose;
-    private boolean resume,initY,initLB;
+    private boolean resume,initY,initLB,stationTrial,dualVolleyTrial;
     private ShotPlanner planner;
     private TurretController turret;
     private VisionController vision;
@@ -34,11 +35,14 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
     private static final String[] MODES={"ADAPTIVE","BASELINE","PREVIOUS"};
     private final File root=new File(AppUtil.FIRST_FOLDER,"AdaptivePractice");
     private AdaptivePracticeLog files;
+    private ShotFrames frames;
     private AdaptiveShotModel model;
     private ShotFeedback feedback;
     private int selection,mode,atEndP,atEndN;
     private boolean initX,checkCounts;
     private int aimTrims,feedRecoveriesLogged;
+    private int dualTrialExitBaseline;
+    private long dualTrialFirstExitAt=-1;
     private boolean approachLogged;
     private long lastColorFrame,lastExitEvidence;
     private String timeoutDetail="";
@@ -70,6 +74,7 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
         pollenWheel=robot.pollenShootingMot;
         nectarWheel=robot.nectarShootingMot;
         planner=ShotPlanner.forPractice();
+        planner.lockSequential();
         turret=new TurretController(robot);
         vision=new VisionController(robot,planner);
         mech=new MechController(robot,vision,planner,turret);
@@ -116,9 +121,11 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
     @Override public void init_loop() {
         if (station.update(gamepad1.dpad_left,gamepad1.dpad_right)) {
             resume=false;
+            stationTrial=false;
             resetInitialPose();
         } else if (gamepad1.y && !initY && savedPose!=null) {
             resume=!resume;
+            stationTrial=false;
             resetInitialPose();
         }
         initY=gamepad1.y;
@@ -139,7 +146,11 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
         telemetry.addData("Nectar storage","%d ticks | reverse %d ms | third skips index",mech.practiceNectarTicks(),mech.practiceNectarReverseMs());
         if (gamepad2.x && !initX) { selection=(selection+1)%MODES.length; selectModel(); }
         initX=gamepad2.x;
+        stationTrial=mode==0 && station.number()>0 && !resume;
+        planner.stationAverageTrial(stationTrial,p.x(),p.y());
         telemetry.addData("G2 X mode",MODES[mode]+" | "+modelStatus);
+        telemetry.addData("Station trial",stationTrial
+                ? "SEQUENTIAL | P +75 RPM; St2 P H68 N H73; St3 N aim +2.2 | no learning" : "OFF");
     }
     private static int buttons(Gamepad g) {
         return (g.a?A:0)|(g.x?X:0)|(g.y?Y:0)|(g.left_bumper?LB:0)|(g.right_bumper?RB:0)
@@ -156,8 +167,11 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
         sessionStart=now();
         files=new AdaptivePracticeLog(root,model.toJson(),MODES[mode]);
         Pose p=initialPose();
+        stationTrial=mode==0 && station.number()>0 && !resume;
+        planner.stationAverageTrial(stationTrial,p.x(),p.y());
         event("START",(resume?"RESUME":"station "+station.number())+" "+MODES[mode]+" "+modelStatus
-                +" x="+p.x()+" y="+p.y()+" heading="+Math.toDegrees(p.heading()));
+                +" x="+p.x()+" y="+p.y()+" heading="+Math.toDegrees(p.heading())
+                +" stationTrial="+stationTrial+" sequentialOnly=true");
         event("POLLEN_STORAGE","index_ticks="+mech.practicePollenTicks()+" reverse_ms="+IntakeController.REVERSE_MS);
         event("NECTAR_STORAGE","index_ticks="+mech.practiceNectarTicks()+" reverse_ms="+mech.practiceNectarReverseMs()+" third_index=SKIP");
         suggestions();
@@ -254,6 +268,7 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
             files.row("volleys",feedback.volleyRow(i,false));
         event("END",why);
         note=why+" | Grade in launch order per lane.";
+        if (dualVolleyTrial) note+=" Mark retained balls FAILED after a physical check.";
         beltSince=0;
         waitRB=gamepad1.right_bumper;
         previous2=buttons(gamepad2);
@@ -311,7 +326,7 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
             files.row("volleys",feedback.volleyRow(i,true));
             for (int j=0;j<feedback.filled[i];j++) files.row("balls",feedback.ballRow(i,j));
             int oldRevision=next.revision;
-            files.row("learning",feedback.update(i,next,mode!=1));
+            files.row("learning",feedback.update(i,next,mode!=1 && !stationTrial));
             AdaptiveShotModel.Correction c=next.predict(i,volley.x,volley.y,volley.yaw,volley.startV);
             lastChange+=(i==0?"P ":"N ")+(next.revision==oldRevision?"unchanged ":
                     String.format(java.util.Locale.US,"%+.1f RPM H%+.2f T%+.2f +%dms ",
@@ -352,6 +367,9 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
         }
         int pc=mech.countPollen,nc=mech.countNectar;
         if (!ShotFeedback.validLoad(pc,nc) || pc+nc==0) { note="Check bed counts."; return; }
+        if (stationTrial && (station.number()==0 || resume)) {
+            note="Station trial needs a selected station"; return;
+        }
         double yaw=Math.toDegrees(p.heading());
         ShotPlanner.Target side=ShotPlanner.Target.AUDIENCE_SIDE;
         planner.resetPracticePair();
@@ -359,18 +377,32 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
         ShotFeedback candidate=new ShotFeedback(attempt,planner,model);
         planner.freezePractice(candidate.target,candidate.delay);
         ShotPlanner.FirePlan plan=planner.planForLoad(side,p.x(),p.y(),yaw,pc,nc);
+        if (plan.mode!=ShotPlanner.FireMode.SEQUENTIAL) {
+            planner.releasePractice();
+            note="Sequential shot plan required"; return;
+        }
         if (!planner.inHiveZone(side,p.x(),p.y()) || !HiveGuard.reachable(plan,Math.min(105,TurretController.TURRET_LIMIT_DEG))
                 || (vision.getRaisedTarget()!=null && vision.getRaisedTarget()!=side)) {
             planner.releasePractice();
             note="No reachable Red audience shot. Reposition."; return;
         }
         sequence++;
+        if (frames!=null) frames.close();
+        frames=new ShotFrames(files.frameFolder(sequence));
+        frames.start();
         volley=attempt;
         aimTrims=feedRecoveriesLogged=0;
         approachLogged=false;
         timeoutDetail="";
         feedback=candidate;
+        dualVolleyTrial=plan.stationAverageTrial;
+        dualTrialExitBaseline=mech.getPollenExits()+mech.getNectarExits();
+        dualTrialFirstExitAt=-1;
         event("FIRE","Attempt "+sequence+" initial "+pc+"/"+nc+" "+plan.mode);
+        if (plan.stationAverageTrial)
+            event("STATION_DUAL_TRIAL","station="+station.number()+" shared="+plan.sharedTurretDeg
+                    +" pollen="+plan.pollen.turretDeg+" nectar="+plan.nectar.turretDeg
+                    +" pollenRpm="+plan.pollen.rpm);
         mech.setPracticePollenOnly(pc>0 && nc==0);
         mech.setCombinedGains(AdaptivePollenSpeed.combinedProfile(volley.startV));
         mech.setAdaptiveStartVoltage(volley.startV);
@@ -382,7 +414,8 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
             turret.setTunedHive(true,false);
             turret.setPreparedPracticeDeg(plan.pollen.turretDeg,false);
         }
-        practiceDeadline=volley.start+12000;
+        practiceDeadline=volley.start+12000L
+                +(stationTrial ? Math.max(0,pc+nc-2)*3000L : 0);
         note="Firing | right stick click confirms feeding lane empty | Y end | B brake";
     }
 
@@ -504,6 +537,10 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
                     +" counts="+mech.countPollen+"/"+mech.countNectar);
         }
         long ms=now();
+        if (active() && frames!=null) {
+            if (mech.isFlowing()) frames.feeding(ms);
+            frames.extendVolley(ms);
+        }
         // Motor writes can delay the log sample. Replay deadlines with the
         // exact monotonic time passed to IntakeController.update instead.
         if (mech.intakeSample()!=null) files.row("intake",(ms-sessionStart)+","+mech.intakeSample()
@@ -546,8 +583,22 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
                 if (beltSince==0 || Math.abs(ticks-anchorTicks)>=5) { beltSince=ms; anchorTicks=ticks; }
                 else if (ms-beltSince>=750) end("BELT_STALL");
             } else beltSince=0;
-            if (mech.countPollen+mech.countNectar==0) end("EMPTY");
-            else if (mech.isOperationComplete()) end(mech.getOperationStatus().name());
+            // In the one-pair trial a missed wheel dip must not retarget a
+            // physically launched Nectar for an automatic second feed.
+            boolean onePairTrial=dualVolleyTrial && volley.lanes[0].initial==1
+                    && volley.lanes[1].initial==1;
+            if (onePairTrial && dualTrialFirstExitAt<0
+                    && mech.getPollenExits()+mech.getNectarExits()>dualTrialExitBaseline)
+                dualTrialFirstExitAt=ms;
+            if (onePairTrial && dualTrialFirstExitAt>=0
+                    && ms-dualTrialFirstExitAt>=1000) end("DUAL_TRIAL_REVIEW");
+            else if (mech.countPollen+mech.countNectar==0) end("EMPTY");
+            else if (mech.isOperationComplete()) {
+                if (mech.getOperationStatus()==MechController.OperationStatus.FAILED
+                        && !mech.getShotNote().isEmpty())
+                    event("FAIL_DETAIL",mech.getShotNote());
+                end(mech.getOperationStatus().name());
+            }
         }
         telemetry.addData("Inventory","P %d N %d | %s",mech.countPollen,mech.countNectar,mech.intakeStatus());
         telemetry.addData("Last intake",mech.lastIntakeEvent());
@@ -562,12 +613,15 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
             if (mech.practiceNectarCommand()>0)
                 telemetry.addData("Nectar motor request","%.0f RPM | COMBINED",mech.practiceNectarCommand());
             telemetry.addData("Estimated launches","P %d  N %d",mech.getPollenExits(),mech.getNectarExits());
+            if (frames!=null) telemetry.addData("Flight frames",frames.status());
         } else if (grading()) {
             if (!timeoutDetail.isEmpty()) telemetry.addData("Timeout",timeoutDetail);
             telemetry.addData("Review","#%d %s | detected P %d N %d",sequence,
                     ShotFeedback.NAMES[volley.selected]+(feedback.complete()?" | RT confirm":""),
                     volley.lanes[0].estimated,volley.lanes[1].estimated);
             telemetry.addLine(feedback.summary(0)+" "+feedback.summary(1));
+            telemetry.addLine("Extra ball: G2 hold LB(P)/RB(N) + D-pad Up before RT save");
+            if (dualVolleyTrial) telemetry.addLine("Retained ball: LS FAILED after physical check");
             telemetry.addLine("X hit | Y bounce | D-pad long/short/left/right");
             telemetry.addLine("LS failed | RS unknown | LB P / RB N | LT undo | RT save");
         } else {
@@ -589,6 +643,7 @@ public final class AdaptiveShotPracticeRed extends DriveOpMode {
         stopping=true;
         try { super.stop(); }
         finally {
+            if (frames!=null) frames.close();
             if (files!=null) {
                 event("STOP",grading()?"UNCONFIRMED":"END");
                 files.close();

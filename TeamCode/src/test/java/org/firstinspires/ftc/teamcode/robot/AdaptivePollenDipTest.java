@@ -63,6 +63,33 @@ public final class AdaptivePollenDipTest {
         assert d.diagnostic.contains("candidate");
         assert poll(d,2145,true,2700,61,true,180);
         assert !d.event.isEmpty();
+        // Session 1798397817094: first feed begins before the median-rate
+        // history is full. Priming ready RPM must preserve the first exit.
+        d.reset();
+        d.prime(34939,true,3000,3035);
+        d.prime(34992,true,3000,3035);
+        d.prime(35090,false,2829,3035);
+        assert !d.sample(35155,false,2786,3035,89,120,.5,true,326,150,false);
+        int replayExits=d.sample(35224,false,2786,3035,56,120,.5,true,322,150,false)?1:0;
+        assert !d.sample(35545,true,2914,3035,0,120,.5,false,0,150,true);
+        assert !d.sample(35628,true,2914,3035,0,120,.5,false,80,150,true);
+        assert !d.sample(35767,false,2700,3035,115,120,.5,true,185,150,true);
+        if (d.sample(35846,false,2786,3035,33,120,.5,true,186,150,true)) replayExits++;
+        assert !d.sample(36313,true,2957,3035,0,120,.5,false,0,150,true);
+        assert !d.sample(36373,true,3000,3035,0,120,.5,false,70,150,true);
+        assert !d.sample(36592,false,2743,3035,101,120,.5,true,269,150,true);
+        if (d.sample(36672,false,2829,3035,38,120,.5,true,269,150,true)) replayExits++;
+        // The fourth observed launch is a strong short-advance dip whose RPM
+        // has begun to recover on the confirming sample.
+        assert !d.sample(36958,true,2914,3035,0,120,.5,false,0,150,true);
+        assert !d.sample(37191,false,2614,3035,118,120,.5,true,125,150,true);
+        if (d.sample(37257,false,2700,3035,84,120,.5,true,125,150,true)) replayExits++;
+        assert replayExits==4 : "4P observed trace counted "+replayExits;
+        assert d.event.contains("short_advance=true");
+        d.reset();
+        d.prime(36958,true,2914,3035);
+        assert !d.sample(37191,false,2614,3035,118,120,.5,true,119,150,true);
+        assert !d.sample(37257,false,2700,3035,84,120,.5,true,119,150,true);
         System.out.println("Practice Pollen dip replay, rearm and false-exit checks passed");
     }
 }

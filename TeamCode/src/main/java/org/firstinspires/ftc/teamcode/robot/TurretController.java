@@ -250,7 +250,8 @@ public class TurretController {
             encoderless.command(goal,now);commandedDeg=encoderless.goal();writeEncoderless();return;
         }
         if (preparedEnabled && zeroSettling) return;
-        double next=clampTurret(goal),pulse=PreparedTurretAim.pulse(next);
+        double next=clampTurret(goal),pulse=nectarTrial
+                ? PreparedTurretAim.nectarPulse(next) : PreparedTurretAim.adaptivePulse(next);
         if(!preparedEnabled || !tunedHive || fixedStation || !isHomed() || !encoderZeroed
                 || zeroSettling || !Double.isFinite(pulse)) {
             if(nectarTrial)setTurretDeg(next);else setPracticePollenDeg(next);
@@ -408,6 +409,11 @@ public class TurretController {
         return correctDrift(now, eligible && tunedHive && !fixedStation && !nectarTrial, true);
     }
 
+    boolean correctAdaptiveSharedDrift(long now, boolean eligible) {
+        return correctDrift(now,eligible && tunedHive && !fixedStation && !nectarTrial,
+                true,3.5,1.0);
+    }
+
     boolean correctAdaptiveNectarDrift(long now, boolean eligible) {
         // Session 1798246861024 settled 4.30 degrees beyond the Nectar aim.
         // Keep each servo step and the firing gate unchanged.
@@ -434,6 +440,11 @@ public class TurretController {
     }
 
     private boolean correctDrift(long now, boolean eligible, boolean adaptive, double maximumError) {
+        return correctDrift(now,eligible,adaptive,maximumError,Double.NaN);
+    }
+
+    private boolean correctDrift(long now, boolean eligible, boolean adaptive,
+                                 double maximumError, double sharedTolerance) {
         // Correction has its own 300 ms stable-error dwell below. Small encoder
         // vibration must not prevent prefeed recovery; feeding keeps its stricter
         // quiet gate and the original angular tolerance.
@@ -444,8 +455,10 @@ public class TurretController {
             return false;
         }
         double measured = getMeasuredDeg(), error = measured - commandedDeg;
+        double tolerance=Double.isFinite(sharedTolerance) ? sharedTolerance
+                : adaptive && !preparedProfile ? practiceAimLimit(error) : preparedAimTolerance();
         if (!Double.isFinite(error) || Math.abs(measured) > 105
-                || Math.abs(error) <= (adaptive && !preparedProfile?practiceAimLimit(error):preparedAimTolerance())
+                || Math.abs(error) <= tolerance
                 || Math.abs(error) > maximumError) {
             driftSince = -1;
             return false;

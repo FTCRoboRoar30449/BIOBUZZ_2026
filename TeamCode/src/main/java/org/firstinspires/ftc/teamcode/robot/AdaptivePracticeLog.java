@@ -82,6 +82,8 @@ final class AdaptivePracticeLog {
         writer.start();
     }
 
+    File frameFolder(int attempt) { return new File(dir,"shot-"+attempt); }
+
     String status() {
         if (error != null) return "LOG ERROR " + error;
         if (!ready) return closing ? "Closed" : "Opening...";

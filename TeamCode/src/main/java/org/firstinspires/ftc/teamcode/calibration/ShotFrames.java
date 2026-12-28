@@ -9,7 +9,7 @@ import java.util.Arrays;
 import org.firstinspires.ftc.teamcode.robot.LimelightStream;
 
 /** One continuous Limelight recording per accepted shot. All I/O stays on the worker. */
-final class ShotFrames implements Runnable {
+public final class ShotFrames implements Runnable {
     static final int BEFORE_MS = 400, AFTER_MS = 1800;
     private static final int MAX_BUFFER_BYTES = 2 * 1024 * 1024;
     private static final long RESERVE = 128L * 1024 * 1024;
@@ -32,19 +32,19 @@ final class ShotFrames implements Runnable {
         }
     }
 
-    ShotFrames(File folder) { this.folder = folder; }
+    public ShotFrames(File folder) { this.folder = folder; }
 
-    void start() {
+    public void start() {
         running = true;
         new Thread(this, "ShotRoute-Limelight").start();
     }
 
-    void feeding(long now) {
+    public void feeding(long now) {
         if (feedMs < 0) feedMs = now;
     }
 
     // Keep the same time origin across automatic pauses and later launches.
-    void extendVolley(long now) {
+    public void extendVolley(long now) {
         if (feedMs >= 0) afterMs = Math.max(afterMs, now - feedMs + AFTER_MS);
     }
 
@@ -53,9 +53,9 @@ final class ShotFrames implements Runnable {
         return running && !closed && feedMs >= 0 && ms() - feedMs <= afterMs + 1000;
     }
 
-    String status() { return status; }
+    public String status() { return status; }
 
-    void close() {
+    public void close() {
         closed = true;
         Socket socket = active;
         if (socket != null) try { socket.close(); } catch (IOException ignored) { }

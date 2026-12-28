@@ -29,6 +29,30 @@ final class AdaptivePollenDip {
         return rpm<target*.965 || (rpm<target && reference-rpm>=250);
     }
 
+    // The position-rate median needs three samples before it can report a
+    // drop. Keep the independent ready-speed reference during that warmup;
+    // the first ball in session 1798397817094 reached the wheel before the
+    // median was ready. This method cannot create an exit candidate.
+    void prime(long ms, boolean feed, double rpm, double target) {
+        if (!(target>0 && Double.isFinite(target) && Double.isFinite(rpm)
+                && rpm>=target*.6)) {
+            reset();
+            return;
+        }
+        if (feed && !feeding && (lastFeedMs<0 || ms-lastFeedMs>REFERENCE_MS)) reset();
+        if (feed) lastFeedMs=ms;
+        feeding=feed;
+        if (feed && rpm>=.95*target) {
+            readyRpm[next]=Math.min(rpm,target*1.08);
+            readyMs[next]=ms;
+            next=(next+1)%readyRpm.length;
+        }
+        reference=0;
+        for (int i=0;i<readyMs.length;i++)
+            if (ms>=readyMs[i] && ms-readyMs[i]<=REFERENCE_MS)
+                reference=Math.max(reference,readyRpm[i]);
+    }
+
     boolean sample(long ms, boolean feed, double rpm, double target, double dropTps,
                    double threshold, double confirmFraction, boolean eligible,
                    int forwardTicks, double minimumTicks, boolean previousExit) {
@@ -55,9 +79,25 @@ final class AdaptivePollenDip {
             boolean shortAdvance=previousExit && forwardTicks>=100 && forwardTicks<minimumTicks
                     && firstDrop>=.8*threshold && dropTps>=.8*threshold
                     && rpm<firstRpm && reference-rpm>=300;
+            // A strong first slowdown can already be recovering by the next
+            // sample. The fourth observed launch in 1798397817094 had 125
+            // forward ticks, a 300 RPM first loss, and two large position
+            // drops, but its second RPM sample rebounded by 86 RPM.
+            boolean recoveringShortAdvance=previousExit && forwardTicks>=120
+                    && forwardTicks<minimumTicks && firstDrop>=.9*threshold
+                    && dropTps>=.65*threshold && reference-firstRpm>=300
+                    && reference-rpm>=200 && rpm<=firstRpm+100;
+            shortAdvance|=recoveringShortAdvance;
+            // The first logged Pollen exit can occur while the rate median
+            // finishes warming up. Require a sustained, 200 RPM wheel loss,
+            // full forward-belt evidence and a stopped feed to admit a pair
+            // whose position drop narrowly misses the ordinary 75% floor.
+            boolean firstStrongExit=!previousExit && !feed && forwardTicks>=minimumTicks
+                    && firstDrop>=.7*threshold && dropTps>=.4*threshold
+                    && reference-firstRpm>=200 && reference-rpm>=200;
             if (ms>candidateMs && ms-candidateMs<=CONFIRM_MS
                     && reference-rpm>=120 && low(rpm,target)
-                    && Math.max(firstDrop,dropTps)>=.75*threshold
+                    && (Math.max(firstDrop,dropTps)>=.75*threshold || firstStrongExit)
                     && (firstDrop+dropTps)*.5>=threshold*confirmFraction
                     && forwardTicks>0 && ((standardCandidate && forwardTicks>=minimumTicks) || shortAdvance)) {
                 String confirmed="ref_rpm="+Math.round(reference)+" low_rpm="+Math.round(Math.min(firstRpm,rpm))

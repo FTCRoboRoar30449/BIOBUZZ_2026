@@ -553,7 +553,17 @@ public class MechController {
         stopShooterMotors();
         // Manual setup pages may have moved either bed since the last update.
         lastConveyorPollen = lastConveyorNectar = -1;
-        shotLoad.start(System.nanoTime() / 1000000L);
+        int minReverseTicks = shooter.adaptiveVolley() && totalBalls() > 1
+                ? IntakeController.ShotLoad.MULTI_MIN_REVERSE_TICKS : 0;
+        // A leading Nectar escaped during wheel spin-up at Station 3 even
+        // though both bed sensors still saw the following balls. Stage this
+        // multi-ball trial farther back before the first wheel start.
+        if (minReverseTicks > 0 && countPollen == 0 && countNectar >= 2
+                && feedProgress.sequence() == 0 && Math.abs(poseX - 72) <= 1
+                && Math.abs(poseY - 24) <= 1)
+            minReverseTicks = IntakeController.ShotLoad.STATION_THREE_NECTAR_MIN_REVERSE_TICKS;
+        shotLoad.start(System.nanoTime() / 1000000L,
+                robot.conveyorMot.getCurrentPosition(), minReverseTicks);
         if (!isShotLoading()) {
             setBedsUp();
             return;
@@ -567,7 +577,28 @@ public class MechController {
 
     public boolean serviceShotLoad() {
         if (!isShotLoading()) return false;
-        if (shotLoad.elapsed(System.nanoTime() / 1000000L)) cancelShotLoad();
+        long now = System.nanoTime() / 1000000L;
+        int beltTicks = robot.conveyorMot.getCurrentPosition();
+        if (shotLoad.elapsed(now, beltTicks)) {
+            boolean shortReverse = shotLoad.shortReverse(now, beltTicks);
+            int reversed = shotLoad.reverseTicks(beltTicks);
+            double nectarLeft=Double.NaN,nectarRight=Double.NaN;
+            boolean checkNectarBed=shooter.adaptiveVolley() && countNectar>=2 && countPollen==0;
+            if (checkNectarBed) {
+                nectarLeft=robot.sensorNectarL.getDistance(org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.MM);
+                nectarRight=robot.sensorNectarR.getDistance(org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.MM);
+            }
+            boolean unseated=checkNectarBed && !HiveGuard.multiNectarBedSeated(nectarLeft,nectarRight);
+            cancelShotLoad();
+            if (shortReverse || unseated) {
+                setState(MechState.IDLE);
+                operationStatus = OperationStatus.FAILED;
+                shotNote = shortReverse
+                        ? "Pre-shot retraction short: " + reversed + " ticks; check ball position"
+                        : String.format(java.util.Locale.US,
+                        "Nectar bed uneven %.0f/%.0f mm; reseat load before shooting",nectarLeft,nectarRight);
+            }
+        }
         // Finish this loop with both beds engaged and all motors stopped.
         return true;
     }
@@ -1006,6 +1037,10 @@ public class MechController {
         if (n < 3) {
             h[n] = actual;
             if (pollen) histNP = n + 1; else histNN = n + 1;
+            if (pollen && adaptivePollenDip!=null && countPollen>0)
+                adaptivePollenDip.prime(rawPosMs,flowing,
+                        RobotHardware.ticksPerSecToRpm(vPollenTps),
+                        RobotHardware.ticksPerSecToRpm(target));
             return false;
         }
         // Reference is the MEDIAN of the last three, not the single previous
@@ -1168,9 +1203,12 @@ public class MechController {
                 if ((wasPollen || wasNectar) && (wasPollen != nextP || wasNectar != nextN)) {
                     // Disarm the old lane before changing the bed or turret. Never
                     // carry a confirmed RPM dwell into a different feed pattern.
+                    boolean keepRemainingWheel = wasPollen && wasNectar && nextP != nextN;
                     haltFlow();
                     stopFeedConveyor();
-                    stopShooterMotors();
+                    // In a mixed burst, one barrel can exit before the other.
+                    // Preserve the remaining wheel's speed for its solo handoff.
+                    if (!keepRemainingWheel) stopShooterMotors();
                     setBedsUp();
                     pairWait = -1;
                     return;
@@ -1309,6 +1347,15 @@ public class MechController {
                     } else if (!overlap && !moving && !flowAnchorValid) {
                         if (pairWait < 0) pairWait = now;
                         if (now - pairWait >= 1800) {
+                            if (lastPlan.stationAverageTrial) {
+                                haltFlow();
+                                stopFeedConveyor();
+                                stopShooterMotors();
+                                setBedsUp();
+                                operationStatus = OperationStatus.FAILED;
+                                shotNote = "Station dual trial aim not acquired";
+                                return;
+                            }
                             shooter.sequentialOnly();
                             haltFlow();
                             stopFeedConveyor();
@@ -1375,9 +1422,10 @@ public class MechController {
                     hold = "Waiting for full pollen RPM";
                 else nextIndex = done;
             }
+            boolean stationDualTrial = lastPlan != null && lastPlan.stationAverageTrial;
             if (shooter.practice() && hold == null && !flowAnchorValid
-                    && ((dipArmP && !HiveGuard.reachedTrialSpeed(vPollenTps,targetPollenTps))
-                    || (dipArmN && !HiveGuard.reachedTrialSpeed(vNectarTps,targetNectarTps))))
+                    && ((dipArmP && !HiveGuard.firstPracticeFeedSpeed(vPollenTps,targetPollenTps,stationDualTrial))
+                    || (dipArmN && !HiveGuard.firstPracticeFeedSpeed(vNectarTps,targetNectarTps,stationDualTrial))))
                 hold = "Waiting for full wheel speed";
             volleyOpen = hold == null;
             shotNote = !volleyOpen ? hold : holdTick ? "Feeding (one encoder tick)" : "Feeding";
@@ -1605,13 +1653,16 @@ public class MechController {
 
     boolean correctPracticeAim(long now) {
         ShotPlanner.Ball lane=HiveGuard.singleAimLane(dipArmP,dipArmN,countPollen,countNectar);
+        boolean shared=lastPlan!=null && lastPlan.stationAverageTrial
+                && dipArmP && dipArmN && countPollen>0 && countNectar>0;
         double speed=lane==ShotPlanner.Ball.NECTAR?vNectarTps:vPollenTps;
         boolean eligible = shooter.adaptiveVolley() && currentState == MechState.SHOOTING_HIVE
-                && lastPlan != null && lane!=null
+                && lastPlan != null && (lane!=null || shared)
                 && HiveGuard.aimCorrectionAllowed(flowing,isShotLoading(),hiveMoving())
                 && (lane==ShotPlanner.Ball.NECTAR?targetNectarTps:targetPollenTps)>0
                 && Double.isFinite(speed) && speed>0;
-        boolean corrected=lane==ShotPlanner.Ball.NECTAR ? turret.correctAdaptiveNectarDrift(now,eligible)
+        boolean corrected=shared ? turret.correctAdaptiveSharedDrift(now,eligible)
+                : lane==ShotPlanner.Ball.NECTAR ? turret.correctAdaptiveNectarDrift(now,eligible)
                 : turret.correctAdaptivePollenDrift(now,eligible);
         if(corrected) {
             // Preserve the volley/count/travel history. "Has fed" does not
@@ -1621,6 +1672,7 @@ public class MechController {
             aimRecoveryBedsReadyMs=now+150;
             volleyOpen=false;
             hiveGuard.reset();
+            pairWait=-1;
             logTrialEvent("Aim recovery: beds engaged; belt stopped; remaining="+countPollen+"/"+countNectar);
         }
         return corrected;
@@ -2472,6 +2524,17 @@ public class MechController {
         // Capture evidence even if an entrance trigger never arrives. These
         // snapshots are diagnostic only and never arm or count a bed crossing.
         boolean sampledBeds=sampleEdges || intake.checkPlacement();
+        // A staged next Pollen can move while storage owns the shared belt.
+        // Observe the beds during that interval without arming an edge or
+        // changing inventory, so the next physical trial can distinguish
+        // a second arrival from motion of the ball already being stored.
+        if (adaptiveIntake && receiving && intake.storageTransaction() && !sampledBeds) {
+            long now=System.nanoTime()/1000000L;
+            if (now>=nextIdleBedSample) {
+                sampledBeds=true;
+                nextIdleBedSample=now+100;
+            }
+        }
         if (adaptiveIntake && receiving && !intake.busy() && !sampledBeds) {
             long now=System.nanoTime()/1000000L;
             if (now>=nextIdleBedSample) {
