@@ -1,0 +1,31 @@
+# Shared turret trial estimates: all mixed counts at Station 1, spatial/heading 1P+1N controls.
+# Only geometries with both baseline solutions and <=15 degree barrel aim gap are listed.
+# Set physical_confirmed=YES only after physically reconciling both lanes.
+ball,mode,x,y,heading,p_hood,p_rpm,n_hood,n_rpm,turret,p_fired,p_missed,n_fired,n_missed,planned_p,planned_n,volts_start,volts_min,actual_x,actual_y,actual_heading,physical_confirmed,p_grades,n_grades,notes,station
+BOTH,SIMULTANEOUS,48,24,90,70.0,3035,71.0,3200,+17.36,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,1
+BOTH,SIMULTANEOUS,48,24,90,70.0,3035,71.0,3200,+17.36,,,,,1,2,,,,,,,,,Shared aim estimate; verify both lanes physically,1
+BOTH,SIMULTANEOUS,48,24,90,70.0,3035,71.0,3200,+17.36,,,,,2,1,,,,,,,,,Shared aim estimate; verify both lanes physically,1
+BOTH,SIMULTANEOUS,48,24,90,70.0,3035,71.0,3200,+17.36,,,,,1,3,,,,,,,,,Shared aim estimate; verify both lanes physically,1
+BOTH,SIMULTANEOUS,48,24,90,70.0,3035,71.0,3200,+17.36,,,,,2,2,,,,,,,,,Shared aim estimate; verify both lanes physically,1
+BOTH,SIMULTANEOUS,48,24,90,70.0,3035,71.0,3200,+17.36,,,,,3,1,,,,,,,,,Shared aim estimate; verify both lanes physically,1
+BOTH,SIMULTANEOUS,60,24,90,70.0,3010,72.0,3160,-5.62,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,2
+BOTH,SIMULTANEOUS,60,24,90,70.0,3010,72.0,3160,-5.62,,,,,2,2,,,,,,,,,Shared aim estimate; verify both lanes physically,2
+BOTH,SIMULTANEOUS,72,24,90,65.0,3090,67.5,3030,-44.62,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,3
+BOTH,SIMULTANEOUS,84,24,90,66.0,3145,73.0,3121,-41.08,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,4
+BOTH,SIMULTANEOUS,84,19,90,67.0,3080,71.0,3200,-46.52,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,5
+BOTH,SIMULTANEOUS,72,19,90,64.9,3105,68.2,3118,-34.80,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,6
+BOTH,SIMULTANEOUS,60,19,90,67.0,2990,72.5,3180,-5.50,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,7
+BOTH,SIMULTANEOUS,48,19,90,68.1,3069,70.3,3236,+14.08,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,8
+BOTH,SIMULTANEOUS,42,19,90,68.0,3085,71.0,3270,+23.16,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,9
+BOTH,SIMULTANEOUS,42,19,90,68.0,3085,71.0,3270,+23.16,,,,,2,2,,,,,,,,,Shared aim estimate; verify both lanes physically,9
+BOTH,SIMULTANEOUS,42,29,90,71.0,2997,72.2,3183,+31.57,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,10
+BOTH,SIMULTANEOUS,54,29,90,72.0,2954,74.1,3111,+7.35,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,11
+BOTH,SIMULTANEOUS,66,29,90,70.2,2980,73.5,3050,-25.49,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,12
+BOTH,SIMULTANEOUS,78,29,90,68.0,3053,72.9,3053,-47.91,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,13
+BOTH,SIMULTANEOUS,84,29,90,67.3,3094,73.6,3092,-50.58,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,14
+BOTH,SIMULTANEOUS,48,24,0,71.0,3043,73.0,2971,-77.39,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,
+BOTH,SIMULTANEOUS,48,24,45,72.0,3003,74.0,2961,-28.75,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,
+BOTH,SIMULTANEOUS,48,24,135,74.0,2965,70.0,3041,+70.54,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,
+BOTH,SIMULTANEOUS,60,24,0,71.0,3043,74.0,2961,-98.76,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,
+BOTH,SIMULTANEOUS,60,24,45,72.0,3003,75.0,2942,-51.67,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,
+BOTH,SIMULTANEOUS,60,24,135,75.0,2947,72.0,3000,+48.72,,,,,1,1,,,,,,,,,Shared aim estimate; verify both lanes physically,

@@ -19,6 +19,7 @@ public abstract class DriveOpMode extends OpMode {
     private final ActiveHold hold = new ActiveHold();
     private long lastUpdate;
     private boolean poseInitialized;
+    private Pose latestPose;
 
     protected abstract Pose initialPose();
     protected abstract DrivePowers request(Pose pose);
@@ -26,6 +27,9 @@ public abstract class DriveOpMode extends OpMode {
     protected double powerLimit() {
         return 1.0;
     }
+
+    // Pose controllers already close their own position loop and must receive their full command.
+    protected boolean directPoseDrive() { return false; }
 
     protected boolean brakeHeld() {
         return false;
@@ -60,7 +64,9 @@ public abstract class DriveOpMode extends OpMode {
     }
 
     // INIT only. Wait for READY and a fresh sample when a stationary start changes.
-    protected final void resetInitialPose() { poseInitialized = false; }
+    protected final void resetInitialPose() { poseInitialized = false; latestPose = null; }
+
+    protected final Pose currentPose() { return latestPose; }
 
     private MotionState updatePose() {
         if (follower.holding() || follower.following()) follower.update();
@@ -68,6 +74,7 @@ public abstract class DriveOpMode extends OpMode {
         GoBildaPinpointDriver.DeviceStatus status = pinpoint.getDeviceStatus();
         telemetry.addData("Pinpoint", status);
         if (status != GoBildaPinpointDriver.DeviceStatus.READY) {
+            latestPose = null;
             return null;
         }
         if (!poseInitialized) {
@@ -83,8 +90,10 @@ public abstract class DriveOpMode extends OpMode {
         if (!Double.isFinite(pose.x()) || !Double.isFinite(pose.y()) || !Double.isFinite(pose.heading())
                 || !Double.isFinite(velocity.vx) || !Double.isFinite(velocity.vy)
                 || !Double.isFinite(velocity.omega)) {
+            latestPose = null;
             return null;
         }
+        latestPose = pose;
         return state;
     }
 
@@ -121,6 +130,16 @@ public abstract class DriveOpMode extends OpMode {
             }
             telemetry.addLine("Pedro position hold");
             updateMechanisms(true);
+            return;
+        }
+        if (directPoseDrive()) {
+            if (follower.holding()) follower.stop();
+            hold.reset();
+            drive.drive(input, true);
+            updateMechanisms(true);
+            telemetry.addData("CSV wheel power", "%.2f / %.2f / %.2f / %.2f",
+                    drive.wheelPowers[0], drive.wheelPowers[1],
+                    drive.wheelPowers[2], drive.wheelPowers[3]);
             return;
         }
         // Manual motion keeps V2's existing push compensation.

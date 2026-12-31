@@ -36,6 +36,33 @@ public final class ShotLoadTravelTest {
         assert HiveGuard.multiNectarBedSeated(6.36,6.36);
         assert !HiveGuard.multiNectarBedSeated(25.16,6.36);
         assert !HiveGuard.multiNectarBedSeated(Double.NaN,6.36);
+        assert IntakeController.ShotLoad.MULTI_NECTAR_MIN_REVERSE_TICKS==stationThree;
+        load.cancel();
+        load.start(6000, 3000, stationThree);
+        assert !load.seatedEnough(6399, 2440, true); // Time gate still applies.
+        assert !load.seatedEnough(6489, 2342, true); // First seated sample at 658 ticks.
+        assert load.seatedEnough(6539, 2270, true); // Stop before the pair over-retracts.
+        assert !load.shortReverse(6539, 2270); // Early seating is a valid exception to 1200 ticks.
+        load.cancel();
+        load.start(7000, 3000, stationThree);
+        assert !load.seatedEnough(7489, 2342, true);
+        assert !load.seatedEnough(7510, 2300, false); // A lost sensor resets the dwell.
+        assert !load.seatedEnough(7550, 2240, true);
+        assert !load.seatedEnough(7580, 2180, true);
+        assert load.elapsed(7800, 1790); // Fixed-travel fallback remains.
+        load.cancel();
+        assert HiveGuard.checkMultiNectarBed(true,2); // mixed and Nectar-only use the same bed gate
+        assert !HiveGuard.checkMultiNectarBed(true,1);
+        assert !HiveGuard.checkMultiNectarBed(false,2);
+        assert HiveGuard.cellBedSeated(12,18);
+        assert !HiveGuard.cellBedSeated(45,6);
+        assert !HiveGuard.cellBedSeated(Double.NaN,6);
+        assert !HiveGuard.cellBedSeated(-1,6);
+        load.cancel();
+        load.start(8000, 0, 0, true);
+        assert load.elapsed(8400, -400); // Seating can extend a single-ball preload.
+        assert !load.deadlineReached(8400);
+        assert load.deadlineReached(9100); // Never wait indefinitely for a bed sensor.
         System.out.println("Shot load travel gate PASS");
     }
 }

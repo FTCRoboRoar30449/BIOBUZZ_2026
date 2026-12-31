@@ -14,6 +14,8 @@ final class PracticeLog {
     static final String SCORES = "attempt,lane,status,reason,initial,estimated_launched,launched,scored,"
             + "x_in,y_in,heading_deg,volts_start,volts_first_feed,volts_min,sag_v,"
             + "rpm_first_feed,rpm_min_feed,rpm_max_feed,largest_rpm_drop,feed_ms,elapsed_ms,dual_fed";
+    static final String COMMANDS = "attempt,source,mode,x_in,y_in,heading_deg,volts,"
+            + "p_hood_deg,p_rpm,p_turret_deg,n_hood_deg,n_rpm,n_turret_deg,shared_turret_deg";
     final String id;
     private final ArrayBlockingQueue<String> pending = new ArrayBlockingQueue<>(1024);
     private final Thread thread;
@@ -34,6 +36,7 @@ final class PracticeLog {
 
     void sample(String row) { offer("S"+row); }
     void result(String row) { offer("R"+row); }
+    void command(String row) { offer("C"+row); }
     private void offer(String row) {
         if (closing || error != null) return;
         if (!pending.offer(row)) error="CSV queue full. Stop and check storage.";
@@ -42,22 +45,24 @@ final class PracticeLog {
     private void write(File dir) throws Exception {
         if (!dir.mkdirs() || dir.getUsableSpace()<32L*1024*1024) throw new IOException("Check practice storage");
         try (BufferedWriter samples=new BufferedWriter(new FileWriter(new File(dir,"samples.csv")));
-             BufferedWriter results=new BufferedWriter(new FileWriter(new File(dir,"results.csv")))) {
+             BufferedWriter results=new BufferedWriter(new FileWriter(new File(dir,"results.csv")));
+             BufferedWriter commands=new BufferedWriter(new FileWriter(new File(dir,"commands.csv")))) {
             samples.write(SAMPLES+"\n"); results.write(SCORES+"\n");
-            samples.flush(); results.flush();
+            commands.write(COMMANDS+"\n");
+            samples.flush(); results.flush(); commands.flush();
             ready=true;
             long next=0;
             while (!closing || !pending.isEmpty()) {
                 String line=pending.poll(50,TimeUnit.MILLISECONDS);
                 boolean result=line!=null && line.charAt(0)=='R';
                 if (line!=null) {
-                    BufferedWriter file=result?results:samples;
+                    BufferedWriter file=result?results:line.charAt(0)=='C'?commands:samples;
                     file.write(line,1,line.length()-1);
                     file.newLine();
                 }
                 long now=System.nanoTime()/1000000L;
                 if (result || now>=next) {
-                    samples.flush(); results.flush();
+                    samples.flush(); results.flush(); commands.flush();
                     next=now+500;
                     if (dir.getUsableSpace()<16L*1024*1024) throw new IOException("Low practice storage");
                 }

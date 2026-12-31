@@ -93,6 +93,8 @@ public class MechController {
     void setCombinedGains(boolean active) { combinedGains=active; }
     private boolean practiceBenchGains;
     private boolean practicePollenOnly;
+    private boolean cellCalibrationTrial;
+    void setCellCalibrationTrial(boolean active) { cellCalibrationTrial=active; }
     void setPracticePollenOnly(boolean active) { practicePollenOnly = active; }
     void setPracticeBenchGains(boolean active) { practiceBenchGains=active; }
     void enablePracticePollenControl() {
@@ -107,7 +109,8 @@ public class MechController {
     String practiceNectarDipDiagnostic="";
     int confirmPracticeLaneEmpty() {
         if(adaptivePollenDip==null || currentState!=MechState.SHOOTING_HIVE
-                || !flowAnchorValid || isShotLoading() || hiveMoving() || dipArmP==dipArmN) return 0;
+                || !practiceFeedStarted || flowing || isShotLoading() || hiveMoving()
+                || dipArmP==dipArmN) return 0;
         if(dipArmP && countPollen>0) { countPollen=0; return 1; }
         if(dipArmN && countNectar>0) { countNectar=0; return 2; }
         return 0;
@@ -225,7 +228,9 @@ public class MechController {
     private String shotNote = "";
     private final HiveGuard hiveGuard = new HiveGuard();
     public static long HIVE_STEADY_MS = 150, HIVE_READY_MS = 80;
+    private static final long ARMED_REPEAT_NECTAR_READY_MS = 250;
     private boolean hiveDriveBusy, hivePoseAvailable = true;
+    private boolean movingDualTrial;
     private ShotPlanner.Target hiveTarget;
     private ShotPlanner.Target requiredHiveSide;
     public void requireHiveSide(ShotPlanner.Target side) { requiredHiveSide = side; }
@@ -236,7 +241,11 @@ public class MechController {
         hiveDriveBusy = busy;
     }
 
+    void setMovingDualTrial(boolean enabled) { movingDualTrial=enabled; }
+
     private boolean hiveMoving() {
+        if (movingDualTrial) return !poseValid || !hivePoseAvailable
+                || speedInPerSec>12 || turnDegPerSec>30;
         return hiveDriveBusy || !steadyOrDisabled();
     }
 
@@ -327,6 +336,7 @@ public class MechController {
     }
 
     public double getSpeedInPerSec() { return speedInPerSec; }
+    public double getTurnDegPerSec() { return turnDegPerSec; }
 
     public void update() {
         long nowMs = System.currentTimeMillis();
@@ -360,8 +370,13 @@ public class MechController {
             // outside the Red shot map's spatial interpolation window.
             boolean adaptiveAim = practicePollenOnly && adaptivePollenSpeed != null && shooter.adaptiveVolley()
                     && countPollen > 0 && countNectar == 0;
+            // The armed moving trial can begin beyond the narrow stationary
+            // Red shot-map heading window. Its inverse turret pulse map is
+            // robot-relative; retain that map and measured-angle recovery.
             boolean tuned = currentState == MechState.SHOOTING_HIVE && poseValid
-                    && (adaptiveAim || shooter.usesShotMap(side, poseX, poseY, poseHeadingDeg));
+                    && (adaptiveAim || (movingDualTrial && shooter.adaptiveVolley())
+                        || (cellCalibrationTrial && shooter.adaptiveVolley())
+                        || shooter.usesShotMap(side, poseX, poseY, poseHeadingDeg));
             turret.setTunedHive(tuned, countNectar > 0 && ((!HIVE_CONTINUOUS && !shooter.practice()) || countPollen == 0));
         }
         vision.serviceDashboardStream();
@@ -517,6 +532,8 @@ public class MechController {
         haltFlow();
         cellTipped = false;
         pollenExits = 0; nectarExits = 0;
+        firstNectarReserveLogged = false;
+        practiceFeedStarted = false;
         feedProgress.reset();
         pollenExitsAtArm = 0; nectarExitsAtArm = 0;
         pollenDipLow = true; nectarDipLow = true;
@@ -555,15 +572,13 @@ public class MechController {
         lastConveyorPollen = lastConveyorNectar = -1;
         int minReverseTicks = shooter.adaptiveVolley() && totalBalls() > 1
                 ? IntakeController.ShotLoad.MULTI_MIN_REVERSE_TICKS : 0;
-        // A leading Nectar escaped during wheel spin-up at Station 3 even
-        // though both bed sensors still saw the following balls. Stage this
-        // multi-ball trial farther back before the first wheel start.
-        if (minReverseTicks > 0 && countPollen == 0 && countNectar >= 2
-                && feedProgress.sequence() == 0 && Math.abs(poseX - 72) <= 1
-                && Math.abs(poseY - 24) <= 1)
-            minReverseTicks = IntakeController.ShotLoad.STATION_THREE_NECTAR_MIN_REVERSE_TICKS;
+        // The same leading-Nectar escape occurred in a mixed 2P/2N shot.
+        // Retract multi-Nectar loads before either wheel spins, then verify
+        // both Nectar bed sensors rather than trusting software inventory.
+        if (HiveGuard.checkMultiNectarBed(shooter.adaptiveVolley(),countNectar))
+            minReverseTicks = IntakeController.ShotLoad.MULTI_NECTAR_MIN_REVERSE_TICKS;
         shotLoad.start(System.nanoTime() / 1000000L,
-                robot.conveyorMot.getCurrentPosition(), minReverseTicks);
+                robot.conveyorMot.getCurrentPosition(), minReverseTicks, cellCalibrationTrial);
         if (!isShotLoading()) {
             setBedsUp();
             return;
@@ -579,24 +594,53 @@ public class MechController {
         if (!isShotLoading()) return false;
         long now = System.nanoTime() / 1000000L;
         int beltTicks = robot.conveyorMot.getCurrentPosition();
-        if (shotLoad.elapsed(now, beltTicks)) {
-            boolean shortReverse = shotLoad.shortReverse(now, beltTicks);
+        boolean checkNectarBed=HiveGuard.checkMultiNectarBed(shooter.adaptiveVolley(),countNectar);
+        boolean cellPollen=cellCalibrationTrial && countPollen>0;
+        boolean cellNectar=cellCalibrationTrial && countNectar>0;
+        double pollenLeft=Double.NaN,pollenRight=Double.NaN;
+        double nectarLeft=Double.NaN,nectarRight=Double.NaN;
+        if (cellPollen) {
+            pollenLeft=robot.sensorPollenL.getDistance(org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.MM);
+            pollenRight=robot.sensorPollenR.getDistance(org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.MM);
+        }
+        if (checkNectarBed || cellNectar) {
+            nectarLeft=robot.sensorNectarL.getDistance(org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.MM);
+            nectarRight=robot.sensorNectarR.getDistance(org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.MM);
+        }
+        boolean pollenSeated=!cellPollen || HiveGuard.cellBedSeated(pollenLeft,pollenRight);
+        boolean nectarSeated=!cellNectar || (checkNectarBed
+                ? HiveGuard.multiNectarBedSeated(nectarLeft,nectarRight)
+                : HiveGuard.cellBedSeated(nectarLeft,nectarRight));
+        if (cellPollen || cellNectar) {
+            String p=cellPollen?String.format(java.util.Locale.US,"P %.0f/%.0f %s",
+                    pollenLeft,pollenRight,pollenSeated?"OK":"WAIT"):"P --";
+            String n=cellNectar?String.format(java.util.Locale.US,"N %.0f/%.0f %s",
+                    nectarLeft,nectarRight,nectarSeated?"OK":"WAIT"):"N --";
+            shotNote="Pre-shot seat " + p + " " + n + " mm";
+        }
+        boolean seatedEarly=checkNectarBed && shotLoad.seatedEnough(now,beltTicks,
+                HiveGuard.multiNectarBedSeated(nectarLeft,nectarRight));
+        boolean seatReady=pollenSeated && nectarSeated;
+        if ((cellPollen || cellNectar) && !seatReady && !shotLoad.deadlineReached(now))
+            return true;
+        if ((seatedEarly && seatReady) || shotLoad.elapsed(now, beltTicks)
+                || ((cellPollen || cellNectar) && shotLoad.deadlineReached(now))) {
+            boolean shortReverse = !seatedEarly && shotLoad.shortReverse(now, beltTicks);
             int reversed = shotLoad.reverseTicks(beltTicks);
-            double nectarLeft=Double.NaN,nectarRight=Double.NaN;
-            boolean checkNectarBed=shooter.adaptiveVolley() && countNectar>=2 && countPollen==0;
-            if (checkNectarBed) {
-                nectarLeft=robot.sensorNectarL.getDistance(org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.MM);
-                nectarRight=robot.sensorNectarR.getDistance(org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.MM);
-            }
-            boolean unseated=checkNectarBed && !HiveGuard.multiNectarBedSeated(nectarLeft,nectarRight);
+            boolean unseated=!seatReady || (checkNectarBed
+                    && !HiveGuard.multiNectarBedSeated(nectarLeft,nectarRight));
+            String seatStatus=shotNote;
             cancelShotLoad();
             if (shortReverse || unseated) {
                 setState(MechState.IDLE);
                 operationStatus = OperationStatus.FAILED;
                 shotNote = shortReverse
                         ? "Pre-shot retraction short: " + reversed + " ticks; check ball position"
+                        : cellPollen || cellNectar
+                        ? "Pre-shot bed unseated; " + seatStatus + "; inspect load"
                         : String.format(java.util.Locale.US,
-                        "Nectar bed uneven %.0f/%.0f mm; reseat load before shooting",nectarLeft,nectarRight);
+                        "Nectar bed uneven %.0f/%.0f mm; reseat load before shooting",
+                        nectarLeft,nectarRight);
             }
         }
         // Finish this loop with both beds engaged and all motors stopped.
@@ -887,6 +931,8 @@ public class MechController {
     private boolean pollenDipLow = true, nectarDipLow = true;
     private int pollenExits = 0, nectarExits = 0;
     private int pollenExitsAtArm = 0, nectarExitsAtArm = 0;
+    private boolean firstNectarReserveLogged = false;
+    private boolean practiceFeedStarted = false;
 
     private double vPollenTps = 0, vNectarTps = 0;
     public double getPollenTps() { return vPollenTps; }
@@ -1265,7 +1311,7 @@ public class MechController {
             // Cable clearance is checked independently. Aim and wheel acceleration
             // share the preparation window; only feeding waits for settled aim.
             turret.setPreparedPracticeDeg(turretDeg,HiveGuard.preparedMotionAllowed(
-                    flowing,finiteSpeeds,now,aimRecoveryBedsReadyMs));
+                    flowing,finiteSpeeds,now,aimRecoveryBedsReadyMs),movingDualTrial,now);
             aimSpinHold=!finiteSpeeds;
             if(aimSpinHold) {
                 robot.pollenShootingMot.setPower(0);
@@ -1278,8 +1324,16 @@ public class MechController {
         else turret.setTurretDeg(turretDeg);
         if (nectarOnly) {
             robot.hoodNectar.setPosition(HoodMap.nectarPos(hoodDeg));
-            targetNectarTps = RobotHardware.rpmToTicksPerSec(rpm);
-            if(!aimSpinHold)setNectarShotSpeed(rpm);
+            double reserve=HiveGuard.armedFirstNectarReserve(rpm,hoodDeg,
+                    movingDualTrial && shooter.adaptiveVolley(),true,nectarExits);
+            double nectarRequestRpm=rpm+reserve;
+            if (reserve>0 && !firstNectarReserveLogged) {
+                logTrialEvent("First Nectar speed reserve base="+Math.round(rpm)
+                        +" reserve="+Math.round(reserve)+" rpm");
+                firstNectarReserveLogged=true;
+            }
+            targetNectarTps = RobotHardware.rpmToTicksPerSec(nectarRequestRpm);
+            if(!aimSpinHold)setNectarShotSpeed(nectarRequestRpm);
         } else {
             robot.hoodPollen.setPosition(HoodMap.pollenPos(hoodDeg));
             targetPollenTps = RobotHardware.rpmToTicksPerSec(rpm);
@@ -1401,6 +1455,13 @@ public class MechController {
                     nectarReady &= HiveGuard.nearTrialSpeed(vNectarTps,targetNectarTps);
                     practiceWait += extra;
                 }
+                // A first Nectar launch can dip the wheel. Require a fresh,
+                // full-speed dwell before restarting its belt for the next
+                // ball; the first feed and other lanes retain their gates.
+                if (nectarOnly && !flowing) {
+                    nectarReady &= HiveGuard.reachedTrialSpeed(vNectarTps,targetNectarTps);
+                    practiceWait = Math.max(practiceWait,ARMED_REPEAT_NECTAR_READY_MS);
+                }
             }
             // Include overspeed in the dwell, so feeding cannot start on a
             // transient crossing as the wheel slows. Also guard every restart.
@@ -1484,6 +1545,7 @@ public class MechController {
                 }
             }
             flowing = true;
+            if (shooter.practice()) practiceFeedStarted = true;
             if (!setupVolley) robot.conveyorMot.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             robot.conveyorMot.setPower(nectarOnly ? NECTAR_CONVEYOR_POWER : CONVEYOR_POWER);
         } else {
@@ -1502,10 +1564,14 @@ public class MechController {
         else countFlowByBeltTravel(hive);
         if(hive && shooter.adaptiveVolley() && adaptivePollenDip!=null) {
             int selected=(dipArmP?1:0)|(dipArmN?2:0);
+            int observed=selected==3?pollenExits+nectarExits:selected==1?pollenExits:nectarExits;
+            int remaining=selected==3?countPollen+countNectar:selected==1?countPollen:countNectar;
+            int pitch=selected==3?Math.max(ticksPerBall(true),ticksPerBall(false)):
+                    ticksPerBall(selected==1);
             FeedProgressGuard.Action action=feedProgress.sample(now,selected,
-                    selected==1?pollenExits:nectarExits,selected==1?countPollen:countNectar,
+                    observed,remaining,
                     flowing,volleyOpen&&!hiveMoving(),robot.conveyorMot.getCurrentPosition(),
-                    ticksPerBall(selected==1));
+                    pitch);
             if(action!=FeedProgressGuard.Action.NONE) {
                 flowing=volleyOpen=false;
                 stopFeedConveyor();setBedsUp();
@@ -2073,7 +2139,8 @@ public class MechController {
     // timeout, so "spinning but not feeding" otherwise looks the same however
     // it was caused. Reads only state this loop already computed.
     public String beltBlockReason() {
-        if (isShotLoading()) return "loading before spin-up";
+        if (isShotLoading()) return cellCalibrationTrial && !shotNote.isEmpty()
+                ? shotNote : "loading before spin-up";
         if (flowing || shotOwnsBelt()) return "feeding";
         if (!isShootingState(currentState)) return "not shooting";
         if (REQUIRE_HOMED && !turret.isHomed()) return "turret not homed";
@@ -2081,7 +2148,7 @@ public class MechController {
         if (totalBalls() <= 0) return "tunnel empty";
         if (!targetSeen) return "no CELL: pose not in a hive zone";
         if (shotNote != null && shotNote.startsWith("holding fire:")) return shotNote;
-        if (FIRE_ONLY_WHEN_STEADY && !isSteadyEnoughToFire()) {
+        if (hiveMoving()) {
             return String.format(Locale.US, "moving %.1f in/s", speedInPerSec);
         }
         if (!turret.isSettled()) return "turret settling";
@@ -2570,6 +2637,12 @@ public class MechController {
         else if (confirmed != 0) countNectar++;
         if (confirmed != 0) lastIntakeEvent = "Bed confirmed " + VisionController.colorName(confirmed);
         if (rejected != intake.rejected) lastIntakeEvent = "Rejected ball";
+        int unverified=intake.unverifiedBedArrival(intakeMs,sampledBeds,receiving,totalBalls(),
+                bedPmmL,bedPmmR,bedNmmL,bedNmmR);
+        if(unverified!=0) {
+            intake.stopUnverifiedBed(unverified);
+            lastIntakeEvent=intake.practiceEvent;
+        }
         setIntakePower(intake.roller);
         conveyorPollen(intake.bedsUp ? 1 : 0);
         conveyorNectar(intake.bedsUp ? 1 : 0);
@@ -2728,7 +2801,8 @@ public class MechController {
     public static boolean COMPACT_TELEMETRY = true;
 
     private String whyLine() {
-        if (isShotLoading()) return "loading before spin-up";
+        if (isShotLoading()) return cellCalibrationTrial && !shotNote.isEmpty()
+                ? shotNote : "loading before spin-up";
         if (!turret.isHomed())      return "turret NOT HOMED";
         if (currentState == MechState.SHOOTING_HIVE && !shotNote.isEmpty())
             return flowing ? "FIRING" : shotNote;

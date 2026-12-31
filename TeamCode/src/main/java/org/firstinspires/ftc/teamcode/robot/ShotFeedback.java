@@ -42,6 +42,10 @@ final class ShotFeedback {
     private AdaptiveShotModel.Correction prediction(AdaptiveShotModel model,int i) {
         return model.predict(i,v.x,v.y,v.yaw,v.startV);
     }
+    void recordArmedStartPlan(ShotPlanner.FirePlan plan) {
+        target[0]=plan.pollen;
+        target[1]=plan.nectar;
+    }
     boolean complete() { return size==labels[0].length+labels[1].length; }
     void select(int i) { v.selected=i; }
     static boolean validLoad(int p,int n) { return p>=0 && n>=0 && n<=3 && p+n<=4; }

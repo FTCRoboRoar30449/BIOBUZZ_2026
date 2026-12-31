@@ -25,6 +25,15 @@ final class HiveGuard {
                 && leftMm<=20 && rightMm<=20;
     }
 
+    static boolean cellBedSeated(double leftMm,double rightMm) {
+        return Double.isFinite(leftMm) && Double.isFinite(rightMm)
+                && leftMm>=0 && rightMm>=0 && leftMm<=40 && rightMm<=40;
+    }
+
+    static boolean checkMultiNectarBed(boolean adaptiveVolley,int nectarCount) {
+        return adaptiveVolley && nectarCount>=2;
+    }
+
     // First feed requires full speed after the near-target dwell.
     static boolean nearTrialSpeed(double actual, double target) {
         return atSpeed(actual, target, .985);
@@ -36,6 +45,18 @@ final class HiveGuard {
 
     static boolean firstPracticeFeedSpeed(double actual, double target, boolean stationAverageTrial) {
         return stationAverageTrial ? nearTrialSpeed(actual, target) : reachedTrialSpeed(actual, target);
+    }
+
+    // The first low-RPM, high-hood Nectar feed can pull the wheel down before
+    // launch. Keep a small reserve on that first pitch; fade it out across the
+    // range where the measured station shots already work without it.
+    static double armedFirstNectarReserve(double rpm,double hoodDeg,boolean armed,
+                                          boolean nectarOnly,int nectarExits) {
+        if (!armed || !nectarOnly || nectarExits>0 || !Double.isFinite(rpm)
+                || !Double.isFinite(hoodDeg)) return 0;
+        double lowRpm=Math.max(0,Math.min(1,(3050-rpm)/150));
+        double highHood=Math.max(0,Math.min(1,(hoodDeg-74)/4));
+        return 75*lowRpm*highHood;
     }
 
     static long setupReadyMs(boolean fixedStation, boolean feedStarted) {
@@ -56,6 +77,22 @@ final class HiveGuard {
         return (p.pollen.valid || p.nectar.valid)
                 && (!p.pollen.valid || Math.abs(p.pollen.turretDeg) <= limit)
                 && (!p.nectar.valid || Math.abs(p.nectar.turretDeg) <= limit);
+    }
+
+    static boolean armedPracticePlan(ShotPlanner.FirePlan plan,int pollen,int nectar) {
+        if(plan==null || !plan.valid || pollen<0 || nectar<0 || pollen+nectar==0)return false;
+        if(pollen>0 && nectar>0) {
+            if(plan.mode==ShotPlanner.FireMode.SIMULTANEOUS)
+                return plan.stationAverageTrial
+                        && Double.isFinite(PreparedTurretAim.pulse(plan.sharedTurretDeg));
+            return plan.mode==ShotPlanner.FireMode.SEQUENTIAL
+                    && plan.pollen.valid && plan.nectar.valid
+                    && Double.isFinite(PreparedTurretAim.pulse(plan.pollen.turretDeg))
+                    && Double.isFinite(PreparedTurretAim.pulse(plan.nectar.turretDeg));
+        }
+        ShotPlanner.Shot lane=pollen>0?plan.pollen:plan.nectar;
+        return plan.mode==ShotPlanner.FireMode.SEQUENTIAL && lane.valid
+                && Double.isFinite(PreparedTurretAim.pulse(lane.turretDeg));
     }
 
     static boolean atSpeed(double actual, double target, double fraction) {

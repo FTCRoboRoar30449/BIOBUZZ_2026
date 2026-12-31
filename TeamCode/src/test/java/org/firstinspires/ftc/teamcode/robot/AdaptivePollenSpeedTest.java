@@ -10,6 +10,14 @@ public final class AdaptivePollenSpeedTest {
         assert !AdaptivePollenSpeed.overSpeed(3214.286,3195.198);
         for(int ms=0;ms<=300;ms+=50)nectar.update(ms,3342.857,3195.198,false);
         assert nectar.commandRpm()<3195.198;
+        nectar.reset();
+        // Session 1798600433319: live Pedro noise changed 3190.7 by less than
+        // one RPM while Nectar remained fast. The trim must not reset each loop.
+        for(int t=0;t<=400;t+=50)
+            nectar.update(t,3342.857,3190.7-t*.0005,false);
+        assert nectar.commandRpm()<3140 : "pose jitter must preserve overspeed trim";
+        assert nectar.update(450,3342.857,3230,false)==3230
+                : "a real target jump starts a new regulation window";
         AdaptivePollenSpeed s=new AdaptivePollenSpeed();
         assert AdaptivePollenSpeed.combinedProfile(12.6) && AdaptivePollenSpeed.combinedProfile(12.9);
         assert !AdaptivePollenSpeed.combinedProfile(12.59) && !AdaptivePollenSpeed.combinedProfile(13.1);

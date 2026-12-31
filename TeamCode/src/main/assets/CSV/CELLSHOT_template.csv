@@ -1,0 +1,67 @@
+# Baseline estimates only; record actual launches, misses and measured pose after each trial.,,,,,,,,,,,,,,,,,,,,,,
+# Pollen capacity 4; Nectar capacity 3. Blank fired/missed means untested.,,,,,,,,,,,,,,,,,,,,,,,
+# Set physical_confirmed=YES only after physically reconciling all launches and retained balls.,,,,,,,,,,,,,,,,,,,,,,,
+ball,mode,x,y,heading,hood,rpm,turret,turret_meas,fired,missed,ticks_s,planned,volts_start,volts_min,actual_x,actual_y,actual_heading,physical_confirmed,grades,notes,station,planned_p,planned_n
+POLLEN,MAGAZINE,48,24,90,70,2995,12.58,,4,2,,4,12.42,10.96,48.01,24,89.95,YES,2 HIT | 2 BOUNCE BACK,Frozen trial seed from Red-1798686753061 attempt 10; operator reports 4 launched and 2 feed bounce backs; ballistics correct; auto estimate 2,1,4,0
+NECTAR,MAGAZINE,48,24,90,71,3200,20.14,,,,,3,,,,,,,,Code station; planner estimate,1,0,3
+POLLEN,MAGAZINE,60,24,90,70,3010,-9.49,,4,1,,4,13.59,11.36,60,23.98,90,YES,3 HIT | 1 BOUNCE BACK,Frozen trial seed from Red-1798690544133 attempt 1; operator reports 4 launched and 1 feed bounce back; ballistics correct; auto estimate 2,2,4,0
+NECTAR,MAGAZINE,60,24,90,72,3160,-1.75,,,,,3,,,,,,,,Code station; planner estimate,2,0,3
+POLLEN,MAGAZINE,72,24,90,67,3020,-34.99,,4,2,,4,12.27,10.59,72,24,90,YES,2 HIT | 2 BOUNCE BACK,FINAL SEED approved by operator for Pollen 3/23; Red-1798696598843 attempt 2 reviewed 4 launched 3 scored; software retained P2; not a confirmed four-hit calibration,3,4,0
+NECTAR,MAGAZINE,72,24,90,67.5,3030,-39.24,,,,,3,,,,,,,,Code station; planner estimate,3,0,3
+POLLEN,MAGAZINE,84,24,90,66,3145,-45.61,,,,,4,,,,,,,,Code station; planner estimate,4,4,0
+NECTAR,MAGAZINE,84,24,90,73,3121,-36.54,,,,,3,,,,,,,,Code station; planner estimate,4,0,3
+POLLEN,MAGAZINE,84,19,90,67,3080,-48.93,,,,,4,,,,,,,,Code station; planner estimate,5,4,0
+NECTAR,MAGAZINE,84,19,90,71,3200,-44.12,,,,,3,,,,,,,,Code station; planner estimate,5,0,3
+POLLEN,MAGAZINE,72,19,90,64.9,3105,-38.83,,,,,4,,,,,,,,Code station; planner estimate,6,4,0
+NECTAR,MAGAZINE,72,19,90,68.2,3118,-30.77,,,,,3,,,,,,,,Code station; planner estimate,6,0,3
+POLLEN,MAGAZINE,60,19,90,67,2990,-8.08,,,,,4,,,,,,,,Code station; planner estimate,7,4,0
+NECTAR,MAGAZINE,60,19,90,72.5,3180,-2.93,,,,,3,,,,,,,,Code station; planner estimate,7,0,3
+POLLEN,MAGAZINE,48,19,90,68.1,3069,11.99,,,,,4,,,,,,,,Code station; planner estimate,8,4,0
+NECTAR,MAGAZINE,48,19,90,70.3,3236,16.17,,,,,3,,,,,,,,Code station; planner estimate,8,0,3
+POLLEN,MAGAZINE,42,19,90,68,3085,21.9,,,,,4,,,,,,,,Code station; planner estimate,9,4,0
+NECTAR,MAGAZINE,42,19,90,71,3270,24.43,,,,,3,,,,,,,,Code station; planner estimate,9,0,3
+POLLEN,MAGAZINE,42,29,90,71,2997,29.21,,,,,4,,,,,,,,Code station; planner estimate,10,4,0
+NECTAR,MAGAZINE,42,29,90,72.2,3183,33.93,,,,,3,,,,,,,,Code station; planner estimate,10,0,3
+POLLEN,MAGAZINE,54,29,90,72,2954,1.95,,,,,4,,,,,,,,Code station; planner estimate,11,4,0
+NECTAR,MAGAZINE,54,29,90,74.1,3111,12.74,,,,,3,,,,,,,,Code station; planner estimate,11,0,3
+POLLEN,MAGAZINE,66,29,90,70.2,2980,-31.59,,,,,4,,,,,,,,Code station; planner estimate,12,4,0
+NECTAR,MAGAZINE,66,29,90,73.5,3050,-19.39,,,,,3,,,,,,,,Code station; planner estimate,12,0,3
+POLLEN,MAGAZINE,78,29,90,68,3053,-52.45,,,,,4,,,,,,,,Code station; planner estimate,13,4,0
+NECTAR,MAGAZINE,78,29,90,72.9,3053,-43.37,,,,,3,,,,,,,,Code station; planner estimate,13,0,3
+POLLEN,MAGAZINE,84,29,90,67.3,3094,-54.39,,,,,4,,,,,,,,Code station; planner estimate,14,4,0
+NECTAR,MAGAZINE,84,29,90,73.6,3092,-46.76,,,,,3,,,,,,,,Code station; planner estimate,14,0,3
+POLLEN,MAGAZINE,48,24,0,71,3043,-78.88,,,,,4,,,,,,,,Code XY heading control; planner estimate,,4,0
+NECTAR,MAGAZINE,48,24,0,73,2971,-75.89,,,,,3,,,,,,,,Code XY heading control; planner estimate,,0,3
+POLLEN,MAGAZINE,48,24,45,72,3003,-35.21,,,,,4,,,,,,,,Code XY heading control; planner estimate,,4,0
+NECTAR,MAGAZINE,48,24,45,74,2961,-22.28,,,,,3,,,,,,,,Code XY heading control; planner estimate,,0,3
+POLLEN,MAGAZINE,48,24,135,74,2965,68.23,,,,,4,,,,,,,,Code XY heading control; planner estimate,,4,0
+NECTAR,MAGAZINE,48,24,135,70,3041,72.85,,,,,3,,,,,,,,Code XY heading control; planner estimate,,0,3
+POLLEN,MAGAZINE,60,24,0,71,3043,-97.7,,,,,4,,,,,,,,Code XY heading control; planner estimate,,4,0
+NECTAR,MAGAZINE,60,24,0,74,2961,-99.81,,,,,3,,,,,,,,Code XY heading control; planner estimate,,0,3
+POLLEN,MAGAZINE,60,24,45,72,3003,-56.39,,,,,4,,,,,,,,Code XY heading control; planner estimate,,4,0
+NECTAR,MAGAZINE,60,24,45,75,2942,-46.94,,,,,3,,,,,,,,Code XY heading control; planner estimate,,0,3
+POLLEN,MAGAZINE,60,24,135,75,2947,43.66,,,,,4,,,,,,,,Code XY heading control; planner estimate,,4,0
+NECTAR,MAGAZINE,60,24,135,72,3000,53.77,,,,,3,,,,,,,,Code XY heading control; planner estimate,,0,3
+POLLEN,SINGLE,48,24,90,70,3035,14.58,,,,,1,,,,,,,,Code station single control; planner estimate,1,1,0
+NECTAR,SINGLE,48,24,90,71,3200,20.14,,,,,1,,,,,,,,Code station single control; planner estimate,1,0,1
+POLLEN,SINGLE,84,29,90,67.3,3094,-54.39,,,,,1,,,,,,,,Code station single control; planner estimate,14,1,0
+NECTAR,SINGLE,84,29,90,73.6,3092,-46.76,,,,,1,,,,,,,,Code station single control; planner estimate,14,0,1
+POLLEN,MAGAZINE,48,24,90,70,3035,14.58,,,,,1,,,,,,,,Pure load-size control; planner estimate,1,1,0
+POLLEN,MAGAZINE,48,24,90,70,3035,14.58,,,,,2,,,,,,,,Pure load-size control; planner estimate,1,2,0
+POLLEN,MAGAZINE,48,24,90,70,3035,14.58,,,,,3,,,,,,,,Pure load-size control; planner estimate,1,3,0
+NECTAR,MAGAZINE,48,24,90,71,3200,20.14,,,,,1,,,,,,,,Pure load-size control; planner estimate,1,0,1
+NECTAR,MAGAZINE,48,24,90,71,3200,20.14,,,,,2,,,,,,,,Pure load-size control; planner estimate,1,0,2
+POLLEN,SEQUENTIAL,48,24,90,70,3035,14.58,,,,,1,,,,,,,,Mixed composition control; planner estimate,1,1,1
+NECTAR,SEQUENTIAL,48,24,90,71,3200,20.14,,,,,1,,,,,,,,Mixed composition control; planner estimate,1,1,1
+POLLEN,SEQUENTIAL,60,24,90,70,3010,-9.49,,,,,1,,,,,,,,Mixed composition control; planner estimate,2,1,2
+NECTAR,SEQUENTIAL,60,24,90,72,3160,-1.75,,,,,2,,,,,,,,Mixed composition control; planner estimate,2,1,2
+POLLEN,SEQUENTIAL,84,19,90,67,3080,-48.93,,,,,2,,,,,,,,Mixed composition control; planner estimate,5,2,1
+NECTAR,SEQUENTIAL,84,19,90,71,3200,-44.12,,,,,1,,,,,,,,Mixed composition control; planner estimate,5,2,1
+POLLEN,SEQUENTIAL,42,19,90,68,3085,21.9,,,,,1,,,,,,,,Mixed composition control; planner estimate,9,1,3
+NECTAR,SEQUENTIAL,42,19,90,71,3270,24.43,,,,,3,,,,,,,,Mixed composition control; planner estimate,9,1,3
+POLLEN,SEQUENTIAL,66,29,90,70.2,2980,-31.59,,,,,2,,,,,,,,Mixed composition control; planner estimate,12,2,2
+NECTAR,SEQUENTIAL,66,29,90,73.5,3050,-19.39,,,,,2,,,,,,,,Mixed composition control; planner estimate,12,2,2
+POLLEN,SEQUENTIAL,84,29,90,67.3,3094,-54.39,,,,,3,,,,,,,,Mixed composition control; planner estimate,14,3,1
+NECTAR,SEQUENTIAL,84,29,90,73.6,3092,-46.76,,,,,1,,,,,,,,Mixed composition control; planner estimate,14,3,1
+POLLEN,SEQUENTIAL,84,29,90,67.3,3094,-54.39,,,,,1,,,,,,,,Mixed composition control; planner estimate,14,1,1
+NECTAR,SEQUENTIAL,84,29,90,73.6,3092,-46.76,,,,,1,,,,,,,,Mixed composition control; planner estimate,14,1,1

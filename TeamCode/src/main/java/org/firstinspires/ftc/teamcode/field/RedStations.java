@@ -11,6 +11,11 @@ public final class RedStations {
         {42,29},{54,29},{66,29},{78,29},{84,29}
     };
     public static int size() { return XY.length; }
+    /** CSV station labels must refer to the exact selectable code pose. */
+    public static boolean matches(int station,double x,double y,double headingDeg) {
+        return station>=1 && station<=size() && x==XY[station-1][0]
+                && y==XY[station-1][1] && headingDeg==90.0;
+    }
     public static Pose pose(int station) {
         if (station<1 || station>size()) throw new IllegalArgumentException("Red station");
         int[] p = XY[station-1];

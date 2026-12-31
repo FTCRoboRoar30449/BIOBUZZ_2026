@@ -9,7 +9,7 @@ final class FeedProgressGuard {
     int sequence() {return sequence;}
     Action sample(long now,int selected,int observedExits,int remaining,boolean feeding,
                   boolean ready,int ticks,int pitch) {
-        if((selected!=1&&selected!=2)||remaining<=0||pitch<=0) {
+        if((selected!=1&&selected!=2&&selected!=3)||remaining<=0||pitch<=0) {
             lane=0;last=-1;run=0;return Action.NONE;
         }
         if(lane!=selected||observedExits!=exits||last<0||now<last||now-last>200) {

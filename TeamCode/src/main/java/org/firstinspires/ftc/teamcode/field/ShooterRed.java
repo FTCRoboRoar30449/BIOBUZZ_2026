@@ -122,15 +122,27 @@ public final class ShooterRed {
     }
 
     public static Shot solve(Ball ball, Target tgt, double x, double y, double robotYawDeg) {
-        return solveInternal(ball,tgt,x,y,robotYawDeg,false);
+        return solveInternal(ball,tgt,x,y,robotYawDeg,false,false);
+    }
+
+    /** Smooth range lookup for an explicitly armed, pose-tracked practice shot. */
+    public static Shot solveContinuous(Ball ball, Target tgt, double x, double y, double robotYawDeg) {
+        return solveInternal(ball,tgt,x,y,robotYawDeg,false,true);
     }
 
     /** Angle-only lookup. The table index clamps at either end. Never authorizes feed. */
     public static Shot preview(Ball ball, Target tgt, double x, double y, double robotYawDeg) {
-        return solveInternal(ball,tgt,x,y,robotYawDeg,true);
+        return solveInternal(ball,tgt,x,y,robotYawDeg,true,false);
     }
 
-    private static Shot solveInternal(Ball ball, Target tgt, double x, double y, double robotYawDeg, boolean preview) {
+    private static double betweenEntries(double[] table,double rangeIn) {
+        double index=Math.max(0,Math.min(table.length-1,rangeIn-TABLE_MIN_IN));
+        int low=(int)Math.floor(index),high=Math.min(table.length-1,low+1);
+        return table[low]+(table[high]-table[low])*(index-low);
+    }
+
+    private static Shot solveInternal(Ball ball, Target tgt, double x, double y, double robotYawDeg,
+                                      boolean preview,boolean continuous) {
         final double psi = Math.toRadians(robotYawDeg);
         final double lat = (ball == Ball.POLLEN) ? -AXIS_LAT : AXIS_LAT;
 
@@ -146,11 +158,15 @@ public final class ShooterRed {
         double range = dAxis + setbackIn(ball, 70.0);
         double hood  = hoodAt(ball, index(range));
         range = dAxis + setbackIn(ball, hood);
+        if(continuous) {
+            hood=betweenEntries(ball==Ball.POLLEN?POLLEN_HOOD:NECTAR_HOOD,range);
+            range=dAxis+setbackIn(ball,hood);
+        }
         if (!preview && (range < TABLE_MIN_IN || range > TABLE_MAX_IN)) return Shot.invalid();
 
         final int i = index(range);
-        hood = hoodAt(ball, i);
-        final double v = speedAt(ball, i);
+        hood = continuous?betweenEntries(ball==Ball.POLLEN?POLLEN_HOOD:NECTAR_HOOD,range):hoodAt(ball,i);
+        final double v = continuous?betweenEntries(ball==Ball.POLLEN?POLLEN_V:NECTAR_V,range):speedAt(ball,i);
         final double conf = (ball == Ball.POLLEN) ? POLLEN_MAKE[i] : NECTAR_MAKE[i];
         if (!preview && conf < MIN_CONFIDENCE_PCT) return Shot.invalid();
 

@@ -32,6 +32,9 @@ final class AdaptivePollenSpeed {
 
     private static final long STEP_MS=150, MAX_GAP_MS=250;
     private static final double MAX_STEP_RPM=60, MAX_TRIM_FRACTION=.10;
+    // Pedro pose noise changes an armed target by fractions of an RPM every
+    // loop. Keep the regulator's dwell and trim across those small updates.
+    private static final double TARGET_JUMP_RPM=10;
     private double target,trim,command;
     private long since,last,spinStart;
     private int direction;
@@ -85,11 +88,11 @@ final class AdaptivePollenSpeed {
             reset();
             return 0;
         }
-        if (target!=desired) {
+        if (target<=0 || Math.abs(target-desired)>TARGET_JUMP_RPM) {
             reset();
-            target=desired;
             spinStart=now;
         }
+        target=desired;
         observeWindow(now,measured);
         // Session 1798072023882 held 2957-3000 at a 3029 target. Only
         // compensate after spin-up. Never chase a launch dip or stalled wheel.

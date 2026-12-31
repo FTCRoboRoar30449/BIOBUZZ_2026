@@ -57,10 +57,43 @@ final class RedShotMap {
                 raw.rangeIn, raw.bearingDeg, raw.confidencePct);
     }
 
+    // Armed RED 1798597774197: two physically reviewed SHORT Nectar launches
+    // at this Pedro pose. Keep this first correction small and local; the
+    // earlier SHORT volley used a different ballistic map and is not pooled.
+    static Shot nectarShortTrial(Shot shot, double x, double y, double yaw) {
+        if (!shot.valid) return shot;
+        double spatial = fade(Math.hypot(x - 79.6325, y - 35.2359) - .5, 4.5);
+        double heading = fade(Math.abs(ShotPlanner.wrap180(yaw - 112.0206)) - 1, 6);
+        double strength = spatial * heading;
+        if (strength == 0) return shot;
+        double rpm = shot.rpm + 25 * strength;
+        double hood = shot.hoodDeg + .25 * strength;
+        if (rpm > 3500 || hood > Math.min(80,HoodMap.NECTAR_MAX_DEG)) return Shot.invalid();
+        return new Shot(true,shot.turretDeg,hood,rpm,
+                shot.rangeIn,shot.bearingDeg,shot.confidencePct);
+    }
+
+    // Armed RED 1798605860757: two physically SHORT Pollen at this near-hive
+    // pose. The second exit was not counted, so this remains a local trial.
+    static Shot nearHivePollenShortTrial(Shot shot,double x,double y,double yaw) {
+        if (!shot.valid) return shot;
+        double spatial=fade(Math.hypot(x-69.60,y-38.12)-.5,5.5);
+        double heading=fade(Math.abs(ShotPlanner.wrap180(yaw-107.93))-1,11);
+        double correction=75*spatial*heading;
+        if (correction==0) return shot;
+        if (shot.rpm+correction>3500) return Shot.invalid();
+        return new Shot(true,shot.turretDeg,shot.hoodDeg,shot.rpm+correction,
+                shot.rangeIn,shot.bearingDeg,shot.confidencePct);
+    }
+
     static double weight(double x, double y, double yaw) {
-        if (!Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(yaw)) return 0;
-        return fade(Math.max(42-x, x-84), 6) * fade(Math.max(19-y, y-29), 5)
-                * fade(Math.abs(ShotPlanner.wrap180(yaw-90))-3, 12);
+        if (!Double.isFinite(yaw)) return 0;
+        return spatialWeight(x,y) * fade(Math.abs(ShotPlanner.wrap180(yaw-90))-3, 12);
+    }
+
+    static double spatialWeight(double x,double y) {
+        if (!Double.isFinite(x) || !Double.isFinite(y)) return 0;
+        return fade(Math.max(42-x,x-84),6) * fade(Math.max(19-y,y-29),5);
     }
 
     // Use continuous pivot distance rather than rounding to the nearest table inch.
@@ -92,8 +125,19 @@ final class RedShotMap {
 
     // excluded is -1 in production. The offline validation leaves one station out.
     static Shot interpolate(Shot raw, Ball b, double x, double y, double yaw, int excluded) {
-        double blend = weight(x,y,yaw);
-        if (!raw.valid || blend == 0) return raw;
+        double blend=weight(x,y,yaw);
+        return interpolateWithWeights(raw,b,x,y,yaw,excluded,blend,blend);
+    }
+
+    // Armed pose tracking uses the measured station ballistics across headings
+    // in the same field area. Only the yaw-validated turret residual fades.
+    static Shot interpolateTracked(Shot raw,Ball b,double x,double y,double yaw) {
+        return interpolateWithWeights(raw,b,x,y,yaw,-1,spatialWeight(x,y),weight(x,y,yaw));
+    }
+
+    private static Shot interpolateWithWeights(Shot raw,Ball b,double x,double y,double yaw,int excluded,
+                                               double ballisticsBlend,double angleBlend) {
+        if (!raw.valid || (ballisticsBlend==0 && angleBlend==0)) return raw;
         double range = distance(b,x,y,yaw);
         int k = b == Ball.POLLEN ? 2 : 5;
         double total=0, rpm=0, hood=0, offset=0;
@@ -111,9 +155,9 @@ final class RedShotMap {
             total += w;
             if (d2<1e-12) break;
         }
-        double angle = raw.turretDeg + blend*offset/total;
-        double h = raw.hoodDeg + blend*(hood/total-raw.hoodDeg);
-        double r = raw.rpm + blend*(rpm/total-raw.rpm);
+        double angle = raw.turretDeg + angleBlend*offset/total;
+        double h = raw.hoodDeg + ballisticsBlend*(hood/total-raw.hoodDeg);
+        double r = raw.rpm + ballisticsBlend*(rpm/total-raw.rpm);
         double limit = b==Ball.POLLEN ? HoodMap.POLLEN_MAX_DEG : HoodMap.NECTAR_MAX_DEG;
         if (!(Math.abs(angle)<=105 && h>=HoodMap.HOOD_MIN_DEG && h<=Math.min(80,limit)
                 && r>=2500 && r<=3500)) return Shot.invalid();

@@ -72,6 +72,10 @@ public class TurretController {
     private double prepareQuietEncoder;
     private long prepareQuietSince;
     private boolean preparedFeedStarted,preparedStable;
+    private static final long PREPARED_SAMPLE_MAX_GAP_MS=220;
+    static boolean preparedSampleFresh(long now,long last) {
+        return last>=0 && now>=last && now-last<=PREPARED_SAMPLE_MAX_GAP_MS;
+    }
     private final long[] preparedTimes=new long[128];
     private final double[] preparedReadings=new double[128];
     private int preparedHead,preparedSamples;
@@ -242,10 +246,19 @@ public class TurretController {
     }
 
     void setPreparedPracticeDeg(double goal,boolean allowPreparation) {
-        setPreparedPracticeDeg(goal,allowPreparation,System.currentTimeMillis());
+        setPreparedPracticeDeg(goal,allowPreparation,false,System.currentTimeMillis());
     }
 
     void setPreparedPracticeDeg(double goal,boolean allowPreparation,long now) {
+        setPreparedPracticeDeg(goal,allowPreparation,false,now);
+    }
+
+    static boolean trackPreparedShift(boolean tracking,boolean prepared,double oldGoal,double next) {
+        return tracking && prepared && Double.isFinite(oldGoal) && Double.isFinite(next)
+                && Math.abs(next-oldGoal)<=2.0;
+    }
+
+    void setPreparedPracticeDeg(double goal,boolean allowPreparation,boolean trackMotion,long now) {
         if(encoderless!=null) {
             encoderless.command(goal,now);commandedDeg=encoderless.goal();writeEncoderless();return;
         }
@@ -258,6 +271,19 @@ public class TurretController {
             return;
         }
         boolean change=needsPreparedPracticeAim(next);
+        // During an armed moving trial the pose changes every loop. Repeating
+        // the ten-degree backlash approach on each small target change drove
+        // the turret back across zero and prevented any feed. Keep the first
+        // preparation, then follow bounded live targets with the same map.
+        // The encoder stability, aim overlap and speed gates still own feed.
+        if(change && trackPreparedShift(trackMotion,preparedProfile,preparedGoal,next)
+                && allowPreparation) {
+            preparedGoal=commandedDeg=next;
+            practiceOffsetDeg=pulse-next;
+            if(preparing) prePulse=clampTurret(pulse-10);
+            writeServo();
+            return;
+        }
         // A caller must stop feeding before requesting the preparation move.
         if((change || pendingPreparedMotion) && !allowPreparation) {preparationBlocked=true;return;}
         preparationBlocked=false;
@@ -313,7 +339,7 @@ public class TurretController {
         if (preparedSamples>0) {
             long last=preparedTimes[(preparedHead+preparedSamples-1)%preparedTimes.length];
             if(now==last)return;
-            if(now<last || now-last>150)clearPreparedStability();
+            if(!preparedSampleFresh(now,last))clearPreparedStability();
         }
         if(preparedSamples==preparedTimes.length) {
             preparedHead=(preparedHead+1)%preparedTimes.length;preparedSamples--;
@@ -346,7 +372,7 @@ public class TurretController {
     private boolean preparedQuiet(long now) {
         long last=preparedSamples==0 ? -1 : preparedTimes[(preparedHead+preparedSamples-1)%preparedTimes.length];
         return !preparationBlocked && (!preparedProfile
-                || (!preparing && last>=0 && now>=last && now-last<=150
+                || (!preparing && preparedSampleFresh(now,last)
                     && (preparedFeedStarted || (preparedStable
                         && preparedQuietSince>=0 && now-preparedQuietSince>=150))));
     }

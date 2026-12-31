@@ -18,19 +18,41 @@ public final class IntakeController {
     static final class ShotLoad {
         static final int MULTI_MIN_REVERSE_TICKS = 850;
         static final int STATION_THREE_NECTAR_MIN_REVERSE_TICKS = 1200;
+        // A mixed load with two Nectar needs the same bounded pre-shot
+        // retraction as the earlier Nectar-only seating trial.
+        static final int MULTI_NECTAR_MIN_REVERSE_TICKS = STATION_THREE_NECTAR_MIN_REVERSE_TICKS;
+        // A seated pair can pass both bed sensors before a fixed 1200-tick
+        // reverse finishes. Stop on sustained seating after meaningful travel.
+        static final int MULTI_NECTAR_SEATED_MIN_TICKS = 550;
+        static final long MULTI_NECTAR_SEATED_MS = 50;
         private static final long MAX_EXTRA_MS = 700;
-        private long until, deadline;
+        private long until, deadline, seatedSince=-1;
         private int startTicks, minReverseTicks;
         boolean running() { return until != 0; }
         void start(long now, int beltTicks, int minTicks) {
+            start(now, beltTicks, minTicks, false);
+        }
+        void start(long now, int beltTicks, int minTicks, boolean waitForBed) {
             if (!running() && REVERSE_MS > 0) {
                 until = now + REVERSE_MS;
-                deadline = until + (minTicks > 0 ? MAX_EXTRA_MS : 0);
+                deadline = until + (minTicks > 0 || waitForBed ? MAX_EXTRA_MS : 0);
                 startTicks = beltTicks;
                 minReverseTicks = Math.max(0, minTicks);
+                seatedSince=-1;
             }
         }
+        boolean deadlineReached(long now) { return running() && now >= deadline; }
         int reverseTicks(int beltTicks) { return Math.max(0, startTicks - beltTicks); }
+        boolean seatedEnough(long now, int beltTicks, boolean bothSeated) {
+            if (!running() || minReverseTicks != MULTI_NECTAR_MIN_REVERSE_TICKS
+                    || now < until || reverseTicks(beltTicks) < MULTI_NECTAR_SEATED_MIN_TICKS
+                    || !bothSeated) {
+                seatedSince=-1;
+                return false;
+            }
+            if (seatedSince<0) seatedSince=now;
+            return now-seatedSince>=MULTI_NECTAR_SEATED_MS;
+        }
         boolean elapsed(long now, int beltTicks) {
             return running() && now >= until
                     && (reverseTicks(beltTicks) >= minReverseTicks || now >= deadline);
@@ -39,7 +61,48 @@ public final class IntakeController {
             return minReverseTicks > 0 && now >= deadline
                     && reverseTicks(beltTicks) < minReverseTicks;
         }
-        void cancel() { until = deadline = 0; minReverseTicks = 0; }
+        void cancel() { until = deadline = 0; minReverseTicks = 0; seatedSince=-1; }
+    }
+
+    // An idle bed can receive a ball without a recorded entrance crossing.
+    // This is an inventory conflict, not enough evidence to assign a count.
+    static final class UnverifiedBedGuard {
+        private final long[] clearSince={-1,-1},blockedSince={-1,-1};
+        private final boolean[] armed=new boolean[2];
+        void reset() {
+            for(int i=0;i<2;i++) {clearSince[i]=blockedSince[i]=-1;armed[i]=false;}
+        }
+        private boolean pair(long now,int lane,double left,double right) {
+            if(!valid(left) || !valid(right)) {blockedSince[lane]=-1;return false;}
+            if(left>=45 && right>=45) {
+                if(clearSince[lane]<0)clearSince[lane]=now;
+                if(now-clearSince[lane]>=400)armed[lane]=true;
+                blockedSince[lane]=-1;
+            } else if(left<=20 && right<=20 && armed[lane]) {
+                if(blockedSince[lane]<0)blockedSince[lane]=now;
+                return now-blockedSince[lane]>=150;
+            } else blockedSince[lane]=-1;
+            return false;
+        }
+        int sample(long now,double pl,double pr,double nl,double nr) {
+            int found=(pair(now,0,pl,pr)?1:0)|(pair(now,1,nl,nr)?2:0);
+            if(found!=0)reset();
+            return found;
+        }
+    }
+
+    private final UnverifiedBedGuard unverifiedBedGuard=new UnverifiedBedGuard();
+    int unverifiedBedArrival(long now,boolean sampled,boolean receiving,int total,
+                            double pl,double pr,double nl,double nr) {
+        if(!practice || !receiving || total<=0 || phase!=Phase.READY
+                || active || pending || entranceProbe) {
+            unverifiedBedGuard.reset();
+            return 0;
+        }
+        return sampled?unverifiedBedGuard.sample(now,pl,pr,nl,nr):0;
+    }
+    void stopUnverifiedBed(int lanes) {
+        practiceStop("BED_WITHOUT_ENTRANCE_"+(lanes==1?"POLLEN":lanes==2?"NECTAR":"BOTH"));
     }
 
     // Each side must see clear space before its first crossing.
@@ -435,6 +498,7 @@ public final class IntakeController {
     }
 
     void cancel() {
+        unverifiedBedGuard.reset();
         shortNectarTransport=false;
         nectarGateHeld=false;
         retryLane=0;

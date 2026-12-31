@@ -16,6 +16,14 @@ public final class PreparedTurretAimTest {
         assert Double.isNaN(PreparedTurretAim.adaptivePulse(93));
         assert Double.isNaN(PreparedTurretAim.adaptivePulse(Double.NaN));
         assert Math.abs(PreparedTurretAim.nectarPulse(-37)-PreparedTurretAim.adaptivePulse(-37)+1.2)<1e-9;
+        assert TurretController.preparedSampleFresh(1210,1000);
+        assert !TurretController.preparedSampleFresh(1250,1000);
+        assert !TurretController.preparedSampleFresh(900,1000);
+        assert TurretController.trackPreparedShift(true,true,7.2,8.7);
+        assert !TurretController.trackPreparedShift(false,true,7.2,8.7);
+        assert !TurretController.trackPreparedShift(true,false,7.2,8.7);
+        assert !TurretController.trackPreparedShift(true,true,7.2,10.0);
+        assert !TurretController.trackPreparedShift(true,true,Double.NaN,8.7);
         assert PreparedTurretAim.nectarPulse(-45)==PreparedTurretAim.adaptivePulse(-45);
         assert PreparedTurretAim.nectarPulse(-30)==PreparedTurretAim.adaptivePulse(-30);
         EncoderlessTurretAim match = new EncoderlessTurretAim();
