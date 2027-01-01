@@ -332,7 +332,19 @@ public final class ShotTunerRed extends DriveOpMode {
         if (targetDrive.active()) { targetDrive.cancel("Drive stopped"); note = targetDrive.status(); return; }
         if (mech.getState() != MechState.IDLE) { note = "Finish the intake first"; return; }
         ShotTuneModel.Pose p = target();
-        if (!targetDrive.start(currentPose(), new Pose(p.x, p.y, Math.toRadians(p.headingDeg)),
+        Pose here = currentPose();
+        if (here == null) { note = "No position yet - wait for Pinpoint"; return; }
+        // Say so rather than appearing to do nothing. A move that completes on the same tick looks
+        // exactly like a dead button, which is how the first version of this read on the field.
+        double gap = Math.hypot(here.x() - p.x, here.y() - p.y);
+        double turn = Math.abs(ShotPlanner.wrap180(Math.toDegrees(here.heading()) - p.headingDeg));
+        if (gap <= 0.5 && turn <= 2.0) {
+            note = String.format(Locale.US,
+                    "Already at pose %d (%.1f in, %.1f deg off) - START for the next one",
+                    p.index, gap, turn);
+            return;
+        }
+        if (!targetDrive.start(here, new Pose(p.x, p.y, Math.toRadians(p.headingDeg)),
                 System.currentTimeMillis())) {
             note = targetDrive.status();
             return;
