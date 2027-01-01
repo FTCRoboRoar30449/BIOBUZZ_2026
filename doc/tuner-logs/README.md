@@ -1,6 +1,7 @@
 # Shot Tuner RED — session logs, 1 Jan 2027
 
-*Updated after 20 sessions: 61 graded balls, 28 speed samples.*
+*Updated after 22 sessions: 94 graded balls, 40 speed samples. `shots.csv` carries a `paced`
+column - `no` is everything before the speed-gated feed, `yes` is after.*
 
 Extracted from 18 `ShotTuner_RED` runs on the Control Hub (about 14 MB of raw logs; only the
 evidence is kept here). Raw sessions stay on the hub under `FIRST/RoboRoarLogs/`.
@@ -10,6 +11,39 @@ evidence is kept here). Raw sessions stay on the hub under `FIRST/RoboRoarLogs/`
 
 Every shot was NECTAR at pose 1, (48, 24) heading 90, range 32.5 in, turret ~20.1, hood 71.
 No pollen has been fired yet.
+
+## The paced feed worked, and it moved the problem
+
+One session has now run with the belt gated on wheel speed. The droop it was built to remove is gone,
+and the evidence is the direction of the misses rather than the score:
+
+| | too low | too high |
+|---|---|---|
+| before | **27** | 3 |
+| paced | 5 | **7** |
+
+Fisher exact, two-sided: **p = 0.0023**. That is not a small-sample accident. The systematic
+"everything falls short" signature has been replaced by misses in both directions, which is what
+scatter looks like once a systematic error is removed.
+
+The speed samples say the same thing outright. **Every ball in the paced session left at or above
+target** - ratios 1.0008 to 1.0273, against 0.951 to 0.991 for everything before it:
+
+```
+3257 of 3200   3343 of 3254   3300 of 3254   3214 of 3199   3214 of 3144
+```
+
+Note 3343 rpm. Whatever the nectar wheel's limit is, it is not 3043 - and that retires for good the
+"shooter cannot reach target" conclusion drawn earlier from four samples.
+
+**The score did not improve** - 36% paced against 43% before, on 33 balls against 61. The reason is
+visible in the same numbers: the wheel now overshoots. The gate opens at 96% and the controller keeps
+pushing, so by the time a ball is released it is at 100-103% of target. The droop had been partly
+cancelling a table that is slightly hot, and removing the droop exposed it.
+
+So the next thing to tune is the speed, downward, which is what the tool is for. The offsets it
+learned in that session were still hunting - it tried -55, 0 and +55 - because 33 balls across three
+commanded speeds is not enough repeats at any one of them.
 
 ## Was it the hood? No - and the tool cannot currently tell you
 
@@ -23,6 +57,8 @@ What the balls do separate by is position in the volley:
 | ball 1 | 18/27 | **67%** |
 | ball 2 | 6/17 | 35% |
 | ball 3 | 2/17 | **12%** |
+
+(Pre-paced figures. With the gate on, the monotonic collapse is gone: 55% / 18% / 36%.)
 
 And of 30 directional calls, **27 were "too low"** against 3 "too high".
 
