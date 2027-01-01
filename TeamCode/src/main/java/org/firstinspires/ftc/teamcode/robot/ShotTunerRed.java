@@ -150,8 +150,12 @@ public final class ShotTunerRed extends DriveOpMode {
      * for creeping onto a CSV row and sit under this robot's breakaway friction - it tried to move
      * and could not. Restored on stop so Cell Shot Practice is unaffected.
      */
-    static double TUNER_DRIVE_POWER = 1.0, TUNER_DRIVE_BASE = 0.32;
-    private double savedDrivePower, savedDriveBase;
+    static double TUNER_DRIVE_POWER = 1.0, TUNER_DRIVE_BASE = 0.45;
+    /** A hard kick for the first 250 ms so the robot actually breaks away instead of sitting still. */
+    static double TUNER_KICK_POWER = 0.75;
+    static long TUNER_KICK_MS = 250;
+    private double savedDrivePower, savedDriveBase, savedKickPower;
+    private long savedKickMs;
     private String note = "Drive to the pose. X load, A shoot, d-pad grade, RB confirm.";
     private String lastBand = "";
 
@@ -225,8 +229,12 @@ public final class ShotTunerRed extends DriveOpMode {
         TurretController.ARRIVED_TOLERANCE_DEG = TUNER_ARRIVAL_DEG;
         savedDrivePower = CellTargetDrive.MAX_POWER;
         savedDriveBase = CellTargetDrive.BASE_POWER;
+        savedKickPower = CellTargetDrive.KICK_POWER;
+        savedKickMs = CellTargetDrive.KICK_MS;
         CellTargetDrive.MAX_POWER = TUNER_DRIVE_POWER;
         CellTargetDrive.BASE_POWER = TUNER_DRIVE_BASE;
+        CellTargetDrive.KICK_POWER = TUNER_KICK_POWER;
+        CellTargetDrive.KICK_MS = TUNER_KICK_MS;
         MechController.FEED_RUN_MS = TUNER_FEED_MS;
         MechController.NECTAR_FEED_RUN_MS = TUNER_NECTAR_FEED_MS;
         MechController.SHOOTER_FEED_TIMEOUT_MS = TUNER_FEED_TIMEOUT_MS;
@@ -299,6 +307,8 @@ public final class ShotTunerRed extends DriveOpMode {
         TurretController.ARRIVED_TOLERANCE_DEG = savedArrivalDeg;
         CellTargetDrive.MAX_POWER = savedDrivePower;
         CellTargetDrive.BASE_POWER = savedDriveBase;
+        CellTargetDrive.KICK_POWER = savedKickPower;
+        CellTargetDrive.KICK_MS = savedKickMs;
         super.stop();
     }
 

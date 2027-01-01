@@ -14,9 +14,12 @@ final class CellTargetDrive {
      */
     static double MAX_POWER=0.50;
     static double BASE_POWER=0.16;
+    /** Full-authority kick at the start of a move, to break static friction before settling. */
+    static double KICK_POWER=0.16;
+    static long KICK_MS=0;
     private static final double ARRIVAL_IN=0.5, ARRIVAL_DEG=2.0, MAX_TRAVEL_IN=48;
     private Pose target,arrival;
-    private long deadline,lastProgressMs;
+    private long deadline,lastProgressMs,moveStart;
     private double bestError;
     private String status="Manual";
 
@@ -46,7 +49,7 @@ final class CellTargetDrive {
         target=to;
         arrival=null;
         bestError=distance+0.05*headingError(from,to);
-        lastProgressMs=now;
+        lastProgressMs=moveStart=now;
         deadline=now+(long)Math.min(18000,Math.max(5000,
                 350*distance+40*headingError(from,to)));
         status=String.format(Locale.US,"Driving to %.0f,%.0f @ %.0f | B brakes",
@@ -81,8 +84,14 @@ final class CellTargetDrive {
         double forward=dx*cos+dy*sin;
         double strafe=-dx*sin+dy*cos;
         // A short boost overcomes static friction if Pinpoint sees no progress.
+        // Break away first, then settle. Waiting 650 ms for the stall detector before adding any
+        // extra means the first half second of every move is spent below the friction the robot has
+        // to overcome - it sits still, which looks exactly like a drive that does not work. KICK_MS
+        // of full authority up front costs nothing on a short hop and fixes that.
+        boolean kicking=now-moveStart<KICK_MS;
         double power=gap<=ARRIVAL_IN?0:Math.min(MAX_POWER,
-                BASE_POWER+0.02*gap+(now-lastProgressMs>650?BASE_POWER:0));
+                kicking?Math.max(KICK_POWER,BASE_POWER)
+                      :BASE_POWER+0.03*gap+(now-lastProgressMs>400?BASE_POWER:0));
         double scale=power/Math.max(1e-9,Math.abs(forward)+Math.abs(strafe));
         forward*=scale;
         strafe*=scale;
