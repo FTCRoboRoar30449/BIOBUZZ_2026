@@ -210,11 +210,25 @@ public final class ShotTunerRed extends DriveOpMode {
                 text = new String(bytes, StandardCharsets.UTF_8);
             }
             int n = model.load(text);
-            loadedNote = n == 0 ? "saved tuning was empty" : "reloaded tuning for " + n + " spots";
+            int tuned = model.tunedCount();
+            // "Restored 1 spot" reads like tuning came back even when the file only carried a
+            // scored flag and no offsets, which is exactly what the first saved file contained.
+            loadedNote = n == 0 ? "saved file had nothing to restore"
+                    : tuned == 0 ? "reloaded " + n + " spots, no corrections yet"
+                    : "reloaded tuning for " + tuned + " of " + n + " spots";
         } catch (IOException | RuntimeException e) {
             // Never let a bad file stop a session starting: an unreadable save costs this run's
-            // head start, a crash in init costs the whole session.
-            loadedNote = "could not read saved tuning - starting fresh";
+            // head start, a crash in init costs the whole session. Name the cause, though - a bare
+            // "could not read" cost an hour working out that the failure was a stale build using
+            // java.nio.file rather than anything wrong with the file.
+            loadedNote = "could not read saved tuning (" + e.getClass().getSimpleName()
+                    + ") - starting fresh";
+        } catch (Error e) {
+            // NoClassDefFoundError and friends are Errors, not Exceptions, so the catch above never
+            // saw the API-25 nio failure that produced exactly this symptom. Catching Error is
+            // normally wrong; here the alternative is a dead OpMode at a competition.
+            loadedNote = "saved tuning unavailable (" + e.getClass().getSimpleName()
+                    + ") - starting fresh";
         }
     }
 
@@ -226,8 +240,8 @@ public final class ShotTunerRed extends DriveOpMode {
             try (FileOutputStream out = new FileOutputStream(offsetFile)) {
                 out.write(body);
             }
-        } catch (IOException | RuntimeException e) {
-            note = "Could not save tuning: " + e.getMessage();
+        } catch (IOException | RuntimeException | Error e) {
+            note = "Could not save tuning: " + e.getClass().getSimpleName();
         }
     }
 
