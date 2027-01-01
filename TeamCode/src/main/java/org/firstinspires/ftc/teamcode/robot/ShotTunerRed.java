@@ -521,7 +521,9 @@ public final class ShotTunerRed extends DriveOpMode {
         // straight through and ball 2 leaves about 330 rpm short of target.
         if (!mech.startPreloadedShot(nectarStage() ? ShotPlanner.Ball.NECTAR : ShotPlanner.Ball.POLLEN,
                 stageCount())) {
-            note = "Could not start the shot - check the load and pose";
+            note = mech.getState() != MechState.IDLE ? "Still busy - wait for the intake to finish"
+                    : "Shot refused for " + stageCount() + " "
+                      + (nectarStage() ? "nectar" : "pollen") + " - check pose and turret travel";
             return;
         }
         // The feed empties the whole lane in one cycle - a 3-ball stage leaves as one volley, not

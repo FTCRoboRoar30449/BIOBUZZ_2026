@@ -2025,7 +2025,11 @@ public class MechController {
     // Shot Route only. The count is a one-use declaration, never a sensor event.
     public boolean startPreloadedShot(ShotPlanner.Ball lane, int count) {
         boolean nectar = lane == ShotPlanner.Ball.NECTAR;
-        if (lane == null || (count != 1 && (nectar || count != 4)) || !fixedStationIdle() || preloadReverse != null)
+        // Any count from 1 to 4, either lane. The old guard allowed only a single ball or four
+        // Pollen, which is what Shot Route happens to fire - it silently rejected ShotTunerRed's
+        // 3-Nectar stage and there was no way to shoot it at all. Nothing below depends on the
+        // count beyond setupVolley, which still keys on four.
+        if (lane == null || count < 1 || count > 4 || !fixedStationIdle() || preloadReverse != null)
             return false;
         // The chute declaration replaces both counters for this trial only.
         countNectar = nectar ? count : 0;
