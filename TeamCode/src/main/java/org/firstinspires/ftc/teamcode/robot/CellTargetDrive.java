@@ -6,7 +6,14 @@ import java.util.Locale;
 
 /** Slow, bounded pose travel for a selected Cell Shot CSV row. */
 final class CellTargetDrive {
-    static final double MAX_POWER=0.50;
+    /**
+     * Power ceiling and the floor it starts from. Not final: 0.50 with a 0.16 floor is right for
+     * creeping onto a CSV row, but ShotTunerRed hops between stations and 0.16 sits under the
+     * robot's breakaway friction on carpet - it tried to move and could not. Raised there and
+     * restored on stop, so Cell Shot Practice keeps the gentle values it was tuned with.
+     */
+    static double MAX_POWER=0.50;
+    static double BASE_POWER=0.16;
     private static final double ARRIVAL_IN=0.5, ARRIVAL_DEG=2.0, MAX_TRAVEL_IN=48;
     private Pose target,arrival;
     private long deadline,lastProgressMs;
@@ -75,12 +82,13 @@ final class CellTargetDrive {
         double strafe=-dx*sin+dy*cos;
         // A short boost overcomes static friction if Pinpoint sees no progress.
         double power=gap<=ARRIVAL_IN?0:Math.min(MAX_POWER,
-                0.16+0.02*gap+(now-lastProgressMs>650?0.16:0));
+                BASE_POWER+0.02*gap+(now-lastProgressMs>650?BASE_POWER:0));
         double scale=power/Math.max(1e-9,Math.abs(forward)+Math.abs(strafe));
         forward*=scale;
         strafe*=scale;
         double signedAngle=ShotPlanner.wrap180(Math.toDegrees(target.heading()-here.heading()));
-        double turn=Math.max(-0.12,Math.min(0.12,0.006*signedAngle));
+        double turnCap=Math.max(0.12,0.24*MAX_POWER);
+        double turn=Math.max(-turnCap,Math.min(turnCap,0.006*signedAngle*Math.max(1,2*MAX_POWER)));
         if (Math.abs(signedAngle)<=1) turn=0;
         if (angle>30 && gap>4) forward=strafe=0; // turn before a large-heading traverse
         double peak=Math.abs(forward)+Math.abs(strafe)+Math.abs(turn);

@@ -144,6 +144,14 @@ public final class ShotTunerRed extends DriveOpMode {
      */
     static double TUNER_ARRIVAL_DEG = 4.0;
     private double savedArrivalDeg;
+
+    /**
+     * Pose-drive power for station hops. The shared defaults (0.50 ceiling, 0.16 floor) are sized
+     * for creeping onto a CSV row and sit under this robot's breakaway friction - it tried to move
+     * and could not. Restored on stop so Cell Shot Practice is unaffected.
+     */
+    static double TUNER_DRIVE_POWER = 1.0, TUNER_DRIVE_BASE = 0.32;
+    private double savedDrivePower, savedDriveBase;
     private String note = "Drive to the pose. X load, A shoot, d-pad grade, RB confirm.";
     private String lastBand = "";
 
@@ -215,6 +223,10 @@ public final class ShotTunerRed extends DriveOpMode {
         savedFeedTimeoutMs = MechController.SHOOTER_FEED_TIMEOUT_MS;
         savedArrivalDeg = TurretController.ARRIVED_TOLERANCE_DEG;
         TurretController.ARRIVED_TOLERANCE_DEG = TUNER_ARRIVAL_DEG;
+        savedDrivePower = CellTargetDrive.MAX_POWER;
+        savedDriveBase = CellTargetDrive.BASE_POWER;
+        CellTargetDrive.MAX_POWER = TUNER_DRIVE_POWER;
+        CellTargetDrive.BASE_POWER = TUNER_DRIVE_BASE;
         MechController.FEED_RUN_MS = TUNER_FEED_MS;
         MechController.NECTAR_FEED_RUN_MS = TUNER_NECTAR_FEED_MS;
         MechController.SHOOTER_FEED_TIMEOUT_MS = TUNER_FEED_TIMEOUT_MS;
@@ -285,6 +297,8 @@ public final class ShotTunerRed extends DriveOpMode {
         MechController.NECTAR_FEED_RUN_MS = savedNectarFeedMs;
         MechController.SHOOTER_FEED_TIMEOUT_MS = savedFeedTimeoutMs;
         TurretController.ARRIVED_TOLERANCE_DEG = savedArrivalDeg;
+        CellTargetDrive.MAX_POWER = savedDrivePower;
+        CellTargetDrive.BASE_POWER = savedDriveBase;
         super.stop();
     }
 
