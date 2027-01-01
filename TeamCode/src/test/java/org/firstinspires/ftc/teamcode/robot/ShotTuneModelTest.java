@@ -185,6 +185,23 @@ public final class ShotTuneModelTest {
         assert b.stepMm(36, 17.4) == 50;
         assert b.stepMm(R, T) == 100;
 
+        // Hood trim is saved and restored with everything else, and is never moved by a grade.
+        ShotTuneModel h = new ShotTuneModel();
+        h.offsetFor(R, T).hoodDeg = -1.5;
+        h.grade(R, T, 3000, 3000, 12.4, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.LEFT, false);
+        assert h.offsetFor(R, T).hoodDeg == -1.5 : "a grade must never move the hood";
+        ShotTuneModel h2 = new ShotTuneModel();
+        assert h2.load(h.export()) == 1;
+        assert h2.offsetFor(R, T).hoodDeg == -1.5 : "hood trim must survive a reload";
+        assert ShotTuneModel.shotLine(1, 48, 24, 90, 30, "POLLEN", 1, 0, 73, 3000,
+                h.offsetFor(R, T), ShotTuneModel.Vert.NONE, ShotTuneModel.Horiz.NONE,
+                true, 12.1, 3000).contains("hoff=-1.5");
+
+        // A file written before the hood trim existed still loads; hood simply comes back zero.
+        ShotTuneModel old = new ShotTuneModel();
+        assert old.load(ShotTuneModel.bucket(R, T) + " -7.7 111.1 1") == 1 : "4-field format";
+        assert old.offsetFor(R, T).rpm > 0 && old.offsetFor(R, T).hoodDeg == 0;
+
         // Untouched buckets are not written out, so the file stays small and readable.
         ShotTuneModel empty = new ShotTuneModel();
         empty.offsetFor(R, T);

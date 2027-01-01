@@ -206,6 +206,17 @@ final class ShotTuneModel {
     /** The learned correction for one bucket, carried on top of whatever the solver answers. */
     static final class Offset {
         double turretDeg, rpm;
+        /**
+         * Hood trim, degrees. <b>Never moved by a grade</b> - only by hand.
+         *
+         * <p>Hood is a weak and sign-flipping lever for arrival height: +22 mm/deg at 24 in, -7 at
+         * 30 and 36, -37 at 42. Driving it from a high/low call would help at one range and fight
+         * the operator at another, which is why {@link #grade} leaves it alone. But that argument is
+         * against <i>automatic</i> correction, not against the operator changing it deliberately -
+         * and 94 graded balls were fired at a hood that never moved, so whether 71 deg is right at
+         * this pose is the one question that data cannot answer.
+         */
+        double hoodDeg;
     }
 
     /**
@@ -263,7 +274,7 @@ final class ShotTuneModel {
     double[] snapshot(double rangeIn, double turretDeg) {
         Offset o = offsetFor(rangeIn, turretDeg);
         int i = slot(rangeIn, turretDeg);
-        return new double[] { o.turretDeg, o.rpm, i >= 0 && hasScored[i] ? 1 : 0 };
+        return new double[] { o.turretDeg, o.rpm, i >= 0 && hasScored[i] ? 1 : 0, o.hoodDeg };
     }
 
     void restore(double rangeIn, double turretDeg, double[] snap) {
@@ -273,6 +284,7 @@ final class ShotTuneModel {
         offsets[i].turretDeg = snap[0];
         offsets[i].rpm = snap[1];
         hasScored[i] = snap[2] != 0;
+        if (snap.length > 3) offsets[i].hoodDeg = snap[3];
     }
 
     /** The live correction for this shot. Mutable and shared, so the caller sees later grades. */
@@ -344,7 +356,8 @@ final class ShotTuneModel {
     String export() {
         StringBuilder b = new StringBuilder();
         for (int i = 0; i < count; i++) {
-            if (offsets[i].turretDeg == 0 && offsets[i].rpm == 0 && !hasScored[i]) continue;
+            if (offsets[i].turretDeg == 0 && offsets[i].rpm == 0 && offsets[i].hoodDeg == 0
+                    && !hasScored[i]) continue;
             b.append(keys[i]).append(' ')
              .append(offsets[i].turretDeg).append(' ')
              .append(offsets[i].rpm).append(' ')
@@ -366,13 +379,16 @@ final class ShotTuneModel {
         String[] lines = text.split("\n");
         for (int i = 0; i < lines.length; i++) {
             String[] f = lines[i].trim().split(" +");
-            if (f.length != 4) continue;
+            // Four fields is the original format, written before the hood trim existed. Read it
+            // rather than discard it: a file from yesterday's session is still worth having.
+            if (f.length != 4 && f.length != 5) continue;
             try {
                 long key = Long.parseLong(f[0]);
                 double t = Double.parseDouble(f[1]);
                 double r = Double.parseDouble(f[2]);
                 boolean scored = !"0".equals(f[3]);
-                if (Double.isNaN(t) || Double.isNaN(r)) continue;
+                double h = f.length == 5 ? Double.parseDouble(f[4]) : 0;
+                if (Double.isNaN(t) || Double.isNaN(r) || Double.isNaN(h)) continue;
                 if (count == CAPACITY) break;
                 int slot = -1;
                 for (int j = 0; j < count; j++) if (keys[j] == key) slot = j;
@@ -383,6 +399,7 @@ final class ShotTuneModel {
                 }
                 offsets[slot].turretDeg = t;
                 offsets[slot].rpm = r;
+                offsets[slot].hoodDeg = h;
                 hasScored[slot] = scored;
                 restored++;
             } catch (NumberFormatException skip) {
@@ -396,7 +413,7 @@ final class ShotTuneModel {
     int tunedCount() {
         int n = 0;
         for (int i = 0; i < count; i++) {
-            if (offsets[i].turretDeg != 0 || offsets[i].rpm != 0) n++;
+            if (offsets[i].turretDeg != 0 || offsets[i].rpm != 0 || offsets[i].hoodDeg != 0) n++;
         }
         return n;
     }
@@ -427,10 +444,10 @@ final class ShotTuneModel {
                            double volts, double rpmHit) {
         return String.format(Locale.US,
                 "pose=%d x=%.1f y=%.1f hdg=%.1f range=%.1f ball=%s idx=%d"
-                        + " turret=%.1f hood=%.1f rpm=%.0f toff=%.1f roff=%.0f"
+                        + " turret=%.1f hood=%.1f rpm=%.0f toff=%.1f roff=%.0f hoff=%.1f"
                         + " gv=%s gh=%s in=%s volts=%.2f hit=%.0f",
                 pose, x, y, hdg, range, ball, idx,
-                turret, hood, rpm, off.turretDeg, off.rpm,
+                turret, hood, rpm, off.turretDeg, off.rpm, off.hoodDeg,
                 name(v), name(h), scored, volts, rpmHit);
     }
 }

@@ -393,6 +393,7 @@ public final class ShotTunerRed extends DriveOpMode {
         ShotTuneModel.Offset off = model.offsetFor(laneRange, laneTurret);
         mech.practiceTurretTrimDeg = off.turretDeg;
         mech.practiceRpmTrim = off.rpm;
+        mech.practiceHoodTrimDeg = off.hoodDeg;
 
         if ((pressed & START) != 0) { nextPose(); note = "Pose " + target().index; }
         // START wraps forward through all twelve, which is a long way round to revisit pose 2.
@@ -466,6 +467,8 @@ public final class ShotTunerRed extends DriveOpMode {
     private void load(int pressed) {
         if ((pressed & UP) != 0) nudgeBelt(+1);
         if ((pressed & DOWN) != 0) nudgeBelt(-1);
+        if ((pressed & RB) != 0) nudgeHood(+1);
+        if ((pressed & LB) != 0) nudgeHood(-1);
         if ((pressed & X) != 0) {
             boolean intaking = mech.getState() == MechState.INTAKE_FIELD;
             mech.setState(intaking ? MechState.IDLE : MechState.INTAKE_FIELD);
@@ -489,6 +492,22 @@ public final class ShotTunerRed extends DriveOpMode {
      * three the robot still believes it holds two. Until that is reconciled properly the operator
      * needs to be able to say what is actually in there, or the load gate never opens again.
      */
+    /**
+     * Hood trim by hand, half a degree at a time. Never moved by a grade - see
+     * {@link ShotTuneModel.Offset#hoodDeg} for why automatic hood correction is a bad idea and
+     * manual is not. Keyed and saved like the other offsets, so it survives a power cycle.
+     */
+    private void nudgeHood(int steps) {
+        if (!ShotTuneModel.rangeUsable(laneRange)) { note = "No valid shot - cannot trim hood"; return; }
+        ShotTuneModel.Offset o = model.offsetFor(laneRange, laneTurret);
+        o.hoodDeg = Math.max(-8, Math.min(8, o.hoodDeg + steps * 0.5));
+        saveOffsets();
+        note = String.format(Locale.US, "Hood %+.1f deg (commanding %.1f)",
+                o.hoodDeg, laneHood + o.hoodDeg);
+        mech.logShot(String.format(Locale.US, "HOOD trim=%+.1f commanded=%.1f byHand=true",
+                o.hoodDeg, laneHood + o.hoodDeg));
+    }
+
     private void setHeld(boolean nectar, int value) {
         int next = Math.max(0, Math.min(9, value));
         if (nectar) mech.countNectar = next; else mech.countPollen = next;
@@ -561,7 +580,7 @@ public final class ShotTunerRed extends DriveOpMode {
         consumedHit = -1;
         shotRange = laneRange;
         shotTurret = laneTurret + mech.practiceTurretTrimDeg;
-        shotHood = laneHood;
+        shotHood = laneHood + mech.practiceHoodTrimDeg;
         shotRpm = laneRpm + mech.practiceRpmTrim;
         phase = Phase.GRADE;
         note = "Watch the plane, then grade";
@@ -680,10 +699,12 @@ public final class ShotTunerRed extends DriveOpMode {
         telemetry.addLine();
         telemetry.addData("Aiming", laneValid
                 ? String.format(Locale.US, "%.0f inches away, turret %.0f, hood %.0f, %.0f rpm",
-                        laneRange, laneTurret + off.turretDeg, laneHood, laneRpm + off.rpm)
+                        laneRange, laneTurret + off.turretDeg, laneHood + off.hoodDeg,
+                        laneRpm + off.rpm)
                 : "CANNOT SHOOT FROM HERE - drive back toward the pose");
-        if (off.turretDeg != 0 || off.rpm != 0) {
-            telemetry.addData("Tuned by", "%+.0f rpm, turret %+.1f", off.rpm, off.turretDeg);
+        if (off.turretDeg != 0 || off.rpm != 0 || off.hoodDeg != 0) {
+            telemetry.addData("Tuned by", "%+.0f rpm, turret %+.1f, hood %+.1f",
+                    off.rpm, off.turretDeg, off.hoodDeg);
         }
         if (!lastBand.isEmpty()) telemetry.addData("Last ball", lastBand);
         String feedNote = mech.getShotNote();
@@ -749,7 +770,10 @@ public final class ShotTunerRed extends DriveOpMode {
                             + (nectarStage() ? "nectar" : "pollen"),
                     "d-pad L/R = nectar " + mech.countNectar + "   B/Y = pollen "
                             + mech.countPollen,
-                    "RT = switch nectar/pollen   R-STICK-CLICK = empty robot"
+                    "RT = switch nectar/pollen   LB/RB = hood "
+                            + String.format(Locale.US, "%+.1f", model.offsetFor(laneRange,
+                                    laneTurret).hoodDeg)
+                            + "   R-STICK-CLICK = empty"
                 };
             case SEATING:
                 return new String[] { "SEATING THE LOAD - wait", "belt reversed to rest the balls off the wheel" };

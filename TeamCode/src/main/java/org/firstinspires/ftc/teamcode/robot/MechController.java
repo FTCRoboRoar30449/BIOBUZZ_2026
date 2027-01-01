@@ -173,7 +173,7 @@ public class MechController {
      * Per-shot trims {@link ShotTunerRed} adds on top of the solver's answer. Zero everywhere else.
      * Hood has none on purpose - see {@link ShotTuneModel} for why a grade never moves it.
      */
-    public double practiceTurretTrimDeg, practiceRpmTrim;
+    public double practiceTurretTrimDeg, practiceRpmTrim, practiceHoodTrimDeg;
     private final IntakeController.ShotLoad shotLoad = new IntakeController.ShotLoad();
     public boolean isShotLoading() { return shotLoad.running(); }
     public boolean storageBusy() { return intake.busy(); }
@@ -2088,8 +2088,7 @@ public class MechController {
             activeShotBall = setupLane;
             // Shot Tuner's learned offsets. Applied only here, on the hand-loaded setup-single
             // path, so a match cannot inherit them: setupLane is NONE throughout normal play.
-            aimAndPrepare(setupLane, shot.turretDeg + practiceTurretTrimDeg, shot.hoodDeg,
-                    shot.rpm + practiceRpmTrim);
+            aimAndPrepare(setupLane, shot.turretDeg, shot.hoodDeg, shot.rpm);
             shotPhase = ShotPhase.AIM;
             shotPhaseStartMs = cycleStartMs = now;
         }
@@ -2240,6 +2239,13 @@ public class MechController {
     }
 
     private void aimAndPrepare(BallToShoot ball, double turretDeg, double hoodDeg, double rpm) {
+        // Applied here rather than at one call site, because a 4-ball volley aims through issueAim
+        // and a single shot through serviceSetupSingle. Trimming only the latter meant ShotTunerRed's
+        // learned offsets were silently ignored for exactly the 4-pollen stage it most needs them on.
+        // Zero on every other code path, so match play is unaffected.
+        turretDeg += practiceTurretTrimDeg;
+        hoodDeg += practiceHoodTrimDeg;
+        rpm += practiceRpmTrim;
         turret.setTurretDeg(turretDeg);
         double tps = RobotHardware.rpmToTicksPerSec(rpm);
         if (ball == BallToShoot.POLLEN) {
