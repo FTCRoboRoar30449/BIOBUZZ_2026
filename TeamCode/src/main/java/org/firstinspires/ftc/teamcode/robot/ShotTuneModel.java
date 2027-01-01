@@ -361,7 +361,8 @@ final class ShotTuneModel {
             b.append(keys[i]).append(' ')
              .append(offsets[i].turretDeg).append(' ')
              .append(offsets[i].rpm).append(' ')
-             .append(hasScored[i] ? 1 : 0).append('\n');
+             .append(hasScored[i] ? 1 : 0).append(' ')
+             .append(offsets[i].hoodDeg).append('\n');
         }
         return b.toString();
     }
