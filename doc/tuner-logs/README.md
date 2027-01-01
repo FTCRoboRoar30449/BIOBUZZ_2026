@@ -1,13 +1,43 @@
 # Shot Tuner RED — session logs, 1 Jan 2027
 
+*Updated after 20 sessions: 61 graded balls, 28 speed samples.*
+
 Extracted from 18 `ShotTuner_RED` runs on the Control Hub (about 14 MB of raw logs; only the
 evidence is kept here). Raw sessions stay on the hub under `FIRST/RoboRoarLogs/`.
 
-- **`shots.csv`** — 21 graded balls, one row each
-- **`launch-speeds.csv`** — all 14 flywheel speed samples, one per feed
+- **`shots.csv`** — 61 graded balls, one row each
+- **`launch-speeds.csv`** — all 28 flywheel speed samples, one per feed
 
 Every shot was NECTAR at pose 1, (48, 24) heading 90, range 32.5 in, turret ~20.1, hood 71.
 No pollen has been fired yet.
+
+## Was it the hood? No - and the tool cannot currently tell you
+
+**The hood was commanded 71.0 or 71.1 deg on all 61 balls. It has never been varied.** So it cannot
+explain why some of those balls scored and some did not: identical hood, both outcomes.
+
+What the balls do separate by is position in the volley:
+
+| | scored | rate |
+|---|---|---|
+| ball 1 | 18/27 | **67%** |
+| ball 2 | 6/17 | 35% |
+| ball 3 | 2/17 | **12%** |
+
+And of 30 directional calls, **27 were "too low"** against 3 "too high".
+
+That is a volley droop signature, not a hood signature. A hood a degree or two off would pull ball 1
+down as well, and ball 1 scores two thirds of the time — including **6 of 6** at a commanded 3146 and
+**5 of 5** at 3198. The balls that miss are the ones fired after the flywheel has already given up
+energy and not recovered.
+
+**But "the hood is not the cause of the variation" is not the same as "71 deg is right."** A
+systematically wrong hood would depress every ball equally and would be invisible in this data,
+because the hood has never moved. Testing it needs the hood varied deliberately, and
+**the tuner has no hood control at all** - by design, since hood is a weak and sign-flipping lever
+for arrival height (+22 mm/deg at 24 in, -7 at 30 and 36, -37 at 42) and driving it from a high/low
+call would help at one range and fight the operator at another. That reasoning still holds for
+*automatic* correction; it does not argue against a manual trim for exactly this question.
 
 ## The flywheel speed reading is quantised
 
