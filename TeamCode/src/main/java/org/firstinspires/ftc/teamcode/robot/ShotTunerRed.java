@@ -37,7 +37,7 @@ public final class ShotTunerRed extends DriveOpMode {
     private static final boolean[] STAGE_NECTAR = {true, true, false, false};
     private static final int[] STAGE_COUNT = {1, 3, 1, 4};
 
-    private enum Phase { LOAD, SHOOT, GRADE }
+    private enum Phase { LOAD, SHOOT, SEATING, GRADE }
 
     private final DriveController driveControl = new DriveController(0);
     private final ShotTuneModel model = new ShotTuneModel();
@@ -75,6 +75,19 @@ public final class ShotTunerRed extends DriveOpMode {
     private final double[][] pastOffset = new double[8][];
     private int graded;
     private long lastTurretLogMs;
+
+    /**
+     * The same seating sequence Shot Route runs on Y: belt and flywheel reversed at -25% to back the
+     * balls off the wheel and rest them against the indexer.
+     *
+     * <p>Run automatically before every volley rather than held by the operator. Shot Route leaves it
+     * on a button because a person is judging when the stack looks right; here the point is that
+     * every volley starts from the <b>same</b> place, because where a ball sits against the wheel when
+     * the belt starts is one of the few remaining sources of shot-to-shot scatter - and scatter is
+     * exactly what this tool is trying to measure rather than generate.
+     */
+    static long SEAT_MS = 500;
+    private long seatStartMs;
 
     /**
      * Where the learned offsets live between sessions.
@@ -399,7 +412,7 @@ public final class ShotTunerRed extends DriveOpMode {
         }
 
         // The d-pad only means "grade" while grading, so counts stay adjustable the rest of the time.
-        if (phase != Phase.GRADE) {
+        if (phase != Phase.GRADE && phase != Phase.SEATING) {
             if ((pressed & RIGHT) != 0) setHeld(true, mech.countNectar + 1);
             if ((pressed & LEFT) != 0) setHeld(true, mech.countNectar - 1);
             if ((pressed & Y) != 0) setHeld(false, mech.countPollen + 1);
@@ -408,6 +421,7 @@ public final class ShotTunerRed extends DriveOpMode {
         switch (phase) {
             case LOAD: load(pressed); break;
             case SHOOT: shoot(pressed); break;
+            case SEATING: seating(); break;
             case GRADE: grade(pressed); break;
         }
 
@@ -516,6 +530,18 @@ public final class ShotTunerRed extends DriveOpMode {
         // attempt. Without it the tuned-hive encoder gate and the drift correction above do not
         // engage, and the turret arrival never latches on a small move.
         mech.setCellCalibrationTrial(true);
+        // Seat first, then fire. startPreloadedShot refuses while a preload reverse is live, so the
+        // two cannot overlap.
+        mech.setPreloadReverse(nectarStage() ? ShotPlanner.Ball.NECTAR : ShotPlanner.Ball.POLLEN);
+        seatStartMs = System.currentTimeMillis();
+        phase = Phase.SEATING;
+        note = "Seating the load";
+    }
+
+    /** Hold the reverse for SEAT_MS, release it, then start the shot. */
+    private void seating() {
+        if (System.currentTimeMillis() - seatStartMs < SEAT_MS) return;
+        mech.setPreloadReverse(null);
         // startPreloadedShot, not startSetupSingle: it is the path that sets manualPreload, which
         // together with useFixedStationSpinUp turns on the paced feed. Without both, the belt runs
         // straight through and ball 2 leaves about 330 rpm short of target.
@@ -524,6 +550,7 @@ public final class ShotTunerRed extends DriveOpMode {
             note = mech.getState() != MechState.IDLE ? "Still busy - wait for the intake to finish"
                     : "Shot refused for " + stageCount() + " "
                       + (nectarStage() ? "nectar" : "pollen") + " - check pose and turret travel";
+            phase = Phase.SHOOT;
             return;
         }
         // The feed empties the whole lane in one cycle - a 3-ball stage leaves as one volley, not
@@ -724,6 +751,8 @@ public final class ShotTunerRed extends DriveOpMode {
                             + mech.countPollen,
                     "RT = switch nectar/pollen   R-STICK-CLICK = empty robot"
                 };
+            case SEATING:
+                return new String[] { "SEATING THE LOAD - wait", "belt reversed to rest the balls off the wheel" };
             case SHOOT:
                 return new String[] {
                     "PRESS A TO SHOOT  -  all " + stageCount() + " go at once",
