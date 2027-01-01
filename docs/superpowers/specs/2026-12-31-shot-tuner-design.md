@@ -175,6 +175,27 @@ once. Averaging a volley would erase the single most informative thing observed 
 first three balls score and the fourth does not, because the flywheel has not recovered - and that
 per-ball difference is the point of running multi-ball stages at all.
 
+### What a volley actually is (corrected 1 Jan, on the field)
+
+The design assumed one ball per trigger, each with its own speed sample. **Both halves are wrong.**
+The feed empties the whole lane in a single FEEDING phase: a 3-ball stage leaves as one volley, the
+ball counter decrements once, and exactly one `LAUNCH_SPEED` is recorded for the cycle.
+
+So grading walks the volley instead. One `A`, three balls in the air, then `RB` steps through grading
+ball 1, 2 and 3 with no further `A` - their flight is already over.
+
+**Only ball 1 carries a speed sample, and only ball 1 may move an offset.** For balls 2 and 3 the
+speed is genuinely unknown: not zero, and not the same as ball 1's. Their grades are still recorded
+with their ball index, because the positional evidence is real, but they must not be converted into
+a correction - a ball that flew low for an unmeasured reason cannot be told from one the pack dragged
+down, and guessing is the exact mistake this tool exists to avoid.
+
+That restriction turns out to be the right behaviour on its own merits, not just a concession to the
+missing data. When ball 1 scores and balls 2 and 3 fall short, the table is not wrong - the flywheel
+has not recovered between feeds. Adding rpm for those two would push ball 1 long to chase a droop
+that more speed does not fix. Ball 1 tunes the table; balls 2 and later measure the recovery, and the
+`idx` field carries that apart in the log.
+
 ### Separating a slow wheel from a bad shot
 
 Per-ball grading is only safe with this. A speed shortfall looks exactly like "too low":

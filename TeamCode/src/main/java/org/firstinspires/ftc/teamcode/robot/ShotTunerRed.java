@@ -55,19 +55,23 @@ public final class ShotTunerRed extends DriveOpMode {
     private double shotRange, shotTurret, shotHood, shotRpm, shotHit, shotVolts;
     private double laneRange, laneTurret, laneHood, laneRpm;
     private boolean laneValid;
+    /** Balls in the volley just fired, and the speed sample already consumed by an earlier ball. */
+    private int volleyBalls = 1;
+    private double consumedHit;
     private String note = "Drive to the pose. X load, A shoot, d-pad grade, RB confirm.";
     private String lastBand = "";
 
     private int previous;
     private static final int A = 1, B = 2, X = 4, Y = 8, LB = 16, RB = 32,
-            UP = 64, DOWN = 128, LEFT = 256, RIGHT = 512, START = 1024, BACK = 2048;
+            UP = 64, DOWN = 128, LEFT = 256, RIGHT = 512, START = 1024, BACK = 2048, RT = 4096;
 
     private static int buttons(Gamepad g) {
         return (g.a ? A : 0) | (g.b ? B : 0) | (g.x ? X : 0) | (g.y ? Y : 0)
                 | (g.left_bumper ? LB : 0) | (g.right_bumper ? RB : 0)
                 | (g.dpad_up ? UP : 0) | (g.dpad_down ? DOWN : 0)
                 | (g.dpad_left ? LEFT : 0) | (g.dpad_right ? RIGHT : 0)
-                | (g.start ? START : 0) | (g.back ? BACK : 0);
+                | (g.start ? START : 0) | (g.back ? BACK : 0)
+                | (g.right_trigger > .5 ? RT : 0);   // left trigger is the slow-drive modifier
     }
 
     private ShotTuneModel.Pose target() { return ShotTuneModel.POSES[poseIndex]; }
@@ -143,6 +147,19 @@ public final class ShotTunerRed extends DriveOpMode {
         resetStage();
     }
 
+    /**
+     * Move to the next load without firing, for a stage already measured or not wanted at this pose.
+     * Nothing is logged: a skipped stage leaves no row, rather than a row with no grade.
+     */
+    private void skipStage() {
+        if (mech.getState() != MechState.IDLE) mech.setState(MechState.IDLE);
+        stage = (stage + 1) % STAGE_NECTAR.length;
+        ballIndex = 1;
+        phase = Phase.LOAD;
+        clearGrade();
+        note = "Skipped to " + stageCount() + " " + (nectarStage() ? "NECTAR" : "POLLEN");
+    }
+
     private void resetStage() {
         stage = 0;
         ballIndex = 1;
@@ -171,6 +188,7 @@ public final class ShotTunerRed extends DriveOpMode {
         if (mech == null) return;
         if (!enabled) {
             mech.cancelPractice();
+            mech.setCellCalibrationTrial(false);
             previous = 0;
             return;
         }
@@ -183,6 +201,7 @@ public final class ShotTunerRed extends DriveOpMode {
 
         if ((pressed & START) != 0) { nextPose(); note = "Pose " + target().index; }
         if ((pressed & BACK) != 0) { phase = Phase.SHOOT; clearGrade(); note = "Re-shoot"; }
+        if ((pressed & RT) != 0) skipStage();
 
         switch (phase) {
             case LOAD: load(pressed); break;
@@ -195,6 +214,22 @@ public final class ShotTunerRed extends DriveOpMode {
         // arrival latch: the first field run timed out in AIM with the turret already parked 0.016
         // deg from its commanded 19.7. CellShotPracticeRed does not call it in its run loop either.
         mech.update();
+
+        // The turret needs its drift correction serviced every loop while a shot is in flight, or
+        // AIM times out reporting "turret never arrived" with the turret already at its commanded
+        // angle. Both field runs died here on the SECOND shot of a session: the first shot is a
+        // large move from zero and latches on its own, while the second asks for a 0.03 deg nudge
+        // that never re-latches without this. CellShotPracticeRed calls it every loop; so do we.
+        if (phase != Phase.LOAD) {
+            long now = System.currentTimeMillis();
+            if (mech.correctPracticeAim(now)) {
+                mech.logShot("TRIM cmd=" + turret.getCommandedDeg()
+                        + " enc=" + turret.getMeasuredDeg()
+                        + " slip=" + turret.getSlipDeg()
+                        + " settled=" + turret.isSettled());
+            }
+        }
+
         mech.logControls(gamepad1, null);
         report(off);
     }
@@ -250,7 +285,16 @@ public final class ShotTunerRed extends DriveOpMode {
             note = "No valid shot from here - check range and turret travel";
             return;
         }
+        // Enables the calibration aim path, the same flag CellShotPracticeRed sets before each
+        // attempt. Without it the tuned-hive encoder gate and the drift correction above do not
+        // engage, and the turret arrival never latches on a small move.
+        mech.setCellCalibrationTrial(true);
         mech.startSetupSingle(nectarStage());
+        // The feed empties the whole lane in one cycle - a 3-ball stage leaves as one volley, not
+        // three presses of A. Grading therefore walks all of them on RB alone.
+        volleyBalls = Math.max(1, stageCount());
+        ballIndex = 1;
+        consumedHit = -1;
         shotRange = laneRange;
         shotTurret = laneTurret + mech.practiceTurretTrimDeg;
         shotHood = laneHood;
@@ -276,9 +320,20 @@ public final class ShotTunerRed extends DriveOpMode {
         // Both speeds come from the same sample MechController takes at the instant of feed, so the
         // band compares like with like. The pre-shot solve is only a fallback for display: it can
         // drift from what was actually commanded, and the band must not be computed against a guess.
-        shotHit = mech.lastLaunchRpm();
-        double commanded = mech.lastLaunchTargetRpm();
-        if (commanded > 0) shotRpm = commanded;
+        //
+        // Only the first ball of a volley gets one. The feed records a single LAUNCH_SPEED for the
+        // whole cycle, so for later balls the speed is genuinely unknown - not zero, not the same.
+        // Their grade is still real evidence and is still logged, but it must not move an offset:
+        // a ball that flew low for an unmeasured reason cannot be told apart from one the pack
+        // dragged down, and guessing here is exactly the mistake this tool exists to avoid.
+        double sample = mech.lastLaunchRpm();
+        boolean freshSample = sample > 0 && sample != consumedHit;
+        shotHit = freshSample ? sample : 0;
+        if (freshSample) {
+            consumedHit = sample;
+            double commanded = mech.lastLaunchTargetRpm();
+            if (commanded > 0) shotRpm = commanded;
+        }
         shotVolts = battery == null ? 0 : battery.getVoltage();
         double range = Double.isNaN(shotRange) ? target().rangeIn : shotRange;
 
@@ -288,52 +343,82 @@ public final class ShotTunerRed extends DriveOpMode {
                 : String.format(Locale.US, "%s (%.0f mm worth)",
                         ShotTuneModel.diagnosis(band), Math.abs(attributable));
 
-        model.grade(range, laneTurret, shotRpm, shotHit, shotVolts, gradeV, gradeH, gradeScored);
+        if (freshSample) {
+            model.grade(range, laneTurret, shotRpm, shotHit, shotVolts, gradeV, gradeH, gradeScored);
+        } else {
+            lastBand = "no speed sample for this ball - logged, not corrected";
+        }
         ShotTuneModel.Offset off = model.offsetFor(range, laneTurret);
         mech.logShot(ShotTuneModel.shotLine(target().index, liveX, liveY, liveYaw, range,
                 nectarStage() ? "NECTAR" : "POLLEN", ballIndex, shotTurret, shotHood, shotRpm,
                 off, gradeV, gradeH, gradeScored, shotVolts, shotHit));
 
         clearGrade();
-        if (ballIndex >= stageCount()) {
+        if (ballIndex >= volleyBalls) {
             stage = (stage + 1) % STAGE_NECTAR.length;
             phase = Phase.LOAD;
             note = stage == 0 ? "Pose done. START for the next." : "X to load the next stage";
         } else {
+            // Stay in GRADE: the remaining balls of this volley have already flown.
             ballIndex++;
-            phase = Phase.SHOOT;
-            note = "A for ball " + ballIndex;
+            note = "Grade ball " + ballIndex + " of " + volleyBalls;
         }
     }
 
+    /**
+     * Action first, then identity, then evidence. The operator is standing at the field deciding
+     * which button to press next, so the top line is always that decision and nothing else.
+     */
     private void report(ShotTuneModel.Offset off) {
         ShotTuneModel.Pose p = target();
-        telemetry.addData("Pose", "%d of %d  target (%.0f, %.0f) @ %.0f",
-                p.index, ShotTuneModel.POSES.length, p.x, p.y, p.headingDeg);
-        double dx = liveX - p.x, dy = liveY - p.y;
-        double drift = Math.sqrt(dx * dx + dy * dy);
-        telemetry.addData("Live", "(%.1f, %.1f) @ %.1f   off by %.1f in, %.1f deg%s",
-                liveX, liveY, liveYaw, drift, liveYaw - p.headingDeg,
-                drift > 3 ? "  <-- WARNING" : "");
-        telemetry.addData("Stage", "%s %d of %d   ball %d of %d   %s   held %d/%d",
-                nectarStage() ? "NECTAR" : "POLLEN", stage + 1, STAGE_COUNT.length,
-                ballIndex, stageCount(), phase, loaded(), stageCount());
-        telemetry.addData("Command", "turret %+.1f  hood %.1f  rpm %.0f",
-                shotTurret, shotHood, shotRpm);
-        telemetry.addData("This lane", "range %.1f in  turret %+.1f  hood %.1f%s",
-                laneRange, laneTurret, laneHood, laneValid ? "" : "   NO VALID SHOT");
-        telemetry.addData("Learned", "turret %+.1f deg   rpm %+.0f   step %.0f mm",
+        telemetry.addLine(prompt());
+        telemetry.addLine();
+        telemetry.addData("POSE", "%d of %d   %s   %s",
+                p.index, ShotTuneModel.POSES.length,
+                nectarStage() ? "NECTAR" : "POLLEN",
+                phase == Phase.LOAD ? "holding " + loaded() + " of " + stageCount()
+                        : "ball " + ballIndex + " of " + volleyBalls);
+        telemetry.addData("GRADE", "%s %s   %s",
+                gradeV == ShotTuneModel.Vert.NONE ? "-" : gradeV.toString().toLowerCase(Locale.US),
+                gradeH == ShotTuneModel.Horiz.NONE ? "-" : gradeH.toString().toLowerCase(Locale.US),
+                gradeScored ? "SCORED" : "missed");
+        telemetry.addLine();
+        telemetry.addData("SHOT", laneValid
+                ? String.format(Locale.US, "%.1f in   turret %+.0f   hood %.0f   rpm %.0f",
+                        laneRange, laneTurret + off.turretDeg, laneHood, laneRpm + off.rpm)
+                : "NO VALID SHOT FROM HERE");
+        telemetry.addData("LEARNED", "turret %+.1f   rpm %+.0f   step %.0f mm",
                 off.turretDeg, off.rpm, model.stepMm(laneRange, laneTurret));
-        telemetry.addData("Grade", "%s / %s / %s",
-                gradeV, gradeH, gradeScored ? "SCORED" : "missed");
         if (shotHit > 0) {
-            telemetry.addData("Last shot", "%.0f / %.0f = %.1f%%  -> %s",
+            telemetry.addData("LAST", "%.0f of %.0f = %.0f%%   %s",
                     shotHit, shotRpm, 100 * shotHit / shotRpm, lastBand);
         }
-        telemetry.addData("Battery", "%.2f V", battery == null ? 0 : battery.getVoltage());
-        if (!intakeTuned) telemetry.addLine("Adaptive intake tuning NOT applied");
-        telemetry.addLine(note);
-        telemetry.addLine("X load  A shoot  d-pad grade  Y in  B out  RB confirm  LB clear"
-                + "  START next pose  BACK re-shoot");
+        telemetry.addLine();
+        double drift = Math.hypot(liveX - p.x, liveY - p.y);
+        telemetry.addData("AT POSE", drift > 3
+                ? String.format(Locale.US, "NO - off by %.0f in, %.0f deg", drift, liveYaw - p.headingDeg)
+                : String.format(Locale.US, "yes (%.1f in)", drift));
+        telemetry.addData("TURRET", turret.isSettled() ? "settled" : "waiting  slip %+.2f",
+                turret.getSlipDeg());
+        telemetry.addData("BATTERY", "%.2f V%s", battery == null ? 0 : battery.getVoltage(),
+                !intakeTuned ? "   INTAKE TUNING NOT APPLIED" : "");
+    }
+
+    /** The one decision in front of the operator, spelled out as the buttons to press. */
+    private String prompt() {
+        if (!note.isEmpty() && phase == Phase.LOAD && loaded() < stageCount()) {
+            return ">> X TO INTAKE - need " + stageCount() + " "
+                    + (nectarStage() ? "NECTAR" : "POLLEN") + ", holding " + loaded()
+                    + "   (RT skips this stage)";
+        }
+        switch (phase) {
+            case LOAD:
+                return ">> X TO INTAKE   (RT skips this stage)";
+            case SHOOT:
+                return ">> A TO SHOOT - all " + stageCount() + " leave as one volley";
+            default:
+                return ">> GRADE ball " + ballIndex + " of " + volleyBalls
+                        + ": D-PAD, then Y or B, then RB";
+        }
     }
 }
