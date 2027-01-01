@@ -103,6 +103,25 @@ public final class ShotTunerRed extends DriveOpMode {
     /** Above both belt times, or the timeout aborts the feed before the lane clears. */
     static long TUNER_FEED_TIMEOUT_MS = 6000;
     private long savedFeedMs, savedNectarFeedMs, savedFeedTimeoutMs;
+
+    /**
+     * How far the encoder may sit from the commanded angle and still count as arrived.
+     *
+     * <p>Stock is 2.0 deg, and that is what has killed the second shot of every session. The turret
+     * slips about 2.2 deg during the feed and the offset <b>stands</b> - the encoder read a frozen
+     * 22.24 against a commanded 20.06 for the whole 2.5 s of a failed AIM, while the same turret had
+     * tracked 0.8 -> 20 perfectly on the shot before. Re-commanding does not close it, because the
+     * servo already believes it is in position; the two simply disagree by a fixed amount after
+     * recoil. So AIM waits for an arrival that cannot happen, fails by 0.18 of a degree, and nothing
+     * fires.
+     *
+     * <p>2.2 deg at 33 in is about 35 mm of lateral error against a 508 mm CELL mouth, so tolerating
+     * it costs very little aim and buys every second shot. <b>It does not fix the slip</b>, which is
+     * mechanical - the robot's own note says "check slip and SERVO_MS_PER_TURRET_DEG" - so the slip
+     * is logged on every shot to keep the real problem visible rather than quietly absorbed.
+     */
+    static double TUNER_ARRIVAL_DEG = 4.0;
+    private double savedArrivalDeg;
     private String note = "Drive to the pose. X load, A shoot, d-pad grade, RB confirm.";
     private String lastBand = "";
 
@@ -160,6 +179,8 @@ public final class ShotTunerRed extends DriveOpMode {
         savedFeedMs = MechController.FEED_RUN_MS;
         savedNectarFeedMs = MechController.NECTAR_FEED_RUN_MS;
         savedFeedTimeoutMs = MechController.SHOOTER_FEED_TIMEOUT_MS;
+        savedArrivalDeg = TurretController.ARRIVED_TOLERANCE_DEG;
+        TurretController.ARRIVED_TOLERANCE_DEG = TUNER_ARRIVAL_DEG;
         MechController.FEED_RUN_MS = TUNER_FEED_MS;
         MechController.NECTAR_FEED_RUN_MS = TUNER_NECTAR_FEED_MS;
         MechController.SHOOTER_FEED_TIMEOUT_MS = TUNER_FEED_TIMEOUT_MS;
@@ -215,6 +236,7 @@ public final class ShotTunerRed extends DriveOpMode {
         MechController.FEED_RUN_MS = savedFeedMs;
         MechController.NECTAR_FEED_RUN_MS = savedNectarFeedMs;
         MechController.SHOOTER_FEED_TIMEOUT_MS = savedFeedTimeoutMs;
+        TurretController.ARRIVED_TOLERANCE_DEG = savedArrivalDeg;
         super.stop();
     }
 
@@ -533,6 +555,8 @@ public final class ShotTunerRed extends DriveOpMode {
             lastBand = "no speed sample for this ball - logged, not corrected";
         }
         ShotTuneModel.Offset off = model.offsetFor(range, laneTurret);
+        mech.logShot("SLIP ball=" + ballIndex + " deg=" + turret.getSlipDeg()
+                + " tol=" + TurretController.ARRIVED_TOLERANCE_DEG);
         mech.logShot(ShotTuneModel.shotLine(target().index, liveX, liveY, liveYaw, range,
                 nectarStage() ? "NECTAR" : "POLLEN", ballIndex, shotTurret, shotHood, shotRpm,
                 off, gradeV, gradeH, gradeScored, shotVolts, shotHit));
@@ -598,7 +622,12 @@ public final class ShotTunerRed extends DriveOpMode {
         telemetry.addLine();
         telemetry.addData("Battery", "%.1f volts%s", battery == null ? 0 : battery.getVoltage(),
                 intakeTuned ? "" : "  -  INTAKE TUNING MISSING");
-        if (!turret.isSettled()) telemetry.addData("Turret", "still moving");
+        double slip = turret.getSlipDeg();
+        if (!turret.isSettled()) {
+            telemetry.addData("Turret", "still moving, off by %.1f deg", slip);
+        } else if (Math.abs(slip) > 2.0) {
+            telemetry.addData("Turret", "slipped %.1f deg - mechanical, not tuning", slip);
+        }
     }
 
     /** What a pair of bed sensors can actually see, in words rather than millimetres. */
