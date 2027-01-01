@@ -47,75 +47,101 @@ public final class ShotTuneModelTest {
         assert Math.abs(ShotTuneModel.attributableMm(30, 3000, 3000)) < 1e-9;
         assert ShotTuneModel.attributableMm(30, 3000, 3100) > 0;
 
-        assert ShotTuneModel.band(3000, 2990) == ShotTuneModel.Band.CLEAN;
-        assert ShotTuneModel.band(3000, 2920) == ShotTuneModel.Band.PARTIAL;
-        assert ShotTuneModel.band(3000, 2800) == ShotTuneModel.Band.BATTERY;
-        // Both thresholds are inclusive upward: an exact 0.98 is CLEAN, an exact 0.95 is PARTIAL.
-        assert ShotTuneModel.band(3000, 2940) == ShotTuneModel.Band.CLEAN;
-        assert ShotTuneModel.band(3000, 2850) == ShotTuneModel.Band.PARTIAL;
-        assert ShotTuneModel.band(3000, 2849) == ShotTuneModel.Band.BATTERY;
+        // On target, whatever the pack is doing.
+        assert ShotTuneModel.band(3000, 2990, 11.0) == ShotTuneModel.Band.CLEAN;
+        assert ShotTuneModel.band(3000, 2940, 11.0) == ShotTuneModel.Band.CLEAN;   // exactly 0.98
+
+        // Slow on a sagging pack: the pack is a real part of it.
+        assert ShotTuneModel.band(3000, 2920, 11.0) == ShotTuneModel.Band.PACK_LOW;
+        assert ShotTuneModel.band(3000, 2800, 10.8) == ShotTuneModel.Band.PACK_LOW;
+        assert ShotTuneModel.band(3000, 2800, 10.0) == ShotTuneModel.Band.PACK_FLAT;
+
+        // The 1 Jan field shot: 95.1% of 3200 on 12.14 V is NOT the battery.
+        assert ShotTuneModel.band(3200, 3043, 12.14) == ShotTuneModel.Band.SHORTFALL;
+        assert ShotTuneModel.band(3000, 2700, 12.5) == ShotTuneModel.Band.SHORTFALL;
+        assert ShotTuneModel.band(3000, 2920, 11.5) == ShotTuneModel.Band.SHORTFALL;  // boundary
+
+        // Only PACK_LOW credits the call to the pack; the other two slow bands correct nothing.
+        assert !ShotTuneModel.blocksVertical(ShotTuneModel.Band.CLEAN);
+        assert !ShotTuneModel.blocksVertical(ShotTuneModel.Band.PACK_LOW);
+        assert ShotTuneModel.blocksVertical(ShotTuneModel.Band.PACK_FLAT);
+        assert ShotTuneModel.blocksVertical(ShotTuneModel.Band.SHORTFALL);
+        // The remedies differ, so the operator must be told which one this is.
+        assert !ShotTuneModel.diagnosis(ShotTuneModel.Band.SHORTFALL)
+                .equals(ShotTuneModel.diagnosis(ShotTuneModel.Band.PACK_FLAT));
 
         // A missing reading is absence of evidence, not evidence of a flat pack.
-        assert ShotTuneModel.band(3000, 0) == ShotTuneModel.Band.CLEAN;
-        assert ShotTuneModel.band(3000, Double.NaN) == ShotTuneModel.Band.CLEAN;
+        assert ShotTuneModel.band(3000, 0, 12.0) == ShotTuneModel.Band.CLEAN;
+        assert ShotTuneModel.band(3000, Double.NaN, 12.0) == ShotTuneModel.Band.CLEAN;
         assert ShotTuneModel.attributableMm(30, 3000, 0) == 0;
-        assert ShotTuneModel.band(0, 2900) == ShotTuneModel.Band.CLEAN;
+        assert ShotTuneModel.band(0, 2900, 12.0) == ShotTuneModel.Band.CLEAN;
+        // An unmeasured pack must never absorb a shortfall nobody proved.
+        assert ShotTuneModel.band(3000, 2800, 0) == ShotTuneModel.Band.SHORTFALL;
+        assert ShotTuneModel.band(3000, 2800, Double.NaN) == ShotTuneModel.Band.SHORTFALL;
     }
 
     private static void corrections() {
         final double R = 30, T = -14.6;
         ShotTuneModel m = new ShotTuneModel();
 
-        m.grade(R, T, 3000, 3000, ShotTuneModel.Vert.NONE, ShotTuneModel.Horiz.LEFT, false);
+        m.grade(R, T, 3000, 3000, 12.4, ShotTuneModel.Vert.NONE, ShotTuneModel.Horiz.LEFT, false);
         assert m.offsetFor(R, T).rpm == 0;
         assert m.offsetFor(R, T).turretDeg < 0 : "left must steer negative";
         double afterLeft = m.offsetFor(R, T).turretDeg;
         assert Math.abs(afterLeft) > 5 && Math.abs(afterLeft) < 12 : afterLeft;
 
-        m.grade(R, T, 3000, 3000, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
+        m.grade(R, T, 3000, 3000, 12.4, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
         assert m.offsetFor(R, T).turretDeg == afterLeft : "low must not touch turret";
         assert m.offsetFor(R, T).rpm > 90 && m.offsetFor(R, T).rpm < 130 : m.offsetFor(R, T).rpm;
 
         ShotTuneModel rep = new ShotTuneModel();
-        rep.grade(R, T, 3000, 3000, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
+        rep.grade(R, T, 3000, 3000, 12.4, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
         double once = rep.offsetFor(R, T).rpm;
-        rep.grade(R, T, 3000, 3000, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
+        rep.grade(R, T, 3000, 3000, 12.4, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
         assert rep.offsetFor(R, T).rpm > once : "a second miss still corrects";
 
+        // A flat pack corrects nothing vertically - but a lateral call still stands, because a
+        // slow wheel does not push a ball sideways.
         ShotTuneModel bat = new ShotTuneModel();
-        bat.grade(R, T, 3000, 2800, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
-        assert bat.offsetFor(R, T).rpm == 0 && bat.offsetFor(R, T).turretDeg == 0;
+        bat.grade(R, T, 3000, 2800, 10.0, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.LEFT, false);
+        assert bat.offsetFor(R, T).rpm == 0 : "flat pack must not move rpm";
+        assert bat.offsetFor(R, T).turretDeg < 0 : "lateral still applies on a flat pack";
+
+        // Same for a shortfall on a healthy pack: the table is wrong, more rpm will not fix it.
+        ShotTuneModel sf = new ShotTuneModel();
+        sf.grade(R, T, 3200, 3043, 12.14, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
+        assert sf.offsetFor(R, T).rpm == 0 : "a shortfall must not command more unreachable speed";
 
         ShotTuneModel par = new ShotTuneModel();
-        par.grade(R, T, 3000, 2920, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
+        par.grade(R, T, 3000, 2920, 11.0, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
         assert par.offsetFor(R, T).rpm < once : "speed shortfall must absorb part of the call";
         assert par.offsetFor(R, T).rpm >= 0;
 
         ShotTuneModel lat = new ShotTuneModel();
-        lat.grade(R, T, 3000, 2920, ShotTuneModel.Vert.NONE, ShotTuneModel.Horiz.LEFT, false);
+        lat.grade(R, T, 3000, 2920, 11.0, ShotTuneModel.Vert.NONE, ShotTuneModel.Horiz.LEFT, false);
         assert Math.abs(lat.offsetFor(R, T).turretDeg - afterLeft) < 1e-9;
 
         ShotTuneModel nil = new ShotTuneModel();
-        nil.grade(R, T, 3000, 3000, ShotTuneModel.Vert.NONE, ShotTuneModel.Horiz.NONE, false);
+        nil.grade(R, T, 3000, 3000, 12.4, ShotTuneModel.Vert.NONE, ShotTuneModel.Horiz.NONE, false);
         assert nil.offsetFor(R, T).rpm == 0 && nil.offsetFor(R, T).turretDeg == 0;
 
         ShotTuneModel st = new ShotTuneModel();
         assert st.stepMm(R, T) == 100;
-        st.grade(R, T, 3000, 3000, ShotTuneModel.Vert.NONE, ShotTuneModel.Horiz.NONE, true);
+        st.grade(R, T, 3000, 3000, 12.4, ShotTuneModel.Vert.NONE, ShotTuneModel.Horiz.NONE, true);
         assert st.stepMm(R, T) == 50;
-        st.grade(R, T, 3000, 3000, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
+        st.grade(R, T, 3000, 3000, 12.4, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
         assert st.stepMm(R, T) == 50 : "halving is permanent";
 
         assert ShotTuneModel.bucket(29.6, -14.6) != ShotTuneModel.bucket(29.0, 9.5);
         // Poses 3 and 9: same range and turret at different headings, by design.
         assert ShotTuneModel.bucket(33.2, 30.7) == ShotTuneModel.bucket(33.7, 25.4);
         ShotTuneModel sh = new ShotTuneModel();
-        sh.grade(33.2, 30.7, 3000, 3000, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
+        sh.grade(33.2, 30.7, 3000, 3000, 12.4, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
         assert sh.offsetFor(33.7, 25.4).rpm > 0 : "pose 9 must inherit pose 3's correction";
 
         ShotTuneModel off = new ShotTuneModel();
-        off.grade(Double.NaN, T, 3000, 3000, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
-        off.grade(50.0, T, 3000, 3000, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
+        off.grade(Double.NaN, T, 3000, 3000, 12.4, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
+        off.grade(50.0, T, 3000, 3000, 12.4, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.NONE, false);
         assert off.offsetFor(R, T).rpm == 0;
     }
 

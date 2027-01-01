@@ -130,6 +130,12 @@ the turret's +-105 deg limit.
 Pose 1 is the requested start. Poses 6 and 7 are the same spots as 1 and 2 rotated out of the
 pocket, so the pocket correction can be isolated with range nearly unchanged.
 
+**These range and turret figures are POLLEN's.** The barrels sit 200 mm apart across the robot, so
+one floor position is two different shots: at pose 1, POLLEN is 29.6 in and NECTAR is 32.5. The first
+field run logged exactly 32.5 for its NECTAR shot, which is how this was caught. The table is a
+driving target and a POLLEN reference only - corrections and telemetry key off a live solve of
+whichever lane is actually being fired, never off these numbers.
+
 Poses 11 and 12 were added after checking coverage. The first ten span 22.7 to 38.9 in, but the
 table spans 15 to 46, so a fit over them alone extrapolates over 7.7 in at the short end and 7.1 at
 the long end - and extrapolation past the measured span is what produced the retracted conclusions
@@ -194,15 +200,32 @@ attributable_mm = plane_height(range, hood, rpm_achieved)
                 - plane_height(range, hood, rpm_commanded)
 ```
 
-then apply a three-band policy:
+then classify. **Ratio alone is not enough, and the first field run proved it within one shot:**
 
-| Speed ratio | What happens |
-|---|---|
-| >= 0.98 | full correction from the grade; shot is clean |
-| 0.95 to 0.98 | subtract `attributable_mm` from the vertical grade, correct on the **residual** only, flag the row |
-| < 0.95 | **no correction at all** - log, flag loudly, tell the operator this was a battery shot and offer a re-shoot |
+```
+LAUNCH_SPEED lane=NECTAR rpm=3043 target=3200 ratio=0.9508 volts=12.14
+```
 
-Lateral grades are unaffected: speed does not move the ball sideways.
+95.1% of target on a **12.14 V** pack. On a ratio-only policy that reads as "partly the battery" and
+about 150 mm of any low call would have been credited to a pack in perfect health. It is not sag -
+the table is asking for speed the motor does not deliver, and adding rpm offset makes it worse by
+commanding even more unreachable speed. So the band needs voltage too:
+
+| Ratio | Pack | Band | What happens |
+|---|---|---|---|
+| >= 0.98 | any | `CLEAN` | full correction from the grade |
+| < 0.98 | 10.5-11.5 V | `PACK_LOW` | subtract `attributable_mm`, correct the **residual** only |
+| < 0.98 | under 10.5 V | `PACK_FLAT` | no vertical correction - change the battery |
+| < 0.98 | **11.5 V or more** | `SHORTFALL` | no vertical correction - **the table or the mechanism is wrong** |
+
+`PACK_FLAT` and `SHORTFALL` both correct nothing vertically, but they are kept apart because the
+remedies are opposite: one is "charge it", the other is "the shooter cannot reach this speed at all".
+Telemetry names which one it is.
+
+An unmeasured voltage reads as healthy, so a shortfall is never silently blamed on a pack nobody
+measured.
+
+Lateral grades apply on every band: a slow wheel does not push a ball sideways.
 
 The telemetry says why, per shot, so the operator can see it rather than trust it:
 

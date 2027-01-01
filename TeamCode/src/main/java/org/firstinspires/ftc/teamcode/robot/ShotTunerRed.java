@@ -53,6 +53,8 @@ public final class ShotTunerRed extends DriveOpMode {
 
     private double liveX = Double.NaN, liveY, liveYaw;
     private double shotRange, shotTurret, shotHood, shotRpm, shotHit, shotVolts;
+    private double laneRange, laneTurret, laneHood, laneRpm;
+    private boolean laneValid;
     private String note = "Drive to the pose. X load, A shoot, d-pad grade, RB confirm.";
     private String lastBand = "";
 
@@ -119,7 +121,7 @@ public final class ShotTunerRed extends DriveOpMode {
         ShotTuneModel.Pose p = target();
         telemetry.addData("Pose", "%d of %d  (%.0f, %.0f) @ %.0f deg",
                 p.index, ShotTuneModel.POSES.length, p.x, p.y, p.headingDeg);
-        telemetry.addData("Expect", "range %.1f in  turret %+.1f  hood %.1f  %s",
+        telemetry.addData("POLLEN ref", "range %.1f in  turret %+.1f  hood %.1f  %s",
                 p.rangeIn, p.turretDeg, p.hoodDeg, p.inPocket ? "in pocket" : "outside pocket");
         telemetry.addLine("START next pose, BACK previous, then press play.");
     }
@@ -174,7 +176,8 @@ public final class ShotTunerRed extends DriveOpMode {
         }
 
         int pressed = edges();
-        ShotTuneModel.Offset off = model.offsetFor(target().rangeIn, target().turretDeg);
+        solveLane();
+        ShotTuneModel.Offset off = model.offsetFor(laneRange, laneTurret);
         mech.practiceTurretTrimDeg = off.turretDeg;
         mech.practiceRpmTrim = off.rpm;
 
@@ -188,8 +191,11 @@ public final class ShotTunerRed extends DriveOpMode {
         }
 
         mech.setHiveDriveState(true, false);
+        // mech.update() services the turret itself. Calling turret.update() again here breaks the
+        // arrival latch: the first field run timed out in AIM with the turret already parked 0.016
+        // deg from its commanded 19.7. CellShotPracticeRed does not call it in its run loop either.
         mech.update();
-        turret.update();
+        mech.logControls(gamepad1, null);
         report(off);
     }
 
@@ -214,20 +220,41 @@ public final class ShotTunerRed extends DriveOpMode {
 
     private int loaded() { return nectarStage() ? mech.countNectar : mech.countPollen; }
 
+    /**
+     * The live shot for the lane being fired now, at the pose the robot is actually in.
+     *
+     * <p>This is what corrections key on, not {@code target()}. The pose table's range and turret are
+     * POLLEN's, and the NECTAR barrel is a different shot from the same spot - at pose 1, 32.5 in
+     * against 29.6. Keying off the table would have banked every NECTAR grade into POLLEN's bucket.
+     */
+    private void solveLane() {
+        if (Double.isNaN(liveX)) return;
+        ShotPlanner.Shot shot = planner.solve(
+                nectarStage() ? ShotPlanner.Ball.NECTAR : ShotPlanner.Ball.POLLEN,
+                ShotPlanner.Target.AUDIENCE_SIDE, liveX, liveY, liveYaw);
+        laneValid = shot.valid;
+        if (!shot.valid) return;
+        laneRange = shot.rangeIn;
+        laneTurret = shot.turretDeg;
+        laneHood = shot.hoodDeg;
+        laneRpm = shot.rpm;
+    }
+
     private void shoot(int pressed) {
         if ((pressed & A) == 0) return;
         if (mech.getState() != MechState.IDLE || mech.practiceIndexBusy()) {
             note = "Still loading";
             return;
         }
+        if (!laneValid) {
+            note = "No valid shot from here - check range and turret travel";
+            return;
+        }
         mech.startSetupSingle(nectarStage());
-        ShotPlanner.Shot shot = planner.solve(
-                nectarStage() ? ShotPlanner.Ball.NECTAR : ShotPlanner.Ball.POLLEN,
-                ShotPlanner.Target.AUDIENCE_SIDE, liveX, liveY, liveYaw);
-        shotRange = shot.valid ? shot.rangeIn : Double.NaN;
-        shotTurret = shot.turretDeg + mech.practiceTurretTrimDeg;
-        shotHood = shot.hoodDeg;
-        shotRpm = shot.rpm + mech.practiceRpmTrim;
+        shotRange = laneRange;
+        shotTurret = laneTurret + mech.practiceTurretTrimDeg;
+        shotHood = laneHood;
+        shotRpm = laneRpm + mech.practiceRpmTrim;
         phase = Phase.GRADE;
         note = "Watch the plane, then grade";
     }
@@ -255,15 +282,14 @@ public final class ShotTunerRed extends DriveOpMode {
         shotVolts = battery == null ? 0 : battery.getVoltage();
         double range = Double.isNaN(shotRange) ? target().rangeIn : shotRange;
 
-        ShotTuneModel.Band band = ShotTuneModel.band(shotRpm, shotHit);
+        ShotTuneModel.Band band = ShotTuneModel.band(shotRpm, shotHit, shotVolts);
         double attributable = ShotTuneModel.attributableMm(range, shotRpm, shotHit);
         lastBand = band == ShotTuneModel.Band.CLEAN ? "clean"
-                : String.format(Locale.US, "%s: %.0f mm of it is the pack",
-                        band == ShotTuneModel.Band.BATTERY ? "BATTERY, no correction" : "partial",
-                        Math.abs(attributable));
+                : String.format(Locale.US, "%s (%.0f mm worth)",
+                        ShotTuneModel.diagnosis(band), Math.abs(attributable));
 
-        model.grade(range, target().turretDeg, shotRpm, shotHit, gradeV, gradeH, gradeScored);
-        ShotTuneModel.Offset off = model.offsetFor(target().rangeIn, target().turretDeg);
+        model.grade(range, laneTurret, shotRpm, shotHit, shotVolts, gradeV, gradeH, gradeScored);
+        ShotTuneModel.Offset off = model.offsetFor(range, laneTurret);
         mech.logShot(ShotTuneModel.shotLine(target().index, liveX, liveY, liveYaw, range,
                 nectarStage() ? "NECTAR" : "POLLEN", ballIndex, shotTurret, shotHood, shotRpm,
                 off, gradeV, gradeH, gradeScored, shotVolts, shotHit));
@@ -294,8 +320,10 @@ public final class ShotTunerRed extends DriveOpMode {
                 ballIndex, stageCount(), phase, loaded(), stageCount());
         telemetry.addData("Command", "turret %+.1f  hood %.1f  rpm %.0f",
                 shotTurret, shotHood, shotRpm);
+        telemetry.addData("This lane", "range %.1f in  turret %+.1f  hood %.1f%s",
+                laneRange, laneTurret, laneHood, laneValid ? "" : "   NO VALID SHOT");
         telemetry.addData("Learned", "turret %+.1f deg   rpm %+.0f   step %.0f mm",
-                off.turretDeg, off.rpm, model.stepMm(p.rangeIn, p.turretDeg));
+                off.turretDeg, off.rpm, model.stepMm(laneRange, laneTurret));
         telemetry.addData("Grade", "%s / %s / %s",
                 gradeV, gradeH, gradeScored ? "SCORED" : "missed");
         if (shotHit > 0) {

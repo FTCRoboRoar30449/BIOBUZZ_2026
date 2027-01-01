@@ -25,7 +25,15 @@ final class ShotTuneModel {
 
     // ---------------------------------------------------------------- poses
 
-    /** One station: where to put the robot, and what the solver answers when it is there. */
+    /**
+     * One station: where to drive the robot, plus the POLLEN shot from there for reference.
+     *
+     * <p><b>The reference values are POLLEN only.</b> The two barrels sit 200 mm apart across the
+     * robot, so the same floor position is a different shot for each: at pose 1 the POLLEN range is
+     * 29.6 in and the NECTAR range is 32.5. The first field run recorded exactly 32.5 for its NECTAR
+     * shot, which is what caught this. Never key a correction or a telemetry readout off these
+     * fields for a NECTAR shot - solve the live lane instead.
+     */
     static final class Pose {
         final int index;
         final double x, y, headingDeg, rangeIn, turretDeg, hoodDeg;
@@ -120,15 +128,31 @@ final class ShotTuneModel {
 
     // ------------------------------------------------------ voltage evidence
 
-    /** How much of a graded shot the measured flywheel speed already accounts for. */
+    /**
+     * Why a shot left slower than commanded - which decides what, if anything, to correct.
+     *
+     * <p>Ratio alone cannot tell these apart, and the first field run proved it: a NECTAR shot left
+     * at 95.1% of a 3200 rpm target on a <b>12.14 V</b> pack. Graded on ratio alone that is "partly
+     * the battery", and about 150 mm of any low call would have been credited to a pack that was
+     * perfectly healthy. It is not sag at all - the table is asking for speed the motor does not
+     * deliver. Adding rpm offset would make it worse, by commanding even more unreachable speed.
+     */
     enum Band {
         /** Within 2% of target, or no reading at all: the grade is about the shot. */
         CLEAN,
-        /** 95-98%: part of the call is the pack, so correct only what is left. */
-        PARTIAL,
-        /** Under 95%: this measured the battery. Correct nothing. */
-        BATTERY
+        /** Slow on a sagging pack, but not badly: subtract what the speed explains, correct the rest. */
+        PACK_LOW,
+        /** Slow on a flat pack: this measured the battery. Correct nothing. */
+        PACK_FLAT,
+        /** Slow on a healthy pack: the commanded speed is unreachable. A table or mechanism fault. */
+        SHORTFALL
     }
+
+    /**
+     * Below this the pack is genuinely sagging; at or above it a slow wheel is the shooter's fault,
+     * not the battery's. Shots have been observed at 96-97% across 11.2-11.8 V, and at 95% on 12.14 V.
+     */
+    static final double PACK_LOW_V = 11.5, PACK_FLAT_V = 10.5;
 
     private static boolean usable(double rpm) { return !Double.isNaN(rpm) && rpm > 0; }
 
@@ -137,12 +161,26 @@ final class ShotTuneModel {
      * is not evidence of a flat pack, and the opposite choice would freeze every correction the
      * first time a speed sample is dropped.
      */
-    static Band band(double rpmCmd, double rpmHit) {
+    static Band band(double rpmCmd, double rpmHit, double volts) {
         if (!usable(rpmCmd) || !usable(rpmHit)) return Band.CLEAN;
-        double ratio = rpmHit / rpmCmd;
-        if (ratio >= 0.98) return Band.CLEAN;
-        if (ratio >= 0.95) return Band.PARTIAL;
-        return Band.BATTERY;
+        if (rpmHit / rpmCmd >= 0.98) return Band.CLEAN;
+        // An unknown voltage is read as healthy, so a shortfall is never silently blamed on a pack
+        // nobody measured.
+        if (!usable(volts) || volts >= PACK_LOW_V) return Band.SHORTFALL;
+        return volts >= PACK_FLAT_V ? Band.PACK_LOW : Band.PACK_FLAT;
+    }
+
+    /** True when this band must not move the rpm offset. */
+    static boolean blocksVertical(Band b) { return b == Band.PACK_FLAT || b == Band.SHORTFALL; }
+
+    /** What to tell the operator, since the remedy differs: charge it, or fix the table. */
+    static String diagnosis(Band b) {
+        switch (b) {
+            case PACK_LOW:  return "pack sagging, correcting the residual only";
+            case PACK_FLAT: return "PACK FLAT - no correction, change the battery";
+            case SHORTFALL: return "SHORTFALL on a good pack - the table asks for unreachable speed";
+            default:        return "clean";
+        }
     }
 
     /**
@@ -243,16 +281,14 @@ final class ShotTuneModel {
      * by a grade. An off-table range is ignored rather than bucketed, since the solver refuses to
      * fire there and the grade describes a shot that was never aimed.
      */
-    void grade(double rangeIn, double turretDeg, double rpmCmd, double rpmHit,
+    void grade(double rangeIn, double turretDeg, double rpmCmd, double rpmHit, double volts,
                Vert v, Horiz h, boolean scored) {
         if (!rangeUsable(rangeIn)) return;
         int i = slot(rangeIn, turretDeg);
         if (i < 0) return;
         if (scored) hasScored[i] = true;
 
-        Band b = band(rpmCmd, rpmHit);
-        if (b == Band.BATTERY) return;
-
+        Band b = band(rpmCmd, rpmHit, volts);
         Offset o = offsets[i];
         double step = hasScored[i] ? STEP_MM / 2 : STEP_MM;
 
@@ -260,10 +296,11 @@ final class ShotTuneModel {
         if (h == Horiz.LEFT) o.turretDeg -= step / mmPerDegTurret(rangeIn);
         else if (h == Horiz.RIGHT) o.turretDeg += step / mmPerDegTurret(rangeIn);
 
-        if (v == Vert.NONE) return;
+        // Lateral still applies on every band above: a flat pack does not push a ball sideways.
+        if (v == Vert.NONE || blocksVertical(b)) return;
         // Signed so that LOW means "needs more height" and so more speed.
         double callMm = v == Vert.LOW ? step : -step;
-        if (b == Band.PARTIAL) {
+        if (b == Band.PACK_LOW) {
             // attributableMm is negative for a slow wheel, so this shrinks a LOW call. Clamping at
             // zero stops a large shortfall from inverting the operator's call into its opposite.
             double residual = callMm + attributableMm(rangeIn, rpmCmd, rpmHit);
