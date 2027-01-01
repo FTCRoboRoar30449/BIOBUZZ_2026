@@ -2145,11 +2145,20 @@ public class MechController {
                 boolean beltFree = activeConveyor == ConveyorType.NONE;
                 if (readyToFeed(now, beltFree)) {
                     lastSpinMs = now - shotPhaseStartMs;
-                    pacedNectar = manualPreload && fixedStationTrial && setupLane == BallToShoot.NECTAR
-                            && activeShotBall == BallToShoot.NECTAR && !FEED_BY_TICKS;
+                    // Paced feeding is no longer Nectar-only. NectarFeed never was Nectar-specific -
+                    // it takes a speed and a target and pauses the belt below 96% of it - and Pollen
+                    // droops exactly the same way. Measured on 1 Jan: in a 3-ball volley, ball 1 left
+                    // at 3129 rpm of a 3200 target and ball 2 at 2871, about 300 mm of arrival height
+                    // short, because the belt ran straight through without waiting. The wheel
+                    // recovered to 3214 afterwards, so the speed was there to be had.
+                    pacedNectar = manualPreload && fixedStationTrial && !FEED_BY_TICKS
+                            && (activeShotBall == BallToShoot.NECTAR
+                                || activeShotBall == BallToShoot.POLLEN);
                     if (pacedNectar) {
-                        nectarFeed.begin(now, NECTAR_FEED_RUN_MS);
-                        nectarPower = Math.min(NectarFeed.POWER, NECTAR_CONVEYOR_POWER);
+                        boolean nectarLane = activeShotBall == BallToShoot.NECTAR;
+                        nectarFeed.begin(now, nectarLane ? NECTAR_FEED_RUN_MS : FEED_RUN_MS);
+                        nectarPower = Math.min(NectarFeed.POWER,
+                                nectarLane ? NECTAR_CONVEYOR_POWER : CONVEYOR_POWER);
                         logTrialEvent("Nectar feed power=" + nectarPower + " activeMs=" + NECTAR_FEED_RUN_MS);
                     }
                     recordLaunchSpeed(activeShotBall);
@@ -2190,15 +2199,19 @@ public class MechController {
         }
     }
 
+    /** Paced feed for whichever lane is firing. The belt pauses below 96% and waits for recovery. */
     private void serviceNectarFeed(long now) {
         boolean wasRunning = nectarFeed.running();
-        NectarFeed.Action action = nectarFeed.update(now, vNectarTps, targetNectarTps, turret.isSettled());
+        boolean nectarLane = activeShotBall == BallToShoot.NECTAR;
+        double speed = nectarLane ? vNectarTps : vPollenTps;
+        double target = nectarLane ? targetNectarTps : targetPollenTps;
+        NectarFeed.Action action = nectarFeed.update(now, speed, target, turret.isSettled());
         if (action == NectarFeed.Action.TIMEOUT) {
             stopFeedConveyor();
             stopShooterMotors();
             operationStatus = OperationStatus.TIMED_OUT;
             shotPhase = ShotPhase.IDLE;
-            shotNote = "Nectar recovery timeout. Check remaining load.";
+            shotNote = (nectarLane ? "Nectar" : "Pollen") + " recovery timeout. Check remaining load.";
         } else if (action == NectarFeed.Action.DONE) {
             lastFeedMs = now - shotPhaseStartMs;
             finishFeed(activeShotBall);
@@ -2206,10 +2219,12 @@ public class MechController {
             shotPhaseStartMs = now;
         } else if (wasRunning != nectarFeed.running()) {
             robot.conveyorMot.setPower(nectarFeed.running() ? nectarPower : 0);
-            shotNote = nectarFeed.running() ? "Nectar feeding" : "Nectar recovery | belt paused";
+            shotNote = nectarFeed.running() ? (nectarLane ? "Nectar" : "Pollen") + " feeding"
+                    : (nectarLane ? "Nectar" : "Pollen") + " recovery | belt paused";
         } else return;
-        logTrialEvent("Nectar belt " + action + " poweredMs=" + nectarFeed.poweredMs()
-                + " rpm=" + Math.round(RobotHardware.ticksPerSecToRpm(vNectarTps))
+        logTrialEvent((nectarLane ? "Nectar" : "Pollen") + " belt " + action
+                + " poweredMs=" + nectarFeed.poweredMs()
+                + " rpm=" + Math.round(RobotHardware.ticksPerSecToRpm(speed))
                 + " ticks=" + robot.conveyorMot.getCurrentPosition());
     }
 

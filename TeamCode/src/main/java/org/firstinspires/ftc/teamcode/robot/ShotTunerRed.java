@@ -127,7 +127,7 @@ public final class ShotTunerRed extends DriveOpMode {
 
     private int previous;
     private static final int A = 1, B = 2, X = 4, Y = 8, LB = 16, RB = 32,
-            UP = 64, DOWN = 128, LEFT = 256, RIGHT = 512, START = 1024, BACK = 2048, RT = 4096, LS = 8192;
+            UP = 64, DOWN = 128, LEFT = 256, RIGHT = 512, START = 1024, BACK = 2048, RT = 4096, LS = 8192, RS = 16384;
 
     private static int buttons(Gamepad g) {
         return (g.a ? A : 0) | (g.b ? B : 0) | (g.x ? X : 0) | (g.y ? Y : 0)
@@ -136,7 +136,8 @@ public final class ShotTunerRed extends DriveOpMode {
                 | (g.dpad_left ? LEFT : 0) | (g.dpad_right ? RIGHT : 0)
                 | (g.start ? START : 0) | (g.back ? BACK : 0)
                 | (g.right_trigger > .5 ? RT : 0)    // left trigger is the slow-drive modifier
-                | (g.left_stick_button ? LS : 0);
+                | (g.left_stick_button ? LS : 0)
+                | (g.right_stick_button ? RS : 0);
     }
 
     private ShotTuneModel.Pose target() { return ShotTuneModel.POSES[poseIndex]; }
@@ -170,6 +171,9 @@ public final class ShotTunerRed extends DriveOpMode {
             intakeTuned = false;
             note = "Adaptive intake unavailable: " + e.getMessage();
         }
+        // Arms the paced feed. NectarFeed holds the belt only while the wheel is at 96% of target and
+        // pauses it otherwise, which is the whole reason balls 2 and 3 have been falling short.
+        mech.useFixedStationSpinUp();
         mech.requireHiveSide(ShotPlanner.Target.AUDIENCE_SIDE);
         mech.initPositions(true);
         turret.zeroForPreparedPractice();
@@ -382,7 +386,25 @@ public final class ShotTunerRed extends DriveOpMode {
         if ((pressed & LS) != 0) { previousPose(); note = "Back to pose " + target().index; }
         if ((pressed & BACK) != 0) { phase = Phase.SHOOT; clearGrade(); note = "Re-shoot"; }
         if ((pressed & RT) != 0) skipStage();
+        // Empty both lanes, from any phase. The shot sequence subtracts one ball per feed however
+        // many the belt actually pushed out, so after a volley the robot believes it still holds
+        // balls that are gone and will not intake again. Reaching that only from LOAD was wrong:
+        // the operator notices it while grading, which is when they cannot get to it.
+        if ((pressed & RS) != 0) {
+            mech.countNectar = 0;
+            mech.countPollen = 0;
+            if (mech.getState() == MechState.INTAKE_FIELD) mech.setState(MechState.IDLE);
+            note = "Robot emptied - X to intake again";
+            mech.logShot("HELD nectar=0 pollen=0 byHand=true emptied=true");
+        }
 
+        // The d-pad only means "grade" while grading, so counts stay adjustable the rest of the time.
+        if (phase != Phase.GRADE) {
+            if ((pressed & RIGHT) != 0) setHeld(true, mech.countNectar + 1);
+            if ((pressed & LEFT) != 0) setHeld(true, mech.countNectar - 1);
+            if ((pressed & Y) != 0) setHeld(false, mech.countPollen + 1);
+            if ((pressed & B) != 0) setHeld(false, mech.countPollen - 1);
+        }
         switch (phase) {
             case LOAD: load(pressed); break;
             case SHOOT: shoot(pressed); break;
@@ -430,10 +452,6 @@ public final class ShotTunerRed extends DriveOpMode {
     private void load(int pressed) {
         if ((pressed & UP) != 0) nudgeBelt(+1);
         if ((pressed & DOWN) != 0) nudgeBelt(-1);
-        if ((pressed & RIGHT) != 0) setHeld(true, mech.countNectar + 1);
-        if ((pressed & LEFT) != 0) setHeld(true, mech.countNectar - 1);
-        if ((pressed & Y) != 0) setHeld(false, mech.countPollen + 1);
-        if ((pressed & B) != 0) setHeld(false, mech.countPollen - 1);
         if ((pressed & X) != 0) {
             boolean intaking = mech.getState() == MechState.INTAKE_FIELD;
             mech.setState(intaking ? MechState.IDLE : MechState.INTAKE_FIELD);
@@ -498,7 +516,14 @@ public final class ShotTunerRed extends DriveOpMode {
         // attempt. Without it the tuned-hive encoder gate and the drift correction above do not
         // engage, and the turret arrival never latches on a small move.
         mech.setCellCalibrationTrial(true);
-        mech.startSetupSingle(nectarStage());
+        // startPreloadedShot, not startSetupSingle: it is the path that sets manualPreload, which
+        // together with useFixedStationSpinUp turns on the paced feed. Without both, the belt runs
+        // straight through and ball 2 leaves about 330 rpm short of target.
+        if (!mech.startPreloadedShot(nectarStage() ? ShotPlanner.Ball.NECTAR : ShotPlanner.Ball.POLLEN,
+                stageCount())) {
+            note = "Could not start the shot - check the load and pose";
+            return;
+        }
         // The feed empties the whole lane in one cycle - a 3-ball stage leaves as one volley, not
         // three presses of A. Grading therefore walks all of them on RB alone.
         volleyBalls = Math.max(1, stageCount());
@@ -632,6 +657,8 @@ public final class ShotTunerRed extends DriveOpMode {
             telemetry.addData("Tuned by", "%+.0f rpm, turret %+.1f", off.rpm, off.turretDeg);
         }
         if (!lastBand.isEmpty()) telemetry.addData("Last ball", lastBand);
+        String feedNote = mech.getShotNote();
+        if (feedNote != null && !feedNote.isEmpty()) telemetry.addData("Feed", feedNote);
 
         telemetry.addLine();
         telemetry.addData("Battery", "%.1f volts%s", battery == null ? 0 : battery.getVoltage(),
@@ -693,18 +720,21 @@ public final class ShotTunerRed extends DriveOpMode {
                             + (nectarStage() ? "nectar" : "pollen"),
                     "d-pad L/R = nectar " + mech.countNectar + "   B/Y = pollen "
                             + mech.countPollen,
-                    "RT = switch nectar/pollen   d-pad up/down = belt " + beltMs() + "ms"
+                    "RT = switch nectar/pollen   R-STICK-CLICK = empty robot"
                 };
             case SHOOT:
                 return new String[] {
                     "PRESS A TO SHOOT  -  all " + stageCount() + " go at once",
-                    "then grade them one at a time"
+                    "then grade them one at a time",
+                    "d-pad L/R = nectar " + mech.countNectar + "   B/Y = pollen "
+                            + mech.countPollen + "   R-STICK-CLICK = empty"
                 };
             default:
                 return new String[] {
                     "GRADE BALL " + ballIndex + " OF " + volleyBalls,
                     "d-pad = too high/low/left/right   Y = went in   B = missed",
-                    "RB = save and next     LB = go back and fix"
+                    "RB = save and next     LB = go back and fix",
+                    "R-STICK-CLICK = empty robot so you can intake again"
                 };
         }
     }
