@@ -150,10 +150,18 @@ public final class ShotTunerRed extends DriveOpMode {
      * for creeping onto a CSV row and sit under this robot's breakaway friction - it tried to move
      * and could not. Restored on stop so Cell Shot Practice is unaffected.
      */
-    static double TUNER_DRIVE_POWER = 1.0, TUNER_DRIVE_BASE = 0.45;
-    /** A hard kick for the first 250 ms so the robot actually breaks away instead of sitting still. */
-    static double TUNER_KICK_POWER = 0.75;
-    static long TUNER_KICK_MS = 250;
+    static double TUNER_DRIVE_POWER = 1.0, TUNER_DRIVE_BASE = 1.0;
+    /**
+     * Full power off the line, and a floor that stays there. The robot is heavy enough that nothing
+     * below full authority moves it at all - 0.16, then 0.45, then 0.75 each failed in turn - so the
+     * proportional taper was only ever dressing up a command it could not act on.
+     *
+     * <p>The arrival test is unchanged at 0.5 in and 2 deg, so it still stops where it should; it
+     * now arrives at speed rather than easing in. Stall detection and the 48 in hop limit are the
+     * guards that matter here, and both stay.
+     */
+    static double TUNER_KICK_POWER = 1.0;
+    static long TUNER_KICK_MS = 400;
     private double savedDrivePower, savedDriveBase, savedKickPower;
     private long savedKickMs;
     private String note = "Drive to the pose. X load, A shoot, d-pad grade, RB confirm.";

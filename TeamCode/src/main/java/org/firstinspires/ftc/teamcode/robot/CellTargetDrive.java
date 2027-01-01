@@ -96,8 +96,10 @@ final class CellTargetDrive {
         forward*=scale;
         strafe*=scale;
         double signedAngle=ShotPlanner.wrap180(Math.toDegrees(target.heading()-here.heading()));
-        double turnCap=Math.max(0.12,0.24*MAX_POWER);
-        double turn=Math.max(-turnCap,Math.min(turnCap,0.006*signedAngle*Math.max(1,2*MAX_POWER)));
+        // A heavy robot will not rotate on 0.12 either. Scale the cap and the gain with the ceiling
+        // so a pure heading correction gets the same authority a translation does.
+        double turnCap=Math.max(0.12,0.6*MAX_POWER);
+        double turn=Math.max(-turnCap,Math.min(turnCap,0.02*signedAngle*Math.max(1,MAX_POWER)));
         if (Math.abs(signedAngle)<=1) turn=0;
         if (angle>30 && gap>4) forward=strafe=0; // turn before a large-heading traverse
         double peak=Math.abs(forward)+Math.abs(strafe)+Math.abs(turn);
