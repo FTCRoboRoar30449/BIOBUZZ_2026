@@ -40,6 +40,15 @@ public final class ShotTunerRed extends DriveOpMode {
     private enum Phase { LOAD, SHOOT, SEATING, GRADE }
 
     private final DriveController driveControl = new DriveController(0);
+    /**
+     * Bounded pose travel, the same helper CellShotPracticeRed uses for CSV rows: 50% power ceiling,
+     * 48 in maximum hop, arrival at 0.5 in and 2 deg, with stall and timeout detection.
+     *
+     * <p>The design called for manual positioning because the earlier follower-based tool did not
+     * work. This is not that: it is a bounded point-to-point move the operator asks for and can stop
+     * at any time, not a path follower running the session. Touching a stick cancels it.
+     */
+    private final CellTargetDrive targetDrive = new CellTargetDrive();
     private final ShotTuneModel model = new ShotTuneModel();
 
     private ShotPlanner planner;
@@ -166,7 +175,15 @@ public final class ShotTunerRed extends DriveOpMode {
         return new Pose(p.x, p.y, Math.toRadians(p.headingDeg));
     }
 
-    @Override protected double powerLimit() { return gamepad1.left_trigger > .5 ? .35 : 1; }
+    @Override protected double powerLimit() {
+        return targetDrive.active() ? CellTargetDrive.MAX_POWER
+                : gamepad1.left_trigger > .5 ? .35 : 1;
+    }
+
+    @Override protected boolean directPoseDrive() { return targetDrive.active(); }
+
+    /** B is the grade for "missed" while grading, but it must always stop the robot. */
+    @Override protected boolean brakeHeld() { return gamepad1.b && targetDrive.active(); }
 
     @Override public void init() {
         super.init();
@@ -310,12 +327,28 @@ public final class ShotTunerRed extends DriveOpMode {
         return pressed;
     }
 
+    /** Drive to the current target pose. Refuses rather than lurches if something is off. */
+    private void driveToPose() {
+        if (targetDrive.active()) { targetDrive.cancel("Drive stopped"); note = targetDrive.status(); return; }
+        if (mech.getState() != MechState.IDLE) { note = "Finish the intake first"; return; }
+        ShotTuneModel.Pose p = target();
+        if (!targetDrive.start(currentPose(), new Pose(p.x, p.y, Math.toRadians(p.headingDeg)),
+                System.currentTimeMillis())) {
+            note = targetDrive.status();
+            return;
+        }
+        note = targetDrive.status();
+        mech.logShot("DRIVE to pose=" + p.index + " x=" + p.x + " y=" + p.y + " hdg=" + p.headingDeg);
+    }
+
     private void nextPose() {
+        targetDrive.cancel("Pose changed");
         poseIndex = (poseIndex + 1) % ShotTuneModel.POSES.length;
         resetStage();
     }
 
     private void previousPose() {
+        targetDrive.cancel("Pose changed");
         poseIndex = (poseIndex + ShotTuneModel.POSES.length - 1) % ShotTuneModel.POSES.length;
         resetStage();
     }
@@ -375,8 +408,20 @@ public final class ShotTunerRed extends DriveOpMode {
         liveYaw = yaw;
         mech.updatePose(p.x(), p.y(), yaw);
         vision.setPose(p.x(), p.y(), yaw);
-        return driveControl.command(gamepad1.left_stick_x, gamepad1.left_stick_y,
+        DrivePowers manual = driveControl.command(gamepad1.left_stick_x, gamepad1.left_stick_y,
                 gamepad1.right_stick_x, p.heading());
+        if (targetDrive.active()) {
+            // Any stick input hands control straight back. An auto-move the operator cannot
+            // interrupt is the thing that made the previous tool unusable.
+            if (manual.forward() != 0 || manual.strafe() != 0 || manual.turn() != 0) {
+                targetDrive.cancel("Drive cancelled - you have the sticks");
+                note = targetDrive.status();
+            } else {
+                return targetDrive.update(p, System.currentTimeMillis());
+            }
+        }
+        if (targetDrive.takeArrival() != null) note = "At the pose";
+        return manual;
     }
 
     @Override protected void updateMechanisms(boolean enabled) {
@@ -400,6 +445,7 @@ public final class ShotTunerRed extends DriveOpMode {
         if ((pressed & LS) != 0) { previousPose(); note = "Back to pose " + target().index; }
         if ((pressed & BACK) != 0) { phase = Phase.SHOOT; clearGrade(); note = "Re-shoot"; }
         if ((pressed & RT) != 0) skipStage();
+        if ((pressed & A) != 0 && phase == Phase.LOAD) driveToPose();
         // Empty both lanes, from any phase. The shot sequence subtracts one ball per feed however
         // many the belt actually pushed out, so after a volley the robot believes it still holds
         // balls that are gone and will not intake again. Reaching that only from LOAD was wrong:
@@ -770,7 +816,7 @@ public final class ShotTunerRed extends DriveOpMode {
                             + (nectarStage() ? "nectar" : "pollen"),
                     "d-pad L/R = nectar " + mech.countNectar + "   B/Y = pollen "
                             + mech.countPollen,
-                    "RT = switch nectar/pollen   LB/RB = hood "
+                    "A = drive to pose   RT = switch nectar/pollen   LB/RB = hood "
                             + String.format(Locale.US, "%+.1f", model.offsetFor(laneRange,
                                     laneTurret).hoodDeg)
                             + "   R-STICK-CLICK = empty"
