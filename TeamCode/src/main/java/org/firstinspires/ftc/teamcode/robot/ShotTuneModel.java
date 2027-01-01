@@ -173,13 +173,16 @@ final class ShotTuneModel {
     /** True when this band must not move the rpm offset. */
     static boolean blocksVertical(Band b) { return b == Band.PACK_FLAT || b == Band.SHORTFALL; }
 
-    /** What to tell the operator, since the remedy differs: charge it, or fix the table. */
+    /**
+     * Plain words for the driver station, because it is read at the field mid-session. The remedies
+     * differ - charge it, or fix the table - so the two slow bands must not read the same.
+     */
     static String diagnosis(Band b) {
         switch (b) {
-            case PACK_LOW:  return "pack sagging, correcting the residual only";
-            case PACK_FLAT: return "PACK FLAT - no correction, change the battery";
-            case SHORTFALL: return "SHORTFALL on a good pack - the table asks for unreachable speed";
-            default:        return "clean";
+            case PACK_LOW:  return "battery low, only part of this is the shot";
+            case PACK_FLAT: return "battery flat - change it, nothing tuned";
+            case SHORTFALL: return "shooter cannot reach this speed - nothing tuned";
+            default:        return "good";
         }
     }
 
@@ -250,6 +253,26 @@ final class ShotTuneModel {
         keys[count] = key;
         offsets[count] = new Offset();
         return count++;
+    }
+
+    /**
+     * Snapshot of one bucket, so a grade entered by mistake can be put back exactly as it was.
+     * Taking a correction back matters more than it sounds: an operator who cannot undo will stop
+     * trusting the numbers and start second-guessing every press.
+     */
+    double[] snapshot(double rangeIn, double turretDeg) {
+        Offset o = offsetFor(rangeIn, turretDeg);
+        int i = slot(rangeIn, turretDeg);
+        return new double[] { o.turretDeg, o.rpm, i >= 0 && hasScored[i] ? 1 : 0 };
+    }
+
+    void restore(double rangeIn, double turretDeg, double[] snap) {
+        if (snap == null) return;
+        int i = slot(rangeIn, turretDeg);
+        if (i < 0) return;
+        offsets[i].turretDeg = snap[0];
+        offsets[i].rpm = snap[1];
+        hasScored[i] = snap[2] != 0;
     }
 
     /** The live correction for this shot. Mutable and shared, so the caller sees later grades. */

@@ -201,7 +201,12 @@ public class MechController {
 
     // ---- shooting timing / tolerances -------------------------------------
     private static final long SHOOTER_SPINUP_TIMEOUT_MS = 6000;
-    private static final long SHOOTER_FEED_TIMEOUT_MS = 2500;
+    /**
+     * Hard stop on the FEEDING phase. Match play never needs more than this, but a calibration lane
+     * hand-loaded with four balls does - it caps how long the belt may run, so ShotTunerRed raises it
+     * and puts it back. Not final for that reason.
+     */
+    public static long SHOOTER_FEED_TIMEOUT_MS = 2500;
     public static long SHOOTER_RECOVER_MS = 1750;
 
     /**
