@@ -91,6 +91,27 @@ public final class ShooterRed {
         return (a55 + (hoodDeg - 55.0) * (a80 - a55) / 25.0) / 25.4;
     }
 
+    /**
+     * Which Pollen flywheel speed the solver uses. Cycled on the field with gamepad 2's right stick
+     * button in TeleopMech, so the three can be compared by shooting rather than by arguing.
+     *
+     * <ul>
+     *   <li>{@code MEASURED} - the {@code POLLEN_V} table. The robot's own calibration.
+     *   <li>{@code SIM_RAW} - the simulator's minimum-power speed, intercept 2576. <b>Known to fall
+     *       well short</b>; kept so the failure can be reproduced deliberately.
+     *   <li>{@code FIELD_FITTED} - the simulator's slope with the intercept fitted to 20 graded
+     *       hits, intercept 2731. About 55 rpm above MEASURED at mid range.
+     *   <li>{@code CAD_CALIBRATED} - re-derived on the CAD flywheel axle after finding the
+     *       simulator had been releasing the ball 96 mm too high. Window midpoints, mean
+     *       +152 rpm over MEASURED. The best-supported of the four.
+     * </ul>
+     *
+     * Nectar, the hood, the turret and the RedShotMap pocket are unaffected by all three.
+     */
+    public enum PollenRpmSource { MEASURED, SIM_RAW, FIELD_FITTED, CAD_CALIBRATED }
+
+    public static PollenRpmSource POLLEN_RPM_SOURCE = PollenRpmSource.MEASURED;
+
     public static double MIN_CONFIDENCE_PCT = 89.0;
 
     // Pedro heading increases CCW. A positive turret command turns clockwise (right).
@@ -98,7 +119,31 @@ public final class ShooterRed {
 
     public static double AIM_TRIM_DEG = 0.0;
 
-    public static double HOOD_TRIM_POLLEN = 0.0;
+    /**
+     * Pollen hood correction, degrees, added to POLLEN_HOOD on every shot.
+     *
+     * <p>Measured on the field 31 Dec. Outside the RedShotMap pocket, where the raw table is what
+     * the robot actually uses, the hood that scores is consistently flatter than POLLEN_HOOD says:
+     *
+     * <pre>
+     *   turret  +3.9 deg   table 75.0   scored at 68.5   trim -6.5
+     *   turret -47.9 deg   table 72.0   scored at 66.5   trim -5.5
+     *   turret -64.2 deg   table 72.0   scored at 64.5   trim -7.5
+     * </pre>
+     *
+     * <p>Mean -6.5, sd 0.8, with no dependence on turret angle (R^2 0.05 against turret across a
+     * 68 degree span). A flat offset is also what the geometry predicts: POLLEN_HOOD was solved for
+     * a release height about 96 mm above the real one - CAD puts the Pollen flywheel axle at
+     * 372.6 mm and the ball leaves the rim near 400 mm, while the table assumed ~493 mm.
+     *
+     * <p>This is why shots worked inside the pocket and failed outside it. RedShotMap's seven
+     * measured points already carry hoods of 65-70 degrees; the raw table does not.
+     *
+     * <p><b>Provisional.</b> Three poses, and one shot at 68.5 overshot while two scored, so there
+     * is about +-1 degree of real uncertainty. Set to 0.0 to revert. The speed table POLLEN_V is
+     * NOT changed: it validated against 20 graded hits to within single-digit rpm.
+     */
+    public static double HOOD_TRIM_POLLEN = -6.5;
     public static double HOOD_TRIM_NECTAR = 0.0;
 
     public static double hoodTrim(Ball b) {
@@ -166,7 +211,21 @@ public final class ShooterRed {
 
         final int i = index(range);
         hood = continuous?betweenEntries(ball==Ball.POLLEN?POLLEN_HOOD:NECTAR_HOOD,range):hoodAt(ball,i);
-        final double v = continuous?betweenEntries(ball==Ball.POLLEN?POLLEN_V:NECTAR_V,range):speedAt(ball,i);
+        double vLookup = continuous?betweenEntries(ball==Ball.POLLEN?POLLEN_V:NECTAR_V,range):speedAt(ball,i);
+        // A/B: Pollen flywheel speed may come from SimShotMap instead of POLLEN_V. Speed only -
+        // the hood keeps its measured value either way, because the graded hits the fitted speed
+        // rests on were all taken at 69-70 degrees and cannot justify moving the hood.
+        if (ball == Ball.POLLEN && POLLEN_RPM_SOURCE != PollenRpmSource.MEASURED) {
+            double rpmWanted;
+            switch (POLLEN_RPM_SOURCE) {
+                case SIM_RAW:        rpmWanted = SimShotMap.simRpmFor(range); break;
+                case CAD_CALIBRATED: rpmWanted = SimShotMap.cadRpmFor(range); break;
+                default:             rpmWanted = SimShotMap.rpmFor(range);    break;
+            }
+            vLookup = rpmWanted * Math.PI * RobotHardware.SHOOTER_WHEEL_DIA_M
+                    * RobotHardware.shooterEfficiency(false) / 60.0;
+        }
+        final double v = vLookup;
         final double conf = (ball == Ball.POLLEN) ? POLLEN_MAKE[i] : NECTAR_MAKE[i];
         if (!preview && conf < MIN_CONFIDENCE_PCT) return Shot.invalid();
 

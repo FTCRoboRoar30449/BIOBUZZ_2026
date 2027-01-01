@@ -1,0 +1,307 @@
+package org.firstinspires.ftc.teamcode.robot;
+
+import java.util.Locale;
+
+/**
+ * The arithmetic behind {@link ShotTunerRed}: where each pose is, what a grade means, how much of a
+ * low shot the battery already explains, and what correction is left over.
+ *
+ * <p><b>Deliberately free of every other class here.</b> It imports only {@code Locale}, so it
+ * compiles and runs on the desktop under {@code java -ea} against {@code ShotTuneModelTest}.
+ * {@code PreparedTurretAim}, {@code CellShotTable} and {@code ShotLoadTravel} all reach
+ * {@code RobotHardware} transitively and so cannot be tested that way at all - their test files no
+ * longer compile. Keep this one standing alone.
+ *
+ * <p><b>The one thing to understand before changing anything here.</b> A slow flywheel and a low
+ * shot are the same observation. At 30 in a 3.5% speed shortfall drops the ball about 100 mm at the
+ * grading plane, which is exactly the displacement a "way too low" call means - and shots on this
+ * robot have been leaving at 96-97% of target on an 11.2-11.8 V pack. Correcting a graded low shot
+ * without first subtracting what the measured speed already accounts for tunes the battery instead
+ * of the robot, and does it worst on the last ball of a volley, where the wheel is furthest behind
+ * and the data matters most. That subtraction is {@link #attributableMm}, and it is the reason
+ * per-ball grading is safe at all.
+ */
+final class ShotTuneModel {
+
+    // ---------------------------------------------------------------- poses
+
+    /** One station: where to put the robot, and what the solver answers when it is there. */
+    static final class Pose {
+        final int index;
+        final double x, y, headingDeg, rangeIn, turretDeg, hoodDeg;
+        final boolean inPocket;
+
+        Pose(int index, double x, double y, double headingDeg,
+             double rangeIn, double turretDeg, double hoodDeg, boolean inPocket) {
+            this.index = index;
+            this.x = x;
+            this.y = y;
+            this.headingDeg = headingDeg;
+            this.rangeIn = rangeIn;
+            this.turretDeg = turretDeg;
+            this.hoodDeg = hoodDeg;
+            this.inPocket = inPocket;
+        }
+    }
+
+    /**
+     * Twelve stations spanning 16.8 to 43.4 in against a 15-46 in table, with the largest interior
+     * gap 4.6 in - about 45 rpm at the table's 10 rpm/in, so no stretch is badly unconstrained.
+     *
+     * <p>Range, turret and hood are the live solver's own output at each pose, transcribed rather
+     * than recomputed here. Recomputing them would put a second copy of the aim triangle in the
+     * codebase, free to drift from the one that actually fires.
+     *
+     * <p>Five sit inside the {@code RedShotMap} pocket and seven outside it, which is the split that
+     * matters: inside is where this robot scores today and outside is where it fails. Poses 6 and 7
+     * are poses 1 and 2 rotated out of the pocket in opposite directions, so the pocket's own
+     * correction can be isolated with range barely changed. Poses 11 and 12 are the reachable ends
+     * of the table - without them a fit over the rest extrapolates 7.7 in short and 7.1 in long, and
+     * extrapolating past measured ground is what produced every conclusion this work has had to
+     * retract.
+     */
+    static final Pose[] POSES = {
+            new Pose(1,  48, 24,  90, 29.6, -14.6, 73.4, true),
+            new Pose(2,  60, 24,  90, 29.0,   9.5, 74.0, true),
+            new Pose(3,  72, 24,  90, 33.2,  30.7, 72.0, true),
+            new Pose(4,  54, 30,  90, 22.7,  -3.4, 77.0, true),
+            new Pose(5,  66, 18,  90, 36.2,  17.4, 71.0, true),
+            new Pose(6,  48, 24,  60, 31.7,  19.3, 73.0, false),
+            new Pose(7,  60, 24, 120, 27.3, -25.5, 74.7, false),
+            new Pose(8,  42, 20,  75, 36.0,  -5.4, 71.0, false),
+            new Pose(9,  78, 26, 105, 33.7,  25.4, 72.0, false),
+            new Pose(10, 60, 14,  90, 38.9,   7.0, 70.0, false),
+            new Pose(11, 56, 36,  90, 16.8,   2.5, 80.0, false),
+            new Pose(12, 40, 12,  90, 43.4, -20.9, 68.0, false),
+    };
+
+    /** The solver's own table bounds. Outside these it refuses to fire, so a grade means nothing. */
+    static final double TABLE_MIN_IN = 15.0, TABLE_MAX_IN = 46.0;
+
+    static boolean rangeUsable(double rangeIn) {
+        return !Double.isNaN(rangeIn) && rangeIn >= TABLE_MIN_IN && rangeIn <= TABLE_MAX_IN;
+    }
+
+    // --------------------------------------------------------- sensitivities
+
+    private static final double[] ANCHOR_IN = {24, 30, 36, 42};
+
+    /**
+     * Millimetres of arrival height per 50 rpm, and of arrival lateral per degree of turret, both
+     * measured at the grading plane rather than assumed.
+     *
+     * <p>Hood has no entry here on purpose. Its effect on arrival height is weak and changes sign:
+     * +22 mm/deg at 24 in, -7 at 30 and 36, -37 at 42. Raising the hood starts the ball steeper but
+     * slows it horizontally and gives gravity longer to act, and past about 30 in the second effect
+     * wins. Driving hood from a high/low call would therefore help at one range and fight the
+     * operator at another. Hood sets entry angle; speed sets arrival height.
+     */
+    private static final double[] MM_PER_50_RPM = {29, 45, 47, 64};
+    private static final double[] MM_PER_DEG_TURRET = {11, 13, 16, 19};
+
+    /** Linear between the anchors, flat outside them - never extrapolated into nonsense. */
+    private static double interpolate(double[] values, double rangeIn) {
+        if (rangeIn <= ANCHOR_IN[0]) return values[0];
+        int last = ANCHOR_IN.length - 1;
+        if (rangeIn >= ANCHOR_IN[last]) return values[last];
+        for (int i = 0; i < last; i++) {
+            if (rangeIn <= ANCHOR_IN[i + 1]) {
+                double span = ANCHOR_IN[i + 1] - ANCHOR_IN[i];
+                double f = (rangeIn - ANCHOR_IN[i]) / span;
+                return values[i] + f * (values[i + 1] - values[i]);
+            }
+        }
+        return values[last];
+    }
+
+    static double mmPerRpm(double rangeIn) { return interpolate(MM_PER_50_RPM, rangeIn) / 50.0; }
+
+    static double mmPerDegTurret(double rangeIn) { return interpolate(MM_PER_DEG_TURRET, rangeIn); }
+
+    // ------------------------------------------------------ voltage evidence
+
+    /** How much of a graded shot the measured flywheel speed already accounts for. */
+    enum Band {
+        /** Within 2% of target, or no reading at all: the grade is about the shot. */
+        CLEAN,
+        /** 95-98%: part of the call is the pack, so correct only what is left. */
+        PARTIAL,
+        /** Under 95%: this measured the battery. Correct nothing. */
+        BATTERY
+    }
+
+    private static boolean usable(double rpm) { return !Double.isNaN(rpm) && rpm > 0; }
+
+    /**
+     * A missing reading maps to {@link Band#CLEAN}, never {@link Band#BATTERY}. Absence of evidence
+     * is not evidence of a flat pack, and the opposite choice would freeze every correction the
+     * first time a speed sample is dropped.
+     */
+    static Band band(double rpmCmd, double rpmHit) {
+        if (!usable(rpmCmd) || !usable(rpmHit)) return Band.CLEAN;
+        double ratio = rpmHit / rpmCmd;
+        if (ratio >= 0.98) return Band.CLEAN;
+        if (ratio >= 0.95) return Band.PARTIAL;
+        return Band.BATTERY;
+    }
+
+    /**
+     * Signed displacement at the grading plane caused by the wheel alone. Negative when the wheel
+     * ran slow, which is the case that masquerades as "too low".
+     */
+    static double attributableMm(double rangeIn, double rpmCmd, double rpmHit) {
+        if (!usable(rpmCmd) || !usable(rpmHit)) return 0;
+        return (rpmHit - rpmCmd) * mmPerRpm(rangeIn);
+    }
+
+    // ------------------------------------------------------------- grading
+
+    /** Where the ball crossed the plane, vertically. A ball cannot be both. */
+    enum Vert { NONE, HIGH, LOW }
+
+    /** Where the ball crossed the plane, laterally. */
+    enum Horiz { NONE, LEFT, RIGHT }
+
+    /** The learned correction for one bucket, carried on top of whatever the solver answers. */
+    static final class Offset {
+        double turretDeg, rpm;
+    }
+
+    /**
+     * A "way too" call, in millimetres at the plane. Roughly a third of the 508 mm mouth, which is
+     * what the operator means by it. Repeating a call corrects again rather than doubling the step.
+     */
+    static final double STEP_MM = 100;
+
+    /**
+     * Keyed by range and turret, never by pose index, because pose identity does not generalise and
+     * these two do - they are what the shot tables and the simulator are both indexed on.
+     *
+     * <p>Heading needs no key of its own. The aim triangle is struck from the shooter cage, 105 mm
+     * forward and 100 mm right of centre, so rotating in place swings the barrel about the robot's
+     * origin and changes the barrel-to-target distance and the turret angle that closes it. Nothing
+     * else about the shot changes: the same ball leaves the same barrel at the same elevation into
+     * the same CELL. Poses 1 and 6 are the test - same x and y, 30 degrees apart, 29.6 in/-14.6 deg
+     * against 31.7 in/+19.3 deg. If heading carried any effect beyond those two, those poses would
+     * still disagree after this keying removes them.
+     *
+     * <p>Buckets are 2 in by 15 deg, which separates eleven of the twelve poses. Poses 3 and 9 share
+     * one, and that is intended rather than tolerated: same range and same turret at two different
+     * headings <i>should</i> want the same correction, so a disagreement there is exactly what would
+     * falsify the paragraph above.
+     */
+    static long bucket(double rangeIn, double turretDeg) {
+        long r = Math.round(rangeIn / 2.0);
+        long t = Math.round(turretDeg / 15.0);
+        return r * 1000L + t;
+    }
+
+    /** Twelve poses need eleven buckets; 32 leaves room to add stations without touching this. */
+    private static final int CAPACITY = 32;
+    private final long[] keys = new long[CAPACITY];
+    private final Offset[] offsets = new Offset[CAPACITY];
+    private final boolean[] hasScored = new boolean[CAPACITY];
+    private int count;
+
+    private int slot(double rangeIn, double turretDeg) {
+        long key = bucket(rangeIn, turretDeg);
+        for (int i = 0; i < count; i++) {
+            if (keys[i] == key) return i;
+        }
+        if (count == CAPACITY) return -1;
+        keys[count] = key;
+        offsets[count] = new Offset();
+        return count++;
+    }
+
+    /** The live correction for this shot. Mutable and shared, so the caller sees later grades. */
+    Offset offsetFor(double rangeIn, double turretDeg) {
+        int i = slot(rangeIn, turretDeg);
+        return i < 0 ? new Offset() : offsets[i];
+    }
+
+    /**
+     * 100 mm until this bucket has scored once, then 50 mm for good.
+     *
+     * <p>Not polish. A 100 mm press is 111 rpm at 30 in and 78 at 42, so full steps alone bracket the
+     * scoring window's edge to about +-110 rpm - and the simulator claims windows anywhere between 56
+     * and 634 rpm wide, which +-110 cannot tell apart. Halving after the first score brackets the
+     * edge to about +-55 rpm, which can. Window width, real against simulated, is half of what this
+     * whole exercise is for: a real window as wide as the simulator claims means the remaining error
+     * is systematic, and a much narrower one means the simulator's CELL restitution is wrong. Those
+     * call for opposite next steps and nothing measured so far separates them.
+     */
+    double stepMm(double rangeIn, double turretDeg) {
+        int i = slot(rangeIn, turretDeg);
+        return i >= 0 && hasScored[i] ? STEP_MM / 2 : STEP_MM;
+    }
+
+    /**
+     * Fold one graded ball into this bucket's correction.
+     *
+     * <p>Lateral calls move the turret and vertical calls move the speed; the hood is never touched
+     * by a grade. An off-table range is ignored rather than bucketed, since the solver refuses to
+     * fire there and the grade describes a shot that was never aimed.
+     */
+    void grade(double rangeIn, double turretDeg, double rpmCmd, double rpmHit,
+               Vert v, Horiz h, boolean scored) {
+        if (!rangeUsable(rangeIn)) return;
+        int i = slot(rangeIn, turretDeg);
+        if (i < 0) return;
+        if (scored) hasScored[i] = true;
+
+        Band b = band(rpmCmd, rpmHit);
+        if (b == Band.BATTERY) return;
+
+        Offset o = offsets[i];
+        double step = hasScored[i] ? STEP_MM / 2 : STEP_MM;
+
+        // Lateral: speed does not move a ball sideways, so voltage never enters here.
+        if (h == Horiz.LEFT) o.turretDeg -= step / mmPerDegTurret(rangeIn);
+        else if (h == Horiz.RIGHT) o.turretDeg += step / mmPerDegTurret(rangeIn);
+
+        if (v == Vert.NONE) return;
+        // Signed so that LOW means "needs more height" and so more speed.
+        double callMm = v == Vert.LOW ? step : -step;
+        if (b == Band.PARTIAL) {
+            // attributableMm is negative for a slow wheel, so this shrinks a LOW call. Clamping at
+            // zero stops a large shortfall from inverting the operator's call into its opposite.
+            double residual = callMm + attributableMm(rangeIn, rpmCmd, rpmHit);
+            callMm = v == Vert.LOW ? Math.max(0, residual) : Math.min(0, residual);
+        }
+        o.rpm += callMm / mmPerRpm(rangeIn);
+    }
+
+    // ------------------------------------------------------------- logging
+
+    private static String name(Vert v) { return v == Vert.NONE ? "none" : v == Vert.HIGH ? "high" : "low"; }
+
+    private static String name(Horiz h) { return h == Horiz.NONE ? "none" : h == Horiz.LEFT ? "left" : "right"; }
+
+    /**
+     * One shot as a single {@code key=value} line for the run log, in the same style as the existing
+     * {@code LAUNCH_SPEED} line. {@link MechController#logShot} prefixes {@code SHOT }, so a session
+     * extracts with {@code grep '^SHOT ' RR-*.log}.
+     *
+     * <p>Nothing derivable is recorded. No ratio, no suspect flag, no attributable displacement, no
+     * ball count, no stage - each is a function of fields already on the line, and a stored derived
+     * field is one that can end up disagreeing with its own inputs.
+     *
+     * <p>{@code volts} and {@code hit} are restated here rather than joined from the neighbouring
+     * {@code LAUNCH_SPEED} line, because the grade arrives seconds after the launch - the operator
+     * has to watch the ball land and press buttons - so intervening state and button lines separate
+     * the two, and reconstructing which launch a grade belongs to is harder than repeating 14 bytes.
+     */
+    static String shotLine(int pose, double x, double y, double hdg, double range,
+                           String ball, int idx, double turret, double hood, double rpm,
+                           Offset off, Vert v, Horiz h, boolean scored,
+                           double volts, double rpmHit) {
+        return String.format(Locale.US,
+                "pose=%d x=%.1f y=%.1f hdg=%.1f range=%.1f ball=%s idx=%d"
+                        + " turret=%.1f hood=%.1f rpm=%.0f toff=%.1f roff=%.0f"
+                        + " gv=%s gh=%s in=%s volts=%.2f hit=%.0f",
+                pose, x, y, hdg, range, ball, idx,
+                turret, hood, rpm, off.turretDeg, off.rpm,
+                name(v), name(h), scored, volts, rpmHit);
+    }
+}

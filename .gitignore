@@ -83,3 +83,6 @@ lint/tmp/
 # Local hardware assets and Graphify output
 /Robot Hardware/
 /graphify-out/
+
+# Claude Code agent tooling
+.claude/

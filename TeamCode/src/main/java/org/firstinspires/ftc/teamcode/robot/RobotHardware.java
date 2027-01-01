@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
@@ -53,6 +54,8 @@ public class RobotHardware {
     public void clearBulkCache() {
         for (LynxModule hub : hubs) hub.clearBulkCache();
     }
+
+    public final VoltageSensor battery;
 
     public final DigitalChannel magneticLimitSwitch;
     public final WebcamName camera;
@@ -143,6 +146,8 @@ public class RobotHardware {
         sensorPollenL = hwMap.get(RevColorSensorV3.class, "sensorPollenL");      // I2C C3
         sensorPollenR = hwMap.get(RevColorSensorV3.class, "sensorPollenR");      // I2C C2
 
+        battery = hwMap.voltageSensor.iterator().next();
+
         magneticLimitSwitch = hwMap.get(DigitalChannel.class, "magneticLimitSwitch"); // digital C0
         magneticLimitSwitch.setMode(DigitalChannel.Mode.INPUT);
 
@@ -195,6 +200,45 @@ public class RobotHardware {
         if (s instanceof ServoImplEx) {
             ((ServoImplEx) s).setPwmRange(new PwmControl.PwmRange(500, 2500));
         }
+    }
+
+    /**
+     * Voltage-compensated flywheel feedforward.
+     *
+     * <p>{@link #SHOOTER_KF} is a fixed feedforward calibrated near 12 V. As the pack sags the same
+     * kF commands proportionally less duty, so the wheel plateaus below target: measured on 31 Dec
+     * at 10.8-11.1 V it held 2914-2957 against a 3035 target, and the plateau moved between shots,
+     * which put a different exit speed on every ball of a volley. Scaling kF by the voltage ratio
+     * asks for the duty the pack can actually deliver.
+     *
+     * <p>Only written to the hub when the correction actually moves, because each write is a hub
+     * round trip and this runs in the control loop.
+     */
+    public static boolean SHOOTER_VOLTAGE_COMP = true;
+    public static double SHOOTER_NOMINAL_V = 12.0;
+    /** Below this the correction stops growing, so a dying pack cannot command absurd duty. */
+    public static double SHOOTER_MIN_COMP_V = 9.5;
+    private static final double KF_WRITE_THRESHOLD = 0.15;
+    private double appliedKf = SHOOTER_KF;
+    private double lastVolts = Double.NaN;
+
+    /** The kF this pack voltage needs. Public so telemetry and logs can show it. */
+    public double compensatedKf(double volts) {
+        if (!SHOOTER_VOLTAGE_COMP || !(volts > 0)) return SHOOTER_KF;
+        return SHOOTER_KF * SHOOTER_NOMINAL_V / Math.max(SHOOTER_MIN_COMP_V, volts);
+    }
+
+    public double appliedKf() { return appliedKf; }
+    public double lastShooterVolts() { return lastVolts; }
+
+    /** Call once per control loop. Re-sends the PIDF only when the correction has moved. */
+    public void serviceShooterVoltageComp(double volts) {
+        lastVolts = volts;
+        double want = compensatedKf(volts);
+        if (Math.abs(want - appliedKf) < KF_WRITE_THRESHOLD) return;
+        appliedKf = want;
+        nectarShootingMot.setVelocityPIDFCoefficients(SHOOTER_KP, SHOOTER_KI, SHOOTER_KD, want);
+        pollenShootingMot.setVelocityPIDFCoefficients(SHOOTER_KP, SHOOTER_KI, SHOOTER_KD, want);
     }
 
     public static double rpmToTicksPerSec(double rpm) {

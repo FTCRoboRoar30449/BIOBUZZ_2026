@@ -123,9 +123,27 @@ public class MechController {
         adaptiveIntake=true;
         intake.enablePractice();
     }
-    int practicePollenTicks() { return intake.practicePollenTicks(); }
-    int practiceNectarTicks() { return intake.practiceNectarTicks(); }
-    long practiceNectarReverseMs() { return intake.practiceNectarReverseMs(); }
+
+    /**
+     * Turns on the intake and indexer behaviour that Adaptive Shot Practice RED was tuned with, for
+     * use in competition teleop.
+     *
+     * <p>This is the same pair of calls that OpMode makes at init, and it brings three things:
+     * storage travel of 200 ticks for Pollen and 175 for Nectar rather than the shared 250, a 500 ms
+     * Nectar reverse rather than 400, and closed-loop position indexing with bed verification in
+     * place of the open-loop run. It also installs the adaptive dip and per-lane speed trackers, so
+     * a ball leaving is detected from the flywheel's speed drop.
+     *
+     * <p>Must be called before anything is stored: {@code IntakeController.enablePractice} rejects
+     * the change unless the intake is idle.
+     */
+    public void useAdaptivePracticeTuning() {
+        enableAdaptiveIntake();
+        enablePracticePollenControl();
+    }
+    public int practicePollenTicks() { return intake.practicePollenTicks(); }
+    public int practiceNectarTicks() { return intake.practiceNectarTicks(); }
+    public long practiceNectarReverseMs() { return intake.practiceNectarReverseMs(); }
     void togglePracticePollenTicks() { intake.togglePracticePollenTicks(); }
     String intakeSample() { return intakeSample; }
     String practiceIntakeColorFrame() { return vision.intakeColorFrame(); }
@@ -148,6 +166,14 @@ public class MechController {
                 && IntakeController.valid(vision.rawIntakeL()) && IntakeController.valid(vision.rawIntakeR());
     }
     public void logSeek(String message) { benchLog.event("SEEK " + message); }
+    /** One graded shot from {@link ShotTunerRed}. Extract a session with {@code grep '^SHOT '}. */
+    public void logShot(String message) { benchLog.event("SHOT " + message); }
+
+    /**
+     * Per-shot trims {@link ShotTunerRed} adds on top of the solver's answer. Zero everywhere else.
+     * Hood has none on purpose - see {@link ShotTuneModel} for why a grade never moves it.
+     */
+    public double practiceTurretTrimDeg, practiceRpmTrim;
     private final IntakeController.ShotLoad shotLoad = new IntakeController.ShotLoad();
     public boolean isShotLoading() { return shotLoad.running(); }
     public boolean storageBusy() { return intake.busy(); }
@@ -177,6 +203,21 @@ public class MechController {
     private static final long SHOOTER_SPINUP_TIMEOUT_MS = 6000;
     private static final long SHOOTER_FEED_TIMEOUT_MS = 2500;
     public static long SHOOTER_RECOVER_MS = 1750;
+
+    /**
+     * How long the flywheel must stay at or above {@link #SHOOTER_READY_TOLERANCE} of target before
+     * a ball is fed, in normal play. Guards against feeding while the wheel is still accelerating
+     * through the threshold, which launches short. Calibration setup mode has its own, longer dwell
+     * ({@code firstFeedReadyMs}).
+     */
+    public static long SHOOTER_SETTLE_MS = 120;
+
+    /**
+     * Ceiling on {@link ShotPhase#RECOVER}. Recovery normally ends when the flywheel is back at
+     * speed; this stops a wheel that never recovers from stalling the volley, and logs that the
+     * next shot is likely to fall short.
+     */
+    public static long SHOOTER_RECOVER_MAX_MS = 3000;
     private static final long FEED_MIN_MS = 150;
     private static final long TURRET_SETTLE_TIMEOUT_MS = 2500;
     public static double SHOOTER_READY_TOLERANCE = 0.95;
@@ -356,6 +397,11 @@ public class MechController {
         // One read each, so the dip detector and the at-speed gate agree.
         vPollenTps = robot.pollenShootingMot.getVelocity();
         vNectarTps = robot.nectarShootingMot.getVelocity();
+        // Correct the flywheel feedforward for pack voltage before anything reads at-speed. A fixed
+        // kF leaves the wheel short of target on a sagging pack, by a margin that moves shot to
+        // shot, so every ball of a volley leaves at a different speed.
+        shooterVolts = robot.battery.getVoltage();
+        robot.serviceShooterVoltageComp(shooterVolts);
         rawPosP = robot.pollenShootingMot.getCurrentPosition();
         rawPosN = robot.nectarShootingMot.getCurrentPosition();
         rawPosMs = sampleMs;
@@ -393,6 +439,11 @@ public class MechController {
             if (!serviceShotLoad()) handleMechState(currentState);
             if (!manualPreload && (flowing || shotOwnsBelt())) assistFeed();
             else stopIntake();
+            // Keep the turret, the hood and the flywheels on the solution for wherever the robot
+            // is standing, so a driver can roll into the zone and shoot without a separate aim
+            // step. servicePreSpin stands down by itself while a shot is running, with no balls,
+            // outside the hive zone, or when the turret cannot reach.
+            if (PRE_SPIN_ENABLED) servicePreSpin();
         }
         serviceDeploy(nowMs);
         serviceBedDrop(nowMs);
@@ -518,6 +569,7 @@ public class MechController {
         setupVolley = pacedNectar = false;
         manualPreload = preloadedTrial;
         setupReadySince = -1;
+        shooterHeldSince = -1;
         if (shooter.practice() && newState == MechState.SHOOTING_HIVE) {
             pairWait = -1;
             shooter.resetPracticePair();
@@ -847,6 +899,10 @@ public class MechController {
     private void servicePreSpin() {
         if (!PRE_SPIN_ENABLED) { releaseWheels(); return; }
         if (shotPhase != ShotPhase.IDLE) { preSpinHoldUntilMs = 0; return; }
+        // Once a shot is armed the shot sequence owns the turret. Two things commanding it is what
+        // stalled AIM: every setTurretDeg call clears the prepared-aim state that isSettled()
+        // needs, so a tracker re-commanding in the background means the turret never settles.
+        if (currentState == MechState.SHOOTING_HIVE) { preSpinHoldUntilMs = 0; return; }
         if (totalBalls() <= 0 || !poseValid) { releaseWheels(); return; }
         if (REQUIRE_HOMED && !turret.isHomed()) { releaseWheels(); return; }
 
@@ -867,18 +923,71 @@ public class MechController {
         ShotPlanner.Shot s = countNectar > 0 ? plan.nectar : plan.pollen;
         double turretDeg = (plan.mode == ShotPlanner.FireMode.SIMULTANEOUS)
                 ? plan.sharedTurretDeg : s.turretDeg;
-        turret.setTurretDeg(turretDeg);
+        // Only re-command on real movement. setTurretDeg calls cancelPreparedAim() every time and
+        // clearVolleyAim() on any change at all, so re-issuing the same angle each loop wipes the
+        // state isSettled() depends on and the turret can never report settled - which stalls the
+        // shot in AIM forever. Pose noise alone is well inside this deadband.
+        // Track the turret WHILE THE ROBOT IS MOVING, and let go once it stops.
+        //
+        // setTurretDeg calls cancelPreparedAim() every time and clearVolleyAim() on any change, so
+        // a tracker still issuing commands as the driver settles into a shot wipes the state
+        // isSettled() needs and the shot stalls in AIM forever - which is exactly what happened on
+        // 31 Dec. Releasing the turret as soon as the robot is stationary gives it a clear run to
+        // settle before the shot sequence takes over, and tracking is only useful while moving
+        // anyway: a parked robot's solution is not changing.
+        boolean moving = speedInPerSec > PRE_SPIN_TRACK_MIN_IN_S
+                || turnDegPerSec > PRE_SPIN_TRACK_MIN_DEG_S;
+        if (moving && Math.abs(turretDeg - turret.getCommandedDeg()) > PRE_SPIN_TURRET_DEADBAND_DEG) {
+            turret.setTurretDeg(turretDeg);
+        }
+        // The hood has no feedback, so a write per loop is harmless electrically, but a 5-turn
+        // servo hunting on noise is visible and audible. Same treatment.
         if (countPollen > 0) {
-            robot.hoodPollen.setPosition(HoodMap.pollenPos(plan.pollen.hoodDeg));
-            targetPollenTps = RobotHardware.rpmToTicksPerSec(plan.pollen.rpm);
-            robot.pollenShootingMot.setVelocity(targetPollenTps);
+            double want = HoodMap.pollenPos(plan.pollen.hoodDeg);
+            if (Math.abs(want - lastPollenHoodCmd) > PRE_SPIN_HOOD_DEADBAND) {
+                robot.hoodPollen.setPosition(want);
+                lastPollenHoodCmd = want;
+            }
         }
         if (countNectar > 0) {
-            robot.hoodNectar.setPosition(HoodMap.nectarPos(plan.nectar.hoodDeg));
-            targetNectarTps = RobotHardware.rpmToTicksPerSec(plan.nectar.rpm);
-            robot.nectarShootingMot.setVelocity(targetNectarTps);
+            double want = HoodMap.nectarPos(plan.nectar.hoodDeg);
+            if (Math.abs(want - lastNectarHoodCmd) > PRE_SPIN_HOOD_DEADBAND) {
+                robot.hoodNectar.setPosition(want);
+                lastNectarHoodCmd = want;
+            }
+        }
+        // Aim continuously, spin only on request. Holding the flywheels at speed the whole time the
+        // robot sits in the zone costs battery, heats the motors and is loud for no benefit until a
+        // shot is actually wanted; the shot sequence sets its own targets in SPIN_UP. Turning this
+        // on trades that cost for a shorter time to the first shot.
+        if (PRE_SPIN_WHEELS) {
+            if (countPollen > 0) {
+                targetPollenTps = RobotHardware.rpmToTicksPerSec(plan.pollen.rpm);
+                robot.pollenShootingMot.setVelocity(targetPollenTps);
+            }
+            if (countNectar > 0) {
+                targetNectarTps = RobotHardware.rpmToTicksPerSec(plan.nectar.rpm);
+                robot.nectarShootingMot.setVelocity(targetNectarTps);
+            }
+        } else {
+            stopShooterMotors();
         }
     }
+
+    /**
+     * Whether pose tracking also holds the flywheels at the solution's speed. Off: the turret and
+     * hood follow the robot continuously but the wheels stay stopped until a shot is requested.
+     */
+    public static boolean PRE_SPIN_WHEELS = false;
+
+    /** Pose tracking re-commands the turret only past this much movement. */
+    public static double PRE_SPIN_TURRET_DEADBAND_DEG = 0.5;
+    /** Pose tracking only commands the turret while the robot is moving at least this fast. */
+    public static double PRE_SPIN_TRACK_MIN_IN_S = 1.0;
+    public static double PRE_SPIN_TRACK_MIN_DEG_S = 5.0;
+    /** Pose tracking re-commands a hood only past this much servo travel (~0.5 deg of hood). */
+    public static double PRE_SPIN_HOOD_DEADBAND = 0.0022;
+    private double lastPollenHoodCmd = Double.NaN, lastNectarHoodCmd = Double.NaN;
 
     public static long PRE_SPIN_RELEASE_MS = 750;
     private long preSpinHoldUntilMs = 0;
@@ -893,6 +1002,18 @@ public class MechController {
         stopShooterMotors();
     }
 
+    /**
+     * Pose tracking for the turret and hood while driving.
+     *
+     * <p>servicePreSpin had no callers before 31 Dec; wiring it into update() added a second
+     * commander of the turret and stalled the shot in AIM, because setTurretDeg clears the
+     * prepared-aim state that isSettled() depends on and the tracker kept issuing commands while
+     * the driver lined up. Disabling this restored normal behaviour, which confirmed the cause.
+     *
+     * <p>It now only tracks while the robot is actually moving ({@link #PRE_SPIN_TRACK_MIN_IN_S},
+     * {@link #PRE_SPIN_TRACK_MIN_DEG_S}) and releases the turret the moment it stops, so the turret
+     * has a clear run to settle before the shot sequence takes over. Set false to disable again.
+     */
     public static boolean PRE_SPIN_ENABLED = true;
     public static boolean DRIVE_STANDBY_ENABLED = true;
     public static double DRIVE_POLLEN_RPM = 2400, DRIVE_NECTAR_RPM = 2400;
@@ -1882,6 +2003,7 @@ public class MechController {
     private boolean volleyFed;
     private long alignmentWait = -1;
     private long setupReadySince = -1;
+    private long shooterHeldSince = -1;
 
     public void useFixedStationSpinUp() { fixedStationTrial = true; }
     public long firstFeedReadyMs() { return HiveGuard.setupReadyMs(fixedStationTrial, false); }
@@ -1921,6 +2043,7 @@ public class MechController {
         // A hand-loaded trial can have zero counted balls.
         if (totalBalls() == 0) beginShotLoad();
         setupReadySince = -1;
+        shooterHeldSince = -1;
         operationStatus = OperationStatus.RUNNING;
     }
 
@@ -1934,6 +2057,7 @@ public class MechController {
                 operationStatus = OperationStatus.FAILED;
             }
             setupReadySince = -1;
+        shooterHeldSince = -1;
             return;
         }
         boolean nectar = setupLane == BallToShoot.NECTAR;
@@ -1953,7 +2077,10 @@ public class MechController {
         if (shotPhase == ShotPhase.IDLE) {
             ShotPlanner.Shot shot = nectar ? lastPlan.nectar : lastPlan.pollen;
             activeShotBall = setupLane;
-            aimAndPrepare(setupLane, shot.turretDeg, shot.hoodDeg, shot.rpm);
+            // Shot Tuner's learned offsets. Applied only here, on the hand-loaded setup-single
+            // path, so a match cannot inherit them: setupLane is NONE throughout normal play.
+            aimAndPrepare(setupLane, shot.turretDeg + practiceTurretTrimDeg, shot.hoodDeg,
+                    shot.rpm + practiceRpmTrim);
             shotPhase = ShotPhase.AIM;
             shotPhaseStartMs = cycleStartMs = now;
         }
@@ -1967,12 +2094,23 @@ public class MechController {
 
     private boolean readyToFeed(long now, boolean beltFree) {
         boolean ready = beltFree && shooterAtSpeed(activeShotBall);
-        if (setupLane == BallToShoot.NONE) return ready;
+        if (setupLane == BallToShoot.NONE) {
+            // Hold the speed, do not just touch it. shooterAtSpeed only asks whether the wheel has
+            // reached SHOOTER_READY_TOLERANCE of target; a wheel still accelerating through that
+            // threshold launches at the threshold rather than at the target. The first ball of a
+            // volley is unaffected because pre-spin has held it at target for seconds, but every
+            // later ball is recovering from the previous shot's droop and was being fed on the way
+            // up - which is why later balls fell short while the first went in.
+            if (!ready) { shooterHeldSince = -1; return false; }
+            if (shooterHeldSince < 0) shooterHeldSince = now;
+            return now - shooterHeldSince >= SHOOTER_SETTLE_MS;
+        }
         boolean nectar = setupLane == BallToShoot.NECTAR;
         double actual = nectar ? vNectarTps : vPollenTps;
         double target = nectar ? targetNectarTps : targetPollenTps;
         if (!ready || !turret.isSettled() || (fixedStationTrial && !HiveGuard.nearTrialSpeed(actual, target))) {
             setupReadySince = -1;
+        shooterHeldSince = -1;
             return false;
         }
         if (setupReadySince < 0) setupReadySince = now;
@@ -2009,6 +2147,7 @@ public class MechController {
                         nectarPower = Math.min(NectarFeed.POWER, NECTAR_CONVEYOR_POWER);
                         logTrialEvent("Nectar feed power=" + nectarPower + " activeMs=" + NECTAR_FEED_RUN_MS);
                     }
+                    recordLaunchSpeed(activeShotBall);
                     beginFeed(activeShotBall); shotPhase = ShotPhase.FEEDING; shotPhaseStartMs = now;
                 } else if (now - shotPhaseStartMs > spinUpLimitMs()) {
                     shotNote = "Spin timeout: check RPM, wheel drag, encoder and battery";
@@ -2028,7 +2167,15 @@ public class MechController {
                 }
                 break;
             case RECOVER:
-                if (now - shotPhaseStartMs >= SHOOTER_RECOVER_MS) {
+                // Leave recovery on the wheel's speed, not purely on the clock. The fixed wait
+                // stays as a floor (the belt and indexer still need it) and SHOOTER_RECOVER_MAX_MS
+                // as a ceiling so a wheel that never recovers cannot stall the volley.
+                boolean recovered = shooterAtSpeed(activeShotBall);
+                if (now - shotPhaseStartMs >= SHOOTER_RECOVER_MS
+                        && (recovered || now - shotPhaseStartMs >= SHOOTER_RECOVER_MAX_MS)) {
+                    if (!recovered) {
+                        shotNote = "recovery timed out below target - next shot may fall short";
+                    }
                     lastCycleMs = now - cycleStartMs;
                     activeShotBall = BallToShoot.NONE; shotPhase = ShotPhase.IDLE;
                 }
@@ -2098,7 +2245,50 @@ public class MechController {
                 turretDeg, pollenHoodDeg, pollenRpm, nectarHoodDeg, nectarRpm);
     }
 
+    // ---- launch speed accuracy -------------------------------------------------
+    // The ball leaves at whatever the wheel is doing at the instant of feed, not at the target, and
+    // range goes roughly as the square of exit speed. Measured 31 Dec on a sagging pack: four shots
+    // of one volley left at 0.960, 0.974, 0.960 and 0.975 of target, which is four different
+    // trajectories. These track it per shot so the spread is visible rather than inferred.
+    private double lastLaunchRatio = Double.NaN, worstLaunchRatio = Double.NaN;
+    private double lastLaunchRpm = Double.NaN, lastLaunchTargetRpm = Double.NaN;
+    private int launchSamples = 0;
+    private double launchRatioSum = 0;
+
+    private void recordLaunchSpeed(BallToShoot ball) {
+        double actual, target;
+        if (ball == BallToShoot.NECTAR) { actual = vNectarTps; target = targetNectarTps; }
+        else { actual = vPollenTps; target = targetPollenTps; }
+        if (!(target > 0) || !Double.isFinite(actual)) return;
+        double ratio = actual / target;
+        lastLaunchRatio = ratio;
+        lastLaunchRpm = RobotHardware.ticksPerSecToRpm(actual);
+        lastLaunchTargetRpm = RobotHardware.ticksPerSecToRpm(target);
+        launchSamples++;
+        launchRatioSum += ratio;
+        if (Double.isNaN(worstLaunchRatio) || ratio < worstLaunchRatio) worstLaunchRatio = ratio;
+        benchLog.event(String.format(Locale.US,
+                "LAUNCH_SPEED lane=%s rpm=%.0f target=%.0f ratio=%.4f volts=%.2f kf=%.2f",
+                ball, lastLaunchRpm, lastLaunchTargetRpm, ratio, shooterVolts, robot.appliedKf()));
+    }
+
+    /** Achieved over commanded flywheel speed at the instant the last ball was fed. */
+    public double lastLaunchRatio() { return lastLaunchRatio; }
+    public double worstLaunchRatio() { return worstLaunchRatio; }
+    public double meanLaunchRatio() { return launchSamples == 0 ? Double.NaN : launchRatioSum / launchSamples; }
+    public int launchSamples() { return launchSamples; }
+    public double lastLaunchRpm() { return lastLaunchRpm; }
+    public double lastLaunchTargetRpm() { return lastLaunchTargetRpm; }
+
+    public void resetLaunchSpeedStats() {
+        lastLaunchRatio = worstLaunchRatio = Double.NaN;
+        launchSamples = 0; launchRatioSum = 0;
+    }
+
     private double targetPollenTps = 0, targetNectarTps = 0;
+    private double shooterVolts = Double.NaN;
+    public double shooterVolts() { return shooterVolts; }
+    public double shooterKf() { return robot.appliedKf(); }
 
     private boolean shooterAtSpeed(BallToShoot ball) {
         if (ball == BallToShoot.POLLEN) {

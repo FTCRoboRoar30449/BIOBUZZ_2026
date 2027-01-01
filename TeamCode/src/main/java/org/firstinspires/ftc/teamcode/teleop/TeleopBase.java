@@ -7,6 +7,7 @@ import org.firstinspires.ftc.teamcode.field.Blue;
 import org.firstinspires.ftc.teamcode.field.MatchState;
 import org.firstinspires.ftc.teamcode.field.Red;
 import org.firstinspires.ftc.teamcode.field.RedStations;
+import org.firstinspires.ftc.teamcode.field.ShooterRed;
 import org.firstinspires.ftc.teamcode.robot.BallSeek;
 import org.firstinspires.ftc.teamcode.robot.BallDetector;
 import org.firstinspires.ftc.teamcode.robot.DriveController;
@@ -24,6 +25,10 @@ public abstract class TeleopBase extends DriveOpMode {
     protected abstract boolean blueAlliance();
     protected boolean encoderlessTurret() {return false;}
 
+    /** Use the intake and indexer tuning from Adaptive Shot Practice RED. See initialize(). */
+    public static boolean ADAPTIVE_INTAKE_TUNING = true;
+    private String adaptiveTuningError = "";
+
     private DriveController controller;
     private MechController mech;
     private VisionController vision;
@@ -40,6 +45,10 @@ public abstract class TeleopBase extends DriveOpMode {
     private boolean p1a, p1b, p1y, p1du, p1dd, p1dl;
     private boolean p2a, p2x, p2y, p2du, p2dd, p2dl, p2dr;
     private boolean p2lb, p2rb, p2bk, p2st, p2lt, p2rt, p2lsb;
+    private boolean p2rsb;
+    private boolean p1lsb, p1rsb;
+    /** Degrees per click of the live Pollen hood trim. */
+    public static double HOOD_TRIM_STEP_DEG = 0.5;
 
     @Override protected Pose initialPose() { return startPose; }
 
@@ -55,6 +64,20 @@ public abstract class TeleopBase extends DriveOpMode {
         turret = new TurretController(robot);
         if(encoderlessTurret())turret.useEncoderlessCompetition();
         mech = new MechController(robot, vision, shooter, turret);
+        // Competition teleop runs the intake and indexer tuning that Adaptive Shot Practice RED was
+        // developed with: 200/175 tick storage travel instead of 250, a 500 ms Nectar reverse, and
+        // closed-loop position indexing with bed verification. Set ADAPTIVE_INTAKE_TUNING false to
+        // fall back to the shared open-loop settings.
+        if (ADAPTIVE_INTAKE_TUNING) {
+            // enablePractice refuses unless the intake is idle and throws if it is not. Never let
+            // that take down the OpMode at init: fall back to the shared settings and say so.
+            try {
+                mech.useAdaptivePracticeTuning();
+            } catch (IllegalArgumentException | IllegalStateException e) {
+                ADAPTIVE_INTAKE_TUNING = false;
+                adaptiveTuningError = e.getClass().getSimpleName();
+            }
+        }
         if (!blue) {
             mech.startRunLog("TeleopTuned");
             java.util.Iterator<com.qualcomm.robotcore.hardware.VoltageSensor> sensors =
@@ -96,6 +119,27 @@ public abstract class TeleopBase extends DriveOpMode {
         telemetry.addData("Dashboard camera", vision.dashboardStatus());
         turret.update();
         telemetry.addData("Alliance", blueAlliance() ? "Blue" : "Red");
+        telemetry.addData("Pollen RPM", "%s  (G2 right-stick-click to cycle)",
+                ShooterRed.POLLEN_RPM_SOURCE);
+        telemetry.addData("Shooter kF", "%.2f at %.2f V  (base %.2f)",
+                mech.shooterKf(), mech.shooterVolts(), RobotHardware.SHOOTER_KF);
+        telemetry.addData("Hood trim", "%+.1f deg  (G1 stick-click: L -, R +)",
+                ShooterRed.HOOD_TRIM_POLLEN);
+        if (mech.launchSamples() > 0) {
+            telemetry.addData("Launch speed", "last %.0f/%.0f = %.1f%%  | worst %.1f%%  mean %.1f%%  n=%d",
+                    mech.lastLaunchRpm(), mech.lastLaunchTargetRpm(), 100 * mech.lastLaunchRatio(),
+                    100 * mech.worstLaunchRatio(), 100 * mech.meanLaunchRatio(), mech.launchSamples());
+        } else {
+            telemetry.addData("Launch speed", "no shots yet");
+        }
+        if (ADAPTIVE_INTAKE_TUNING) {
+            telemetry.addData("Intake tuning", "adaptive P%d/N%d ticks, %d ms reverse",
+                    mech.practicePollenTicks(), mech.practiceNectarTicks(),
+                    mech.practiceNectarReverseMs());
+        } else {
+            telemetry.addData("Intake tuning", "SHARED 250 ticks%s",
+                    adaptiveTuningError.isEmpty() ? "" : " - adaptive refused: " + adaptiveTuningError);
+        }
         telemetry.addData("Turret", turret.getHomeMessage());
         telemetry.addLine("Arm deployed | G1 B drives to Garden | G2 B cancels");
     }
@@ -111,6 +155,7 @@ public abstract class TeleopBase extends DriveOpMode {
         p2dr = gamepad2.dpad_right; p2dl = gamepad2.dpad_left;
         p2lb = gamepad2.left_bumper; p2rb = gamepad2.right_bumper;
         p2bk = gamepad2.back; p2st = gamepad2.start; p2lsb = gamepad2.left_stick_button;
+        p2rsb = gamepad2.right_stick_button;
         p2a = gamepad2.a; p2x = gamepad2.x; p2y = gamepad2.y;
         p2lt = gamepad2.left_trigger > .5; p2rt = gamepad2.right_trigger > .5;
     }
@@ -126,6 +171,27 @@ public abstract class TeleopBase extends DriveOpMode {
         mech.updatePose(pose.x(), pose.y(), Math.toDegrees(pose.heading()));
         vision.setPose(pose.x(), pose.y(), Math.toDegrees(pose.heading()));
         telemetry.addData("Alliance", blueAlliance() ? "Blue" : "Red");
+        telemetry.addData("Pollen RPM", "%s  (G2 right-stick-click to cycle)",
+                ShooterRed.POLLEN_RPM_SOURCE);
+        telemetry.addData("Shooter kF", "%.2f at %.2f V  (base %.2f)",
+                mech.shooterKf(), mech.shooterVolts(), RobotHardware.SHOOTER_KF);
+        telemetry.addData("Hood trim", "%+.1f deg  (G1 stick-click: L -, R +)",
+                ShooterRed.HOOD_TRIM_POLLEN);
+        if (mech.launchSamples() > 0) {
+            telemetry.addData("Launch speed", "last %.0f/%.0f = %.1f%%  | worst %.1f%%  mean %.1f%%  n=%d",
+                    mech.lastLaunchRpm(), mech.lastLaunchTargetRpm(), 100 * mech.lastLaunchRatio(),
+                    100 * mech.worstLaunchRatio(), 100 * mech.meanLaunchRatio(), mech.launchSamples());
+        } else {
+            telemetry.addData("Launch speed", "no shots yet");
+        }
+        if (ADAPTIVE_INTAKE_TUNING) {
+            telemetry.addData("Intake tuning", "adaptive P%d/N%d ticks, %d ms reverse",
+                    mech.practicePollenTicks(), mech.practiceNectarTicks(),
+                    mech.practiceNectarReverseMs());
+        } else {
+            telemetry.addData("Intake tuning", "SHARED 250 ticks%s",
+                    adaptiveTuningError.isEmpty() ? "" : " - adaptive refused: " + adaptiveTuningError);
+        }
         boolean a1 = gamepad1.a && !p1a;
         boolean b1 = gamepad1.b && !p1b;
         boolean y1 = gamepad1.y && !p1y;
@@ -133,6 +199,20 @@ public abstract class TeleopBase extends DriveOpMode {
         if (y1) driveToPose(blueAlliance() ? Blue.PARK : Red.PARK, "PARK");
         if (b1) { driveToPose(blueAlliance() ? Blue.GARDEN : Red.GARDEN, "GARDEN"); mech.setState(MechState.INTAKE_FIELD); }
         p1a = gamepad1.a; p1b = gamepad1.b; p1y = gamepad1.y;
+
+        // Live Pollen hood trim, for walking the hood in on the field. The 20 graded HITs all used
+        // about 3 degrees flatter than POLLEN_HOOD says, so this is the axis worth exploring.
+        boolean lsb1 = gamepad1.left_stick_button && !p1lsb;
+        boolean rsb1 = gamepad1.right_stick_button && !p1rsb;
+        if (lsb1) ShooterRed.HOOD_TRIM_POLLEN -= HOOD_TRIM_STEP_DEG;
+        if (rsb1) ShooterRed.HOOD_TRIM_POLLEN += HOOD_TRIM_STEP_DEG;
+        if (lsb1 || rsb1) {
+            ShooterRed.HOOD_TRIM_POLLEN =
+                    Math.max(-8, Math.min(8, ShooterRed.HOOD_TRIM_POLLEN));
+            mech.logSeek(String.format(java.util.Locale.US,
+                    "HOOD_TRIM_POLLEN=%.1f", ShooterRed.HOOD_TRIM_POLLEN));
+        }
+        p1lsb = gamepad1.left_stick_button; p1rsb = gamepad1.right_stick_button;
 
         boolean du1 = gamepad1.dpad_up && !p1du;
         boolean dd1 = gamepad1.dpad_down && !p1dd;
@@ -190,6 +270,15 @@ public abstract class TeleopBase extends DriveOpMode {
         if (dl2) mech.countNectar = clampCount(mech.countNectar - 1);
         p2du = gamepad2.dpad_up; p2dr = gamepad2.dpad_right;
         p2dd = gamepad2.dpad_down; p2dl = gamepad2.dpad_left;
+
+        // Pollen flywheel speed source A/B, so the three can be compared by shooting.
+        boolean rsb2 = gamepad2.right_stick_button && !p2rsb;
+        if (rsb2) {
+            ShooterRed.PollenRpmSource[] all = ShooterRed.PollenRpmSource.values();
+            ShooterRed.POLLEN_RPM_SOURCE =
+                    all[(ShooterRed.POLLEN_RPM_SOURCE.ordinal() + 1) % all.length];
+        }
+        p2rsb = gamepad2.right_stick_button;
 
         boolean bk2 = gamepad2.back && !p2bk, st2 = gamepad2.start && !p2st;
         if (bk2) { mech.countPollen = 0; mech.countNectar = 0; mech.resetDipEvidence();
