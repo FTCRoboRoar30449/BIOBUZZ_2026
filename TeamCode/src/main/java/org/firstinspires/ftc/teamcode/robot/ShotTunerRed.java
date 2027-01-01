@@ -5,11 +5,12 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
+import java.io.DataInputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.Iterator;
 import java.util.Locale;
 import org.firstinspires.ftc.robotcore.internal.system.AppUtil;
@@ -170,11 +171,24 @@ public final class ShotTunerRed extends DriveOpMode {
                 + " (match values " + savedFeedMs + "/" + savedNectarFeedMs + ")");
     }
 
+    /**
+     * Read with {@code FileInputStream}, not {@code java.nio.file}. The Control Hub runs Android
+     * 7.1 (API 25) and {@code Files}/{@code Path} need API 26 - they compile against the SDK and then
+     * throw {@code NoClassDefFoundError} on the robot. Nothing else in this codebase touches nio,
+     * which is the tell. {@code AdaptiveModelStore} does the same thing the same way.
+     */
     private void loadOffsets() {
         try {
             if (!offsetFile.isFile()) { loadedNote = "starting fresh"; return; }
-            int n = model.load(new String(Files.readAllBytes(offsetFile.toPath()),
-                    StandardCharsets.UTF_8));
+            String text;
+            try (FileInputStream stream = new FileInputStream(offsetFile)) {
+                long size = stream.getChannel().size();
+                if (size < 1 || size > 64 * 1024) throw new IOException("odd offset file size");
+                byte[] bytes = new byte[(int) size];
+                new DataInputStream(stream).readFully(bytes);
+                text = new String(bytes, StandardCharsets.UTF_8);
+            }
+            int n = model.load(text);
             loadedNote = n == 0 ? "saved tuning was empty" : "reloaded tuning for " + n + " spots";
         } catch (IOException | RuntimeException e) {
             // Never let a bad file stop a session starting: an unreadable save costs this run's
