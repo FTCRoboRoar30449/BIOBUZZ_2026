@@ -7,6 +7,7 @@ public final class ShotTuneModelTest {
         attribution();
         corrections();
         logging();
+        persistence();
         System.out.println("ShotTuneModelTest OK");
     }
 
@@ -164,6 +165,41 @@ public final class ShotTuneModelTest {
         assert line.indexOf('\n') < 0 && line.indexOf(',') < 0 : "one line, key=value only";
         assert ShotTuneModel.shotLine(1, 48, 24, 90, 29.6, "POLLEN", 1, 0, 73, 3041, o,
                 ShotTuneModel.Vert.NONE, ShotTuneModel.Horiz.NONE, true, 12.1, 0).contains("hit=0");
+    }
+
+    private static void persistence() {
+        final double R = 30, T = -14.6;
+        ShotTuneModel a = new ShotTuneModel();
+        a.grade(R, T, 3000, 3000, 12.4, ShotTuneModel.Vert.LOW, ShotTuneModel.Horiz.LEFT, false);
+        a.grade(36, 17.4, 3000, 3000, 12.4, ShotTuneModel.Vert.HIGH, ShotTuneModel.Horiz.NONE, true);
+        double rpm = a.offsetFor(R, T).rpm, turret = a.offsetFor(R, T).turretDeg;
+        assert a.tunedCount() == 2;
+
+        // A session's tuning survives a power cycle intact.
+        ShotTuneModel b = new ShotTuneModel();
+        assert b.load(a.export()) == 2;
+        assert b.offsetFor(R, T).rpm == rpm;
+        assert b.offsetFor(R, T).turretDeg == turret;
+        assert b.offsetFor(36, 17.4).rpm == a.offsetFor(36, 17.4).rpm;
+        // The halved step is part of the state: a pose that scored must not go back to 100 mm.
+        assert b.stepMm(36, 17.4) == 50;
+        assert b.stepMm(R, T) == 100;
+
+        // Untouched buckets are not written out, so the file stays small and readable.
+        ShotTuneModel empty = new ShotTuneModel();
+        empty.offsetFor(R, T);
+        assert empty.export().isEmpty();
+
+        // A file truncated or corrupted by a power loss must not stop the next session.
+        ShotTuneModel tolerant = new ShotTuneModel();
+        assert tolerant.load(null) == 0;
+        assert tolerant.load("") == 0;
+        assert tolerant.load("garbage\n30000 x y 1\n\n") == 0;
+        String key = String.valueOf(ShotTuneModel.bucket(R, T));
+        assert tolerant.load(key + " -7.7 111.1 1\nhalf-written") == 1;
+        assert tolerant.offsetFor(R, T).rpm > 0 : "the good line still loads";
+        assert tolerant.load(key + " NaN 5 0") == 0 : "NaN must never reach an offset";
+        assert tolerant.offsetFor(R, T).rpm > 0 : "a NaN line must not wipe a good one";
     }
 
     private static boolean close(double a, double b) { return Math.abs(a - b) < 0.5; }

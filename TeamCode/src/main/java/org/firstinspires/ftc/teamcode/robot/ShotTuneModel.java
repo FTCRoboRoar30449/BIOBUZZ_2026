@@ -332,6 +332,75 @@ final class ShotTuneModel {
         o.rpm += callMm / mmPerRpm(rangeIn);
     }
 
+    // --------------------------------------------------------- persistence
+
+    /**
+     * The learned offsets as text, one bucket per line: {@code key turret rpm scored}.
+     *
+     * <p>Reading and writing the file is the OpMode's job, not this class's - keeping
+     * {@code java.io} out of here is what lets the whole model run on the desktop under
+     * {@code java -ea}. This only turns the state into a string and back.
+     */
+    String export() {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < count; i++) {
+            if (offsets[i].turretDeg == 0 && offsets[i].rpm == 0 && !hasScored[i]) continue;
+            b.append(keys[i]).append(' ')
+             .append(offsets[i].turretDeg).append(' ')
+             .append(offsets[i].rpm).append(' ')
+             .append(hasScored[i] ? 1 : 0).append('\n');
+        }
+        return b.toString();
+    }
+
+    /**
+     * Restore what {@link #export} wrote. Anything unparseable is skipped rather than thrown:
+     * a half-written file from a session that lost power must not stop the next one from starting,
+     * and a tuning offset is not worth an exception on the field.
+     *
+     * @return how many buckets were restored
+     */
+    int load(String text) {
+        if (text == null) return 0;
+        int restored = 0;
+        String[] lines = text.split("\n");
+        for (int i = 0; i < lines.length; i++) {
+            String[] f = lines[i].trim().split(" +");
+            if (f.length != 4) continue;
+            try {
+                long key = Long.parseLong(f[0]);
+                double t = Double.parseDouble(f[1]);
+                double r = Double.parseDouble(f[2]);
+                boolean scored = !"0".equals(f[3]);
+                if (Double.isNaN(t) || Double.isNaN(r)) continue;
+                if (count == CAPACITY) break;
+                int slot = -1;
+                for (int j = 0; j < count; j++) if (keys[j] == key) slot = j;
+                if (slot < 0) {
+                    slot = count++;
+                    keys[slot] = key;
+                    offsets[slot] = new Offset();
+                }
+                offsets[slot].turretDeg = t;
+                offsets[slot].rpm = r;
+                hasScored[slot] = scored;
+                restored++;
+            } catch (NumberFormatException skip) {
+                // A corrupt line is one lost bucket, not a lost session.
+            }
+        }
+        return restored;
+    }
+
+    /** Buckets currently carrying a correction, for the operator to see what was reloaded. */
+    int tunedCount() {
+        int n = 0;
+        for (int i = 0; i < count; i++) {
+            if (offsets[i].turretDeg != 0 || offsets[i].rpm != 0) n++;
+        }
+        return n;
+    }
+
     // ------------------------------------------------------------- logging
 
     private static String name(Vert v) { return v == Vert.NONE ? "none" : v == Vert.HIGH ? "high" : "low"; }

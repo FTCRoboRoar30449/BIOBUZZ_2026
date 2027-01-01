@@ -5,8 +5,14 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.Iterator;
 import java.util.Locale;
+import org.firstinspires.ftc.robotcore.internal.system.AppUtil;
 
 /**
  * Pose-by-pose shot calibration on one controller.
@@ -68,6 +74,17 @@ public final class ShotTunerRed extends DriveOpMode {
     private final double[][] pastOffset = new double[8][];
     private int graded;
     private long lastTurretLogMs;
+
+    /**
+     * Where the learned offsets live between sessions.
+     *
+     * <p>Converging on one pose is twenty minutes of work, and before this it died with the OpMode.
+     * The run log always held the numbers but nothing read them back, so every stop threw the
+     * session away. Saved after each graded ball rather than only on stop, because a calibration
+     * session ends by pulling the battery at least as often as it ends by pressing stop.
+     */
+    private File offsetFile;
+    private String loadedNote = "";
 
     /**
      * A longer belt run than match play uses, so a whole lane actually clears the indexer.
@@ -145,12 +162,42 @@ public final class ShotTunerRed extends DriveOpMode {
         MechController.FEED_RUN_MS = TUNER_FEED_MS;
         MechController.NECTAR_FEED_RUN_MS = TUNER_NECTAR_FEED_MS;
         MechController.SHOOTER_FEED_TIMEOUT_MS = TUNER_FEED_TIMEOUT_MS;
+        offsetFile = new File(new File(AppUtil.FIRST_FOLDER, "ShotTuner"), "offsets-red.txt");
+        loadOffsets();
         mech.startRunLog("ShotTuner");
+        mech.logShot("TUNING " + loadedNote + " spots=" + model.tunedCount());
         mech.logShot("FEED pollenMs=" + TUNER_FEED_MS + " nectarMs=" + TUNER_NECTAR_FEED_MS
                 + " (match values " + savedFeedMs + "/" + savedNectarFeedMs + ")");
     }
 
+    private void loadOffsets() {
+        try {
+            if (!offsetFile.isFile()) { loadedNote = "starting fresh"; return; }
+            int n = model.load(new String(Files.readAllBytes(offsetFile.toPath()),
+                    StandardCharsets.UTF_8));
+            loadedNote = n == 0 ? "saved tuning was empty" : "reloaded tuning for " + n + " spots";
+        } catch (IOException | RuntimeException e) {
+            // Never let a bad file stop a session starting: an unreadable save costs this run's
+            // head start, a crash in init costs the whole session.
+            loadedNote = "could not read saved tuning - starting fresh";
+        }
+    }
+
+    private void saveOffsets() {
+        try {
+            File dir = offsetFile.getParentFile();
+            if (!dir.isDirectory() && !dir.mkdirs()) return;
+            byte[] body = model.export().getBytes(StandardCharsets.UTF_8);
+            try (FileOutputStream out = new FileOutputStream(offsetFile)) {
+                out.write(body);
+            }
+        } catch (IOException | RuntimeException e) {
+            note = "Could not save tuning: " + e.getMessage();
+        }
+    }
+
     @Override public void stop() {
+        if (offsetFile != null) saveOffsets();
         MechController.FEED_RUN_MS = savedFeedMs;
         MechController.NECTAR_FEED_RUN_MS = savedNectarFeedMs;
         MechController.SHOOTER_FEED_TIMEOUT_MS = savedFeedTimeoutMs;
@@ -185,6 +232,7 @@ public final class ShotTunerRed extends DriveOpMode {
                 p.index, ShotTuneModel.POSES.length, p.x, p.y, p.headingDeg);
         telemetry.addData("POLLEN ref", "range %.1f in  turret %+.1f  hood %.1f  %s",
                 p.rangeIn, p.turretDeg, p.hoodDeg, p.inPocket ? "in pocket" : "outside pocket");
+        telemetry.addData("Saved tuning", loadedNote);
         telemetry.addLine("START next pose, BACK previous, then press play.");
     }
 
@@ -242,6 +290,7 @@ public final class ShotTunerRed extends DriveOpMode {
         gradeV = pastV[graded];
         gradeH = pastH[graded];
         gradeScored = pastScored[graded];
+        saveOffsets();
         mech.logShot("AMEND ball=" + ballIndex + " - previous grade withdrawn");
         note = "Back to ball " + ballIndex + " - change it and press RB";
     }
@@ -474,6 +523,7 @@ public final class ShotTunerRed extends DriveOpMode {
                 nectarStage() ? "NECTAR" : "POLLEN", ballIndex, shotTurret, shotHood, shotRpm,
                 off, gradeV, gradeH, gradeScored, shotVolts, shotHit));
 
+        saveOffsets();
         clearGrade();
         if (ballIndex >= volleyBalls) {
             // Stay on this stage. Converging on one load at one pose is the whole job, and the
