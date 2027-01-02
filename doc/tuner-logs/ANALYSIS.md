@@ -97,6 +97,55 @@ where the pose table predicted +30.7. Range agrees exactly (33.2 in) so the geom
 turret differs by 12 deg and the hood is below the 67 deg floor of `POLLEN_HOOD`. Pose 3 is a
 different regime, not merely a longer shot.
 
+## What the data says about range
+
+`hit` carries the speed that actually flew, so scored ball-1 shots are a direct measurement of the
+speed a range requires - independent of whatever was commanded.
+
+| NECTAR | n | mean hit | spread |
+|---|---|---|---|
+| 29 in | 17 | 3055 | 2871-3214 |
+| 30 in | 4 | 3086 | 3043-3129 |
+| 32 in | 24 | 3129 | 3043-3343 |
+
+Slope from the end clusters: **+24.4 +- 10.4 rpm/in**, against `NECTAR_V`'s +9.6 and the simulator's
++8.0. That is **1.4 sigma - consistent with the table**, not the contradiction the bare +24 looks
+like. Three inches of span cannot resolve a 10 rpm/in slope and it would be dishonest to report the
+central value without the interval.
+
+The level is the part that is solid: 17 scored samples at 29 in give the required speed to **+-26
+rpm**, which is better than anything the simulator has produced.
+
+Pollen cannot be fitted at all yet - two usable clusters, and the 33 in one is two balls both reading
+exactly 3000.
+
+### The quantisation trap
+
+Every flywheel speed ever measured is one of twelve values:
+
+```
+2871 2914 2957 3000 3043 3086 3129 3171 3214 3257 3300 3343
+```
+
+A ~43 rpm step, so a two-ball cluster mean carries **+-21 rpm of pure rounding** before any physics.
+Cluster means need a handful of samples before they mean anything.
+
+### Span beats repeats, by a wide margin
+
+Slope uncertainty in rpm/in, using the measured within-cluster SD of 107:
+
+| balls at each end | span 3 in (where we are) | span 26.6 in (poses 11 and 12) |
+|---|---|---|
+| 10 | 16.0 | **1.8** |
+| 20 | 11.3 | **1.3** |
+| 50 | 7.1 | 0.8 |
+| 200 | 3.6 | 0.4 |
+
+**Twenty balls split between poses 11 and 12 beat two hundred more balls where we already are.**
+Uncertainty falls as 1/sqrt(n) but divides by a span that is not growing, so more repeats in a 4.5 in
+window buy almost nothing for the slope. The reverse holds for the *level*, which needs repeats and
+not span - and already has them at 29 in.
+
 ## Where accuracy is cheapest to buy, in order
 
 1. **Which pollen hood trim.** Four balls each at -1.0, -1.5, -2.5, -3.5 - 75% to 100%, utterly
@@ -106,9 +155,9 @@ different regime, not merely a longer shot.
    or noise.
 3. **Disentangle turret from pose 3.** One station with a large turret angle at a *different* range
    breaks the confound. Pose 9 (78, 26, 105 deg) is the nearest candidate.
-4. **Any range outside 28.7-33.2.** Every ball so far sits in a 4.5 in window, so there is still no
-   slope from the robot - two points 4 in apart cannot give one. Poses 4 (22.7 in), 11 (16.8) and
-   12 (43.4) are all untouched and would triple the span.
+4. **Poses 11 (16.8 in) and 12 (43.4 in).** Quantified above: ten balls at each pins the slope to
+   +-1.8 rpm/in, where two hundred more in the current window would only reach +-3.6. This is the
+   highest-leverage data left on the field and it costs about twenty balls.
 
 ## What the data cannot say
 
