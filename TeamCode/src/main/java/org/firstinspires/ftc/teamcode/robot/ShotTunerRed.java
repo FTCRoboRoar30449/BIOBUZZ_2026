@@ -234,6 +234,8 @@ public final class ShotTunerRed extends DriveOpMode {
         // Arms the paced feed. NectarFeed holds the belt only while the wheel is at 96% of target and
         // pauses it otherwise, which is the whole reason balls 2 and 3 have been falling short.
         mech.useFixedStationSpinUp();
+        // Keep 4-ball loads on the paced single-shot path instead of the match VOLLEY flow.
+        mech.pacedSingleShots = true;
         mech.requireHiveSide(ShotPlanner.Target.AUDIENCE_SIDE);
         mech.initPositions(true);
         turret.zeroForPreparedPractice();
@@ -740,6 +742,10 @@ public final class ShotTunerRed extends DriveOpMode {
         // attempt. Without it the tuned-hive encoder gate and the drift correction above do not
         // engage, and the turret arrival never latches on a small move.
         mech.setCellCalibrationTrial(true);
+        // The pollen-only indexer and speed regulation CellShotPracticeRed sets before each attempt.
+        // Without it the adaptive pollen path is not selected, so a pollen stage runs on the generic
+        // sequence rather than the tuned pollen one.
+        mech.setPracticePollenOnly(!nectarStage());
         // Seat first, then fire. startPreloadedShot refuses while a preload reverse is live, so the
         // two cannot overlap.
         mech.setPreloadReverse(nectarStage() ? ShotPlanner.Ball.NECTAR : ShotPlanner.Ball.POLLEN);

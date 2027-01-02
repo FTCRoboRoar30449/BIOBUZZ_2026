@@ -174,6 +174,12 @@ public class MechController {
      * Hood has none on purpose - see {@link ShotTuneModel} for why a grade never moves it.
      */
     public double practiceTurretTrimDeg, practiceRpmTrim, practiceHoodTrimDeg;
+
+    /**
+     * Force the paced single-shot path even for a 4-ball load. Off in match play, where a volley
+     * should flow; on for ShotTunerRed, which needs every ball gated on wheel speed.
+     */
+    public boolean pacedSingleShots;
     private final IntakeController.ShotLoad shotLoad = new IntakeController.ShotLoad();
     public boolean isShotLoading() { return shotLoad.running(); }
     public boolean storageBusy() { return intake.busy(); }
@@ -2037,7 +2043,11 @@ public class MechController {
         // Manual Shot Route owns preload on Y. A starts spin-up without another reversal.
         setBedsUp();
         setState(MechState.SHOOTING_HIVE, true);
-        setupVolley = count == 4;
+        // A 4-ball load normally becomes a continuous-fire VOLLEY, which is the right thing in a
+        // match and the wrong thing here: it bypasses serviceSetupSingle, so the speed-gated feed
+        // never engages and the balls go out back-to-back on a drooping wheel. ShotTunerRed clears
+        // this so every count, 4 included, runs the paced single-shot path.
+        setupVolley = count == 4 && !pacedSingleShots;
         volleyFed = false;
         alignmentWait = -1;
         if (setupVolley) turret.correctStationDrift(System.currentTimeMillis(), false);
