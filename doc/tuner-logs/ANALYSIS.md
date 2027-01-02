@@ -58,7 +58,7 @@ Pollen's ball 4 is the unresolved one: **3/14, 21% [8-48]**. That interval is to
 against ball 1's 63% [44-78] - they barely separate. It is the single cheapest uncertainty to
 remove, and 30 balls would do it.
 
-## 4. Voltage still matters, despite compensating for it
+## 4. Voltage: the compensation works, and the apparent effect was mostly confounded
 
 | pack | scored |
 |---|---|
@@ -66,9 +66,54 @@ remove, and 30 balls would do it.
 | 11.8-12.3 V | 38/83 (46%) |
 | 12.3 V and up | 65/124 (52%) |
 
-Monotonic across 256 balls. `serviceShooterVoltageComp` raises the feedforward but cannot create
-headroom, and this is what that looks like from the outside. **Practical consequence: a tuning
-session on a half-flat pack produces worse numbers, not just worse shots.** Tune on a fresh battery.
+Monotonic across 256 balls - but the mechanism is not what it looks like, and the first reading of
+this was wrong.
+
+**The compensation law is being applied exactly.** Across 106 launches carrying voltage and kF:
+
+```
+kF x volts = 169.5 +- 0.7      (0.4% spread, so SHOOTER_KF = 14.13)
+```
+
+A 0.4% spread over a 10.3-13.1 V range means `kF * 12 / volts` is doing precisely what it says.
+
+**And the residual voltage dependence is small.** Regressing achieved/commanded against volts on the
+same 106 launches:
+
+```
+ratio = 0.882 + 0.0100 per volt    SE 0.0047, R2 0.04, 2.1 sigma
+```
+
+Statistically present, but worth only **1.8 percentage points of ratio across the whole 11.2-13.0 V
+span**, and voltage explains 4% of the variance in ratio. That cannot produce a 17 point swing in
+score. So the compensation works, and something else is riding along with voltage.
+
+**The confound is time.** Voltage falls through a session while tuning improves through it, so
+"low voltage" and "early and untuned" are partly the same balls:
+
+| volts | n | scored | hood trimmed | at pose 3 |
+|---|---|---|---|---|
+| under 11.8 | 49 | 35% | **0%** | 0% |
+| 11.8-12.3 | 83 | 46% | 0% | 19% |
+| 12.3 and up | 124 | 52% | **16%** | 10% |
+
+Every hood-trimmed ball - the 85% group - was fired above 12.3 V. Restricting to nectar with the
+hood never trimmed, so that effect cannot leak in:
+
+| volts | scored |
+|---|---|
+| under 11.8 | 8/26 (31%) |
+| 11.8-12.3 | 32/65 (49%) |
+| 12.3 and up | 42/94 (45%) |
+
+The monotonic trend disappears - the top two bands swap. **So most of the apparent voltage effect
+was the hood finding and pose mix in disguise.** What survives is a real but smaller penalty below
+about 11.8 V, which the 1.8 point ratio shift is too small to explain on its own and which more
+likely reaches the turret servo and belt rather than the flywheel.
+
+Practical consequence stands, for a different reason: **do not tune below 11.8 V.** Not because the
+flywheel misses its target - it very nearly does not - but because something outside the compensated
+path degrades there and has not been identified.
 
 ## 5. The turret at large angles - suggestive, and completely confounded
 
