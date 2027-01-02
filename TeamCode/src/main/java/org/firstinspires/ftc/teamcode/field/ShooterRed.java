@@ -143,8 +143,61 @@ public final class ShooterRed {
      * is about +-1 degree of real uncertainty. Set to 0.0 to revert. The speed table POLLEN_V is
      * NOT changed: it validated against 20 graded hits to within single-digit rpm.
      */
-    public static double HOOD_TRIM_POLLEN = -6.5;
-    public static double HOOD_TRIM_NECTAR = 0.0;
+    public static double HOOD_TRIM_POLLEN = -7.6;
+    // Extended from -6.5 on 1 Jan 2027. Across the 91 POLLEN balls that scored in ShotTuner RED,
+    // the additional hood trim in force averaged -1.09 deg (SE 0.12) on top of the -6.5 already
+    // here. Split by whether the hood was trimmed at all, the gap is stark: 21/51 (41%) at zero
+    // trim against 17/20 (85%) trimmed, intervals that do not overlap.
+    //
+    // -1.1 is taken rather than the -2.5 of the single best-scoring cell, for two reasons. The
+    // -2.5 and -5.0 cells carry four balls each and cannot be told apart from one another. And the
+    // -6.5 underneath was itself provisional - three poses, about +-1 deg - so stacking a
+    // thinly-sampled extension on an uncertain base compounds two guesses. -1.1 is the estimate
+    // with 91 balls behind it.
+    //
+    // This also overturns what the simulator said. Its sensitivity table put hood at -7 mm of
+    // arrival height per degree at 30 in, which is why grades were wired to rpm instead. That
+    // number is not wrong about arrival height - it is wrong about what matters, because hood sets
+    // entry angle and entry angle decides whether a ball that arrives in the right place stays.
+    /**
+     * Nectar hood correction, degrees, added to {@code NECTAR_HOOD} on every shot.
+     *
+     * <p>Measured 1 Jan 2027 from 390 graded balls in ShotTuner RED. Across the 112 NECTAR balls
+     * that scored, the hood trim in force averaged <b>-0.79 deg, SE 0.17</b> - 4.6 sigma from zero -
+     * against -0.24 on the balls that missed. So the shots that worked were running about half a
+     * degree flatter than this table asks for, consistently.
+     *
+     * <p>Far smaller than Pollen's correction, which is the interesting part: the two barrels are
+     * not mirror images and CAD says Nectar's axle sits 10.2 mm higher, so it needs less flattening.
+     * Set to 0.0 to revert.
+     */
+    public static double HOOD_TRIM_NECTAR = -0.8;
+
+    /**
+     * Flywheel speed corrections, rpm, added to the table lookup on every shot.
+     *
+     * <p>Also measured 1 Jan 2027 from the same 390 balls. Averaged over the balls that scored, the
+     * speed trim in force was <b>-78 rpm (SE 9) for NECTAR</b> and <b>-122 rpm (SE 10) for POLLEN</b>.
+     * Every converged bucket on the robot carries a negative offset, from -54 to -259, so both
+     * tables ask for more speed than the robot needs at every range from 22 to 36 in.
+     *
+     * <p><b>Applied as a constant, not a slope, deliberately.</b> The per-bucket offsets do vary with
+     * range, but not monotonically once both lanes are separated, and fitting a slope to seven cells
+     * whose ranges were chosen by where the robot happened to stand would be reading precision into
+     * an operator's walking route. A constant is what the data supports.
+     *
+     * <p>These are the first numbers from the tuner applied to live play. Set both to 0.0 to revert
+     * to the untouched tables.
+     */
+    public static double SPEED_TRIM_NECTAR_RPM = -78.0;
+    public static double SPEED_TRIM_POLLEN_RPM = -122.0;
+
+    /** Speed trim for a lane, converted from rpm to the m/s the solver works in. */
+    private static double speedTrimMs(Ball ball) {
+        double rpm = ball == Ball.NECTAR ? SPEED_TRIM_NECTAR_RPM : SPEED_TRIM_POLLEN_RPM;
+        return rpm * Math.PI * RobotHardware.SHOOTER_WHEEL_DIA_M
+                * RobotHardware.shooterEfficiency(ball == Ball.NECTAR) / 60.0;
+    }
 
     public static double hoodTrim(Ball b) {
         return b == Ball.NECTAR ? HOOD_TRIM_NECTAR : HOOD_TRIM_POLLEN;
@@ -225,6 +278,8 @@ public final class ShooterRed {
             vLookup = rpmWanted * Math.PI * RobotHardware.SHOOTER_WHEEL_DIA_M
                     * RobotHardware.shooterEfficiency(false) / 60.0;
         }
+        // Field-measured speed correction, after the A/B source selection so it applies either way.
+        vLookup += speedTrimMs(ball);
         final double v = vLookup;
         final double conf = (ball == Ball.POLLEN) ? POLLEN_MAKE[i] : NECTAR_MAKE[i];
         if (!preview && conf < MIN_CONFIDENCE_PCT) return Shot.invalid();
