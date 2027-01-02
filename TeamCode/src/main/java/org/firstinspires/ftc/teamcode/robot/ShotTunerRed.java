@@ -58,6 +58,15 @@ public final class ShotTunerRed extends DriveOpMode {
     private VoltageSensor battery;
 
     private int poseIndex;          // 0-based into ShotTuneModel.POSES
+    /**
+     * Where the robot actually is, when that is not exactly on a station.
+     *
+     * <p>Selecting a station declares the start pose, which is right when the robot is parked on the
+     * mark and wrong when it is not - and after a battery pull it usually is not. These let the
+     * operator say where it really stands before play, in inches and degrees off the station, rather
+     * than having to shove the robot onto a tile to match a number.
+     */
+    private double startTrimX, startTrimY, startTrimHeadingDeg;
     private int stage;              // 0-based into STAGE_*
     private int ballIndex = 1;      // 1-based within the stage
     private Phase phase = Phase.LOAD;
@@ -192,7 +201,8 @@ public final class ShotTunerRed extends DriveOpMode {
     // operator has no second pad to brake with, so the stick release plus Pedro hold does that job.
     @Override protected Pose initialPose() {
         ShotTuneModel.Pose p = target();
-        return new Pose(p.x, p.y, Math.toRadians(p.headingDeg));
+        return new Pose(p.x + startTrimX, p.y + startTrimY,
+                Math.toRadians(p.headingDeg + startTrimHeadingDeg));
     }
 
     @Override protected double powerLimit() {
@@ -276,10 +286,18 @@ public final class ShotTunerRed extends DriveOpMode {
             // the robot physically stands instead of re-localising to station 1 and insisting the
             // robot is at (48, 24) when it is not.
             for (String line : text.split("\n")) {
-                if (!line.startsWith("station ")) continue;
                 try {
-                    int idx = Integer.parseInt(line.substring(8).trim()) - 1;
-                    if (idx >= 0 && idx < ShotTuneModel.POSES.length) poseIndex = idx;
+                    if (line.startsWith("station ")) {
+                        int idx = Integer.parseInt(line.substring(8).trim()) - 1;
+                        if (idx >= 0 && idx < ShotTuneModel.POSES.length) poseIndex = idx;
+                    } else if (line.startsWith("start ")) {
+                        String[] t = line.substring(6).trim().split(" +");
+                        if (t.length == 3) {
+                            startTrimX = Double.parseDouble(t[0]);
+                            startTrimY = Double.parseDouble(t[1]);
+                            startTrimHeadingDeg = Double.parseDouble(t[2]);
+                        }
+                    }
                 } catch (NumberFormatException ignored) { }
             }
             int n = model.load(text);
@@ -352,9 +370,17 @@ public final class ShotTunerRed extends DriveOpMode {
     @Override public void init_loop() {
         boolean changed = false;
         int pressed = edges();
-        if ((pressed & START) != 0) { nextPose(); changed = true; }
-        if ((pressed & BACK) != 0) { previousPose(); changed = true; }
-        if (changed) resetInitialPose();
+        if ((pressed & START) != 0) { nextPose(); clearStartTrim(); changed = true; }
+        if ((pressed & BACK) != 0) { previousPose(); clearStartTrim(); changed = true; }
+        // Nudge the assumed start pose to wherever the robot really is.
+        if ((pressed & UP) != 0)    { startTrimY += 1; changed = true; }
+        if ((pressed & DOWN) != 0)  { startTrimY -= 1; changed = true; }
+        if ((pressed & RIGHT) != 0) { startTrimX += 1; changed = true; }
+        if ((pressed & LEFT) != 0)  { startTrimX -= 1; changed = true; }
+        if ((pressed & RB) != 0)    { startTrimHeadingDeg += 5; changed = true; }
+        if ((pressed & LB) != 0)    { startTrimHeadingDeg -= 5; changed = true; }
+        if ((pressed & Y) != 0)     { clearStartTrim(); changed = true; }
+        if (changed) { rememberStation(); resetInitialPose(); }
         super.init_loop();
         turret.update();
         ShotTuneModel.Pose p = target();
@@ -363,7 +389,13 @@ public final class ShotTunerRed extends DriveOpMode {
         telemetry.addData("POLLEN ref", "range %.1f in  turret %+.1f  hood %.1f  %s",
                 p.rangeIn, p.turretDeg, p.hoodDeg, p.inPocket ? "in pocket" : "outside pocket");
         telemetry.addData("Saved tuning", loadedNote);
-        telemetry.addLine("Assuming the robot IS at this station - it is the start position.");
+        ShotTuneModel.Pose t = target();
+        telemetry.addData("Start pose", "%.1f, %.1f @ %.0f deg%s",
+                t.x + startTrimX, t.y + startTrimY, t.headingDeg + startTrimHeadingDeg,
+                startTrimX == 0 && startTrimY == 0 && startTrimHeadingDeg == 0
+                        ? "   (on the station)" : "   (nudged)");
+        telemetry.addLine("This IS the assumed start position. Tell it where the robot really is:");
+        telemetry.addLine("  d-pad = move 1 in    LB/RB = turn 5 deg    Y = back to the station");
         telemetry.addLine("START next pose, BACK previous, then press play.");
     }
 
@@ -429,6 +461,8 @@ public final class ShotTunerRed extends DriveOpMode {
      * Changing pose keeps the current stage, so a single load can be carried across every station.
      * Only the attempt counter and the in-flight grade reset.
      */
+    private void clearStartTrim() { startTrimX = startTrimY = startTrimHeadingDeg = 0; }
+
     /** Save as soon as the station changes, since a session often ends by pulling the battery. */
     private void rememberStation() {
         if (offsetFile != null) saveOffsets();
