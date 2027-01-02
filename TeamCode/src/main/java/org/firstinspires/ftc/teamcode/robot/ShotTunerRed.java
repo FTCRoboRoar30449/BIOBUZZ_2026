@@ -142,7 +142,7 @@ public final class ShotTunerRed extends DriveOpMode {
      * mechanical - the robot's own note says "check slip and SERVO_MS_PER_TURRET_DEG" - so the slip
      * is logged on every shot to keep the real problem visible rather than quietly absorbed.
      */
-    static double TUNER_ARRIVAL_DEG = 4.0;
+    static double TUNER_ARRIVAL_DEG = 10.0;
     private double savedArrivalDeg;
 
     /**
@@ -271,6 +271,17 @@ public final class ShotTunerRed extends DriveOpMode {
                 new DataInputStream(stream).readFully(bytes);
                 text = new String(bytes, StandardCharsets.UTF_8);
             }
+            // The station comes back too. initialPose() already takes the start pose from whichever
+            // station is selected, so remembering the selection is what lets a session resume where
+            // the robot physically stands instead of re-localising to station 1 and insisting the
+            // robot is at (48, 24) when it is not.
+            for (String line : text.split("\n")) {
+                if (!line.startsWith("station ")) continue;
+                try {
+                    int idx = Integer.parseInt(line.substring(8).trim()) - 1;
+                    if (idx >= 0 && idx < ShotTuneModel.POSES.length) poseIndex = idx;
+                } catch (NumberFormatException ignored) { }
+            }
             int n = model.load(text);
             int tuned = model.tunedCount();
             // "Restored 1 spot" reads like tuning came back even when the file only carried a
@@ -298,7 +309,10 @@ public final class ShotTunerRed extends DriveOpMode {
         try {
             File dir = offsetFile.getParentFile();
             if (!dir.isDirectory() && !dir.mkdirs()) return;
-            byte[] body = model.export().getBytes(StandardCharsets.UTF_8);
+            // "station N" has two fields, so ShotTuneModel.load skips it as unparseable and the
+            // offsets round-trip is unaffected.
+            String body0 = "station " + target().index + "\n" + model.export();
+            byte[] body = body0.getBytes(StandardCharsets.UTF_8);
             try (FileOutputStream out = new FileOutputStream(offsetFile)) {
                 out.write(body);
             }
@@ -349,6 +363,7 @@ public final class ShotTunerRed extends DriveOpMode {
         telemetry.addData("POLLEN ref", "range %.1f in  turret %+.1f  hood %.1f  %s",
                 p.rangeIn, p.turretDeg, p.hoodDeg, p.inPocket ? "in pocket" : "outside pocket");
         telemetry.addData("Saved tuning", loadedNote);
+        telemetry.addLine("Assuming the robot IS at this station - it is the start position.");
         telemetry.addLine("START next pose, BACK previous, then press play.");
     }
 
@@ -387,12 +402,14 @@ public final class ShotTunerRed extends DriveOpMode {
 
     private void nextPose() {
         targetDrive.cancel("Pose changed");
+        rememberStation();
         poseIndex = (poseIndex + 1) % ShotTuneModel.POSES.length;
         resetStage();
     }
 
     private void previousPose() {
         targetDrive.cancel("Pose changed");
+        rememberStation();
         poseIndex = (poseIndex + ShotTuneModel.POSES.length - 1) % ShotTuneModel.POSES.length;
         resetStage();
     }
@@ -412,6 +429,11 @@ public final class ShotTunerRed extends DriveOpMode {
      * Changing pose keeps the current stage, so a single load can be carried across every station.
      * Only the attempt counter and the in-flight grade reset.
      */
+    /** Save as soon as the station changes, since a session often ends by pulling the battery. */
+    private void rememberStation() {
+        if (offsetFile != null) saveOffsets();
+    }
+
     private void resetStage() {
         ballIndex = 1;
         attempt = 0;
@@ -502,6 +524,13 @@ public final class ShotTunerRed extends DriveOpMode {
             mech.logShot("HELD nectar=0 pollen=0 byHand=true emptied=true");
         }
 
+        // Hold LT and the d-pad jogs the turret instead of the counts, for the calibration check.
+        if (phase == Phase.LOAD && gamepad1.left_trigger > .5) {
+            if ((pressed & RIGHT) != 0) jogTurret(+5);
+            if ((pressed & LEFT) != 0) jogTurret(-5);
+            if ((pressed & UP) != 0) jogTurret(0);
+            pressed &= ~(RIGHT | LEFT | UP);
+        }
         // The d-pad only means "grade" while grading, so counts stay adjustable the rest of the time.
         if (phase != Phase.GRADE && phase != Phase.SEATING) {
             if ((pressed & RIGHT) != 0) setHeld(true, mech.countNectar + 1);
@@ -597,6 +626,44 @@ public final class ShotTunerRed extends DriveOpMode {
         mech.logShot(String.format(Locale.US, "HOOD trim=%+.1f commanded=%.1f byHand=true",
                 o.hoodDeg, laneHood + o.hoodDeg));
     }
+
+    /**
+     * Turret arrival tolerance, adjustable on the field because guessing it has failed three times.
+     *
+     * <p>Every value I have picked has been beaten by the next session: 2.0 stock failed at 2.18,
+     * 4.0 failed at 4.22. The slip is not noise around a tracking turret - it is the commanded move
+     * itself, made by a turret that does not follow. A gate cannot fix that, it can only decide
+     * whether the shot is allowed out badly aimed, so the operator should own the number.
+     */
+    private void nudgeArrival(int steps) {
+        TUNER_ARRIVAL_DEG = Math.max(2, Math.min(30, TUNER_ARRIVAL_DEG + steps * 2));
+        TurretController.ARRIVED_TOLERANCE_DEG = TUNER_ARRIVAL_DEG;
+        note = String.format(Locale.US, "Turret gate %.0f deg", TUNER_ARRIVAL_DEG);
+        mech.logShot(String.format(Locale.US, "GATE turretArrivalDeg=%.0f", TUNER_ARRIVAL_DEG));
+    }
+
+    /**
+     * Command the turret to a known angle and show the encoder beside it, so the disagreement
+     * between the two can be measured instead of guessed at.
+     *
+     * <p>Three sessions have now died on "turret never arrived", and the logs narrow it to
+     * {@code encoder = 0.918 x commanded + 3.8} - a scale error AND a zero offset, not the constant
+     * difference a simple mis-zero would give. That leaves two possibilities the logs cannot
+     * separate: the turret goes where it is told and the encoder misreports it, or the turret really
+     * is short. One needs {@code ENCODER_TICKS_PER_REV} corrected, the other needs the mechanism
+     * looked at, and widening the arrival gate is the wrong answer to both.
+     *
+     * <p>So: jog to an angle, look at where the turret is actually pointing, and compare. Zero is
+     * the reference - at jog 0 the barrel should be straight ahead.
+     */
+    private void jogTurret(int deltaDeg) {
+        jogDeg = deltaDeg == 0 ? 0 : Math.max(-60, Math.min(60, jogDeg + deltaDeg));
+        turret.setTurretDeg(jogDeg);
+        note = "Turret jog " + jogDeg + " deg - look at where it points";
+        mech.logShot(String.format(Locale.US, "JOG cmd=%d enc=%.2f", jogDeg, turret.getMeasuredDeg()));
+    }
+
+    private int jogDeg;
 
     private void setHeld(boolean nectar, int value) {
         int next = Math.max(0, Math.min(9, value));
@@ -803,11 +870,18 @@ public final class ShotTunerRed extends DriveOpMode {
         telemetry.addLine();
         telemetry.addData("Battery", "%.1f volts%s", battery == null ? 0 : battery.getVoltage(),
                 intakeTuned ? "" : "  -  INTAKE TUNING MISSING");
+        if (phase == Phase.LOAD && gamepad1.left_trigger > .5) {
+            telemetry.addData("TURRET JOG", "commanded %d deg   encoder reads %.2f deg",
+                    jogDeg, turret.getMeasuredDeg());
+            telemetry.addLine("  d-pad L/R jogs 5 deg, UP returns to zero");
+            telemetry.addLine("  at 0 the barrel should point straight ahead - does it?");
+        }
         double slip = turret.getSlipDeg();
-        if (!turret.isSettled()) {
-            telemetry.addData("Turret", "still moving, off by %.1f deg", slip);
-        } else if (Math.abs(slip) > 2.0) {
-            telemetry.addData("Turret", "slipped %.1f deg - mechanical, not tuning", slip);
+        if (!Double.isNaN(slip) && Math.abs(slip) > 0.5) {
+            // 16 mm of lateral error per degree at 33 in, against a 508 mm mouth - worth seeing on
+            // every shot now that the gate is wide enough to let a badly aimed one out.
+            telemetry.addData("Turret OFF", "%.1f deg = about %.0f mm sideways   (gate %.0f)",
+                    slip, Math.abs(slip) * 16, TUNER_ARRIVAL_DEG);
         }
     }
 
@@ -860,10 +934,10 @@ public final class ShotTunerRed extends DriveOpMode {
                             + (nectarStage() ? "nectar" : "pollen"),
                     "d-pad L/R = nectar " + mech.countNectar + "   B/Y = pollen "
                             + mech.countPollen,
-                    "A = drive to pose   RT = switch nectar/pollen   LB/RB = hood "
-                            + String.format(Locale.US, "%+.1f", model.offsetFor(laneRange,
-                                    laneTurret).hoodDeg)
-                            + "   R-STICK-CLICK = empty"
+                    String.format(Locale.US,
+                            "A = drive   RT = lane   LB/RB = hood %+.1f   LT+d-pad = turret jog",
+                            model.offsetFor(laneRange, laneTurret).hoodDeg),
+                    "R-STICK-CLICK = empty robot"
                 };
             case SEATING:
                 return new String[] { "SEATING THE LOAD - wait", "belt reversed to rest the balls off the wheel" };

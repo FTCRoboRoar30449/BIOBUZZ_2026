@@ -207,6 +207,12 @@ public final class ShotTuneModelTest {
         empty.offsetFor(R, T);
         assert empty.export().isEmpty();
 
+        // The OpMode prepends a "station N" line. Two fields, so load must skip it and still read
+        // the offsets under it - otherwise remembering the station would cost the tuning.
+        ShotTuneModel st2 = new ShotTuneModel();
+        assert st2.load("station 2\n" + a.export()) == 2 : "station line must not eat the offsets";
+        assert st2.offsetFor(R, T).rpm == rpm;
+
         // A file truncated or corrupted by a power loss must not stop the next session.
         ShotTuneModel tolerant = new ShotTuneModel();
         assert tolerant.load(null) == 0;
