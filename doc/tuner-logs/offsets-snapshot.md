@@ -1,7 +1,7 @@
 # Learned offsets on the robot, 1 Jan 2027
 
-Copied from `FIRST/ShotTuner/offsets-red.txt` after 329 graded balls. Bucket keys decode as
-`round(range/2)*1000 + round(turret/15)`, so each row is one range-and-turret cell. Station 4 is
+Copied from `FIRST/ShotTuner/offsets-red.txt` after 339 graded balls. Bucket keys decode as
+`round(range/2)*1000 + round(turret/15)`, so each row is one range-and-turret cell. Station 5 is
 saved alongside them, so a restart resumes where the robot stands.
 
 | range | turret | turret offset | rpm offset | hood offset |
@@ -12,12 +12,14 @@ saved alongside them, so a restart resumes where the robot stands.
 | 28 in | -45 | +3.8 | **+0** | **+0.0** |
 | 28 in | -15 | +0.0 | **-118** | **-3.5** |
 | 32 in | -45 | +10.3 | **-163** | **+0.0** |
+| 32 in | -15 | +0.0 | **-54** | **+0.0** |
 
-Three things hold across every cell that has been worked:
+Patterns that hold across every worked cell:
 
-- **Every rpm offset is negative**, now spanning -59 to -259. The shot tables ask for more speed
-  than the robot needs at every range measured, and the shortest range wants the largest cut.
-- **Every well-scoring cell has a flattened hood.** The two still at 0.0 are the two large turret
-  angles, which are also the least explored.
-- **Turret offsets stay small** - 0 in four cells, +3.8 and +10.3 in the two large-angle ones.
-  Lateral aim has needed almost no correction anywhere the turret is inside 30 degrees.
+- **Every rpm offset is negative**, from -54 to -259. The tables ask for more speed than the robot
+  needs at every range from 22 to 34 in, and the cut is largest at short range.
+- **The cut shrinks as range grows** - -259 at 22 in, -164 at 24, -118 at 28, -54 at 34. That is a
+  slope error, not a constant offset: the tables climb too steeply with range.
+- **Turret offsets stay small** - zero in five cells, +3.8 and +10.3 only at the two large angles.
+  Lateral aim has needed almost no correction inside 30 degrees of turret.
+- The three cells still at hood 0.0 are the two large-turret ones and the newest, 34 in.
