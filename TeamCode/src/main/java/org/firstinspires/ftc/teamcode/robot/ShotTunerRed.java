@@ -547,7 +547,12 @@ public final class ShotTunerRed extends DriveOpMode {
         if ((pressed & LS) != 0) { previousPose(); note = "Back to pose " + target().index; }
         if ((pressed & BACK) != 0) { phase = Phase.SHOOT; clearGrade(); note = "Re-shoot"; }
         if ((pressed & RT) != 0) skipStage();
-        if ((pressed & A) != 0 && phase == Phase.LOAD) driveToPose();
+        // Drive on A in LOAD, or LT+A from anywhere. Binding it to LOAD alone made it unreachable:
+        // load() flips to SHOOT on the first loop where the lane already holds the stage count, and
+        // after a volley it usually does, so there was never a tick in LOAD to press A in.
+        if ((pressed & A) != 0 && (phase == Phase.LOAD || gamepad1.left_trigger > .5)) {
+            driveToPose();
+        }
         // Empty both lanes, from any phase. The shot sequence subtracts one ball per feed however
         // many the belt actually pushed out, so after a volley the robot believes it still holds
         // balls that are gone and will not intake again. Reaching that only from LOAD was wrong:
@@ -729,7 +734,7 @@ public final class ShotTunerRed extends DriveOpMode {
     }
 
     private void shoot(int pressed) {
-        if ((pressed & A) == 0) return;
+        if ((pressed & A) == 0 || gamepad1.left_trigger > .5) return;
         if (mech.getState() != MechState.IDLE || mech.practiceIndexBusy()) {
             note = "Still loading";
             return;
@@ -984,7 +989,7 @@ public final class ShotTunerRed extends DriveOpMode {
             case SHOOT:
                 return new String[] {
                     "PRESS A TO SHOOT  -  all " + stageCount() + " go at once",
-                    "then grade them one at a time",
+                    "LT+A drives to the pose instead   |   then grade one at a time",
                     "d-pad L/R = nectar " + mech.countNectar + "   B/Y = pollen "
                             + mech.countPollen + "   R-STICK-CLICK = empty"
                 };
